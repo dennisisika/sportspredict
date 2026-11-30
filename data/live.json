@@ -1,5 +1,7 @@
 {
-  "status": "waiting_for_first_api_run",
-  "fetched_at": null,
-  "provider_data": null
+  "fetched_at": "2026-11-30T12:11:30.344926+00:00",
+  "provider_data": {
+    "count": 0,
+    "events": []
+  }
 }
