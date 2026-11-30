@@ -6,330 +6,113 @@
   <meta name="theme-color" content="#07111f">
   <title>SportsPredict | Football Centre</title>
   <style>
-    :root {
-      color-scheme: dark;
-      --page: #07111f;
-      --panel: #0d1b2b;
-      --panel-soft: #112338;
-      --line: #20354b;
-      --text: #f5f7fa;
-      --muted: #91a4b8;
-      --green: #35d07f;
-    }
-    * { box-sizing: border-box; }
-    html { min-height: 100%; }
-    body {
-      min-height: 100vh;
-      margin: 0;
-      background: var(--page);
-      color: var(--text);
-      font-family: Arial, Helvetica, sans-serif;
-    }
-    .site-header {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 20px;
-      padding: 26px clamp(20px, 5vw, 64px) 22px;
-      border-bottom: 1px solid rgba(145,164,184,.12);
-    }
-    .brand {
-      margin: 0;
-      font-size: clamp(1.9rem, 3vw, 2.5rem);
-      font-weight: 800;
-      letter-spacing: -.06em;
-    }
-    .brand span { color: var(--green); }
-    nav {
-      align-self: flex-start;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px clamp(18px, 2.5vw, 30px);
-    }
-    nav a {
-      color: #d7e0eb;
-      text-decoration: none;
-      font-size: .95rem;
-      font-weight: 600;
-    }
-    nav a:hover, nav a:focus-visible { color: var(--green); }
-    nav a:focus-visible, button:focus-visible, select:focus-visible {
-      outline: 2px solid var(--green);
-      outline-offset: 3px;
-    }
-    .page-wrap {
-      width: min(1440px, 100%);
-      margin: 0 auto;
-      padding: 30px clamp(16px, 4vw, 52px) 56px;
-    }
-    .page-intro { margin-bottom: 24px; }
-    .eyebrow {
-      margin: 0 0 9px;
-      color: var(--green);
-      font-size: .75rem;
-      font-weight: 800;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-    .page-intro h2 {
-      margin: 0 0 8px;
-      font-size: clamp(1.65rem, 3vw, 2.25rem);
-      letter-spacing: -.04em;
-    }
-    .page-intro p { margin: 0; color: var(--muted); line-height: 1.6; }
-    .content-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(290px, 350px);
-      gap: 24px;
-      align-items: start;
-    }
-    .main-column { display: grid; gap: 20px; min-width: 0; }
-    .panel {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 22px;
-    }
-    .panel h3 { margin: 0; font-size: 1.08rem; }
-    .feature {
-      min-height: 210px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      background: linear-gradient(125deg, #12334a, #10243a 58%, #0d1b2b);
-    }
-    .feature .eyebrow { margin-bottom: 12px; }
-    .feature h3 { max-width: 560px; font-size: clamp(1.35rem, 2.5vw, 1.9rem); line-height: 1.25; }
-    .feature p { max-width: 600px; color: #b4c3d2; line-height: 1.6; margin: 10px 0 0; }
-    .section-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .muted { color: var(--muted); font-size: .84rem; }
-    .empty-state {
-      padding: 22px;
-      border: 1px dashed #2a4057;
-      border-radius: 12px;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-    .live-panel { position: sticky; top: 18px; padding: 18px; }
-    .live-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-    .live-title { display: flex; align-items: center; gap: 9px; }
-    .live-title h3 { font-size: 1.08rem; margin: 0; }
-    .live-dot {
-      width: 9px; height: 9px; border-radius: 50%;
-      background: var(--green); box-shadow: 0 0 0 4px rgba(53,208,127,.12);
-    }
-    .demo-tag {
-      display: inline-flex;
-      align-items: center;
-      border: 1px solid rgba(242,184,75,.35);
-      background: rgba(242,184,75,.09);
-      color: #f2c879;
-      border-radius: 999px;
-      padding: 4px 8px;
-      font-size: .66rem;
-      font-weight: 800;
-      letter-spacing: .06em;
-    }
-    .live-tools { display: flex; gap: 8px; margin-bottom: 14px; }
-    select, button {
-      min-height: 38px;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      background: var(--panel-soft);
-      color: var(--text);
-      font: inherit;
-    }
-    select { flex: 1; min-width: 0; padding: 0 10px; font-size: .82rem; }
-    button {
-      padding: 0 12px;
-      color: var(--green);
-      font-size: .82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    button:hover { border-color: var(--green); background: #153047; }
-    .match-list { display: grid; gap: 10px; }
-    .match-card {
-      padding: 13px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: #0a1725;
-    }
-    .match-league {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      color: var(--muted);
-      font-size: .72rem;
-      margin-bottom: 11px;
-    }
-    .match-status { color: var(--green); font-weight: 800; letter-spacing: .04em; }
-    .match-row {
-      display: grid;
-      grid-template-columns: minmax(0,1fr) auto;
-      align-items: center;
-      gap: 10px;
-      font-size: .88rem;
-      font-weight: 600;
-    }
-    .teams { display: grid; gap: 8px; }
-    .score { display: grid; gap: 8px; min-width: 22px; text-align: right; font-variant-numeric: tabular-nums; }
-    .match-note { margin-top: 10px; color: var(--muted); font-size: .7rem; }
-    .live-footnote { margin: 14px 2px 0; color: var(--muted); font-size: .72rem; line-height: 1.5; }
-    .refresh-note { min-height: 16px; margin: 9px 2px 0; color: var(--muted); font-size: .7rem; }
-    @media (max-width: 820px) {
-      .content-grid { grid-template-columns: minmax(0, 1fr); }
-      .live-panel { position: static; }
-    }
-    @media (max-width: 520px) {
-      .site-header { align-items: flex-end; }
-      nav { align-self: flex-start; }
-      .page-wrap { padding-top: 24px; }
-      .panel { padding: 17px; }
-    }
+    :root { color-scheme: dark; --page:#07111f; --panel:#0d1b2b; --panel-soft:#112338; --line:#20354b; --text:#f5f7fa; --muted:#91a4b8; --green:#35d07f; }
+    * { box-sizing:border-box; }
+    html { min-height:100%; }
+    body { min-height:100vh; margin:0; background:var(--page); color:var(--text); font-family:Arial,Helvetica,sans-serif; }
+    .site-header { display:flex; flex-direction:column; align-items:flex-end; gap:20px; padding:26px clamp(20px,5vw,64px) 22px; border-bottom:1px solid rgba(145,164,184,.12); }
+    .brand { margin:0; font-size:clamp(1.9rem,3vw,2.5rem); font-weight:800; letter-spacing:-.06em; }
+    .brand span { color:var(--green); }
+    nav { align-self:flex-start; display:flex; flex-wrap:wrap; gap:14px clamp(18px,2.5vw,30px); }
+    nav a { color:#d7e0eb; text-decoration:none; font-size:.95rem; font-weight:600; }
+    nav a:hover,nav a:focus-visible { color:var(--green); }
+    nav a:focus-visible,button:focus-visible,select:focus-visible { outline:2px solid var(--green); outline-offset:3px; }
+    .page-wrap { width:min(1440px,100%); margin:0 auto; padding:30px clamp(16px,4vw,52px) 56px; }
+    .page-intro { margin-bottom:24px; }
+    .eyebrow { margin:0 0 9px; color:var(--green); font-size:.75rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+    .page-intro h2 { margin:0 0 8px; font-size:clamp(1.65rem,3vw,2.25rem); letter-spacing:-.04em; }
+    .page-intro p { margin:0; color:var(--muted); line-height:1.6; }
+    .content-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(290px,350px); gap:24px; align-items:start; }
+    .main-column { display:grid; gap:20px; min-width:0; }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:22px; }
+    .panel h3 { margin:0; font-size:1.08rem; }
+    .feature { min-height:210px; display:flex; flex-direction:column; justify-content:flex-end; background:linear-gradient(125deg,#12334a,#10243a 58%,#0d1b2b); }
+    .feature .eyebrow { margin-bottom:12px; }
+    .feature h3 { max-width:560px; font-size:clamp(1.35rem,2.5vw,1.9rem); line-height:1.25; }
+    .feature p { max-width:600px; color:#b4c3d2; line-height:1.6; margin:10px 0 0; }
+    .section-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
+    .muted { color:var(--muted); font-size:.84rem; }
+    .empty-state { padding:22px; border:1px dashed #2a4057; border-radius:12px; color:var(--muted); line-height:1.55; }
+    .live-panel { position:sticky; top:18px; padding:18px; }
+    .live-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; }
+    .live-title { display:flex; align-items:center; gap:9px; }
+    .live-title h3 { font-size:1.08rem; margin:0; }
+    .live-dot { width:9px; height:9px; border-radius:50%; background:var(--green); box-shadow:0 0 0 4px rgba(53,208,127,.12); }
+    .demo-tag { display:inline-flex; align-items:center; border:1px solid rgba(242,184,75,.35); background:rgba(242,184,75,.09); color:#f2c879; border-radius:999px; padding:4px 8px; font-size:.66rem; font-weight:800; letter-spacing:.06em; }
+    .live-tools { display:flex; gap:8px; margin-bottom:14px; }
+    select,button { min-height:38px; border:1px solid var(--line); border-radius:9px; background:var(--panel-soft); color:var(--text); font:inherit; }
+    select { flex:1; min-width:0; padding:0 10px; font-size:.82rem; }
+    button { padding:0 12px; color:var(--green); font-size:.82rem; font-weight:700; cursor:pointer; }
+    button:hover { border-color:var(--green); background:#153047; }
+    .match-list { display:grid; gap:8px; }
+    .match-card { padding:11px 10px; border:1px solid var(--line); border-radius:11px; background:#0a1725; }
+    .match-league { display:flex; align-items:center; justify-content:space-between; gap:8px; color:var(--muted); font-size:.69rem; margin-bottom:9px; }
+    .match-status { color:var(--green); font-weight:800; letter-spacing:.04em; white-space:nowrap; }
+    .match-row { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:7px; font-size:.82rem; font-weight:600; }
+    .team-home,.team-away { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .team-away { text-align:right; }
+    .score { white-space:nowrap; font-size:.92rem; font-weight:800; font-variant-numeric:tabular-nums; color:#fff; }
+    .live-footnote { margin:14px 2px 0; color:var(--muted); font-size:.72rem; line-height:1.5; }
+    .refresh-note { min-height:16px; margin:9px 2px 0; color:var(--muted); font-size:.7rem; }
+    @media(max-width:820px) { .content-grid { grid-template-columns:minmax(0,1fr); } .live-panel { position:static; } }
+    @media(max-width:520px) { .site-header { align-items:flex-end; } nav { align-self:flex-start; } .page-wrap { padding-top:24px; } .panel { padding:17px; } }
   </style>
 </head>
 <body>
   <header class="site-header">
     <h1 class="brand">Sports<span>Predict</span></h1>
-    <nav aria-label="Main navigation">
-      <a href="#home">Home</a>
-      <a href="#statistics">Statistics</a>
-      <a href="#news">News</a>
-      <a href="#guides">Guides</a>
-      <a href="#about">About</a>
-    </nav>
+    <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#statistics">Statistics</a><a href="#news">News</a><a href="#guides">Guides</a><a href="#about">About</a></nav>
   </header>
-
   <main class="page-wrap" id="home">
-    <section class="page-intro">
-      <p class="eyebrow">Football centre</p>
-      <h2>Follow the game.</h2>
-      <p>Live match information, results and team statistics in one place.</p>
-    </section>
-
+    <section class="page-intro"><p class="eyebrow">Football centre</p><h2>Follow the game.</h2><p>Live match information, results and team statistics in one place.</p></section>
     <div class="content-grid">
       <section class="main-column" aria-label="Football content">
-        <article class="panel feature">
-          <p class="eyebrow">SportsPredict</p>
-          <h3>Your football information hub</h3>
-          <p>Follow match action and explore football information. The live scores panel is on the right, where you can check match status at a glance.</p>
-        </article>
-        <section class="panel" id="statistics">
-          <div class="section-heading">
-            <h3>Statistics</h3>
-            <span class="muted">Coming next</span>
-          </div>
-          <div class="empty-state">This section will contain team and competition statistics once we build the next feature.</div>
-        </section>
-        <section class="panel" id="news">
-          <div class="section-heading">
-            <h3>Latest football news</h3>
-            <span class="muted">Coming next</span>
-          </div>
-          <div class="empty-state">A dedicated football news section will be added after the live matches feature.</div>
-        </section>
+        <article class="panel feature"><p class="eyebrow">SportsPredict</p><h3>Your football information hub</h3><p>Follow match action and explore football information. The live scores panel is on the right, where you can check match status at a glance.</p></article>
+        <section class="panel" id="statistics"><div class="section-heading"><h3>Statistics</h3><span class="muted">Coming next</span></div><div class="empty-state">This section will contain team and competition statistics once we build the next feature.</div></section>
+        <section class="panel" id="news"><div class="section-heading"><h3>Latest football news</h3><span class="muted">Coming next</span></div><div class="empty-state">A dedicated football news section will be added after the live matches feature.</div></section>
       </section>
-
       <aside class="panel live-panel" aria-label="Live matches">
-        <div class="live-heading">
-          <div class="live-title"><span class="live-dot" aria-hidden="true"></span><h3>Live Matches</h3></div>
-          <span class="demo-tag">DEMO DATA</span>
-        </div>
-        <div class="live-tools">
-          <select id="league-filter" aria-label="Filter matches by league">
-            <option value="all">All leagues</option>
-            <option value="Premier League">Premier League</option>
-            <option value="La Liga">La Liga</option>
-            <option value="Serie A">Serie A</option>
-          </select>
-          <button id="refresh-button" type="button">Refresh</button>
-        </div>
+        <div class="live-heading"><div class="live-title"><span class="live-dot" aria-hidden="true"></span><h3>Live Matches</h3></div><span class="demo-tag">DEMO DATA</span></div>
+        <div class="live-tools"><select id="league-filter" aria-label="Filter matches by league"><option value="all">All leagues</option><option value="Premier League">Premier League</option><option value="La Liga">La Liga</option><option value="Serie A">Serie A</option></select><button id="refresh-button" type="button">Refresh</button></div>
         <div class="match-list" id="match-list" aria-live="polite"></div>
         <p class="live-footnote">These are illustrative sample matches, not live scores. The API connection will be added after the layout is tested.</p>
         <p class="refresh-note" id="refresh-note" role="status">Sample view ready.</p>
       </aside>
     </div>
   </main>
-
   <script>
     // Demonstration data only. This page does not call the football API.
     const demoMatches = [
-      { league: "Premier League", home: "Arsenal", away: "Chelsea", homeScore: 2, awayScore: 1, minute: "67′", status: "LIVE" },
-      { league: "La Liga", home: "Barcelona", away: "Sevilla", homeScore: 1, awayScore: 0, minute: "52′", status: "LIVE" },
-      { league: "Serie A", home: "Inter", away: "AC Milan", homeScore: 0, awayScore: 0, minute: "31′", status: "LIVE" }
+      { league:"Premier League",home:"Arsenal",away:"Chelsea",homeScore:2,awayScore:1,minute:"67′",status:"LIVE" },
+      { league:"La Liga",home:"Barcelona",away:"Sevilla",homeScore:1,awayScore:0,minute:"52′",status:"LIVE" },
+      { league:"Serie A",home:"Inter",away:"AC Milan",homeScore:0,awayScore:0,minute:"31′",status:"LIVE" }
     ];
-
-    const matchList = document.getElementById("match-list");
-    const leagueFilter = document.getElementById("league-filter");
-    const refreshButton = document.getElementById("refresh-button");
-    const refreshNote = document.getElementById("refresh-note");
-
+    const matchList=document.getElementById("match-list");
+    const leagueFilter=document.getElementById("league-filter");
+    const refreshButton=document.getElementById("refresh-button");
+    const refreshNote=document.getElementById("refresh-note");
     function renderMatches() {
-      const selectedLeague = leagueFilter.value;
-      const matches = demoMatches.filter(match =>
-        selectedLeague === "all" || match.league === selectedLeague
-      );
-
+      const selectedLeague=leagueFilter.value;
+      const matches=demoMatches.filter(match=>selectedLeague==="all"||match.league===selectedLeague);
       matchList.replaceChildren();
-      if (matches.length === 0) {
-        const empty = document.createElement("div");
-        empty.className = "empty-state";
-        empty.textContent = "No sample matches in this league.";
-        matchList.appendChild(empty);
-        return;
+      if(!matches.length) {
+        const empty=document.createElement("div"); empty.className="empty-state"; empty.textContent="No sample matches in this league."; matchList.appendChild(empty); return;
       }
-
-      matches.forEach(match => {
-        const card = document.createElement("article");
-        card.className = "match-card";
-
-        const league = document.createElement("div");
-        league.className = "match-league";
-        const leagueName = document.createElement("span");
-        leagueName.textContent = match.league;
-        const status = document.createElement("span");
-        status.className = "match-status";
-        status.textContent = match.status + " · " + match.minute;
-        league.append(leagueName, status);
-
-        const row = document.createElement("div");
-        row.className = "match-row";
-        const teams = document.createElement("div");
-        teams.className = "teams";
-        const home = document.createElement("span");
-        home.textContent = match.home;
-        const away = document.createElement("span");
-        away.textContent = match.away;
-        teams.append(home, away);
-
-        const score = document.createElement("div");
-        score.className = "score";
-        const homeScore = document.createElement("span");
-        homeScore.textContent = match.homeScore;
-        const awayScore = document.createElement("span");
-        awayScore.textContent = match.awayScore;
-        score.append(homeScore, awayScore);
-        row.append(teams, score);
-
-        card.append(league, row);
-        matchList.appendChild(card);
+      matches.forEach(match=>{
+        const card=document.createElement("article"); card.className="match-card";
+        const league=document.createElement("div"); league.className="match-league";
+        const leagueName=document.createElement("span"); leagueName.textContent=match.league;
+        const status=document.createElement("span"); status.className="match-status"; status.textContent=match.status+" · "+match.minute;
+        league.append(leagueName,status);
+        const row=document.createElement("div"); row.className="match-row";
+        const home=document.createElement("span"); home.className="team-home"; home.textContent=match.home;
+        const score=document.createElement("span"); score.className="score"; score.textContent=match.homeScore+" - "+match.awayScore;
+        const away=document.createElement("span"); away.className="team-away"; away.textContent=match.away;
+        row.append(home,score,away); card.append(league,row); matchList.appendChild(card);
       });
     }
-
-    leagueFilter.addEventListener("change", renderMatches);
-    refreshButton.addEventListener("click", () => {
-      renderMatches();
-      refreshNote.textContent = "Sample view refreshed locally — no API request was made.";
-    });
-
+    leagueFilter.addEventListener("change",renderMatches);
+    refreshButton.addEventListener("click",()=>{ renderMatches(); refreshNote.textContent="Sample view refreshed locally — no API request was made."; });
     renderMatches();
   </script>
 </body>
