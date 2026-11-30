@@ -10,32 +10,57 @@
     html, body { width: 100%; min-height: 100%; margin: 0; }
     body {
       min-height: 100vh;
-      display: grid;
-      place-items: center;
       background: #07111f;
       color: #f5f7fa;
       font-family: Arial, Helvetica, sans-serif;
     }
-    h1 {
+    .site-header {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 18px;
+      padding: 28px clamp(20px, 5vw, 64px);
+    }
+    .brand {
       margin: 0;
-      font-size: clamp(2.5rem, 8vw, 5.5rem);
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
       font-weight: 800;
       letter-spacing: -0.06em;
     }
-    h1 span { color: #35d07f; }
-    .accent {
-      width: 72px;
-      height: 4px;
-      margin: 18px auto 0;
-      border-radius: 999px;
-      background: #35d07f;
+    .brand span { color: #35d07f; }
+    nav {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: clamp(14px, 2.5vw, 30px);
+    }
+    nav a {
+      color: #d7e0eb;
+      text-decoration: none;
+      font-size: 0.98rem;
+      font-weight: 600;
+      transition: color 160ms ease;
+    }
+    nav a:hover, nav a:focus-visible { color: #35d07f; }
+    nav a:focus-visible { outline: 2px solid #35d07f; outline-offset: 5px; }
+    @media (max-width: 520px) {
+      .site-header { align-items: flex-start; }
+      nav { justify-content: flex-start; gap: 14px 20px; }
     }
   </style>
 </head>
 <body>
-  <main aria-label="SportsPredict homepage">
-    <h1>Sports<span>Predict</span></h1>
-    <div class="accent" aria-hidden="true"></div>
-  </main>
+  <header class="site-header">
+    <h1 class="brand">Sports<span>Predict</span></h1>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#statistics">Statistics</a>
+      <a href="#news">News</a>
+      <a href="#guides">Guides</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
 </body>
 </html>
