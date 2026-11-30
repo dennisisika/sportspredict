@@ -1,0 +1,171 @@
+name: Refresh league insights
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-league-insights
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Fetch current league standings
+        env:
+          BSD_API_TOKEN: ${{ secrets.BSD_API_TOKEN }}
+        run: |
+          if [ -z "$BSD_API_TOKEN" ]; then
+            echo "::error::Repository secret BSD_API_TOKEN is not configured."
+            exit 1
+          fi
+          python - <<'PY'
+          import json
+          import os
+          import time
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          BASE = "https://sports.bzzoiro.com/api/v2"
+          TOKEN = os.environ["BSD_API_TOKEN"]
+          HEADERS = {"Authorization": f"Token {TOKEN}", "Accept": "application/json"}
+          TARGETS = [
+              {"key": "premier-league", "label": "English Premier League", "aliases": ["premier league"], "country": "England"},
+              {"key": "la-liga", "label": "Spanish La Liga", "aliases": ["la liga", "primera division"], "country": "Spain"},
+              {"key": "serie-a", "label": "Italy Serie A", "aliases": ["serie a"], "country": "Italy"},
+              {"key": "bundesliga", "label": "German Bundesliga", "aliases": ["bundesliga"], "country": "Germany"},
+              {"key": "ligue-1", "label": "French Ligue 1", "aliases": ["ligue 1"], "country": "France"},
+              {"key": "champions-league", "label": "UEFA Champions League", "aliases": ["uefa champions league", "champions league"], "country": ""},
+          ]
+
+          def get_json(path):
+              request = urllib.request.Request(BASE + path, headers=HEADERS)
+              with urllib.request.urlopen(request, timeout=25) as response:
+                  return json.loads(response.read().decode("utf-8"))
+
+          def rows_from(payload):
+              if isinstance(payload, list):
+                  return payload
+              if not isinstance(payload, dict):
+                  return []
+              rows = payload.get("standings") or payload.get("results") or payload.get("table") or []
+              if rows:
+                  return rows
+              groups = payload.get("groups") or []
+              flattened = []
+              if isinstance(groups, dict):
+                  groups = [{"name": name, "standings": value} for name, value in groups.items()]
+              for group in groups:
+                  if isinstance(group, dict):
+                      group_rows = group.get("standings") or group.get("table") or group.get("results") or []
+                      for row in group_rows:
+                          row = dict(row)
+                          row.setdefault("group", group.get("name") or group.get("group_name") or "")
+                          flattened.append(row)
+              return flattened
+
+          def first(item, *keys, default=None):
+              for key in keys:
+                  value = item.get(key)
+                  if value is not None:
+                      return value
+              return default
+
+          def form_outlook(form):
+              letters = [x for x in str(form or "").upper() if x in "WDL"][-5:]
+              wins = letters.count("W")
+              if len(letters) >= 4 and wins >= 4:
+                  return "Strong recent form"
+              if len(letters) >= 4 and wins <= 1:
+                  return "Inconsistent form"
+              if len(letters) >= 3 and letters.count("L") >= 3:
+                  return "Form needs improvement"
+              if len(letters) >= 3:
+                  return "Competitive form"
+              return "Not enough recent data"
+
+          leagues_payload = get_json("/leagues/?limit=200")
+          leagues = leagues_payload if isinstance(leagues_payload, list) else leagues_payload.get("results", [])
+          output = {"fetched_at": datetime.now(timezone.utc).isoformat(), "source": "BSD Football API v2", "competitions": {}}
+
+          for target in TARGETS:
+              candidates = []
+              for league in leagues:
+                  name = str(first(league, "name", "league_name", default="")).strip().lower()
+                  country = str(first(league, "country", "country_name", default="")).strip().lower()
+                  alias_match = any(alias in name for alias in target["aliases"])
+                  country_match = not target["country"] or target["country"].lower() in country
+                  if alias_match and country_match:
+                      candidates.append(league)
+              if not candidates:
+                  output["competitions"][target["key"]] = {"label": target["label"], "available": False, "message": "Competition not found in the API league list.", "teams": []}
+                  continue
+
+              league = candidates[0]
+              league_id = first(league, "id", "league_id")
+              try:
+                  season = get_json(f"/leagues/{league_id}/season/")
+                  season_id = first(season, "id", "season_id")
+                  if not season_id:
+                      raise ValueError("Current season ID was not returned.")
+                  standings = get_json(f"/leagues/{league_id}/standings/?season_id={urllib.parse.quote(str(season_id))}")
+                  teams = []
+                  for row in rows_from(standings):
+                      team_name = first(row, "team_name", "name", default="")
+                      if not team_name and isinstance(row.get("team"), dict):
+                          team_name = first(row["team"], "name", "team_name", default="")
+                      if not team_name:
+                          continue
+                      form = first(row, "form", "recent_form", default="")
+                      teams.append({
+                          "position": first(row, "position", "rank"),
+                          "team": team_name,
+                          "played": first(row, "played", "matches", "played_matches"),
+                          "won": first(row, "won", "wins"),
+                          "drawn": first(row, "drawn", "draws"),
+                          "lost": first(row, "lost", "losses"),
+                          "goals_for": first(row, "gf", "goals_for", "goals_scored"),
+                          "goals_against": first(row, "ga", "goals_against", "goals_conceded"),
+                          "points": first(row, "pts", "points"),
+                          "form": str(form or ""),
+                          "outlook": form_outlook(form),
+                          "group": row.get("group", "")
+                      })
+                  output["competitions"][target["key"]] = {
+                      "label": target["label"], "available": bool(teams),
+                      "league_id": league_id, "league_name": first(league, "name", default=target["label"]),
+                      "season": first(season, "name", default=str(first(season, "year", default="Current season"))),
+                      "season_id": season_id, "teams": teams,
+                      "message": "" if teams else "The API returned no standings rows for this competition."
+                  }
+              except Exception as exc:
+                  output["competitions"][target["key"]] = {"label": target["label"], "available": False, "message": str(exc), "teams": []}
+
+          Path("data").mkdir(exist_ok=True)
+          Path("data/league-insights.json").write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print("Prepared league insights for", sum(1 for item in output["competitions"].values() if item.get("available")), "of", len(TARGETS), "competitions.")
+          PY
+
+      - name: Publish updated league cache
+        run: |
+          if git diff --quiet -- data/league-insights.json; then
+            echo "League data has not changed; no commit is needed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/league-insights.json
+          git commit -m "Refresh cached league standings and insights"
+          git push
