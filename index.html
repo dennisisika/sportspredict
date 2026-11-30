@@ -30,8 +30,9 @@
     }
     .brand span { color: #35d07f; }
     nav {
+      align-self: flex-start;
       display: flex;
-      justify-content: flex-end;
+      justify-content: flex-start;
       align-items: center;
       flex-wrap: wrap;
       gap: clamp(14px, 2.5vw, 30px);
@@ -46,8 +47,8 @@
     nav a:hover, nav a:focus-visible { color: #35d07f; }
     nav a:focus-visible { outline: 2px solid #35d07f; outline-offset: 5px; }
     @media (max-width: 520px) {
-      .site-header { align-items: flex-start; }
-      nav { justify-content: flex-start; gap: 14px 20px; }
+      .site-header { align-items: flex-end; }
+      nav { align-self: flex-start; gap: 14px 20px; }
     }
   </style>
 </head>
