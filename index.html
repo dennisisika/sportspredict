@@ -72,48 +72,148 @@
         <section class="panel" id="news"><div class="section-heading"><h3>Latest football news</h3><span class="muted">Coming next</span></div><div class="empty-state">A dedicated football news section will be added after the live matches feature.</div></section>
       </section>
       <aside class="panel live-panel" aria-label="Live matches">
-        <div class="live-heading"><div class="live-title"><span class="live-dot" aria-hidden="true"></span><h3>Live Matches</h3></div><span class="demo-tag">DEMO DATA</span></div>
+        <div class="live-heading"><div class="live-title"><span class="live-dot" aria-hidden="true"></span><h3>Live Matches</h3></div><span class="demo-tag" id="data-badge">LOADING</span></div>
         <div class="live-tools"><select id="league-filter" aria-label="Filter matches by league"><option value="all">All leagues</option><option value="Premier League">Premier League</option><option value="La Liga">La Liga</option><option value="Serie A">Serie A</option></select><button id="refresh-button" type="button">Refresh</button></div>
         <div class="match-list" id="match-list" aria-live="polite"></div>
-        <p class="live-footnote">These are illustrative sample matches, not live scores. The API connection will be added after the layout is tested.</p>
-        <p class="refresh-note" id="refresh-note" role="status">Sample view ready.</p>
+        <p class="live-footnote">Live scores are loaded from the shared cache. Refresh checks the cache only and does not contact the football provider.</p>
+        <p class="refresh-note" id="refresh-note" role="status">Loading cached live data…</p>
       </aside>
     </div>
   </main>
   <script>
-    // Demonstration data only. This page does not call the football API.
-    const demoMatches = [
-      { league:"Premier League",home:"Arsenal",away:"Chelsea",homeScore:2,awayScore:1,minute:"67′",status:"LIVE" },
-      { league:"La Liga",home:"Barcelona",away:"Sevilla",homeScore:1,awayScore:0,minute:"52′",status:"LIVE" },
-      { league:"Serie A",home:"Inter",away:"AC Milan",homeScore:0,awayScore:0,minute:"31′",status:"LIVE" }
-    ];
-    const matchList=document.getElementById("match-list");
-    const leagueFilter=document.getElementById("league-filter");
-    const refreshButton=document.getElementById("refresh-button");
-    const refreshNote=document.getElementById("refresh-note");
-    function renderMatches() {
-      const selectedLeague=leagueFilter.value;
-      const matches=demoMatches.filter(match=>selectedLeague==="all"||match.league===selectedLeague);
-      matchList.replaceChildren();
-      if(!matches.length) {
-        const empty=document.createElement("div"); empty.className="empty-state"; empty.textContent="No sample matches in this league."; matchList.appendChild(empty); return;
+    // The browser reads the shared GitHub Pages cache only; it never calls the provider API.
+    const matchList = document.getElementById("match-list");
+    const leagueFilter = document.getElementById("league-filter");
+    const refreshButton = document.getElementById("refresh-button");
+    const refreshNote = document.getElementById("refresh-note");
+    const dataBadge = document.getElementById("data-badge");
+    let cachedMatches = [];
+    let fetchedAt = null;
+
+    function pick(object, keys) {
+      if (!object || typeof object !== "object") return undefined;
+      for (const key of keys) {
+        const value = object[key];
+        if (value !== undefined && value !== null && value !== "") return value;
       }
-      matches.forEach(match=>{
-        const card=document.createElement("article"); card.className="match-card";
-        const league=document.createElement("div"); league.className="match-league";
-        const leagueName=document.createElement("span"); leagueName.textContent=match.league;
-        const status=document.createElement("span"); status.className="match-status"; status.textContent=match.status+" · "+match.minute;
-        league.append(leagueName,status);
-        const row=document.createElement("div"); row.className="match-row";
-        const home=document.createElement("span"); home.className="team-home"; home.textContent=match.home;
-        const score=document.createElement("span"); score.className="score"; score.textContent=match.homeScore+" - "+match.awayScore;
-        const away=document.createElement("span"); away.className="team-away"; away.textContent=match.away;
-        row.append(home,score,away); card.append(league,row); matchList.appendChild(card);
+      return undefined;
+    }
+
+    function teamName(value) {
+      if (typeof value === "string") return value;
+      if (value && typeof value === "object") return pick(value, ["name", "short_name", "display_name"]) || "TBC";
+      return "TBC";
+    }
+
+    function normaliseEvent(event) {
+      const home = pick(event, ["home_team", "home", "team_home", "localteam"]);
+      const away = pick(event, ["away_team", "away", "team_away", "visitorteam"]);
+      const score = pick(event, ["score", "scores"]) || {};
+      const homeScore = pick(event, ["home_score", "homeScore", "score_home"]) ?? pick(score, ["home", "home_score"]);
+      const awayScore = pick(event, ["away_score", "awayScore", "score_away"]) ?? pick(score, ["away", "away_score"]);
+      const leagueValue = pick(event, ["league", "competition", "tournament"]);
+      const statusValue = pick(event, ["status", "state", "period", "short_status"]);
+      const minuteValue = pick(event, ["minute", "elapsed", "time_elapsed", "match_minute"]);
+      return {
+        league: typeof leagueValue === "string" ? leagueValue : teamName(leagueValue) === "TBC" ? "Football" : teamName(leagueValue),
+        home: teamName(home),
+        away: teamName(away),
+        score: homeScore === undefined && awayScore === undefined ? "–" : String(homeScore ?? "0") + " - " + String(awayScore ?? "0"),
+        status: typeof statusValue === "string" ? statusValue.toUpperCase() : "LIVE",
+        minute: minuteValue === undefined ? "" : String(minuteValue).includes("′") ? String(minuteValue) : String(minuteValue) + "′"
+      };
+    }
+
+    function showEmpty(message) {
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.textContent = message;
+      matchList.appendChild(empty);
+    }
+
+    function renderMatches() {
+      const selectedLeague = leagueFilter.value;
+      const matches = cachedMatches.filter(match => selectedLeague === "all" || match.league === selectedLeague);
+      matchList.replaceChildren();
+      if (!matches.length) {
+        showEmpty(selectedLeague === "all" ? "No live matches currently." : "No live matches in this league right now.");
+        return;
+      }
+
+      matches.forEach(match => {
+        const card = document.createElement("article");
+        card.className = "match-card";
+        const league = document.createElement("div");
+        league.className = "match-league";
+        const leagueName = document.createElement("span");
+        leagueName.textContent = match.league;
+        const status = document.createElement("span");
+        status.className = "match-status";
+        status.textContent = [match.status, match.minute].filter(Boolean).join(" · ");
+        league.append(leagueName, status);
+
+        const row = document.createElement("div");
+        row.className = "match-row";
+        const home = document.createElement("span");
+        home.className = "team-home";
+        home.textContent = match.home;
+        const score = document.createElement("span");
+        score.className = "score";
+        score.textContent = match.score;
+        const away = document.createElement("span");
+        away.className = "team-away";
+        away.textContent = match.away;
+        row.append(home, score, away);
+        card.append(league, row);
+        matchList.appendChild(card);
       });
     }
-    leagueFilter.addEventListener("change",renderMatches);
-    refreshButton.addEventListener("click",()=>{ renderMatches(); refreshNote.textContent="Sample view refreshed locally — no API request was made."; });
-    renderMatches();
+
+    function updateLeagueOptions() {
+      const selected = leagueFilter.value;
+      const leagues = [...new Set(cachedMatches.map(match => match.league))].sort();
+      leagueFilter.replaceChildren();
+      const allOption = document.createElement("option");
+      allOption.value = "all";
+      allOption.textContent = "All leagues";
+      leagueFilter.appendChild(allOption);
+      leagues.forEach(league => {
+        const option = document.createElement("option");
+        option.value = league;
+        option.textContent = league;
+        leagueFilter.appendChild(option);
+      });
+      leagueFilter.value = leagues.includes(selected) ? selected : "all";
+    }
+
+    async function loadCachedMatches() {
+      refreshButton.disabled = true;
+      refreshNote.textContent = "Checking shared cache…";
+      try {
+        const response = await fetch("data/live.json?cache=" + Date.now(), { cache: "no-store" });
+        if (!response.ok) throw new Error("Cache file returned HTTP " + response.status);
+        const payload = await response.json();
+        const providerData = payload.provider_data || payload.data || payload;
+        const events = Array.isArray(providerData) ? providerData : (providerData.events || providerData.results || []);
+        cachedMatches = events.map(normaliseEvent);
+        fetchedAt = payload.fetched_at || null;
+        dataBadge.textContent = "API CACHE";
+        updateLeagueOptions();
+        renderMatches();
+        refreshNote.textContent = fetchedAt ? "Last provider update: " + new Date(fetchedAt).toLocaleString() : "Shared cache loaded.";
+      } catch (error) {
+        dataBadge.textContent = "UNAVAILABLE";
+        cachedMatches = [];
+        renderMatches();
+        refreshNote.textContent = "Could not load cached data. " + error.message;
+      } finally {
+        refreshButton.disabled = false;
+      }
+    }
+
+    leagueFilter.addEventListener("change", renderMatches);
+    refreshButton.addEventListener("click", loadCachedMatches);
+    loadCachedMatches();
   </script>
 </body>
 </html>
