@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-01T15:06:48.642159+00:00",
+  "fetched_at": "2026-12-01T15:19:11.789518+00:00",
   "provider_data": {
     "count": 1,
     "events": [
@@ -14,7 +14,7 @@
         "event_date": "2026-12-01T15:00:00Z",
         "status": "inprogress",
         "period": "1st_half",
-        "current_minute": 8,
+        "current_minute": 20,
         "home_score": 0,
         "away_score": 0,
         "penalty_shootout": null,
@@ -23,7 +23,7 @@
         "away_score_ht": 0,
         "live_websocket": true,
         "websocket_plus": false,
-        "last_updated": "2026-12-01T15:06:11Z"
+        "last_updated": "2026-12-01T15:18:10Z"
       }
     ]
   }
