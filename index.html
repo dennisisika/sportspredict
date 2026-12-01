@@ -169,9 +169,10 @@
       const score = pick(event, ["score", "scores"]) || {};
       const homeScore = pick(event, ["home_score", "homeScore", "score_home"]) ?? pick(score, ["home", "home_score"]);
       const awayScore = pick(event, ["away_score", "awayScore", "score_away"]) ?? pick(score, ["away", "away_score"]);
-      const leagueValue = pick(event, ["league", "competition", "tournament"]);
+      const leagueValue = pick(event, ["league", "league_name", "competition", "tournament"]);
       const statusValue = pick(event, ["status", "state", "period", "short_status"]);
-      const timeValue = pick(event, ["time", "elapsed_time", "match_time"]);\n      const minuteValue = pick(event, ["minute", "elapsed", "time_elapsed", "match_minute"]) ?? (timeValue && typeof timeValue === "object" ? pick(timeValue, ["elapsed", "minute", "current"]) : timeValue);
+      const timeValue = pick(event, ["time", "elapsed_time", "match_time"]);
+      const minuteValue = pick(event, ["minute", "current_minute", "elapsed", "time_elapsed", "match_minute"]) ?? (timeValue && typeof timeValue === "object" ? pick(timeValue, ["elapsed", "minute", "current"]) : timeValue);
       return {
         league: typeof leagueValue === "string" ? leagueValue : teamName(leagueValue) === "TBC" ? "Football" : teamName(leagueValue),
         home: teamName(home),
@@ -244,9 +245,9 @@
       leagueFilter.value = leagues.includes(selected) ? selected : "all";
     }
 
+    let supabasePublicConfig = null;
+
     async function loadCachedMatches() {
-      refreshButton.disabled = true;
-      refreshNote.textContent = "Checking shared cache…";
       try {
         const response = await fetch("data/live.json?cache=" + Date.now(), { cache: "no-store" });
         if (!response.ok) throw new Error("Cache file returned HTTP " + response.status);
@@ -258,19 +259,65 @@
         dataBadge.textContent = "API CACHE";
         updateLeagueOptions();
         renderMatches();
-        refreshNote.textContent = fetchedAt ? "Last provider update: " + new Date(fetchedAt).toLocaleString() : "Shared cache loaded.";
+        refreshNote.textContent = fetchedAt ? "Cached provider update: " + new Date(fetchedAt).toLocaleString() : "Shared cache loaded.";
       } catch (error) {
         dataBadge.textContent = "UNAVAILABLE";
         cachedMatches = [];
         renderMatches();
         refreshNote.textContent = "Could not load cached data. " + error.message;
+      }
+    }
+
+    async function refreshLiveScores() {
+      refreshButton.disabled = true;
+      refreshNote.textContent = "Checking latest live scores…";
+      try {
+        if (!supabasePublicConfig) {
+          const configResponse = await fetch("data/supabase-public-config.json?cache=" + Date.now(), { cache: "no-store" });
+          if (!configResponse.ok) throw new Error("Supabase public configuration is not available yet.");
+          supabasePublicConfig = await configResponse.json();
+        }
+        const cutoff = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+        const query = new URLSearchParams({
+          select: "provider_id,status,home_score,away_score,kickoff,raw_data,updated_at",
+          updated_at: "gte." + cutoff,
+          order: "updated_at.desc",
+          limit: "100"
+        });
+        const response = await fetch(supabasePublicConfig.url + "/rest/v1/fixtures?" + query.toString(), {
+          headers: {
+            apikey: supabasePublicConfig.publishable_key,
+            Authorization: "Bearer " + supabasePublicConfig.publishable_key
+          },
+          cache: "no-store"
+        });
+        if (!response.ok) throw new Error("Supabase returned HTTP " + response.status);
+        const rows = await response.json();
+        cachedMatches = rows.map(row => {
+          const event = row.raw_data && typeof row.raw_data === "object" ? {...row.raw_data} : {};
+          event.home_score = row.home_score ?? event.home_score;
+          event.away_score = row.away_score ?? event.away_score;
+          event.status = row.status || event.status;
+          event.event_date = row.kickoff || event.event_date;
+          return event;
+        }).map(normaliseEvent);
+        fetchedAt = rows.length ? rows[0].updated_at : null;
+        dataBadge.textContent = "SUPABASE LIVE";
+        updateLeagueOptions();
+        renderMatches();
+        refreshNote.textContent = fetchedAt
+          ? "Database updated: " + new Date(fetchedAt).toLocaleString() + " · Auto-refreshes every 30 seconds"
+          : "No recently updated live matches. Auto-refreshes every 30 seconds.";
+      } catch (error) {
+        await loadCachedMatches();
+        refreshNote.textContent = "Using shared cache; database refresh issue: " + error.message;
       } finally {
         refreshButton.disabled = false;
       }
     }
 
     leagueFilter.addEventListener("change", renderMatches);
-    refreshButton.addEventListener("click", loadCachedMatches);
+    refreshButton.addEventListener("click", refreshLiveScores);
     async function loadLeagueInsights() {
       const status = document.querySelector("#leagues .refresh-note");
       try {
@@ -433,7 +480,8 @@
     });
     initialiseChat();
 
-    loadCachedMatches();
+    refreshLiveScores();
+    window.setInterval(refreshLiveScores, 30000);
     loadLeagueInsights();
   </script>
 </body>
