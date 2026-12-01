@@ -1,0 +1,308 @@
+name: Sync football data to Supabase
+
+on:
+  schedule:
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-football-data-to-supabase
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fetch provider data and upsert into Supabase
+        env:
+          BSD_API_TOKEN: ${{ secrets.BSD_API_TOKEN }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import time
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          from datetime import datetime, timezone
+
+          BSD_BASE = "https://sports.bzzoiro.com/api/v2"
+          SB_URL = os.environ["SUPABASE_URL"].rstrip("/")
+          SB_KEY = os.environ["SUPABASE_SECRET_KEY"]
+          BSD_TOKEN = os.environ["BSD_API_TOKEN"]
+
+          if not all([SB_URL, SB_KEY, BSD_TOKEN]):
+              raise SystemExit("Missing BSD_API_TOKEN, SUPABASE_URL or SUPABASE_SECRET_KEY.")
+
+          TARGETS = [
+              {"label": "English Premier League", "aliases": ["premier league"], "country": "England"},
+              {"label": "Spanish La Liga", "aliases": ["la liga", "primera division"], "country": "Spain"},
+              {"label": "Italy Serie A", "aliases": ["serie a"], "country": "Italy"},
+              {"label": "German Bundesliga", "aliases": ["bundesliga"], "country": "Germany"},
+              {"label": "French Ligue 1", "aliases": ["ligue 1"], "country": "France"},
+              {"label": "UEFA Champions League", "aliases": ["uefa champions league", "champions league"], "country": ""},
+          ]
+
+          def request_json(url, headers, method="GET", payload=None, prefer=None):
+              body = None if payload is None else json.dumps(payload).encode()
+              h = dict(headers)
+              if body is not None:
+                  h["Content-Type"] = "application/json"
+              if prefer:
+                  h["Prefer"] = prefer
+              req = urllib.request.Request(url, data=body, headers=h, method=method)
+              with urllib.request.urlopen(req, timeout=35) as response:
+                  raw = response.read().decode("utf-8")
+                  return json.loads(raw) if raw.strip() else None
+
+          BSD_HEADERS = {"Authorization": f"Token {BSD_TOKEN}", "Accept": "application/json"}
+          SB_HEADERS = {"apikey": SB_KEY, "Authorization": f"Bearer {SB_KEY}", "Accept": "application/json"}
+
+          def bsd(path):
+              return request_json(BSD_BASE + path, BSD_HEADERS)
+
+          def list_rows(payload):
+              if isinstance(payload, list):
+                  return payload
+              if isinstance(payload, dict):
+                  for key in ("results", "standings", "events", "teams", "leagues"):
+                      value = payload.get(key)
+                      if isinstance(value, list):
+                          return value
+              return []
+
+          def first(obj, *keys):
+              if not isinstance(obj, dict):
+                  return None
+              for key in keys:
+                  value = obj.get(key)
+                  if value is not None and value != "":
+                      return value
+              return None
+
+          def nested_id(obj, direct_keys, nested_keys):
+              value = first(obj, *direct_keys)
+              if isinstance(value, dict):
+                  return first(value, "id", "team_id")
+              if value is not None:
+                  return value
+              nested = first(obj, *nested_keys)
+              return first(nested, "id", "team_id") if isinstance(nested, dict) else None
+
+          def sb_upsert(table, rows, conflict):
+              if not rows:
+                  return
+              for start in range(0, len(rows), 100):
+                  batch = rows[start:start + 100]
+                  query = urllib.parse.urlencode({"on_conflict": conflict})
+                  request_json(
+                      f"{SB_URL}/rest/v1/{table}?{query}",
+                      SB_HEADERS, method="POST", payload=batch,
+                      prefer="resolution=merge-duplicates,return=minimal"
+                  )
+
+          def sb_select_provider_ids(table, provider_ids):
+              if not provider_ids:
+                  return {}
+              encoded = ",".join(str(x) for x in provider_ids)
+              query = urllib.parse.urlencode({
+                  "select": "id,provider_id",
+                  "provider_id": f"in.({encoded})"
+              })
+              rows = request_json(f"{SB_URL}/rest/v1/{table}?{query}", SB_HEADERS) or []
+              return {str(row["provider_id"]): row["id"] for row in rows}
+
+          # The leagues endpoint is paginated; limit=200 covers the current catalogue.
+          league_payload = bsd("/leagues/?limit=200")
+          all_leagues = list_rows(league_payload)
+          if not all_leagues:
+              raise RuntimeError("The football API returned no league records.")
+
+          selected = []
+          for target in TARGETS:
+              matches = []
+              for league in all_leagues:
+                  name = str(first(league, "name", "league_name") or "").strip().lower()
+                  country = first(league, "country", "country_name")
+                  if isinstance(country, dict):
+                      country = first(country, "name")
+                  country = str(country or "").strip().lower()
+                  if any(alias in name for alias in target["aliases"]) and (
+                      not target["country"] or target["country"].lower() in country
+                  ):
+                      matches.append(league)
+              if not matches:
+                  print(f"WARNING: Competition not found: {target['label']}")
+                  continue
+              league = matches[0]
+              provider_id = first(league, "id", "league_id")
+              if provider_id is None:
+                  print(f"WARNING: Missing provider ID for {target['label']}")
+                  continue
+              selected.append((target, league, str(provider_id)))
+
+          league_rows = []
+          for target, league, provider_id in selected:
+              country = first(league, "country", "country_name")
+              if isinstance(country, dict):
+                  country = first(country, "name")
+              league_rows.append({
+                  "provider_id": provider_id,
+                  "name": first(league, "name", "league_name") or target["label"],
+                  "country": country,
+                  "logo_url": first(league, "logo_url", "logo", "image")
+              })
+          sb_upsert("leagues", league_rows, "provider_id")
+          league_ids = sb_select_provider_ids("leagues", [row["provider_id"] for row in league_rows])
+
+          synced_teams = 0
+          synced_fixtures = 0
+          synced_standings = 0
+          failures = []
+
+          for target, league, provider_id in selected:
+              try:
+                  season = bsd(f"/leagues/{provider_id}/season/")
+                  season_provider_id = first(season, "id", "season_id") if isinstance(season, dict) else None
+                  if season_provider_id is None:
+                      raise RuntimeError("Current season ID was not returned.")
+                  season_label = str(first(season, "name", "year") or season_provider_id)
+                  db_league_id = league_ids.get(provider_id)
+                  if db_league_id is None:
+                      raise RuntimeError("Could not resolve the Supabase league row.")
+
+                  team_payload = bsd(
+                      f"/teams/?league_id={urllib.parse.quote(provider_id)}"
+                      f"&season_id={urllib.parse.quote(str(season_provider_id))}&limit=200"
+                  )
+                  provider_teams = list_rows(team_payload)
+                  team_rows = []
+                  for team in provider_teams:
+                      team_provider_id = first(team, "id", "team_id")
+                      team_name = first(team, "name", "team_name")
+                      if team_provider_id is None or not team_name:
+                          continue
+                      team_country = first(team, "country", "country_name")
+                      if isinstance(team_country, dict):
+                          team_country = first(team_country, "name")
+                      team_rows.append({
+                          "provider_id": str(team_provider_id),
+                          "name": team_name,
+                          "country": team_country,
+                          "logo_url": first(team, "logo_url", "logo", "image")
+                      })
+                  sb_upsert("teams", team_rows, "provider_id")
+                  team_ids = sb_select_provider_ids("teams", [row["provider_id"] for row in team_rows])
+                  synced_teams += len(team_rows)
+
+                  # Fetch this season's fixtures. Preserve the original event payload in raw_data.
+                  event_payload = bsd(
+                      f"/events/?league_id={urllib.parse.quote(provider_id)}"
+                      f"&season_id={urllib.parse.quote(str(season_provider_id))}&limit=200"
+                  )
+                  events = list_rows(event_payload)
+                  fixture_rows = []
+                  for event in events:
+                      event_provider_id = first(event, "id", "event_id")
+                      if event_provider_id is None:
+                          continue
+                      home_provider_id = nested_id(event, ("home_team_id", "home_id"), ("home_team", "home"))
+                      away_provider_id = nested_id(event, ("away_team_id", "away_id"), ("away_team", "away"))
+                      home_db_id = team_ids.get(str(home_provider_id)) if home_provider_id is not None else None
+                      away_db_id = team_ids.get(str(away_provider_id)) if away_provider_id is not None else None
+                      home_score = first(event, "home_score")
+                      away_score = first(event, "away_score")
+                      score = first(event, "score")
+                      if isinstance(score, dict):
+                          if home_score is None:
+                              home_score = first(score, "home")
+                          if away_score is None:
+                              away_score = first(score, "away")
+                      kickoff = first(event, "date", "event_date", "kickoff", "datetime", "start_time")
+                      status = first(event, "status", "state")
+                      if isinstance(status, dict):
+                          status = first(status, "name", "short")
+                      fixture_rows.append({
+                          "provider_id": str(event_provider_id),
+                          "league_id": db_league_id,
+                          "home_team_id": home_db_id,
+                          "away_team_id": away_db_id,
+                          "kickoff": kickoff,
+                          "status": str(status) if status is not None else None,
+                          "home_score": home_score,
+                          "away_score": away_score,
+                          "season": season_label,
+                          "raw_data": event,
+                          "updated_at": datetime.now(timezone.utc).isoformat()
+                      })
+                  sb_upsert("fixtures", fixture_rows, "provider_id")
+                  synced_fixtures += len(fixture_rows)
+
+                  # Standings may be a flat table or grouped tables (for example, cup groups).
+                  standing_payload = bsd(
+                      f"/leagues/{provider_id}/standings/?season_id="
+                      f"{urllib.parse.quote(str(season_provider_id))}"
+                  )
+                  standing_rows = []
+                  if isinstance(standing_payload, list):
+                      standing_rows = standing_payload
+                  elif isinstance(standing_payload, dict):
+                      standing_rows = standing_payload.get("standings") or standing_payload.get("results") or []
+                      if not standing_rows and isinstance(standing_payload.get("groups"), list):
+                          for group in standing_payload["groups"]:
+                              if isinstance(group, dict):
+                                  for row in group.get("standings", []):
+                                      row = dict(row)
+                                      row.setdefault("group", group.get("name") or group.get("group_name"))
+                                      standing_rows.append(row)
+
+                  db_standing_rows = []
+                  for row in standing_rows:
+                      team_provider_id = first(row, "team_id")
+                      if team_provider_id is None and isinstance(row.get("team"), dict):
+                          team_provider_id = first(row["team"], "id", "team_id")
+                      db_team_id = team_ids.get(str(team_provider_id)) if team_provider_id is not None else None
+                      if db_team_id is None:
+                          continue
+                      db_standing_rows.append({
+                          "league_id": db_league_id,
+                          "team_id": db_team_id,
+                          "season": str(season_provider_id),
+                          "position": first(row, "position", "rank"),
+                          "played": first(row, "played"),
+                          "wins": first(row, "won", "wins"),
+                          "draws": first(row, "drawn", "draws"),
+                          "losses": first(row, "lost", "losses"),
+                          "goals_for": first(row, "gf", "goals_for"),
+                          "goals_against": first(row, "ga", "goals_against"),
+                          "points": first(row, "pts", "points"),
+                          "updated_at": datetime.now(timezone.utc).isoformat()
+                      })
+                  sb_upsert("standings", db_standing_rows, "league_id,team_id,season")
+                  synced_standings += len(db_standing_rows)
+                  print(
+                      f"{target['label']}: {len(team_rows)} teams, "
+                      f"{len(fixture_rows)} fixtures, {len(db_standing_rows)} standings rows."
+                  )
+                  time.sleep(0.25)
+              except Exception as exc:
+                  failures.append(f"{target['label']}: {exc}")
+                  print(f"WARNING: {target['label']} sync failed: {exc}")
+
+          print(
+              f"Supabase sync totals: {len(league_rows)} leagues, {synced_teams} teams, "
+              f"{synced_fixtures} fixtures, {synced_standings} standings rows."
+          )
+          if failures:
+              print("Some competitions could not be fully synced:")
+              for failure in failures:
+                  print(" - " + failure)
+          if not league_rows:
+              raise RuntimeError("No competition records were synced.")
+          PY
