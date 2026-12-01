@@ -52,6 +52,23 @@
     .form-win { background:#279b68; } .form-draw { background:#bd8737; } .form-loss { background:#c6535c; }
     .outlook { color:var(--green); font-weight:700; white-space:normal !important; min-width:130px; }
 
+
+    .community-chat { margin-top:18px; padding-top:18px; border-top:1px solid var(--line); }
+    .chat-heading { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; }
+    .chat-heading h3 { margin:0; font-size:1rem; }
+    .chat-feed { height:260px; overflow-y:auto; display:flex; flex-direction:column; gap:9px; padding:10px; border:1px solid var(--line); border-radius:10px; background:#081522; }
+    .chat-message { padding:8px 9px; border-radius:9px; background:#112338; overflow-wrap:anywhere; }
+    .chat-message strong { display:block; color:var(--green); font-size:.75rem; margin-bottom:4px; }
+    .chat-message p { margin:0; color:#e6edf5; font-size:.8rem; line-height:1.45; }
+    .chat-message time { display:block; margin-top:5px; color:var(--muted); font-size:.65rem; }
+    .chat-form { display:grid; gap:8px; margin-top:10px; }
+    .chat-form input,.chat-form textarea { width:100%; border:1px solid var(--line); border-radius:8px; background:#081522; color:var(--text); padding:10px; font:inherit; font-size:.8rem; }
+    .chat-form textarea { min-height:66px; resize:vertical; }
+    .chat-form button { width:100%; }
+    .chat-help { color:var(--muted); font-size:.68rem; line-height:1.45; margin:8px 1px 0; }
+    .chat-status { min-height:16px; margin:8px 1px 0; color:var(--muted); font-size:.7rem; }
+    .chat-report { float:right; padding:2px 5px; min-height:auto; border:0; background:transparent; color:var(--muted); font-size:.65rem; }
+
     .live-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; }
     .live-title { display:flex; align-items:center; gap:9px; }
     .live-title h3 { font-size:1.08rem; margin:0; }
@@ -89,12 +106,12 @@
         <section class="panel" id="leagues">
           <div class="section-heading"><h3>League Insights</h3><span class="muted">Team performance</span></div>
           <div class="league-stack">
-            <details class="league-block" open><summary><span class="league-flag">🏴 ENGLISH PREMIER LEAGUE</span></summary><div class="league-content"><table class="insight-table"><thead><tr><th>TEAM</th><th>PLAYED</th><th>W-D-L</th><th>GF-GA</th><th>POINTS</th><th>RECENT FORM</th><th>PERFORMANCE OUTLOOK</th></tr></thead><tbody id="table-premier-league"><tr><td colspan="7" class="table-note">Loading competition data…</td></tr>Premier League team statistics will appear here once competition data is connected.</td></tr></tbody></table></div></details>
-            <details class="league-block"><summary><span class="league-flag">🇪🇸 SPANISH LA LIGA</span></summary><div class="league-content"><table class="insight-table"><thead><tr><th>TEAM</th><th>PLAYED</th><th>W-D-L</th><th>GF-GA</th><th>POINTS</th><th>RECENT FORM</th><th>PERFORMANCE OUTLOOK</th></tr></thead><tbody id="table-la-liga"><tr><td colspan="7" class="table-note">Loading competition data…</td></tr>La Liga team statistics will appear here once competition data is connected.</td></tr></tbody></table></div></details>
-            <details class="league-block"><summary><span class="league-flag">🇮🇹 ITALY SERIE A</span></summary><div class="league-content"><table class="insight-table"><thead><tr><th>TEAM</th><th>PLAYED</th><th>W-D-L</th><th>GF-GA</th><th>POINTS</th><th>RECENT FORM</th><th>PERFORMANCE OUTLOOK</th></tr></thead><tbody><tr><td colspan="6" class="table-note">Serie A team statistics will appear here once competition data is connected.</td></tr></tbody></table></div></details>
-            <details class="league-block"><summary><span class="league-flag">🇩🇪 GERMAN BUNDESLIGA</span></summary><div class="league-content"><table class="insight-table"><thead><tr><th>TEAM</th><th>PLAYED</th><th>W-D-L</th><th>GF-GA</th><th>POINTS</th><th>RECENT FORM</th><th>PERFORMANCE OUTLOOK</th></tr></thead><tbody><tr><td colspan="6" class="table-note">Bundesliga team statistics will appear here once competition data is connected.</td></tr></tbody></table></div></details>
-            <details class="league-block"><summary><span class="league-flag">🇫🇷 FRENCH LIGUE 1</span></summary><div class="league-content"><table class="insight-table"><thead><tr><th>TEAM</th><th>PLAYED</th><th>W-D-L</th><th>GF-GA</th><th>POINTS</th><th>RECENT FORM</th><th>PERFORMANCE OUTLOOK</th></tr></thead><tbody><tr><td colspan="6" class="table-note">Ligue 1 team statistics will appear here once competition data is connected.</td></tr></tbody></table></div></details>
-            <details class="league-block"><summary><span class="league-flag">🏆 UEFA CHAMPIONS LEAGUE</span></summary><div class="league-content"><table class="insight-table"><thead><tr><th>TEAM</th><th>PLAYED</th><th>W-D-L</th><th>GF-GA</th><th>POINTS</th><th>RECENT FORM</th><th>PERFORMANCE OUTLOOK</th></tr></thead><tbody><tr><td colspan="6" class="table-note">Champions League team statistics will appear here once competition data is connected.</td></tr></tbody></table></div></details>
+            <details class="league-block" open><summary><span class="league-flag">🏴 ENGLISH PREMIER LEAGUE</span></summary><div class="league-content"><table class="insight-table"><thead><tr><th>TEAM</th><th>PLAYED</th><th>W-D-L</th><th>GF-GA</th><th>POINTS</th><th>RECENT FORM</th><th>PERFORMANCE OUTLOOK</th></tr></thead><tbody id="table-premier-league"><tr><td colspan="7" class="table-note">Loading competition data…</td></tr></tbody></table></div></details>
+            <details class="league-block"><summary><span class="league-flag">🇪🇸 SPANISH LA LIGA</span></summary><div class="league-content"><table class="insight-table"><thead><tr><th>TEAM</th><th>PLAYED</th><th>W-D-L</th><th>GF-GA</th><th>POINTS</th><th>RECENT FORM</th><th>PERFORMANCE OUTLOOK</th></tr></thead><tbody id="table-la-liga"><tr><td colspan="7" class="table-note">Loading competition data…</td></tr></tbody></table></div></details>
+            <details class="league-block"><summary><span class="league-flag">🇮🇹 ITALY SERIE A</span></summary><div class="league-content"><table class="insight-table"><thead><tr><th>TEAM</th><th>PLAYED</th><th>W-D-L</th><th>GF-GA</th><th>POINTS</th><th>RECENT FORM</th><th>PERFORMANCE OUTLOOK</th></tr></thead><tbody id="table-serie-a"><tr><td colspan="7" class="table-note">Loading competition data…</td></tr></tbody></table></div></details>
+            <details class="league-block"><summary><span class="league-flag">🇩🇪 GERMAN BUNDESLIGA</span></summary><div class="league-content"><table class="insight-table"><thead><tr><th>TEAM</th><th>PLAYED</th><th>W-D-L</th><th>GF-GA</th><th>POINTS</th><th>RECENT FORM</th><th>PERFORMANCE OUTLOOK</th></tr></thead><tbody id="table-bundesliga"><tr><td colspan="7" class="table-note">Loading competition data…</td></tr></tbody></table></div></details>
+            <details class="league-block"><summary><span class="league-flag">🇫🇷 FRENCH LIGUE 1</span></summary><div class="league-content"><table class="insight-table"><thead><tr><th>TEAM</th><th>PLAYED</th><th>W-D-L</th><th>GF-GA</th><th>POINTS</th><th>RECENT FORM</th><th>PERFORMANCE OUTLOOK</th></tr></thead><tbody id="table-ligue-1"><tr><td colspan="7" class="table-note">Loading competition data…</td></tr></tbody></table></div></details>
+            <details class="league-block"><summary><span class="league-flag">🏆 UEFA CHAMPIONS LEAGUE</span></summary><div class="league-content"><table class="insight-table"><thead><tr><th>TEAM</th><th>PLAYED</th><th>W-D-L</th><th>GF-GA</th><th>POINTS</th><th>RECENT FORM</th><th>PERFORMANCE OUTLOOK</th></tr></thead><tbody id="table-champions-league"><tr><td colspan="7" class="table-note">Loading competition data…</td></tr></tbody></table></div></details>
           </div>
           <p class="refresh-note">Performance outlook will summarise recent form and team trends (for example, strong form, balanced form or inconsistent form). It will not provide betting tips or guaranteed match results. Team statistics will populate once the competition data source is connected.</p>
         </section>
@@ -107,6 +124,17 @@
         <div class="match-list" id="match-list" aria-live="polite"></div>
         <p class="live-footnote">Live scores are loaded from the shared cache. Refresh checks the cache only and does not contact the football provider.</p>
         <p class="refresh-note" id="refresh-note" role="status">Loading cached live data…</p>
+        <section class="community-chat" aria-label="SportsPredict community chat">
+          <div class="chat-heading"><h3>Community Chat</h3><span class="demo-tag">GUEST ROOM</span></div>
+          <div class="chat-feed" id="chat-feed" aria-live="polite"><div class="empty-state">Connecting to the community chat…</div></div>
+          <form class="chat-form" id="chat-form">
+            <input id="chat-nickname" type="text" maxlength="20" placeholder="Choose a nickname" autocomplete="nickname" required aria-label="Guest nickname">
+            <textarea id="chat-message" maxlength="300" placeholder="Share your football thoughts…" required aria-label="Chat message"></textarea>
+            <button id="chat-send" type="submit">Send message</button>
+          </form>
+          <p class="chat-help">No account needed. Keep messages respectful. Do not share personal details. Messages may be reported or moderated.</p>
+          <p class="chat-status" id="chat-status" role="status">Chat service setup is required before messages can be sent.</p>
+        </section>
       </aside>
     </div>
   </main>
@@ -309,6 +337,101 @@
         status.textContent = "League statistics are temporarily unavailable: " + error.message;
       }
     }
+
+
+    // Configure these with your Supabase project URL and anon/publishable key.
+    const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+    const chatFeed = document.getElementById("chat-feed");
+    const chatForm = document.getElementById("chat-form");
+    const chatStatus = document.getElementById("chat-status");
+    const chatSend = document.getElementById("chat-send");
+    let chatClient = null;
+    let chatChannel = null;
+    const guestSession = (() => {
+      let value = sessionStorage.getItem("sportspredict_guest_session");
+      if (!value) {
+        value = crypto.randomUUID();
+        sessionStorage.setItem("sportspredict_guest_session", value);
+      }
+      return value;
+    })();
+
+    function addChatMessage(message) {
+      if (!message || !message.id || document.querySelector('[data-chat-id="' + message.id + '"]')) return;
+      const empty = chatFeed.querySelector(".empty-state");
+      if (empty) empty.remove();
+      const item = document.createElement("article");
+      item.className = "chat-message";
+      item.dataset.chatId = message.id;
+      const name = document.createElement("strong");
+      name.textContent = message.nickname;
+      const body = document.createElement("p");
+      body.textContent = message.body;
+      const time = document.createElement("time");
+      time.dateTime = message.created_at;
+      time.textContent = new Date(message.created_at).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+      const report = document.createElement("button");
+      report.type = "button";
+      report.className = "chat-report";
+      report.textContent = "Report";
+      report.addEventListener("click", async () => {
+        if (!chatClient) return;
+        const reason = prompt("Why are you reporting this message? (spam, abuse or other)");
+        if (!reason) return;
+        const {error} = await chatClient.from("chat_reports").insert({message_id:message.id,reason:reason.slice(0,120),reporter_session:guestSession});
+        chatStatus.textContent = error ? "Could not submit report. Please try again." : "Report submitted for moderator review.";
+      });
+      item.append(name,report,body,time);
+      chatFeed.appendChild(item);
+      while (chatFeed.children.length > 80) chatFeed.firstElementChild.remove();
+      chatFeed.scrollTop = chatFeed.scrollHeight;
+    }
+
+    async function initialiseChat() {
+      if (SUPABASE_URL.startsWith("YOUR_") || SUPABASE_ANON_KEY.startsWith("YOUR_")) {
+        chatFeed.replaceChildren();
+        const note = document.createElement("div");
+        note.className = "empty-state";
+        note.textContent = "Guest chat is ready for setup. Connect the Supabase project to start chatting.";
+        chatFeed.appendChild(note);
+        chatStatus.textContent = "Waiting for Supabase project configuration.";
+        chatSend.disabled = true;
+        return;
+      }
+      try {
+        const {createClient} = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+        chatClient = createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+        const {data,error} = await chatClient.from("chat_messages").select("id,nickname,body,created_at").order("created_at",{ascending:false}).limit(50);
+        if (error) throw error;
+        chatFeed.replaceChildren();
+        (data || []).reverse().forEach(addChatMessage);
+        chatChannel = chatClient.channel("sportspredict-community").on("postgres_changes",{event:"INSERT",schema:"public",table:"chat_messages"},payload => addChatMessage(payload.new)).subscribe();
+        chatStatus.textContent = "Connected. Please keep the discussion respectful.";
+        chatSend.disabled = false;
+      } catch (error) {
+        chatStatus.textContent = "Chat connection failed. Check the Supabase setup.";
+        chatSend.disabled = true;
+      }
+    }
+
+    chatForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!chatClient) return;
+      const nickname = document.getElementById("chat-nickname").value.trim();
+      const body = document.getElementById("chat-message").value.trim();
+      if (!nickname || !body || nickname.length > 20 || body.length > 300) return;
+      chatSend.disabled = true;
+      const {error} = await chatClient.from("chat_messages").insert({nickname,body,guest_session:guestSession});
+      chatSend.disabled = false;
+      if (error) {
+        chatStatus.textContent = "Message not sent. Please wait a moment and try again.";
+      } else {
+        document.getElementById("chat-message").value = "";
+        chatStatus.textContent = "Message sent.";
+      }
+    });
+    initialiseChat();
 
     loadCachedMatches();
     loadLeagueInsights();
