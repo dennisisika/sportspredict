@@ -196,20 +196,20 @@ jobs:
               json.dumps({
                   "url": os.environ["SUPABASE_URL"].rstrip("/"),
                   "publishable_key": os.environ["SUPABASE_PUBLISHABLE_KEY"]
-              }) + "\\n",
+              }),
               encoding="utf-8"
           )
           PY
 
       - name: Publish updated cache file
         run: |
-          if git diff --quiet -- data/live.json; then
+          if git diff --quiet -- data/live.json data/supabase-public-config.json; then
             echo "Live data has not changed; no commit is needed."
             exit 0
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/live.json
+          git add data/live.json data/supabase-public-config.json
           git commit -m "Refresh cached live football data"
           git push
