@@ -1,7 +1,30 @@
 {
-  "fetched_at": "2026-12-01T04:49:06.389665+00:00",
+  "fetched_at": "2026-12-01T15:06:48.642159+00:00",
   "provider_data": {
-    "count": 0,
-    "events": []
+    "count": 1,
+    "events": [
+      {
+        "id": 654160,
+        "league_id": 110,
+        "league_name": "Ziraat Turkiye Kupasi",
+        "home_team_id": 9329,
+        "home_team": "Isparta 32 Spor",
+        "away_team_id": 188,
+        "away_team": "Alanyaspor",
+        "event_date": "2026-12-01T15:00:00Z",
+        "status": "inprogress",
+        "period": "1st_half",
+        "current_minute": 8,
+        "home_score": 0,
+        "away_score": 0,
+        "penalty_shootout": null,
+        "extra_time_score": null,
+        "home_score_ht": 0,
+        "away_score_ht": 0,
+        "live_websocket": true,
+        "websocket_plus": false,
+        "last_updated": "2026-12-01T15:06:11Z"
+      }
+    ]
   }
 }
