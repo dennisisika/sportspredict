@@ -60,6 +60,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
         run: |
           if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SECRET_KEY" ]; then
             echo "::error::SUPABASE_URL and SUPABASE_SECRET_KEY are required."
@@ -176,6 +177,28 @@ jobs:
                   print(f"Synced {len(rows)} live-score records to Supabase (HTTP {response.status}).")
           else:
               print("No live events returned; Supabase live-score sync skipped.")
+          PY
+
+
+      - name: Publish browser-safe Supabase configuration
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "::error::SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY are required."
+            exit 1
+          fi
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          Path("data/supabase-public-config.json").write_text(
+              json.dumps({
+                  "url": os.environ["SUPABASE_URL"].rstrip("/"),
+                  "publishable_key": os.environ["SUPABASE_PUBLISHABLE_KEY"]
+              }) + "\\n",
+              encoding="utf-8"
+          )
           PY
 
       - name: Publish updated cache file
