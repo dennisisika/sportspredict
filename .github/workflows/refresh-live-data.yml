@@ -56,6 +56,128 @@ jobs:
           )
           PY
 
+      - name: Sync live scores to Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SECRET_KEY" ]; then
+            echo "::error::SUPABASE_URL and SUPABASE_SECRET_KEY are required."
+            exit 1
+          fi
+
+          python - <<'PY'
+          import json
+          import os
+          import urllib.parse
+          import urllib.request
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          payload = json.loads(Path("/tmp/live-response.json").read_text(encoding="utf-8"))
+          if isinstance(payload, list):
+              events = payload
+          elif isinstance(payload, dict):
+              events = payload.get("events") or payload.get("results") or payload.get("data") or []
+              if isinstance(events, dict):
+                  events = events.get("events") or events.get("results") or []
+          else:
+              events = []
+
+          def first(obj, *keys):
+              if not isinstance(obj, dict):
+                  return None
+              for key in keys:
+                  value = obj.get(key)
+                  if value is not None and value != "":
+                      return value
+              return None
+
+          def team_id(event, direct, nested):
+              value = first(event, *direct)
+              if isinstance(value, dict):
+                  return first(value, "id", "team_id")
+              if value is not None:
+                  return value
+              value = first(event, *nested)
+              return first(value, "id", "team_id") if isinstance(value, dict) else None
+
+          rows = []
+          for event in events:
+              if not isinstance(event, dict):
+                  continue
+              event_id = first(event, "id", "event_id", "fixture_id")
+              if event_id is None:
+                  continue
+              score = first(event, "score", "scores") or {}
+              home_score = first(event, "home_score", "homeScore", "score_home")
+              away_score = first(event, "away_score", "awayScore", "score_away")
+              if isinstance(score, dict):
+                  if home_score is None:
+                      home_score = first(score, "home", "home_score")
+                  if away_score is None:
+                      away_score = first(score, "away", "away_score")
+              status = first(event, "status", "state", "short_status")
+              if isinstance(status, dict):
+                  status = first(status, "name", "short")
+              rows.append({
+                  "provider_id": str(event_id),
+                  "home_team_id": None,
+                  "away_team_id": None,
+                  "kickoff": first(event, "date", "event_date", "kickoff", "datetime", "start_time"),
+                  "status": str(status) if status is not None else "LIVE",
+                  "home_score": home_score,
+                  "away_score": away_score,
+                  "raw_data": event,
+                  "updated_at": datetime.now(timezone.utc).isoformat()
+              })
+
+          if rows:
+              # Resolve provider team IDs to internal Supabase team IDs where available.
+              team_provider_ids = set()
+              event_team_map = {}
+              for event, row in zip(events, rows):
+                  h = team_id(event, ("home_team_id", "home_id"), ("home_team", "home"))
+                  a = team_id(event, ("away_team_id", "away_id"), ("away_team", "away"))
+                  event_team_map[row["provider_id"]] = (str(h) if h is not None else None, str(a) if a is not None else None)
+                  if h is not None: team_provider_ids.add(str(h))
+                  if a is not None: team_provider_ids.add(str(a))
+
+              team_ids = {}
+              for provider_id in team_provider_ids:
+                  query = urllib.parse.urlencode({"select":"id", "provider_id":f"eq.{provider_id}", "limit":"1"})
+                  req = urllib.request.Request(
+                      os.environ["SUPABASE_URL"].rstrip("/") + "/rest/v1/teams?" + query,
+                      headers={"apikey":os.environ["SUPABASE_SECRET_KEY"], "Authorization":"Bearer " + os.environ["SUPABASE_SECRET_KEY"]}
+                  )
+                  with urllib.request.urlopen(req, timeout=15) as response:
+                      found = json.loads(response.read().decode("utf-8"))
+                  if found:
+                      team_ids[provider_id] = found[0]["id"]
+
+              for row in rows:
+                  h, a = event_team_map.get(row["provider_id"], (None, None))
+                  row["home_team_id"] = team_ids.get(h)
+                  row["away_team_id"] = team_ids.get(a)
+
+              query = urllib.parse.urlencode({"on_conflict":"provider_id"})
+              req = urllib.request.Request(
+                  os.environ["SUPABASE_URL"].rstrip("/") + "/rest/v1/fixtures?" + query,
+                  data=json.dumps(rows).encode("utf-8"),
+                  headers={
+                      "apikey":os.environ["SUPABASE_SECRET_KEY"],
+                      "Authorization":"Bearer " + os.environ["SUPABASE_SECRET_KEY"],
+                      "Content-Type":"application/json",
+                      "Prefer":"resolution=merge-duplicates,return=minimal"
+                  },
+                  method="POST"
+              )
+              with urllib.request.urlopen(req, timeout=25) as response:
+                  print(f"Synced {len(rows)} live-score records to Supabase (HTTP {response.status}).")
+          else:
+              print("No live events returned; Supabase live-score sync skipped.")
+          PY
+
       - name: Publish updated cache file
         run: |
           if git diff --quiet -- data/live.json; then
