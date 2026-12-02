@@ -88,9 +88,12 @@
     select { flex:1; min-width:0; padding:0 10px; font-size:.82rem; }
     button { padding:0 12px; color:var(--green); font-size:.82rem; font-weight:700; cursor:pointer; }
     button:hover { border-color:var(--green); background:#153047; }
-    .match-list { display:grid; gap:8px; }
+    .match-list { display:grid; gap:14px; }
+    .match-group { display:grid; gap:8px; }
+    .match-group-heading { margin:0; padding:9px 11px; border-left:3px solid var(--green); border-radius:5px; background:#122337; color:#e7eef6; font-size:.75rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; }
+    .match-group-matches { display:grid; gap:8px; }
     .match-card { padding:11px 10px; border:1px solid var(--line); border-radius:11px; background:#0a1725; }
-    .match-league { display:flex; align-items:center; justify-content:space-between; gap:8px; color:var(--muted); font-size:.69rem; margin-bottom:9px; }
+    .match-meta { display:flex; justify-content:flex-end; margin-bottom:9px; color:var(--muted); font-size:.69rem; }
     .match-status { color:var(--green); font-weight:800; letter-spacing:.04em; white-space:nowrap; }
     .match-row { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:7px; font-size:.82rem; font-weight:600; }
     .team-home,.team-away { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -214,32 +217,49 @@
         return;
       }
 
+      const groups = new Map();
       matches.forEach(match => {
-        const card = document.createElement("article");
-        card.className = "match-card";
-        const league = document.createElement("div");
-        league.className = "match-league";
-        const leagueName = document.createElement("span");
-        leagueName.textContent = match.league;
-        const status = document.createElement("span");
-        status.className = "match-status";
-        status.textContent = [match.status, match.minute].filter(Boolean).join(" · ");
-        league.append(leagueName, status);
+        if (!groups.has(match.league)) groups.set(match.league, []);
+        groups.get(match.league).push(match);
+      });
 
-        const row = document.createElement("div");
-        row.className = "match-row";
-        const home = document.createElement("span");
-        home.className = "team-home";
-        home.textContent = match.home;
-        const score = document.createElement("span");
-        score.className = "score";
-        score.textContent = match.score;
-        const away = document.createElement("span");
-        away.className = "team-away";
-        away.textContent = match.away;
-        row.append(home, score, away);
-        card.append(league, row);
-        matchList.appendChild(card);
+      groups.forEach((leagueMatches, leagueName) => {
+        const group = document.createElement("section");
+        group.className = "match-group";
+        const heading = document.createElement("h4");
+        heading.className = "match-group-heading";
+        heading.textContent = leagueName;
+        const groupMatches = document.createElement("div");
+        groupMatches.className = "match-group-matches";
+
+        leagueMatches.forEach(match => {
+          const card = document.createElement("article");
+          card.className = "match-card";
+          const meta = document.createElement("div");
+          meta.className = "match-meta";
+          const status = document.createElement("span");
+          status.className = "match-status";
+          status.textContent = [match.status, match.minute].filter(Boolean).join(" · ");
+          meta.appendChild(status);
+
+          const row = document.createElement("div");
+          row.className = "match-row";
+          const home = document.createElement("span");
+          home.className = "team-home";
+          home.textContent = match.home;
+          const score = document.createElement("span");
+          score.className = "score";
+          score.textContent = match.score;
+          const away = document.createElement("span");
+          away.className = "team-away";
+          away.textContent = match.away;
+          row.append(home, score, away);
+          card.append(meta, row);
+          groupMatches.appendChild(card);
+        });
+
+        group.append(heading, groupMatches);
+        matchList.appendChild(group);
       });
     }
 
