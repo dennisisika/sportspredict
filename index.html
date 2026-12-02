@@ -485,8 +485,13 @@
       chatSend.disabled = true;
       chatStatus.textContent = "Sending message…";
       try {
-        const {error} = await chatClient.from("chat_messages").insert({nickname,body,guest_session:guestSession});
+        const {data,error} = await chatClient.from("chat_messages")
+          .insert({nickname,body,guest_session:guestSession})
+          .select("id,nickname,body,created_at")
+          .single();
         if (error) throw error;
+        // Render the confirmed insert immediately; Realtime may be delayed or disabled.
+        addChatMessage(data);
         document.getElementById("chat-message").value = "";
         chatStatus.textContent = "Message sent.";
       } catch (error) {
