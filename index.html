@@ -386,9 +386,6 @@
     }
 
 
-    // Configure these with your Supabase project URL and anon/publishable key.
-    const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
     const chatFeed = document.getElementById("chat-feed");
     const chatForm = document.getElementById("chat-form");
     const chatStatus = document.getElementById("chat-status");
@@ -426,8 +423,8 @@
         if (!chatClient) return;
         const reason = prompt("Why are you reporting this message? (spam, abuse or other)");
         if (!reason) return;
-        const {error} = await chatClient.from("chat_reports").insert({message_id:message.id,reason:reason.slice(0,120),reporter_session:guestSession});
-        chatStatus.textContent = error ? "Could not submit report. Please try again." : "Report submitted for moderator review.";
+        const {error} = await chatClient.from("chat_reports").insert({message_id:message.id,reason:reason.trim().slice(0,120),reporter_session:guestSession});
+        chatStatus.textContent = error ? "Could not submit report: " + error.message : "Report submitted for moderator review.";
       });
       item.append(name,report,body,time);
       chatFeed.appendChild(item);
@@ -436,46 +433,66 @@
     }
 
     async function initialiseChat() {
-      if (SUPABASE_URL.startsWith("YOUR_") || SUPABASE_ANON_KEY.startsWith("YOUR_")) {
-        chatFeed.replaceChildren();
-        const note = document.createElement("div");
-        note.className = "empty-state";
-        note.textContent = "Guest chat is ready for setup. Connect the Supabase project to start chatting.";
-        chatFeed.appendChild(note);
-        chatStatus.textContent = "Waiting for Supabase project configuration.";
-        chatSend.disabled = true;
-        return;
-      }
+      chatSend.disabled = true;
+      chatStatus.textContent = "Connecting to community chat…";
       try {
+        if (!supabasePublicConfig) {
+          const configResponse = await fetch("data/supabase-public-config.json?cache=" + Date.now(), {cache:"no-store"});
+          if (!configResponse.ok) throw new Error("Public Supabase configuration returned HTTP " + configResponse.status);
+          supabasePublicConfig = await configResponse.json();
+        }
+        if (!supabasePublicConfig.url || !supabasePublicConfig.publishable_key) {
+          throw new Error("Supabase URL or publishable key is missing from public configuration.");
+        }
         const {createClient} = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
-        chatClient = createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+        chatClient = createClient(supabasePublicConfig.url, supabasePublicConfig.publishable_key);
         const {data,error} = await chatClient.from("chat_messages").select("id,nickname,body,created_at").order("created_at",{ascending:false}).limit(50);
         if (error) throw error;
         chatFeed.replaceChildren();
         (data || []).reverse().forEach(addChatMessage);
-        chatChannel = chatClient.channel("sportspredict-community").on("postgres_changes",{event:"INSERT",schema:"public",table:"chat_messages"},payload => addChatMessage(payload.new)).subscribe();
+        chatChannel = chatClient.channel("sportspredict-community")
+          .on("postgres_changes",{event:"INSERT",schema:"public",table:"chat_messages"},payload => addChatMessage(payload.new))
+          .subscribe((status) => {
+            if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+              chatStatus.textContent = "Chat is connected, but live updates are unavailable. Refresh the page to reload messages.";
+            }
+          });
         chatStatus.textContent = "Connected. Please keep the discussion respectful.";
         chatSend.disabled = false;
       } catch (error) {
-        chatStatus.textContent = "Chat connection failed. Check the Supabase setup.";
+        chatFeed.replaceChildren();
+        const note = document.createElement("div");
+        note.className = "empty-state";
+        note.textContent = "Community chat is temporarily unavailable.";
+        chatFeed.appendChild(note);
+        chatStatus.textContent = "Chat setup error: " + (error.message || "Check Supabase chat tables and access policies.");
         chatSend.disabled = true;
       }
     }
 
     chatForm.addEventListener("submit", async event => {
       event.preventDefault();
-      if (!chatClient) return;
+      if (!chatClient) {
+        chatStatus.textContent = "Chat is not connected yet. Please wait and try again.";
+        return;
+      }
       const nickname = document.getElementById("chat-nickname").value.trim();
       const body = document.getElementById("chat-message").value.trim();
-      if (!nickname || !body || nickname.length > 20 || body.length > 300) return;
+      if (nickname.length < 2 || nickname.length > 20 || !body || body.length > 300) {
+        chatStatus.textContent = "Use a nickname of 2–20 characters and a message of 1–300 characters.";
+        return;
+      }
       chatSend.disabled = true;
-      const {error} = await chatClient.from("chat_messages").insert({nickname,body,guest_session:guestSession});
-      chatSend.disabled = false;
-      if (error) {
-        chatStatus.textContent = "Message not sent. Please wait a moment and try again.";
-      } else {
+      chatStatus.textContent = "Sending message…";
+      try {
+        const {error} = await chatClient.from("chat_messages").insert({nickname,body,guest_session:guestSession});
+        if (error) throw error;
         document.getElementById("chat-message").value = "";
         chatStatus.textContent = "Message sent.";
+      } catch (error) {
+        chatStatus.textContent = "Message not sent: " + (error.message || "Please try again.");
+      } finally {
+        chatSend.disabled = false;
       }
     });
     initialiseChat();
