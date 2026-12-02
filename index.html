@@ -317,7 +317,7 @@
           return event;
         }).map(normaliseEvent);
         fetchedAt = rows.length ? rows[0].updated_at : null;
-        dataBadge.textContent = "SUPABASE LIVE";
+        dataBadge.textContent = "LIVE SCORES";
         updateLeagueOptions();
         renderMatches();
         refreshNote.textContent = fetchedAt
