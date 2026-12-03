@@ -1,52 +1,7 @@
 {
-  "fetched_at": "2026-12-02T14:08:24.390281+00:00",
+  "fetched_at": "2026-12-03T07:32:47.030689+00:00",
   "provider_data": {
-    "count": 2,
-    "events": [
-      {
-        "id": 654170,
-        "league_id": 110,
-        "league_name": "Ziraat Turkiye Kupasi",
-        "home_team_id": 8235,
-        "home_team": "Karacabey Belediye Spor",
-        "away_team_id": 3295,
-        "away_team": "Çorum FK",
-        "event_date": "2026-12-02T12:30:00Z",
-        "status": "inprogress",
-        "period": "2nd_half",
-        "current_minute": 79,
-        "home_score": 0,
-        "away_score": 3,
-        "penalty_shootout": null,
-        "extra_time_score": null,
-        "home_score_ht": 0,
-        "away_score_ht": 2,
-        "live_websocket": true,
-        "websocket_plus": false,
-        "last_updated": "2026-12-02T14:07:12Z"
-      },
-      {
-        "id": 649883,
-        "league_id": 46,
-        "league_name": "Puchar Polski",
-        "home_team_id": 1813,
-        "home_team": "GKS Tychy",
-        "away_team_id": 1816,
-        "away_team": "Chrobry Głogów",
-        "event_date": "2026-12-02T14:00:00Z",
-        "status": "inprogress",
-        "period": "1st_half",
-        "current_minute": 7,
-        "home_score": 0,
-        "away_score": 0,
-        "penalty_shootout": null,
-        "extra_time_score": null,
-        "home_score_ht": 0,
-        "away_score_ht": 0,
-        "live_websocket": false,
-        "websocket_plus": false,
-        "last_updated": "2026-12-02T14:07:11Z"
-      }
-    ]
+    "count": 0,
+    "events": []
   }
 }
