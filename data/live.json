@@ -1,7 +1,74 @@
 {
-  "fetched_at": "2026-12-05T00:13:29.053023+00:00",
+  "fetched_at": "2026-12-05T07:45:12.102603+00:00",
   "provider_data": {
-    "count": 0,
-    "events": []
+    "count": 3,
+    "events": [
+      {
+        "id": 212355,
+        "league_id": 49,
+        "league_name": "J1 League",
+        "home_team_id": 1938,
+        "home_team": "Cerezo Osaka",
+        "away_team_id": 1947,
+        "away_team": "Mito Hollyhock",
+        "event_date": "2026-12-05T06:00:00Z",
+        "status": "inprogress",
+        "period": "2nd_half",
+        "current_minute": 82,
+        "home_score": 0,
+        "away_score": 1,
+        "penalty_shootout": null,
+        "extra_time_score": null,
+        "home_score_ht": 0,
+        "away_score_ht": 0,
+        "live_websocket": true,
+        "websocket_plus": true,
+        "last_updated": "2026-12-05T07:44:11Z"
+      },
+      {
+        "id": 212363,
+        "league_id": 49,
+        "league_name": "J1 League",
+        "home_team_id": 1932,
+        "home_team": "V-Varen Nagasaki",
+        "away_team_id": 1943,
+        "away_team": "Shimizu S-Pulse",
+        "event_date": "2026-12-05T06:00:00Z",
+        "status": "inprogress",
+        "period": "2nd_half",
+        "current_minute": 82,
+        "home_score": 2,
+        "away_score": 1,
+        "penalty_shootout": null,
+        "extra_time_score": null,
+        "home_score_ht": 0,
+        "away_score_ht": 0,
+        "live_websocket": true,
+        "websocket_plus": true,
+        "last_updated": "2026-12-05T07:44:11Z"
+      },
+      {
+        "id": 656630,
+        "league_id": 50,
+        "league_name": "K League 1",
+        "home_team_id": 5138,
+        "home_team": "Seoul E-Land FC",
+        "away_team_id": 5137,
+        "away_team": "Daegu FC",
+        "event_date": "2026-12-05T07:30:00Z",
+        "status": "inprogress",
+        "period": "1st_half",
+        "current_minute": 13,
+        "home_score": 0,
+        "away_score": 0,
+        "penalty_shootout": null,
+        "extra_time_score": null,
+        "home_score_ht": 0,
+        "away_score_ht": 0,
+        "live_websocket": true,
+        "websocket_plus": false,
+        "last_updated": "2026-12-05T07:44:11Z"
+      }
+    ]
   }
 }
