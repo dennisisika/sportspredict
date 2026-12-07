@@ -10,10 +10,11 @@
     * { box-sizing:border-box; }
     html { min-height:100%; }
     body { min-height:100vh; margin:0; background:var(--page); color:var(--text); font-family:Arial,Helvetica,sans-serif; }
-    .site-header { display:flex; flex-direction:column; align-items:flex-end; gap:20px; padding:26px clamp(20px,5vw,64px) 22px; border-bottom:1px solid rgba(145,164,184,.12); }
+    .site-header { display:flex; flex-direction:column; align-items:stretch; gap:18px; padding:22px clamp(20px,5vw,64px) 20px; border-bottom:1px solid rgba(145,164,184,.12); }
+    .header-top { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    nav { align-self:flex-start; display:flex; flex-wrap:wrap; gap:14px clamp(18px,2.5vw,30px); }
     .brand { margin:0; font-size:clamp(1.9rem,3vw,2.5rem); font-weight:800; letter-spacing:-.06em; }
     .brand span { color:var(--green); }
-    nav { align-self:flex-start; display:flex; flex-wrap:wrap; gap:14px clamp(18px,2.5vw,30px); }
     nav a { color:#d7e0eb; text-decoration:none; font-size:.95rem; font-weight:600; }
     nav a:hover,nav a:focus-visible { color:var(--green); }
     nav a:focus-visible,button:focus-visible,select:focus-visible { outline:2px solid var(--green); outline-offset:3px; }
@@ -112,7 +113,8 @@
     .social-links a:hover { color:var(--green); border-color:var(--green); background:#112338; }
     .social-links svg { width:19px; height:19px; fill:currentColor; }
 
-    .theme-toggle { min-height:34px; padding:0 11px; border-radius:999px; white-space:nowrap; }
+    .theme-toggle { min-height:36px; padding:0 13px; border-radius:999px; white-space:nowrap; display:inline-flex; align-items:center; gap:7px; border-color:var(--line); background:var(--panel-soft); color:var(--text); box-shadow:0 3px 12px rgba(0,0,0,.12); }
+    .theme-toggle:hover { border-color:var(--green); color:var(--green); }
     html[data-theme="light"] { color-scheme:light; --page:#f3f6fa; --panel:#ffffff; --panel-soft:#e8eef5; --line:#d4dee9; --text:#172334; --muted:#607286; --green:#16834d; }
     html[data-theme="light"] body { background:var(--page); color:var(--text); }
     html[data-theme="light"] nav a { color:#34465a; }
@@ -134,13 +136,16 @@
     @media(max-width:520px) { .site-footer { align-items:flex-start; flex-direction:column; } }
     @media(max-width:1100px) { .content-grid { grid-template-columns:minmax(0,1.6fr) minmax(250px,1fr); } .live-chat-overlay { min-height:620px; } }
     @media(max-width:760px) { .content-grid { grid-template-columns:minmax(0,1fr); } .dashboard-panel { max-height:680px; } .live-chat-overlay { grid-column:1; grid-row:auto; min-height:0; display:flex; flex-direction:column; gap:12px; } .live-chat-overlay .live-panel { height:auto; max-height:680px; padding-bottom:18px; } .chat-panel { position:static; max-height:none; background:rgba(13,27,43,.94); backdrop-filter:none; -webkit-backdrop-filter:none; } .chat-panel .chat-feed { height:180px; } .lower-grid { grid-template-columns:minmax(0,1fr); } }
-    @media(max-width:520px) { .site-header { align-items:flex-end; } nav { align-self:flex-start; } .page-wrap { padding-top:24px; } .panel { padding:17px; } }
+    @media(max-width:520px) { .site-header { gap:15px; } .header-top { gap:10px; } .theme-toggle { min-height:33px; padding:0 9px; font-size:.72rem; } nav { align-self:flex-start; gap:12px 18px; } .page-wrap { padding-top:24px; } .panel { padding:17px; } }
   </style>
 </head>
 <body>
   <header class="site-header">
-    <h1 class="brand">Sports<span>Predict</span></h1>
-    <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#leagues">Leagues</a><a href="#statistics">Statistics</a><a href="#news">News</a><a href="#guides">Guides</a><a href="#about">About</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">☀ Light mode</button></nav>
+    <div class="header-top">
+      <h1 class="brand">Sports<span>Predict</span></h1>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">☀ Light mode</button>
+    </div>
+    <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#leagues">Leagues</a><a href="#statistics">Statistics</a><a href="#news">News</a><a href="#guides">Guides</a><a href="#about">About</a></nav>
   </header>
   <main class="page-wrap" id="home">
     <section class="page-intro"><p class="eyebrow">Football centre</p><h2>Follow the game.</h2><p>Live match information, results and team statistics in one place.</p></section>
