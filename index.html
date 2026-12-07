@@ -30,6 +30,9 @@
     .lower-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; margin-top:20px; }
     .league-directory { margin-top:20px; }
     .league-search { width:100%; min-height:42px; margin:0 0 14px; padding:0 12px; border:1px solid var(--line); border-radius:9px; background:var(--panel-soft); color:var(--text); font:inherit; }
+    .league-country-group { margin-bottom:18px; }
+    .league-country-heading { display:flex; align-items:center; gap:9px; margin:0 0 10px; padding:9px 11px; border-left:3px solid var(--green); border-radius:6px; background:var(--panel-soft); font-size:.9rem; }
+    .league-country-heading span { color:var(--muted); font-size:.72rem; font-weight:500; }
     .league-catalogue { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:10px; }
     .league-card { display:flex; align-items:center; gap:11px; min-width:0; padding:12px; border:1px solid var(--line); border-radius:11px; background:var(--panel-soft); }
     .league-card img { width:36px; height:36px; object-fit:contain; flex:0 0 36px; }
@@ -579,25 +582,64 @@
         leagueCatalogue.appendChild(empty);
         return;
       }
+
+      const priorityCountries = ["England","Spain","Italy","Germany","France","Portugal"];
+      const priorityLeagues = ["Premier League","La Liga","Serie A","Bundesliga","Ligue 1","Primeira Liga"];
+      const countryName = league => (league.country || "").trim() || "International / country not listed";
+      const groups = new Map();
       matches.forEach(league => {
-        const card = document.createElement("article");
-        card.className = "league-card";
-        const logo = safeLogo(league.logo_url, league.name);
-        if (logo) card.appendChild(logo);
-        const info = document.createElement("div");
-        info.className = "league-card-info";
-        const name = document.createElement("strong");
-        name.textContent = league.name || "Unnamed competition";
-        const country = document.createElement("span");
-        country.textContent = league.country || "International / country not listed";
-        info.append(name,country);
-        const view = document.createElement("button");
-        view.type = "button";
-        view.textContent = "Fixtures";
-        view.setAttribute("aria-label","View fixtures for " + (league.name || "competition"));
-        view.addEventListener("click",() => loadLeagueFixtures(league));
-        card.append(info,view);
-        leagueCatalogue.appendChild(card);
+        const country = countryName(league);
+        if (!groups.has(country)) groups.set(country,[]);
+        groups.get(country).push(league);
+      });
+      const countryOrder = [...groups.keys()].sort((a,b) => {
+        const ai = priorityCountries.findIndex(name => name.toLowerCase() === a.toLowerCase());
+        const bi = priorityCountries.findIndex(name => name.toLowerCase() === b.toLowerCase());
+        if (ai !== -1 || bi !== -1) return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+        if (a === "International / country not listed") return 1;
+        if (b === "International / country not listed") return -1;
+        return a.localeCompare(b);
+      });
+
+      countryOrder.forEach(country => {
+        const leagues = groups.get(country).sort((a,b) => {
+          const ai = priorityLeagues.findIndex(name => name.toLowerCase() === (a.name || "").toLowerCase());
+          const bi = priorityLeagues.findIndex(name => name.toLowerCase() === (b.name || "").toLowerCase());
+          if (ai !== -1 || bi !== -1) return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+          return (a.name || "").localeCompare(b.name || "");
+        });
+        const section = document.createElement("section");
+        section.className = "league-country-group";
+        const heading = document.createElement("h4");
+        heading.className = "league-country-heading";
+        heading.textContent = country;
+        const count = document.createElement("span");
+        count.textContent = leagues.length + (leagues.length === 1 ? " competition" : " competitions");
+        heading.appendChild(count);
+        const cards = document.createElement("div");
+        cards.className = "league-catalogue";
+        leagues.forEach(league => {
+          const card = document.createElement("article");
+          card.className = "league-card";
+          const logo = safeLogo(league.logo_url, league.name);
+          if (logo) card.appendChild(logo);
+          const info = document.createElement("div");
+          info.className = "league-card-info";
+          const name = document.createElement("strong");
+          name.textContent = league.name || "Unnamed competition";
+          const countryLabel = document.createElement("span");
+          countryLabel.textContent = country;
+          info.append(name,countryLabel);
+          const view = document.createElement("button");
+          view.type = "button";
+          view.textContent = "Fixtures";
+          view.setAttribute("aria-label","View fixtures for " + (league.name || "competition"));
+          view.addEventListener("click",() => loadLeagueFixtures(league));
+          card.append(info,view);
+          cards.appendChild(card);
+        });
+        section.append(heading,cards);
+        leagueCatalogue.appendChild(section);
       });
     }
 
