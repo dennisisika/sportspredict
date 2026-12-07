@@ -363,11 +363,10 @@
         };
         const fixtureQuery = new URLSearchParams({
           select: "provider_id,league_id,home_team_id,away_team_id,kickoff,status,home_score,away_score,raw_data",
-          kickoff: "gte." + range.start,
+          and: "(kickoff.gte." + range.start + ",kickoff.lt." + range.end + ")",
           order: "kickoff.asc",
-          limit: "200"
+          limit: "1000"
         });
-        fixtureQuery.append("kickoff", "lt." + range.end);
         const fixtureResponse = await fetch(supabasePublicConfig.url + "/rest/v1/fixtures?" + fixtureQuery.toString(), {headers,cache:"no-store"});
         if (!fixtureResponse.ok) throw new Error("Fixtures query returned HTTP " + fixtureResponse.status);
         const fixtures = await fixtureResponse.json();
