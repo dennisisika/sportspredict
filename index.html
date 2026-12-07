@@ -462,6 +462,28 @@
       return img;
     }
 
+    function resolveTeamLogo(team, event, side) {
+      const keys = ["logo_url","logo","image_url","image","badge","crest","team_logo","logoUrl"];
+      const candidates = [team];
+      const eventKeys = side === "home"
+        ? ["home_team","home","team_home","localteam","homeTeam"]
+        : ["away_team","away","team_away","visitorteam","awayTeam"];
+      eventKeys.forEach(key => { if (event && event[key]) candidates.push(event[key]); });
+      for (const source of candidates) {
+        if (typeof source === "string" && /^https?:\/\//i.test(source)) return source;
+        if (!source || typeof source !== "object") continue;
+        for (const key of keys) {
+          const value = source[key];
+          if (typeof value === "string" && /^https?:\/\//i.test(value)) return value;
+          if (value && typeof value === "object") {
+            const nested = value.url || value.src || value.original || value.large || value.medium;
+            if (typeof nested === "string" && /^https?:\/\//i.test(nested)) return nested;
+          }
+        }
+      }
+      return null;
+    }
+
     function isCompletedFixture(fixture) {
       const status = String(fixture.status || "").toUpperCase().replace(/[^A-Z]/g,"");
       return ["FT","FINISHED","FULLTIME","AET","AFTEREXTRATIME","PEN","PENALTIES","ENDED","COMPLETE","COMPLETED"].includes(status)
@@ -728,7 +750,7 @@
               row.className = "today-team-line";
               const homeEl = document.createElement("div");
               homeEl.className = "today-team";
-              const homeLogo = safeLogo(home.logo_url,home.name);
+              const homeLogo = safeLogo(resolveTeamLogo(home,raw,"home"),home.name);
               if (homeLogo) homeEl.appendChild(homeLogo);
               const homeName = document.createElement("span");
               homeName.className = "today-team-name";
@@ -744,7 +766,7 @@
               awayName.className = "today-team-name";
               awayName.textContent = away.name || event.away;
               awayEl.appendChild(awayName);
-              const awayLogo = safeLogo(away.logo_url,away.name);
+              const awayLogo = safeLogo(resolveTeamLogo(away,raw,"away"),away.name);
               if (awayLogo) awayEl.appendChild(awayLogo);
               row.append(homeEl,vs,awayEl);
               const homeStanding = standingMap.get(String(fixture.home_team_id) + ":" + String(fixture.league_id));
