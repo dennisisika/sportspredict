@@ -143,6 +143,14 @@
     .social-links a:hover { color:var(--green); border-color:var(--green); background:#112338; }
     .social-links svg { width:19px; height:19px; fill:currentColor; }
 
+
+    .ad-modal-backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:rgba(2,8,16,.82);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+    .ad-modal{position:relative;width:min(900px,96vw);max-height:92vh}
+    .ad-modal img{display:block;width:100%;max-height:88vh;object-fit:contain;border:1px solid rgba(255,255,255,.35);border-radius:16px;box-shadow:0 24px 90px rgba(0,0,0,.55)}
+    .ad-modal-close{position:absolute;top:-13px;right:-13px;z-index:1;width:42px;height:42px;min-height:42px;padding:0;border:2px solid #fff;border-radius:50%;background:#101b2b;color:#fff;font-size:27px;line-height:1}
+    .ad-modal-close:hover{background:#e11d2e;border-color:#fff;color:#fff}
+    body.ad-modal-open{overflow:hidden}
+    @media(max-width:520px){.ad-modal-backdrop{padding:12px}.ad-modal{width:100%}.ad-modal img{border-radius:10px}.ad-modal-close{top:-10px;right:-7px;width:38px;height:38px;min-height:38px}}
     .theme-toggle { min-height:36px; padding:0 13px; border-radius:999px; white-space:nowrap; display:inline-flex; align-items:center; gap:7px; border-color:var(--line); background:var(--panel-soft); color:var(--text); box-shadow:0 3px 12px rgba(0,0,0,.12); }
     .theme-toggle:hover { border-color:var(--green); color:var(--green); }
     html[data-theme="light"] { color-scheme:light; --page:#f3f6fa; --panel:#ffffff; --panel-soft:#e8eef5; --line:#d4dee9; --text:#172334; --muted:#607286; --green:#16834d; }
@@ -170,6 +178,10 @@
   </style>
 </head>
 <body>
+  <div class="ad-modal-backdrop" id="ad-modal" role="dialog" aria-modal="true" aria-label="SportsPredict advertisement" hidden>
+    <div class="ad-modal"><button class="ad-modal-close" id="ad-modal-close" type="button" aria-label="Close advertisement">×</button><img src="assets/sportspredict-ad.svg" alt="Advertise your brand on SportsPredict"></div>
+  </div>
+
   <header class="site-header">
     <div class="header-top">
       <h1 class="brand">Sports<span>Predict</span></h1>
@@ -973,6 +985,15 @@
       }
     });
     initialiseChat();
+    const adModal = document.getElementById("ad-modal");
+    const adClose = document.getElementById("ad-modal-close");
+    function closeAdModal(){adModal.hidden=true;document.body.classList.remove("ad-modal-open");}
+    function showAdModal(){adModal.hidden=false;document.body.classList.add("ad-modal-open");adClose.focus();}
+    adClose.addEventListener("click",closeAdModal);
+    adModal.addEventListener("click",event=>{if(event.target===adModal)closeAdModal();});
+    document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!adModal.hidden)closeAdModal();});
+    window.setTimeout(showAdModal,700);
+
 
     refreshLiveScores();
     window.setInterval(refreshLiveScores, 30000);
