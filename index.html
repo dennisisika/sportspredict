@@ -64,23 +64,6 @@
     .today-vs { color:var(--muted); font-size:.65rem; font-weight:800; }
     .today-team-stats { margin-top:7px; padding-top:6px; border-top:1px solid var(--line); color:var(--muted); font-size:.61rem; line-height:1.4; text-align:left; overflow-wrap:anywhere; }
     .today-status { color:var(--green); font-weight:800; }
-    .league-stack { display:grid; gap:12px; }
-    .league-block { overflow:hidden; border:1px solid var(--line); border-radius:12px; background:#0a1725; }
-    .league-block summary { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:15px 17px; cursor:pointer; list-style:none; background:#20333b; border-bottom:2px solid var(--green); font-size:.88rem; font-weight:800; letter-spacing:.04em; }
-    .league-block summary::-webkit-details-marker { display:none; }
-    .league-block summary::after { content:"⌄"; color:#fff; font-size:1.25rem; }
-    .league-block[open] summary::after { content:"⌃"; }
-    .league-flag { display:flex; align-items:center; gap:10px; }
-    .league-content { overflow-x:auto; }
-    .insight-table { width:100%; border-collapse:collapse; min-width:620px; font-size:.78rem; }
-    .insight-table th { padding:11px 10px; color:var(--muted); background:#122337; text-align:center; font-size:.68rem; letter-spacing:.04em; }
-    .insight-table td { padding:13px 10px; border-top:1px solid var(--line); text-align:center; white-space:nowrap; }
-    .insight-table td:first-child { text-align:left; font-weight:700; }
-    .table-note { padding:16px; color:var(--muted); font-size:.76rem; line-height:1.5; }
-    .form-pills { display:flex; justify-content:center; gap:4px; }
-    .form-pill { display:inline-grid; place-items:center; width:18px; height:18px; border-radius:4px; color:#fff; font-size:.63rem; font-weight:800; }
-    .form-win { background:#279b68; } .form-draw { background:#bd8737; } .form-loss { background:#c6535c; }
-    .outlook { color:var(--green); font-weight:700; white-space:normal !important; min-width:130px; }
 
 
     .community-chat { margin:0; padding:0; border:0; }
@@ -151,18 +134,6 @@
         <div class="today-games-list" id="today-games-list" aria-live="polite"><div class="empty-state">Loading today's fixtures…</div></div>
         <p class="refresh-note" id="today-status" role="status">Fixtures and team statistics are loading from SportsPredict's football database.</p>
       </section>
-      <section class="panel dashboard-panel" id="leagues">
-          <div class="section-heading"><h3>League Insights</h3><span class="muted">Team performance</span></div>
-          <div class="league-stack">
-            <details class="league-block" open><summary><span class="league-flag">🏴 ENGLISH PREMIER LEAGUE</span></summary><div class="league-content"><table class="insight-table"><thead><tr><th>TEAM</th><th>PLAYED</th><th>W-D-L</th><th>GF-GA</th><th>POINTS</th><th>RECENT FORM</th><th>PERFORMANCE OUTLOOK</th></tr></thead><tbody id="table-premier-league"><tr><td colspan="7" class="table-note">Loading competition data…</td></tr></tbody></table></div></details>
-            <details class="league-block"><summary><span class="league-flag">🇪🇸 SPANISH LA LIGA</span></summary><div class="league-content"><table class="insight-table"><thead><tr><th>TEAM</th><th>PLAYED</th><th>W-D-L</th><th>GF-GA</th><th>POINTS</th><th>RECENT FORM</th><th>PERFORMANCE OUTLOOK</th></tr></thead><tbody id="table-la-liga"><tr><td colspan="7" class="table-note">Loading competition data…</td></tr></tbody></table></div></details>
-            <details class="league-block"><summary><span class="league-flag">🇮🇹 ITALY SERIE A</span></summary><div class="league-content"><table class="insight-table"><thead><tr><th>TEAM</th><th>PLAYED</th><th>W-D-L</th><th>GF-GA</th><th>POINTS</th><th>RECENT FORM</th><th>PERFORMANCE OUTLOOK</th></tr></thead><tbody id="table-serie-a"><tr><td colspan="7" class="table-note">Loading competition data…</td></tr></tbody></table></div></details>
-            <details class="league-block"><summary><span class="league-flag">🇩🇪 GERMAN BUNDESLIGA</span></summary><div class="league-content"><table class="insight-table"><thead><tr><th>TEAM</th><th>PLAYED</th><th>W-D-L</th><th>GF-GA</th><th>POINTS</th><th>RECENT FORM</th><th>PERFORMANCE OUTLOOK</th></tr></thead><tbody id="table-bundesliga"><tr><td colspan="7" class="table-note">Loading competition data…</td></tr></tbody></table></div></details>
-            <details class="league-block"><summary><span class="league-flag">🇫🇷 FRENCH LIGUE 1</span></summary><div class="league-content"><table class="insight-table"><thead><tr><th>TEAM</th><th>PLAYED</th><th>W-D-L</th><th>GF-GA</th><th>POINTS</th><th>RECENT FORM</th><th>PERFORMANCE OUTLOOK</th></tr></thead><tbody id="table-ligue-1"><tr><td colspan="7" class="table-note">Loading competition data…</td></tr></tbody></table></div></details>
-            <details class="league-block"><summary><span class="league-flag">🏆 UEFA CHAMPIONS LEAGUE</span></summary><div class="league-content"><table class="insight-table"><thead><tr><th>TEAM</th><th>PLAYED</th><th>W-D-L</th><th>GF-GA</th><th>POINTS</th><th>RECENT FORM</th><th>PERFORMANCE OUTLOOK</th></tr></thead><tbody id="table-champions-league"><tr><td colspan="7" class="table-note">Loading competition data…</td></tr></tbody></table></div></details>
-          </div>
-          <p class="refresh-note">Performance outlook will summarise recent form and team trends (for example, strong form, balanced form or inconsistent form). It will not provide betting tips or guaranteed match results. Team statistics will populate once the competition data source is connected.</p>
-        </section>
       <div class="live-chat-overlay">
       <aside class="panel dashboard-panel live-panel" aria-label="Live matches">
         <div class="live-heading"><div class="live-title"><span class="live-dot" aria-hidden="true"></span><h3>Live Matches</h3></div><span class="demo-tag" id="data-badge">LOADING</span></div>
@@ -570,74 +541,6 @@
 
     leagueFilter.addEventListener("change", renderMatches);
     refreshButton.addEventListener("click", refreshLiveScores);
-    async function loadLeagueInsights() {
-      const status = document.querySelector("#leagues .refresh-note");
-      try {
-        const response = await fetch("data/league-insights.json?cache=" + Date.now(), { cache: "no-store" });
-        if (!response.ok) throw new Error("League cache returned HTTP " + response.status);
-        const payload = await response.json();
-        const competitions = payload.competitions || {};
-        const keys = ["premier-league", "la-liga", "serie-a", "bundesliga", "ligue-1", "champions-league"];
-        keys.forEach(key => {
-          const body = document.getElementById("table-" + key);
-          if (!body) return;
-          body.replaceChildren();
-          const competition = competitions[key];
-          if (!competition || !competition.available || !Array.isArray(competition.teams) || !competition.teams.length) {
-            const row = document.createElement("tr");
-            const cell = document.createElement("td");
-            cell.colSpan = 7;
-            cell.className = "table-note";
-            cell.textContent = competition?.message || "No standings data is available yet.";
-            row.appendChild(cell);
-            body.appendChild(row);
-            return;
-          }
-          competition.teams.forEach(team => {
-            const row = document.createElement("tr");
-            const values = [
-              team.team || "—",
-              team.played ?? "—",
-              [team.won, team.drawn, team.lost].every(v => v !== null && v !== undefined) ? [team.won, team.drawn, team.lost].join("-") : "—",
-              [team.goals_for, team.goals_against].every(v => v !== null && v !== undefined) ? team.goals_for + "-" + team.goals_against : "—",
-              team.points ?? "—"
-            ];
-            values.forEach(value => {
-              const cell = document.createElement("td");
-              cell.textContent = String(value);
-              row.appendChild(cell);
-            });
-            const formCell = document.createElement("td");
-            const pills = document.createElement("div");
-            pills.className = "form-pills";
-            const form = String(team.form || "").toUpperCase().split("").filter(letter => "WDL".includes(letter)).slice(-5);
-            if (form.length) {
-              form.forEach(letter => {
-                const pill = document.createElement("span");
-                pill.className = "form-pill " + (letter === "W" ? "form-win" : letter === "D" ? "form-draw" : "form-loss");
-                pill.textContent = letter;
-                pills.appendChild(pill);
-              });
-            } else {
-              pills.textContent = "—";
-            }
-            formCell.appendChild(pills);
-            row.appendChild(formCell);
-            const outlookCell = document.createElement("td");
-            outlookCell.className = "outlook";
-            outlookCell.textContent = team.outlook || "Not enough recent data";
-            row.appendChild(outlookCell);
-            body.appendChild(row);
-          });
-        });
-        const stamp = payload.fetched_at ? new Date(payload.fetched_at).toLocaleString() : "time unavailable";
-        status.textContent = "Standings updated: " + stamp + " · Source: BSD Football API";
-      } catch (error) {
-        status.textContent = "League statistics are temporarily unavailable: " + error.message;
-      }
-    }
-
-
     const chatToggle = document.getElementById("chat-toggle");
     const chatPanel = document.getElementById("community");
     const chatContent = document.getElementById("chat-content");
@@ -767,7 +670,6 @@
     window.setInterval(refreshLiveScores, 30000);
     loadTodaysGames();
     window.setInterval(loadTodaysGames, 300000);
-    loadLeagueInsights();
   </script>
 </body>
 </html>
