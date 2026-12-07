@@ -95,6 +95,18 @@
     .today-team-stats { margin-top:7px; padding-top:6px; border-top:1px solid var(--line); color:var(--muted); font-size:.61rem; line-height:1.4; text-align:left; overflow-wrap:anywhere; }
     .today-status { color:var(--green); font-weight:800; }
 
+    .today-analysis-toggle { width:100%; min-height:34px; margin-top:9px; padding:0 10px; border:1px solid rgba(53,208,127,.35); border-radius:8px; background:rgba(53,208,127,.07); color:var(--green); font-size:.72rem; text-align:left; }
+    .today-analysis { margin-top:8px; padding:11px; border:1px solid var(--line); border-radius:9px; background:var(--panel-soft); }
+    .today-analysis[hidden] { display:none; }
+    .analysis-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+    .analysis-block { min-width:0; padding:9px; border:1px solid var(--line); border-radius:8px; background:rgba(8,21,34,.38); }
+    .analysis-block h5 { margin:0 0 6px; color:var(--green); font-size:.68rem; letter-spacing:.04em; text-transform:uppercase; }
+    .analysis-block p { margin:3px 0; color:var(--text); font-size:.7rem; line-height:1.45; overflow-wrap:anywhere; }
+    .analysis-insight { margin-top:9px; padding:9px; border-left:3px solid var(--green); border-radius:6px; background:rgba(53,208,127,.07); color:var(--text); font-size:.72rem; line-height:1.5; }
+    .analysis-muted { color:var(--muted)!important; }
+    @media(max-width:420px) { .analysis-grid { grid-template-columns:minmax(0,1fr); } }
+
+
 
     .community-chat { margin:0; padding:0; border:0; }
     .chat-heading { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; }
@@ -450,6 +462,133 @@
       return img;
     }
 
+    function isCompletedFixture(fixture) {
+      const status = String(fixture.status || "").toUpperCase().replace(/[^A-Z]/g,"");
+      return ["FT","FINISHED","FULLTIME","AET","AFTEREXTRATIME","PEN","PENALTIES","ENDED","COMPLETE","COMPLETED"].includes(status)
+        && fixture.home_score !== null && fixture.home_score !== undefined
+        && fixture.away_score !== null && fixture.away_score !== undefined;
+    }
+
+    function calculateTeamForm(fixtures, teamId) {
+      return fixtures
+        .filter(item => (String(item.home_team_id) === String(teamId) || String(item.away_team_id) === String(teamId)) && isCompletedFixture(item))
+        .sort((a,b) => new Date(b.kickoff) - new Date(a.kickoff))
+        .slice(0,5)
+        .map(item => {
+          const isHome = String(item.home_team_id) === String(teamId);
+          const scored = Number(isHome ? item.home_score : item.away_score);
+          const conceded = Number(isHome ? item.away_score : item.home_score);
+          return {result:scored > conceded ? "W" : scored < conceded ? "L" : "D",scored,conceded};
+        });
+    }
+
+    function formSummary(form) {
+      if (!form.length) return "No recent completed results available";
+      return form.map(item => item.result).join(" · ") + "  |  " + form.reduce((sum,item)=>sum+(item.result==="W"?3:item.result==="D"?1:0),0) + " pts";
+    }
+
+    function makeAnalysisBlock(title, lines) {
+      const block = document.createElement("section");
+      block.className = "analysis-block";
+      const heading = document.createElement("h5");
+      heading.textContent = title;
+      block.appendChild(heading);
+      lines.forEach(line => {
+        const p = document.createElement("p");
+        p.textContent = line;
+        block.appendChild(p);
+      });
+      return block;
+    }
+
+    async function loadMatchAnalysis(fixture, home, away, standingMap, container) {
+      container.replaceChildren();
+      const loading = document.createElement("p");
+      loading.className = "analysis-muted";
+      loading.textContent = "Loading recent form and head-to-head records…";
+      container.appendChild(loading);
+      try {
+        const headers = {apikey:supabasePublicConfig.publishable_key,Authorization:"Bearer " + supabasePublicConfig.publishable_key};
+        const cutoff = fixture.kickoff || new Date().toISOString();
+        const teamIds = [fixture.home_team_id,fixture.away_team_id].filter(Boolean);
+        const teamOr = teamIds.flatMap(id => ["home_team_id.eq."+id,"away_team_id.eq."+id]).join(",");
+        const historyQuery = new URLSearchParams({
+          select:"home_team_id,away_team_id,kickoff,status,home_score,away_score,league_id",
+          or:"("+teamOr+")",
+          kickoff:"lt."+cutoff,
+          order:"kickoff.desc",
+          limit:"80"
+        });
+        const h2hQuery = new URLSearchParams({
+          select:"home_team_id,away_team_id,kickoff,status,home_score,away_score",
+          or:"(and(home_team_id.eq."+fixture.home_team_id+",away_team_id.eq."+fixture.away_team_id+"),and(home_team_id.eq."+fixture.away_team_id+",away_team_id.eq."+fixture.home_team_id+"))",
+          kickoff:"lt."+cutoff,
+          order:"kickoff.desc",
+          limit:"10"
+        });
+        const [historyResponse,h2hResponse] = await Promise.all([
+          fetch(supabasePublicConfig.url+"/rest/v1/fixtures?"+historyQuery.toString(),{headers,cache:"no-store"}),
+          fetch(supabasePublicConfig.url+"/rest/v1/fixtures?"+h2hQuery.toString(),{headers,cache:"no-store"})
+        ]);
+        if (!historyResponse.ok || !h2hResponse.ok) throw new Error("Historical match data is not publicly available.");
+        const [history,h2h] = await Promise.all([historyResponse.json(),h2hResponse.json()]);
+        const homeForm = calculateTeamForm(history,fixture.home_team_id);
+        const awayForm = calculateTeamForm(history,fixture.away_team_id);
+        const homeStanding = standingMap.get(String(fixture.home_team_id)+":"+String(fixture.league_id));
+        const awayStanding = standingMap.get(String(fixture.away_team_id)+":"+String(fixture.league_id));
+        const standingLines = (team,standing) => standing
+          ? ["Position: "+(standing.position ?? "—"),"Points: "+(standing.points ?? "—")+" · Played: "+(standing.played ?? "—"),"Goals: "+(standing.goals_for ?? "—")+" for · "+(standing.goals_against ?? "—")+" against"]
+          : ["League position and table statistics unavailable"];
+        const h2hCompleted = h2h.filter(isCompletedFixture);
+        const homeWins = h2hCompleted.filter(item => Number(String(item.home_team_id)===String(fixture.home_team_id)?item.home_score:item.away_score) > Number(String(item.home_team_id)===String(fixture.home_team_id)?item.away_score:item.home_score)).length;
+        const awayWins = h2hCompleted.filter(item => Number(String(item.home_team_id)===String(fixture.away_team_id)?item.home_score:item.away_score) > Number(String(item.home_team_id)===String(fixture.away_team_id)?item.away_score:item.home_score)).length;
+        const draws = h2hCompleted.length-homeWins-awayWins;
+        container.replaceChildren();
+        const grid = document.createElement("div");
+        grid.className = "analysis-grid";
+        grid.append(
+          makeAnalysisBlock((home.name || "Home")+" · Last 5",[
+            formSummary(homeForm),
+            "Goals scored: "+(homeForm.length?homeForm.reduce((s,x)=>s+x.scored,0):"—"),
+            "Goals conceded: "+(homeForm.length?homeForm.reduce((s,x)=>s+x.conceded,0):"—")
+          ]),
+          makeAnalysisBlock((away.name || "Away")+" · Last 5",[
+            formSummary(awayForm),
+            "Goals scored: "+(awayForm.length?awayForm.reduce((s,x)=>s+x.scored,0):"—"),
+            "Goals conceded: "+(awayForm.length?awayForm.reduce((s,x)=>s+x.conceded,0):"—")
+          ]),
+          makeAnalysisBlock((home.name || "Home")+" · League",standingLines(home,homeStanding)),
+          makeAnalysisBlock((away.name || "Away")+" · League",standingLines(away,awayStanding)),
+          makeAnalysisBlock("Head-to-head",[
+            h2hCompleted.length ? h2hCompleted.length+" previous completed meetings" : "No previous meetings found",
+            h2hCompleted.length ? (home.name || "Home")+": "+homeWins+" wins · Draws: "+draws : "Historical H2H data unavailable",
+            h2hCompleted.length ? (away.name || "Away")+": "+awayWins+" wins" : ""
+          ].filter(Boolean))
+        );
+        container.appendChild(grid);
+        const insight = document.createElement("p");
+        insight.className = "analysis-insight";
+        const homePoints = homeForm.reduce((s,x)=>s+(x.result==="W"?3:x.result==="D"?1:0),0);
+        const awayPoints = awayForm.reduce((s,x)=>s+(x.result==="W"?3:x.result==="D"?1:0),0);
+        let note = "The available statistics do not show a clear form advantage. Compare the recent results and league records above.";
+        if (homeForm.length && awayForm.length && homePoints !== awayPoints) {
+          note = homePoints > awayPoints
+            ? (home.name || "The home side")+" has the stronger recent form by "+(homePoints-awayPoints)+" points across the displayed matches."
+            : (away.name || "The away side")+" has the stronger recent form by "+(awayPoints-homePoints)+" points across the displayed matches.";
+        } else if (homeForm.length && awayForm.length) {
+          note = "Both teams have earned the same points from their displayed recent form. The league table and head-to-head record may provide additional context.";
+        }
+        insight.textContent = "Match insight · "+note+" This is a statistical summary, not a guaranteed outcome.";
+        container.appendChild(insight);
+      } catch (error) {
+        container.replaceChildren();
+        const note = document.createElement("p");
+        note.className = "analysis-muted";
+        note.textContent = "Match analysis could not be loaded: "+error.message+" Check public read access to historical fixtures.";
+        container.appendChild(note);
+      }
+    }
+
     async function loadTodaysGames() {
       const list = document.getElementById("today-games-list");
       const status = document.getElementById("today-status");
@@ -618,6 +757,27 @@
               stats.textContent = summary("H",homeStanding) + "  |  " + summary("A",awayStanding);
               stats.title = "H = Home team · A = Away team";
               card.append(meta,row,stats);
+              const analysisToggle = document.createElement("button");
+              analysisToggle.type = "button";
+              analysisToggle.className = "today-analysis-toggle";
+              analysisToggle.textContent = "＋ Analyse match";
+              analysisToggle.setAttribute("aria-expanded","false");
+              const analysisPanel = document.createElement("div");
+              analysisPanel.className = "today-analysis";
+              analysisPanel.hidden = true;
+              analysisToggle.addEventListener("click",async () => {
+                const opening = analysisPanel.hidden;
+                analysisPanel.hidden = !opening;
+                analysisToggle.setAttribute("aria-expanded",String(opening));
+                analysisToggle.textContent = opening ? "− Hide analysis" : "＋ Analyse match";
+                if (opening && !analysisPanel.dataset.loaded && !analysisPanel.dataset.loading) {
+                  analysisPanel.dataset.loading = "true";
+                  await loadMatchAnalysis(fixture,home,away,standingMap,analysisPanel);
+                  analysisPanel.dataset.loaded = "true";
+                  delete analysisPanel.dataset.loading;
+                }
+              });
+              card.append(analysisToggle,analysisPanel);
               cards.appendChild(card);
             });
             leagueGroup.append(leagueHeading,cards);
