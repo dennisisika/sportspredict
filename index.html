@@ -414,7 +414,7 @@
     }
 
     function countryFlag(country) {
-      const codes = {England:"GB",Spain:"ES",Italy:"IT",Germany:"DE",France:"FR",Portugal:"PT",Kenya:"KE",Scotland:"GB",Wales:"GB",Ireland:"IE",Netherlands:"NL",Belgium:"BE",Turkey:"TR",Greece:"GR",Brazil:"BR",Argentina:"AR",United States:"US",USA:"US",Mexico:"MX",Japan:"JP",South Korea:"KR",Australia:"AU",Saudi Arabia:"SA",Egypt:"EG",Morocco:"MA",South Africa:"ZA",International:""};
+      const codes = {England:"GB",Spain:"ES",Italy:"IT",Germany:"DE",France:"FR",Portugal:"PT",Kenya:"KE",Scotland:"GB",Wales:"GB",Ireland:"IE",Netherlands:"NL",Belgium:"BE",Turkey:"TR",Greece:"GR",Brazil:"BR",Argentina:"AR","United States":"US",USA:"US",Mexico:"MX",Japan:"JP","South Korea":"KR",Australia:"AU","Saudi Arabia":"SA",Egypt:"EG",Morocco:"MA","South Africa":"ZA",International:""};
       const code = codes[country] || "";
       return code ? String.fromCodePoint(...[...code].map(char => 127397 + char.charCodeAt(0))) : "🌍";
     }
