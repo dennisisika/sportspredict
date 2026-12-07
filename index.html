@@ -43,6 +43,21 @@
     .muted { color:var(--muted); font-size:.84rem; }
     .empty-state { padding:22px; border:1px dashed #2a4057; border-radius:12px; color:var(--muted); line-height:1.55; }
     .live-panel { padding:18px; }
+    .today-panel { grid-column:1 / -1; }
+    .today-games-list { display:grid; gap:14px; }
+    .today-league-group { overflow:hidden; border:1px solid var(--line); border-radius:12px; background:#0a1725; }
+    .today-league-title { margin:0; padding:11px 14px; background:#122337; border-left:3px solid var(--green); font-size:.8rem; letter-spacing:.04em; text-transform:uppercase; }
+    .today-fixtures { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding:10px; }
+    .today-fixture { min-width:0; padding:12px; border:1px solid var(--line); border-radius:10px; background:#081522; }
+    .today-kickoff { display:flex; justify-content:space-between; gap:8px; margin-bottom:10px; color:var(--muted); font-size:.7rem; }
+    .today-team-line { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:8px; font-size:.8rem; font-weight:700; }
+    .today-team { display:flex; align-items:center; gap:7px; min-width:0; }
+    .today-team.away { justify-content:flex-end; text-align:right; }
+    .today-team img { width:22px; height:22px; object-fit:contain; flex:0 0 22px; }
+    .today-team-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .today-vs { color:var(--muted); font-size:.68rem; font-weight:800; }
+    .today-team-stats { margin-top:10px; padding-top:9px; border-top:1px solid var(--line); color:var(--muted); font-size:.68rem; line-height:1.5; text-align:center; }
+    .today-status { color:var(--green); font-weight:800; }
     .league-stack { display:grid; gap:12px; }
     .league-block { overflow:hidden; border:1px solid var(--line); border-radius:12px; background:#0a1725; }
     .league-block summary { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:15px 17px; cursor:pointer; list-style:none; background:#20333b; border-bottom:2px solid var(--green); font-size:.88rem; font-weight:800; letter-spacing:.04em; }
@@ -122,6 +137,14 @@
     <section class="page-intro"><p class="eyebrow">Football centre</p><h2>Follow the game.</h2><p>Live match information, results and team statistics in one place.</p></section>
     <div class="content-grid">
       <section class="panel feature" style="grid-column:1 / -1"><p class="eyebrow">SportsPredict</p><h3>Your football information hub</h3><p>Follow live match action, explore league standings and discuss football in one place.</p></section>
+      <section class="panel today-panel" id="today-games" aria-label="Today's games">
+        <div class="section-heading">
+          <div><p class="eyebrow">Nairobi matchday</p><h3>Today's Games</h3><span class="muted" id="today-date">Loading today's fixtures…</span></div>
+          <button id="today-refresh" type="button">Refresh</button>
+        </div>
+        <div class="today-games-list" id="today-games-list" aria-live="polite"><div class="empty-state">Loading today's fixtures…</div></div>
+        <p class="refresh-note" id="today-status" role="status">Fixtures and team statistics are loading from SportsPredict's football database.</p>
+      </section>
       <section class="panel dashboard-panel" id="leagues">
           <div class="section-heading"><h3>League Insights</h3><span class="muted">Team performance</span></div>
           <div class="league-stack">
@@ -318,6 +341,172 @@
         refreshNote.textContent = "Could not load cached data. " + error.message;
       }
     }
+
+    function todayLocalRange() {
+      const now = new Date();
+      const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      return {start: start.toISOString(), end: end.toISOString(), label: now.toLocaleDateString("en-KE", {weekday:"long", day:"numeric", month:"long", year:"numeric", timeZone:"Africa/Nairobi"})};
+    }
+
+    function safeLogo(url, alt) {
+      if (!url || typeof url !== "string" || !/^https?:\\/\\//i.test(url)) return null;
+      const img = document.createElement("img");
+      img.src = url;
+      img.alt = "";
+      img.loading = "lazy";
+      img.referrerPolicy = "no-referrer";
+      img.onerror = () => img.remove();
+      return img;
+    }
+
+    async function loadTodaysGames() {
+      const list = document.getElementById("today-games-list");
+      const status = document.getElementById("today-status");
+      const dateLabel = document.getElementById("today-date");
+      const button = document.getElementById("today-refresh");
+      const range = todayLocalRange();
+      dateLabel.textContent = range.label + " · East Africa Time";
+      button.disabled = true;
+      status.textContent = "Checking today's fixtures…";
+      try {
+        if (!supabasePublicConfig) {
+          const configResponse = await fetch("data/supabase-public-config.json?cache=" + Date.now(), {cache:"no-store"});
+          if (!configResponse.ok) throw new Error("Public football database configuration is unavailable.");
+          supabasePublicConfig = await configResponse.json();
+        }
+        const headers = {
+          apikey: supabasePublicConfig.publishable_key,
+          Authorization: "Bearer " + supabasePublicConfig.publishable_key
+        };
+        const fixtureQuery = new URLSearchParams({
+          select: "provider_id,league_id,home_team_id,away_team_id,kickoff,status,home_score,away_score,raw_data",
+          kickoff: "gte." + range.start,
+          order: "kickoff.asc",
+          limit: "200"
+        });
+        fixtureQuery.append("kickoff", "lt." + range.end);
+        const fixtureResponse = await fetch(supabasePublicConfig.url + "/rest/v1/fixtures?" + fixtureQuery.toString(), {headers,cache:"no-store"});
+        if (!fixtureResponse.ok) throw new Error("Fixtures query returned HTTP " + fixtureResponse.status);
+        const fixtures = await fixtureResponse.json();
+        list.replaceChildren();
+        if (!fixtures.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = "No fixtures are currently listed for today. The schedule will appear here when today's match data is synced.";
+          list.appendChild(empty);
+          status.textContent = "Database checked · " + new Date().toLocaleTimeString("en-KE", {timeZone:"Africa/Nairobi"});
+          return;
+        }
+
+        const teamIds = [...new Set(fixtures.flatMap(fixture => [fixture.home_team_id, fixture.away_team_id]).filter(Boolean))];
+        const leagueIds = [...new Set(fixtures.map(fixture => fixture.league_id).filter(Boolean))];
+        const inFilter = values => "in.(" + values.map(value => String(value).replace(/[(),]/g, "")).join(",") + ")";
+        const teamQuery = new URLSearchParams({select:"id,name,logo_url",id:inFilter(teamIds),limit:"200"});
+        const leagueQuery = new URLSearchParams({select:"id,name,logo_url",id:inFilter(leagueIds),limit:"100"});
+        const standingQuery = new URLSearchParams({select:"team_id,league_id,position,played,wins,draws,losses,goals_for,goals_against,points,updated_at",team_id:inFilter(teamIds),order:"updated_at.desc",limit:"500"});
+        const [teamResponse,leagueResponse,standingResponse] = await Promise.all([
+          teamIds.length ? fetch(supabasePublicConfig.url + "/rest/v1/teams?" + teamQuery.toString(),{headers,cache:"no-store"}) : Promise.resolve({ok:true,json:async()=>[]}),
+          leagueIds.length ? fetch(supabasePublicConfig.url + "/rest/v1/leagues?" + leagueQuery.toString(),{headers,cache:"no-store"}) : Promise.resolve({ok:true,json:async()=>[]}),
+          teamIds.length ? fetch(supabasePublicConfig.url + "/rest/v1/standings?" + standingQuery.toString(),{headers,cache:"no-store"}) : Promise.resolve({ok:true,json:async()=>[]})
+        ]);
+        if (!teamResponse.ok || !leagueResponse.ok || !standingResponse.ok) throw new Error("Team or standings lookup failed. Check public read access on football tables.");
+        const [teams,leagues,standings] = await Promise.all([teamResponse.json(),leagueResponse.json(),standingResponse.json()]);
+        const teamMap = new Map(teams.map(team=>[String(team.id),team]));
+        const leagueMap = new Map(leagues.map(league=>[String(league.id),league]));
+        const standingMap = new Map();
+        standings.forEach(row => {
+          const key = String(row.team_id) + ":" + String(row.league_id);
+          if (!standingMap.has(key)) standingMap.set(key,row);
+        });
+        const grouped = new Map();
+        fixtures.forEach(fixture => {
+          const league = leagueMap.get(String(fixture.league_id));
+          const raw = fixture.raw_data && typeof fixture.raw_data === "object" ? fixture.raw_data : {};
+          const event = normaliseEvent({
+            ...raw,
+            home_score: fixture.home_score ?? raw.home_score,
+            away_score: fixture.away_score ?? raw.away_score,
+            status: fixture.status || raw.status
+          });
+          const leagueName = league?.name || event.league || "Other fixtures";
+          if (!grouped.has(leagueName)) grouped.set(leagueName,[]);
+          grouped.get(leagueName).push({fixture,event,league,home:teamMap.get(String(fixture.home_team_id)) || {},away:teamMap.get(String(fixture.away_team_id)) || {}});
+        });
+
+        grouped.forEach((matches,leagueName) => {
+          const group = document.createElement("section");
+          group.className = "today-league-group";
+          const heading = document.createElement("h4");
+          heading.className = "today-league-title";
+          heading.textContent = leagueName;
+          const cards = document.createElement("div");
+          cards.className = "today-fixtures";
+          matches.forEach(({fixture,event,home,away}) => {
+            const card = document.createElement("article");
+            card.className = "today-fixture";
+            const meta = document.createElement("div");
+            meta.className = "today-kickoff";
+            const kickoff = document.createElement("time");
+            kickoff.textContent = fixture.kickoff ? new Date(fixture.kickoff).toLocaleTimeString("en-KE",{hour:"2-digit",minute:"2-digit",timeZone:"Africa/Nairobi"}) + " EAT" : "Time TBC";
+            if (fixture.kickoff) kickoff.dateTime = fixture.kickoff;
+            const matchStatus = document.createElement("span");
+            matchStatus.className = "today-status";
+            matchStatus.textContent = event.status || "SCHEDULED";
+            meta.append(kickoff,matchStatus);
+
+            const row = document.createElement("div");
+            row.className = "today-team-line";
+            const homeEl = document.createElement("div");
+            homeEl.className = "today-team";
+            const homeLogo = safeLogo(home.logo_url,home.name);
+            if (homeLogo) homeEl.appendChild(homeLogo);
+            const homeName = document.createElement("span");
+            homeName.className = "today-team-name";
+            homeName.textContent = home.name || event.home;
+            homeEl.appendChild(homeName);
+            const vs = document.createElement("span");
+            vs.className = "today-vs";
+            const hasScore = fixture.home_score !== null && fixture.home_score !== undefined && fixture.away_score !== null && fixture.away_score !== undefined;
+            vs.textContent = hasScore ? fixture.home_score + " - " + fixture.away_score : "VS";
+            const awayEl = document.createElement("div");
+            awayEl.className = "today-team away";
+            const awayName = document.createElement("span");
+            awayName.className = "today-team-name";
+            awayName.textContent = away.name || event.away;
+            awayEl.appendChild(awayName);
+            const awayLogo = safeLogo(away.logo_url,away.name);
+            if (awayLogo) awayEl.appendChild(awayLogo);
+            row.append(homeEl,vs,awayEl);
+
+            const homeStanding = standingMap.get(String(fixture.home_team_id) + ":" + String(fixture.league_id));
+            const awayStanding = standingMap.get(String(fixture.away_team_id) + ":" + String(fixture.league_id));
+            const stats = document.createElement("div");
+            stats.className = "today-team-stats";
+            const summary = standing => standing
+              ? "Pos " + (standing.position ?? "—") + " · P " + (standing.played ?? "—") + " · GF " + (standing.goals_for ?? "—") + " · GA " + (standing.goals_against ?? "—") + " · Pts " + (standing.points ?? "—")
+              : "League position and goal statistics not available";
+            stats.textContent = "Home: " + summary(homeStanding) + "  |  Away: " + summary(awayStanding);
+            card.append(meta,row,stats);
+            cards.appendChild(card);
+          });
+          group.append(heading,cards);
+          list.appendChild(group);
+        });
+        status.textContent = fixtures.length + " fixtures loaded · Database updated " + new Date().toLocaleTimeString("en-KE",{timeZone:"Africa/Nairobi"});
+      } catch (error) {
+        list.replaceChildren();
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "Today's fixtures could not be loaded: " + error.message;
+        list.appendChild(empty);
+        status.textContent = "Check that the football tables allow public SELECT access.";
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    document.getElementById("today-refresh").addEventListener("click",loadTodaysGames);
 
     async function refreshLiveScores() {
       refreshButton.disabled = true;
@@ -564,6 +753,8 @@
 
     refreshLiveScores();
     window.setInterval(refreshLiveScores, 30000);
+    loadTodaysGames();
+    window.setInterval(loadTodaysGames, 300000);
     loadLeagueInsights();
   </script>
 </body>
