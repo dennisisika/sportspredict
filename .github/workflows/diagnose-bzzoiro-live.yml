@@ -1,0 +1,88 @@
+name: Diagnose Bzzoiro live events
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Probe Bzzoiro live endpoints
+        env:
+          BSD_API_TOKEN: ${{ secrets.BSD_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "$BSD_API_TOKEN" ]; then
+            echo "::error::Repository secret BSD_API_TOKEN is missing."
+            exit 1
+          fi
+
+          probe() {
+            label="$1"
+            url="$2"
+            echo ""
+            echo "===== $label ====="
+            status=$(curl --silent --show-error --max-time 20 \
+              -H "Authorization: Token $BSD_API_TOKEN" \
+              -H "Accept: application/json" \
+              -D /tmp/headers.txt -o /tmp/body.json \
+              -w "%{http_code}" "$url")
+            echo "HTTP status: $status"
+            echo "Response headers:"
+            grep -iE '^(content-type|x-cache-status|cache-control|retry-after):' /tmp/headers.txt || true
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("/tmp/body.json")
+          raw = p.read_text(encoding="utf-8")
+          try:
+              data = json.loads(raw)
+          except Exception:
+              print("Response is not JSON. First 1000 characters:")
+              print(raw[:1000])
+              raise SystemExit(0)
+          print("Top-level type:", type(data).__name__)
+          if isinstance(data, dict):
+              print("Top-level keys:", list(data.keys()))
+              for key in ("count", "next", "previous"):
+                  if key in data:
+                      print(f"{key}:", data[key])
+              items = data.get("events")
+              if items is None:
+                  items = data.get("results")
+              if items is None:
+                  items = data.get("data")
+              if isinstance(items, dict):
+                  print("Nested keys:", list(items.keys()))
+                  items = items.get("events") or items.get("results") or []
+              if isinstance(items, list):
+                  print("Returned item count:", len(items))
+                  if items:
+                      first = items[0]
+                      print("First item keys:", list(first.keys()) if isinstance(first, dict) else type(first).__name__)
+                      if isinstance(first, dict):
+                          print("First item sample:", json.dumps(first, ensure_ascii=False)[:1500])
+              elif items is not None:
+                  print("Items field type:", type(items).__name__)
+          elif isinstance(data, list):
+              print("Returned item count:", len(data))
+              if data:
+                  first = data[0]
+                  print("First item keys:", list(first.keys()) if isinstance(first, dict) else type(first).__name__)
+                  if isinstance(first, dict):
+                      print("First item sample:", json.dumps(first, ensure_ascii=False)[:1500])
+          else:
+              print("Response:", raw[:1000])
+          PY
+            if [ "$status" -lt 200 ] || [ "$status" -ge 300 ]; then
+              echo "::error::Bzzoiro returned HTTP $status for $label"
+              return 1
+            fi
+          }
+
+          probe "Dedicated live endpoint" "https://sports.bzzoiro.com/api/v2/events/live/"
+          probe "Events list filtered to live status" "https://sports.bzzoiro.com/api/v2/events/?status=live&limit=50"
