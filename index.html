@@ -167,7 +167,6 @@
         <div class="live-heading"><div class="live-title"><span class="live-dot" aria-hidden="true"></span><h3>Live Matches</h3></div><span class="demo-tag" id="data-badge">LOADING</span></div>
         <div class="live-tools"><select id="league-filter" aria-label="Filter matches by league"><option value="all">All leagues</option><option value="Premier League">Premier League</option><option value="La Liga">La Liga</option><option value="Serie A">Serie A</option></select><button id="refresh-button" type="button">Refresh</button></div>
         <div class="match-list" id="match-list" aria-live="polite"></div>
-        <p class="live-footnote">Live scores are loaded from the shared cache. Refresh checks the cache only and does not contact the football provider.</p>
         <p class="refresh-note" id="refresh-note" role="status">Loading cached live data…</p>
       </aside>
       <aside class="panel dashboard-panel chat-panel" id="community" aria-label="SportsPredict community chat">
@@ -558,8 +557,8 @@
         updateLeagueOptions();
         renderMatches();
         refreshNote.textContent = fetchedAt
-          ? "Database updated: " + new Date(fetchedAt).toLocaleString() + " · Auto-refreshes every 30 seconds"
-          : "No recently updated live matches. Auto-refreshes every 30 seconds.";
+          ? "Database updated: " + new Date(fetchedAt).toLocaleString() + ""
+          : "No recently updated live matches.";
       } catch (error) {
         await loadCachedMatches();
         refreshNote.textContent = "Using shared cache; database refresh issue: " + error.message;
