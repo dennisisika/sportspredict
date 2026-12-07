@@ -67,6 +67,27 @@ jobs:
           def bsd(path):
               return request_json(BSD_BASE + path, BSD_HEADERS)
 
+          def bsd_all_pages(path, page_size=200):
+              """Fetch every page from a paginated BSD list endpoint."""
+              rows = []
+              offset = 0
+              while True:
+                  separator = "&" if "?" in path else "?"
+                  payload = bsd(f"{path}{separator}limit={page_size}&offset={offset}")
+                  page_rows = list_rows(payload)
+                  rows.extend(page_rows)
+                  if not isinstance(payload, dict):
+                      if len(page_rows) < page_size:
+                          break
+                  else:
+                      total = payload.get("count")
+                      if total is not None and len(rows) >= int(total):
+                          break
+                      if not page_rows or len(page_rows) < page_size or not payload.get("next"):
+                          break
+                  offset += page_size
+              return rows
+
           def list_rows(payload):
               if isinstance(payload, list):
                   return payload
@@ -202,11 +223,11 @@ jobs:
                   synced_teams += len(team_rows)
 
                   # Fetch this season's fixtures. Preserve the original event payload in raw_data.
-                  event_payload = bsd(
+                  event_path = (
                       f"/events/?league_id={urllib.parse.quote(provider_id)}"
-                      f"&season_id={urllib.parse.quote(str(season_provider_id))}&limit=200"
+                      f"&season_id={urllib.parse.quote(str(season_provider_id))}"
                   )
-                  events = list_rows(event_payload)
+                  events = bsd_all_pages(event_path)
                   fixture_rows = []
                   for event in events:
                       event_provider_id = first(event, "id", "event_id")
