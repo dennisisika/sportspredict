@@ -133,6 +133,7 @@
     .team-home,.team-away { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
     .team-away { text-align:right; }
     .score { white-space:nowrap; font-size:.92rem; font-weight:800; font-variant-numeric:tabular-nums; color:#ef4444; }
+    .match-card.is-finished .score,.match-card.is-finished .match-status { color:var(--muted); }
     .live-footnote { margin:14px 2px 0; color:var(--muted); font-size:.72rem; line-height:1.5; }
     .refresh-note { min-height:16px; margin:9px 2px 0; color:var(--muted); font-size:.7rem; }
     .site-footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px; margin-top:28px; padding:22px 4px 0; border-top:1px solid var(--line); }
@@ -308,9 +309,15 @@
       matchList.appendChild(empty);
     }
 
+    function isFinishedMatch(match) {
+      const status = String(match.status || "").toUpperCase().replace(/[^A-Z]/g,"");
+      return ["FT","FINISHED","FULLTIME","AET","AFTEREXTRATIME","PEN","PENALTIES","ENDED","COMPLETE","COMPLETED"].includes(status);
+    }
+
     function renderMatches() {
       const selectedLeague = leagueFilter.value;
-      const matches = cachedMatches.filter(match => selectedLeague === "all" || match.league === selectedLeague);
+      const matches = cachedMatches.filter(match => selectedLeague === "all" || match.league === selectedLeague)
+        .sort((a,b) => Number(isFinishedMatch(a)) - Number(isFinishedMatch(b)));
       matchList.replaceChildren();
       if (!matches.length) {
         showEmpty(selectedLeague === "all" ? "No live matches currently." : "No live matches in this league right now.");
@@ -334,7 +341,7 @@
 
         leagueMatches.forEach(match => {
           const card = document.createElement("article");
-          card.className = "match-card";
+          card.className = "match-card" + (isFinishedMatch(match) ? " is-finished" : "");
           const meta = document.createElement("div");
           meta.className = "match-meta";
           const status = document.createElement("span");
