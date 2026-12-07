@@ -181,7 +181,31 @@ jobs:
                   season = bsd(f"/leagues/{provider_id}/season/")
                   season_provider_id = first(season, "id", "season_id") if isinstance(season, dict) else None
                   if season_provider_id is None:
-                      raise RuntimeError("Current season ID was not returned.")
+                      # Fallback: resolve from the league's full season catalogue.
+                      seasons_payload = bsd(f"/leagues/{provider_id}/seasons/")
+                      seasons = list_rows(seasons_payload)
+                      if isinstance(seasons_payload, dict) and not seasons:
+                          for key in ("seasons", "results", "data"):
+                              if isinstance(seasons_payload.get(key), list):
+                                  seasons = seasons_payload[key]
+                                  break
+                      current_seasons = [
+                          item for item in seasons
+                          if isinstance(item, dict) and item.get("is_current") is True
+                      ]
+                      candidates = current_seasons or [
+                          item for item in seasons if isinstance(item, dict)
+                      ]
+                      if candidates:
+                          season = max(
+                              candidates,
+                              key=lambda item: int(first(item, "year") or 0)
+                          )
+                          season_provider_id = first(season, "id", "season_id")
+                  if season_provider_id is None:
+                      raise RuntimeError(
+                          "No usable season ID in current-season or seasons-list response."
+                      )
                   season_label = str(first(season, "name", "year") or season_provider_id)
                   db_league_id = league_ids.get(provider_id)
                   if db_league_id is None:
