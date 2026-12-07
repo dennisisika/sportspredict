@@ -111,6 +111,26 @@
     .social-links a { display:grid; place-items:center; width:40px; height:40px; border:1px solid var(--line); border-radius:10px; background:var(--panel); color:#d7e0eb; transition:color .18s ease,border-color .18s ease,background .18s ease; }
     .social-links a:hover { color:var(--green); border-color:var(--green); background:#112338; }
     .social-links svg { width:19px; height:19px; fill:currentColor; }
+
+    .theme-toggle { min-height:34px; padding:0 11px; border-radius:999px; white-space:nowrap; }
+    html[data-theme="light"] { color-scheme:light; --page:#f3f6fa; --panel:#ffffff; --panel-soft:#e8eef5; --line:#d4dee9; --text:#172334; --muted:#607286; --green:#16834d; }
+    html[data-theme="light"] body { background:var(--page); color:var(--text); }
+    html[data-theme="light"] nav a { color:#34465a; }
+    html[data-theme="light"] .feature { background:linear-gradient(125deg,#dcefe5,#eaf1f8 58%,#ffffff); }
+    html[data-theme="light"] .feature p { color:#52677c; }
+    html[data-theme="light"] .today-league-group,html[data-theme="light"] .today-fixture,html[data-theme="light"] .match-card { background:#f7f9fc; }
+    html[data-theme="light"] .today-league-title,html[data-theme="light"] .match-group-heading { background:#e7eef5; color:#24364a; }
+    html[data-theme="light"] .chat-feed { background:#f5f8fb; }
+    html[data-theme="light"] .chat-message { background:#e8eef5; }
+    html[data-theme="light"] .chat-message p { color:#26384c; }
+    html[data-theme="light"] .chat-form input,html[data-theme="light"] .chat-form textarea { background:#fff; color:var(--text); }
+    html[data-theme="light"] .chat-panel { background:rgba(255,255,255,.88); border-color:rgba(96,114,134,.35); }
+    html[data-theme="light"] .chat-panel .chat-feed { background:rgba(245,248,251,.9); }
+    html[data-theme="light"] .chat-panel .chat-message { background:rgba(232,238,245,.9); }
+    html[data-theme="light"] .chat-panel .chat-form input,html[data-theme="light"] .chat-panel .chat-form textarea { background:rgba(255,255,255,.95); }
+    html[data-theme="light"] .social-links a { color:#34465a; }
+    html[data-theme="light"] button:hover { background:#dcefe5; }
+
     @media(max-width:520px) { .site-footer { align-items:flex-start; flex-direction:column; } }
     @media(max-width:1100px) { .content-grid { grid-template-columns:minmax(0,1.6fr) minmax(250px,1fr); } .live-chat-overlay { min-height:620px; } }
     @media(max-width:760px) { .content-grid { grid-template-columns:minmax(0,1fr); } .dashboard-panel { max-height:680px; } .live-chat-overlay { grid-column:1; grid-row:auto; min-height:0; display:flex; flex-direction:column; gap:12px; } .live-chat-overlay .live-panel { height:auto; max-height:680px; padding-bottom:18px; } .chat-panel { position:static; max-height:none; background:rgba(13,27,43,.94); backdrop-filter:none; -webkit-backdrop-filter:none; } .chat-panel .chat-feed { height:180px; } .lower-grid { grid-template-columns:minmax(0,1fr); } }
@@ -120,7 +140,7 @@
 <body>
   <header class="site-header">
     <h1 class="brand">Sports<span>Predict</span></h1>
-    <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#leagues">Leagues</a><a href="#statistics">Statistics</a><a href="#news">News</a><a href="#guides">Guides</a><a href="#about">About</a></nav>
+    <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#leagues">Leagues</a><a href="#statistics">Statistics</a><a href="#news">News</a><a href="#guides">Guides</a><a href="#about">About</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">☀ Light mode</button></nav>
   </header>
   <main class="page-wrap" id="home">
     <section class="page-intro"><p class="eyebrow">Football centre</p><h2>Follow the game.</h2><p>Live match information, results and team statistics in one place.</p></section>
@@ -174,6 +194,28 @@
       <a href="#" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 6.2a5.6 5.6 0 0 1-3.5-4.7V1h-3.8v14.5a3.2 3.2 0 1 1-2.8-3.2v-3.9a7.1 7.1 0 1 0 6.6 7.1V8.2a9.3 9.3 0 0 0 5.4 1.7V6.1c-.7.1-1.3.1-1.9.1z"/></svg></a>
     </nav>
   </footer>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const toggle = document.getElementById("theme-toggle");
+      const saved = localStorage.getItem("sportspredict-theme");
+      const applyTheme = theme => {
+        const light = theme === "light";
+        root.dataset.theme = light ? "light" : "dark";
+        toggle.textContent = light ? "☾ Dark mode" : "☀ Light mode";
+        toggle.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+        toggle.setAttribute("aria-pressed", String(light));
+        document.querySelector('meta[name="theme-color"]').content = light ? "#f3f6fa" : "#07111f";
+      };
+      applyTheme(saved === "light" ? "light" : "dark");
+      toggle.addEventListener("click", () => {
+        const next = root.dataset.theme === "light" ? "dark" : "light";
+        localStorage.setItem("sportspredict-theme", next);
+        applyTheme(next);
+      });
+    })();
+  </script>
+
   <script>
     // The browser reads the shared GitHub Pages cache only; it never calls the provider API.\n
     const matchList = document.getElementById("match-list");
