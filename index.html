@@ -33,11 +33,13 @@
     .league-country-group { margin-bottom:18px; }
     .league-country-heading { display:flex; align-items:center; gap:9px; margin:0 0 10px; padding:9px 11px; border-left:3px solid var(--green); border-radius:6px; background:var(--panel-soft); font-size:.9rem; }
     .league-country-heading span { color:var(--muted); font-size:.72rem; font-weight:500; }
-    .today-country-group { margin-bottom:9px; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--panel); }
-    .today-country-heading { display:flex; align-items:center; gap:9px; min-height:43px; padding:9px 11px; background:#122337; color:var(--text); font-size:.8rem; font-weight:700; cursor:pointer; list-style:none; }
-    .today-country-heading::-webkit-details-marker { display:none; }
-    .today-country-heading::after { content:"▾"; margin-left:auto; color:var(--muted); }
-    .today-country-group[open] > .today-country-heading::after { transform:rotate(180deg); }
+    .today-country-group { margin-bottom:13px; }
+    .today-country-heading { display:flex; align-items:center; gap:9px; margin:0 0 8px; padding:7px 10px; border-left:3px solid var(--green); background:var(--panel-soft); color:var(--text); font-size:.78rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; }
+    .today-league-group { margin:0 0 7px; border:1px solid var(--line); border-radius:9px; overflow:hidden; background:#0a1725; }
+    .today-league-title { display:flex; align-items:center; gap:8px; margin:0; padding:8px 11px; background:#122337; border-left:3px solid var(--green); font-size:.74rem; letter-spacing:.04em; text-transform:uppercase; cursor:pointer; list-style:none; }
+    .today-league-title::-webkit-details-marker { display:none; }
+    .today-league-title::after { content:"▾"; margin-left:auto; color:var(--muted); }
+    .today-league-group[open] > .today-league-title::after { transform:rotate(180deg); }
     .league-catalogue { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:10px; }
     .league-card { display:flex; align-items:center; gap:11px; min-width:0; padding:12px; border:1px solid var(--line); border-radius:11px; background:var(--panel-soft); }
     .league-card img { width:36px; height:36px; object-fit:contain; flex:0 0 36px; }
@@ -507,9 +509,9 @@
         });
         countryOrder.forEach(country => {
           const leaguesInCountry = countries.get(country);
-          const countryGroup = document.createElement("details");
+          const countryGroup = document.createElement("section");
           countryGroup.className = "today-country-group";
-          const countryHeading = document.createElement("summary");
+          const countryHeading = document.createElement("h4");
           countryHeading.className = "today-country-heading";
           const countryCount = [...leaguesInCountry.values()].reduce((total,items) => total + items.length,0);
           countryHeading.textContent = country + " · " + countryCount + (countryCount === 1 ? " match" : " matches");
@@ -522,9 +524,10 @@
           });
           leagueOrder.forEach(leagueName => {
             const matches = leaguesInCountry.get(leagueName);
-            const leagueGroup = document.createElement("section");
+            const leagueGroup = document.createElement("details");
             leagueGroup.className = "today-league-group";
-            const leagueHeading = document.createElement("h4");
+            leagueGroup.open = true;
+            const leagueHeading = document.createElement("summary");
             leagueHeading.className = "today-league-title";
             leagueHeading.textContent = leagueName;
             const cards = document.createElement("div");
