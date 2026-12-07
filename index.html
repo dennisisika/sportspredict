@@ -35,6 +35,8 @@
     .league-country-heading span { color:var(--muted); font-size:.72rem; font-weight:500; }
     .today-country-group { margin-bottom:13px; }
     .today-country-heading { display:flex; align-items:center; gap:9px; margin:0 0 8px; padding:7px 10px; border-left:3px solid var(--green); background:var(--panel-soft); color:var(--text); font-size:.78rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; }
+    .today-country-flag { font-size:1.15rem; line-height:1; }
+    .today-league-logo { width:19px; height:19px; object-fit:contain; flex:0 0 19px; }
     .today-league-group { margin:0 0 7px; border:1px solid var(--line); border-radius:9px; overflow:hidden; background:#0a1725; }
     .today-league-title { display:flex; align-items:center; gap:8px; margin:0; padding:8px 11px; background:#122337; border-left:3px solid var(--green); font-size:.74rem; letter-spacing:.04em; text-transform:uppercase; cursor:pointer; list-style:none; }
     .today-league-title::-webkit-details-marker { display:none; }
@@ -411,6 +413,12 @@
       return {start: start.toISOString(), end: end.toISOString(), label};
     }
 
+    function countryFlag(country) {
+      const codes = {England:"GB",Spain:"ES",Italy:"IT",Germany:"DE",France:"FR",Portugal:"PT",Kenya:"KE",Scotland:"GB",Wales:"GB",Ireland:"IE",Netherlands:"NL",Belgium:"BE",Turkey:"TR",Greece:"GR",Brazil:"BR",Argentina:"AR",United States:"US",USA:"US",Mexico:"MX",Japan:"JP",South Korea:"KR",Australia:"AU",Saudi Arabia:"SA",Egypt:"EG",Morocco:"MA",South Africa:"ZA",International:""};
+      const code = codes[country] || "";
+      return code ? String.fromCodePoint(...[...code].map(char => 127397 + char.charCodeAt(0))) : "🌍";
+    }
+
     function safeLogo(url, alt) {
       if (!url || typeof url !== "string" || !(url.startsWith("https://") || url.startsWith("http://"))) return null;
       const img = document.createElement("img");
@@ -464,7 +472,7 @@
         const leagueIds = [...new Set(fixtures.map(fixture => fixture.league_id).filter(Boolean))];
         const inFilter = values => "in.(" + values.map(value => String(value).replace(/[(),]/g, "")).join(",") + ")";
         const teamQuery = new URLSearchParams({select:"id,name,logo_url",id:inFilter(teamIds),limit:"200"});
-        const leagueQuery = new URLSearchParams({select:"id,name,logo_url",id:inFilter(leagueIds),limit:"100"});
+        const leagueQuery = new URLSearchParams({select:"id,name,country,logo_url",id:inFilter(leagueIds),limit:"100"});
         const standingQuery = new URLSearchParams({select:"team_id,league_id,position,played,wins,draws,losses,goals_for,goals_against,points,updated_at",team_id:inFilter(teamIds),order:"updated_at.desc",limit:"500"});
         const [teamResponse,leagueResponse,standingResponse] = await Promise.all([
           teamIds.length ? fetch(supabasePublicConfig.url + "/rest/v1/teams?" + teamQuery.toString(),{headers,cache:"no-store"}) : Promise.resolve({ok:true,json:async()=>[]}),
@@ -514,7 +522,12 @@
           const countryHeading = document.createElement("h4");
           countryHeading.className = "today-country-heading";
           const countryCount = [...leaguesInCountry.values()].reduce((total,items) => total + items.length,0);
-          countryHeading.textContent = country + " · " + countryCount + (countryCount === 1 ? " match" : " matches");
+          const countryFlagIcon = document.createElement("span");
+          countryFlagIcon.className = "today-country-flag";
+          countryFlagIcon.textContent = countryFlag(country);
+          const countryLabel = document.createElement("span");
+          countryLabel.textContent = country + " · " + countryCount + (countryCount === 1 ? " match" : " matches");
+          countryHeading.append(countryFlagIcon,countryLabel);
           countryGroup.appendChild(countryHeading);
           const leagueOrder = [...leaguesInCountry.keys()].sort((a,b) => {
             const ai = priorityLeagues.findIndex(name => name.toLowerCase() === a.toLowerCase());
@@ -529,7 +542,15 @@
             leagueGroup.open = false;
             const leagueHeading = document.createElement("summary");
             leagueHeading.className = "today-league-title";
-            leagueHeading.textContent = leagueName;
+            const leagueLogo = safeLogo(matches[0]?.league?.logo_url,leagueName);
+            if (leagueLogo) {
+              leagueLogo.className = "today-league-logo";
+              leagueLogo.alt = leagueName + " logo";
+              leagueHeading.appendChild(leagueLogo);
+            }
+            const leagueLabel = document.createElement("span");
+            leagueLabel.textContent = leagueName;
+            leagueHeading.appendChild(leagueLabel);
             const cards = document.createElement("div");
             cards.className = "today-fixtures";
             matches.forEach(({fixture,event,home,away}) => {
