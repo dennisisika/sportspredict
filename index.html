@@ -30,8 +30,11 @@
     .lower-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; margin-top:20px; }
     .league-directory { margin-top:20px; }
     .league-search { width:100%; min-height:42px; margin:0 0 14px; padding:0 12px; border:1px solid var(--line); border-radius:9px; background:var(--panel-soft); color:var(--text); font:inherit; }
-    .league-country-group { margin-bottom:18px; }
-    .league-country-heading { display:flex; align-items:center; gap:9px; margin:0 0 10px; padding:9px 11px; border-left:3px solid var(--green); border-radius:6px; background:var(--panel-soft); font-size:.9rem; }
+    .league-country-group { margin-bottom:10px; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--panel); }
+    .league-country-heading { display:flex; align-items:center; gap:9px; min-height:46px; padding:10px 13px; border-left:3px solid var(--green); background:var(--panel-soft); font-size:.9rem; font-weight:700; cursor:pointer; list-style:none; }
+    .league-country-heading::-webkit-details-marker { display:none; }
+    .league-country-heading::after { content:"▾"; margin-left:auto; color:var(--muted); transition:transform .18s ease; }
+    .league-country-group[open] > .league-country-heading::after { transform:rotate(180deg); }
     .league-country-heading span { color:var(--muted); font-size:.72rem; font-weight:500; }
     .league-catalogue { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:10px; }
     .league-card { display:flex; align-items:center; gap:11px; min-width:0; padding:12px; border:1px solid var(--line); border-radius:11px; background:var(--panel-soft); }
@@ -608,9 +611,9 @@
           if (ai !== -1 || bi !== -1) return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
           return (a.name || "").localeCompare(b.name || "");
         });
-        const section = document.createElement("section");
+        const section = document.createElement("details");
         section.className = "league-country-group";
-        const heading = document.createElement("h4");
+        const heading = document.createElement("summary");
         heading.className = "league-country-heading";
         heading.textContent = country;
         const count = document.createElement("span");
