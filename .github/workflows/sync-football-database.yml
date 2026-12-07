@@ -15,7 +15,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - name: Fetch provider data and upsert into Supabase
         env:
@@ -39,15 +39,6 @@ jobs:
 
           if not all([SB_URL, SB_KEY, BSD_TOKEN]):
               raise SystemExit("Missing BSD_API_TOKEN, SUPABASE_URL or SUPABASE_SECRET_KEY.")
-
-          TARGETS = [
-              {"label": "English Premier League", "aliases": ["premier league"], "country": "England"},
-              {"label": "Spanish La Liga", "aliases": ["la liga", "primera division"], "country": "Spain"},
-              {"label": "Italy Serie A", "aliases": ["serie a"], "country": "Italy"},
-              {"label": "German Bundesliga", "aliases": ["bundesliga"], "country": "Germany"},
-              {"label": "French Ligue 1", "aliases": ["ligue 1"], "country": "France"},
-              {"label": "UEFA Champions League", "aliases": ["uefa champions league", "champions league"], "country": ""},
-          ]
 
           def request_json(url, headers, method="GET", payload=None, prefer=None):
               body = None if payload is None else json.dumps(payload).encode()
@@ -139,34 +130,32 @@ jobs:
               rows = request_json(f"{SB_URL}/rest/v1/{table}?{query}", SB_HEADERS) or []
               return {str(row["provider_id"]): row["id"] for row in rows}
 
-          # The leagues endpoint is paginated; limit=200 covers the current catalogue.
-          league_payload = bsd("/leagues/?limit=200")
-          all_leagues = list_rows(league_payload)
+          # Discover the provider's complete league catalogue dynamically.
+          all_leagues = bsd_all_pages("/leagues/")
           if not all_leagues:
               raise RuntimeError("The football API returned no league records.")
 
           selected = []
-          for target in TARGETS:
-              matches = []
-              for league in all_leagues:
-                  name = str(first(league, "name", "league_name") or "").strip().lower()
-                  country = first(league, "country", "country_name")
-                  if isinstance(country, dict):
-                      country = first(country, "name")
-                  country = str(country or "").strip().lower()
-                  if any(alias in name for alias in target["aliases"]) and (
-                      not target["country"] or target["country"].lower() in country
-                  ):
-                      matches.append(league)
-              if not matches:
-                  print(f"WARNING: Competition not found: {target['label']}")
-                  continue
-              league = matches[0]
+          seen_league_ids = set()
+          for league in all_leagues:
               provider_id = first(league, "id", "league_id")
-              if provider_id is None:
-                  print(f"WARNING: Missing provider ID for {target['label']}")
+              league_name = first(league, "name", "league_name")
+              if provider_id is None or not league_name:
                   continue
-              selected.append((target, league, str(provider_id)))
+              provider_id = str(provider_id)
+              if provider_id in seen_league_ids:
+                  continue
+              seen_league_ids.add(provider_id)
+              country = first(league, "country", "country_name")
+              if isinstance(country, dict):
+                  country = first(country, "name")
+              target = {
+                  "label": str(league_name),
+                  "country": str(country or "")
+              }
+              selected.append((target, league, provider_id))
+
+          print(f"Discovered {len(selected)} competitions from the provider catalogue.")
 
           league_rows = []
           for target, league, provider_id in selected:
@@ -198,11 +187,11 @@ jobs:
                   if db_league_id is None:
                       raise RuntimeError("Could not resolve the Supabase league row.")
 
-                  team_payload = bsd(
+                  team_path = (
                       f"/teams/?league_id={urllib.parse.quote(provider_id)}"
-                      f"&season_id={urllib.parse.quote(str(season_provider_id))}&limit=200"
+                      f"&season_id={urllib.parse.quote(str(season_provider_id))}"
                   )
-                  provider_teams = list_rows(team_payload)
+                  provider_teams = bsd_all_pages(team_path)
                   team_rows = []
                   for team in provider_teams:
                       team_provider_id = first(team, "id", "team_id")
