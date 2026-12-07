@@ -750,7 +750,7 @@
               row.className = "today-team-line";
               const homeEl = document.createElement("div");
               homeEl.className = "today-team";
-              const homeLogo = safeLogo(resolveTeamLogo(home,raw,"home"),home.name);
+              const homeLogo = safeLogo(resolveTeamLogo(home,event,"home"),home.name);
               if (homeLogo) homeEl.appendChild(homeLogo);
               const homeName = document.createElement("span");
               homeName.className = "today-team-name";
@@ -766,7 +766,7 @@
               awayName.className = "today-team-name";
               awayName.textContent = away.name || event.away;
               awayEl.appendChild(awayName);
-              const awayLogo = safeLogo(resolveTeamLogo(away,raw,"away"),away.name);
+              const awayLogo = safeLogo(resolveTeamLogo(away,event,"away"),away.name);
               if (awayLogo) awayEl.appendChild(awayLogo);
               row.append(homeEl,vs,awayEl);
               const homeStanding = standingMap.get(String(fixture.home_team_id) + ":" + String(fixture.league_id));
