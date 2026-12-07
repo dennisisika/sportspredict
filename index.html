@@ -28,6 +28,23 @@
     .dashboard-panel { min-width:0; max-height:760px; overflow:auto; scrollbar-width:thin; scrollbar-color:#34516b transparent; }
     .dashboard-panel > .section-heading,.dashboard-panel > .live-heading,.dashboard-panel > .chat-heading { position:sticky; top:-1px; z-index:2; background:var(--panel); padding-bottom:12px; }
     .lower-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; margin-top:20px; }
+    .league-directory { margin-top:20px; }
+    .league-search { width:100%; min-height:42px; margin:0 0 14px; padding:0 12px; border:1px solid var(--line); border-radius:9px; background:var(--panel-soft); color:var(--text); font:inherit; }
+    .league-catalogue { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:10px; }
+    .league-card { display:flex; align-items:center; gap:11px; min-width:0; padding:12px; border:1px solid var(--line); border-radius:11px; background:var(--panel-soft); }
+    .league-card img { width:36px; height:36px; object-fit:contain; flex:0 0 36px; }
+    .league-card-info { min-width:0; flex:1; }
+    .league-card-info strong,.league-card-info span { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .league-card-info strong { font-size:.86rem; }
+    .league-card-info span { margin-top:4px; color:var(--muted); font-size:.72rem; }
+    .league-card button { flex:0 0 auto; padding:0 9px; font-size:.72rem; }
+    .league-fixture-results { margin-top:16px; }
+    .league-fixture-results h4 { margin:0 0 10px; }
+    .league-fixture-list { display:grid; gap:8px; }
+    .league-fixture-row { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:8px; padding:11px; border:1px solid var(--line); border-radius:9px; background:var(--panel-soft); font-size:.8rem; }
+    .league-fixture-row .away { text-align:right; }
+    .league-fixture-row .fixture-score { white-space:nowrap; color:var(--green); font-weight:800; }
+
     .live-chat-overlay { grid-column:2; grid-row:2 / span 2; position:relative; min-width:0; min-height:620px; }
     .live-chat-overlay .live-panel { height:100%; max-height:760px; padding-bottom:240px; }
     .chat-panel { position:absolute; z-index:4; left:14px; right:14px; bottom:14px; display:flex; flex-direction:column; max-height:54%; padding:14px; background:rgba(13,27,43,.78); border:1px solid rgba(145,164,184,.34); box-shadow:0 12px 36px rgba(0,0,0,.28); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
@@ -188,6 +205,12 @@
       <section class="panel" id="statistics"><div class="section-heading"><h3>Statistics</h3><span class="muted">Coming next</span></div><div class="empty-state">This section will contain team and competition statistics once we build the next feature.</div></section>
       <section class="panel" id="news"><div class="section-heading"><h3>Latest football news</h3><span class="muted">Coming next</span></div><div class="empty-state">A dedicated football news section will be added after the live matches feature.</div></section>
     </div>
+    <section class="panel league-directory" id="leagues" aria-label="Football leagues">
+      <div class="section-heading"><div><p class="eyebrow">Competition directory</p><h3>Leagues &amp; Competitions</h3><span class="muted" id="league-directory-count">Loading competitions…</span></div><button id="league-directory-refresh" type="button">Refresh</button></div>
+      <input class="league-search" id="league-search" type="search" placeholder="Search leagues or countries…" aria-label="Search leagues or countries">
+      <div class="league-catalogue" id="league-catalogue" aria-live="polite"><div class="empty-state">Loading competitions…</div></div>
+      <div class="league-fixture-results" id="league-fixture-results" aria-live="polite"></div>
+    </section>
   </main>
   <footer class="site-footer page-wrap">
     <p class="footer-copy">Follow SportsPredict</p>
@@ -535,6 +558,139 @@
       }
     }
 
+
+    const leagueCatalogue = document.getElementById("league-catalogue");
+    const leagueSearch = document.getElementById("league-search");
+    const leagueDirectoryCount = document.getElementById("league-directory-count");
+    const leagueFixtureResults = document.getElementById("league-fixture-results");
+    let directoryLeagues = [];
+
+    function renderLeagueCatalogue() {
+      const term = leagueSearch.value.trim().toLocaleLowerCase();
+      const matches = directoryLeagues.filter(league =>
+        (league.name || "").toLocaleLowerCase().includes(term) ||
+        (league.country || "").toLocaleLowerCase().includes(term)
+      );
+      leagueCatalogue.replaceChildren();
+      if (!matches.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = term ? "No competitions match your search." : "No competitions are available yet.";
+        leagueCatalogue.appendChild(empty);
+        return;
+      }
+      matches.forEach(league => {
+        const card = document.createElement("article");
+        card.className = "league-card";
+        const logo = safeLogo(league.logo_url, league.name);
+        if (logo) card.appendChild(logo);
+        const info = document.createElement("div");
+        info.className = "league-card-info";
+        const name = document.createElement("strong");
+        name.textContent = league.name || "Unnamed competition";
+        const country = document.createElement("span");
+        country.textContent = league.country || "International / country not listed";
+        info.append(name,country);
+        const view = document.createElement("button");
+        view.type = "button";
+        view.textContent = "Fixtures";
+        view.setAttribute("aria-label","View fixtures for " + (league.name || "competition"));
+        view.addEventListener("click",() => loadLeagueFixtures(league));
+        card.append(info,view);
+        leagueCatalogue.appendChild(card);
+      });
+    }
+
+    async function loadLeagueDirectory() {
+      const button = document.getElementById("league-directory-refresh");
+      button.disabled = true;
+      leagueDirectoryCount.textContent = "Loading competitions…";
+      try {
+        if (!supabasePublicConfig) {
+          const configResponse = await fetch("data/supabase-public-config.json?cache=" + Date.now(),{cache:"no-store"});
+          if (!configResponse.ok) throw new Error("Football database configuration is unavailable.");
+          supabasePublicConfig = await configResponse.json();
+        }
+        const headers = {apikey:supabasePublicConfig.publishable_key,Authorization:"Bearer " + supabasePublicConfig.publishable_key};
+        const query = new URLSearchParams({select:"id,name,country,logo_url",order:"name.asc",limit:"1000"});
+        const response = await fetch(supabasePublicConfig.url + "/rest/v1/leagues?" + query.toString(),{headers,cache:"no-store"});
+        if (!response.ok) throw new Error("Competition catalogue returned HTTP " + response.status);
+        directoryLeagues = await response.json();
+        leagueDirectoryCount.textContent = directoryLeagues.length + " competitions in the football database";
+        renderLeagueCatalogue();
+      } catch (error) {
+        leagueDirectoryCount.textContent = "Could not load competitions";
+        leagueCatalogue.replaceChildren();
+        const note = document.createElement("div");
+        note.className = "empty-state";
+        note.textContent = "Competition directory unavailable: " + error.message;
+        leagueCatalogue.appendChild(note);
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    async function loadLeagueFixtures(league) {
+      leagueFixtureResults.replaceChildren();
+      const heading = document.createElement("h4");
+      heading.textContent = (league.name || "Competition") + " · Fixtures";
+      const loading = document.createElement("div");
+      loading.className = "empty-state";
+      loading.textContent = "Loading fixtures…";
+      leagueFixtureResults.append(heading,loading);
+      try {
+        const headers = {apikey:supabasePublicConfig.publishable_key,Authorization:"Bearer " + supabasePublicConfig.publishable_key};
+        const query = new URLSearchParams({select:"id,home_team_id,away_team_id,kickoff,status,home_score,away_score",league_id:"eq." + league.id,order:"kickoff.desc",limit:"100"});
+        const response = await fetch(supabasePublicConfig.url + "/rest/v1/fixtures?" + query.toString(),{headers,cache:"no-store"});
+        if (!response.ok) throw new Error("Fixtures query returned HTTP " + response.status);
+        const fixtures = await response.json();
+        leagueFixtureResults.replaceChildren(heading);
+        if (!fixtures.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = "No fixtures have been synced for this competition yet.";
+          leagueFixtureResults.appendChild(empty);
+          return;
+        }
+        const teamIds = [...new Set(fixtures.flatMap(f => [f.home_team_id,f.away_team_id]).filter(Boolean))];
+        const teamQuery = new URLSearchParams({select:"id,name",id:"in.(" + teamIds.join(",") + ")",limit:"200"});
+        const teamResponse = teamIds.length ? await fetch(supabasePublicConfig.url + "/rest/v1/teams?" + teamQuery.toString(),{headers,cache:"no-store"}) : null;
+        if (teamResponse && !teamResponse.ok) throw new Error("Team lookup returned HTTP " + teamResponse.status);
+        const teams = teamResponse ? await teamResponse.json() : [];
+        const teamMap = new Map(teams.map(team => [String(team.id),team.name]));
+        const list = document.createElement("div");
+        list.className = "league-fixture-list";
+        fixtures.forEach(fixture => {
+          const row = document.createElement("div");
+          row.className = "league-fixture-row";
+          const home = document.createElement("span");
+          home.textContent = teamMap.get(String(fixture.home_team_id)) || "Home team TBC";
+          const score = document.createElement("span");
+          score.className = "fixture-score";
+          score.textContent = fixture.home_score != null && fixture.away_score != null ? fixture.home_score + " - " + fixture.away_score : "VS";
+          const away = document.createElement("span");
+          away.className = "away";
+          away.textContent = teamMap.get(String(fixture.away_team_id)) || "Away team TBC";
+          const date = document.createElement("small");
+          date.style.gridColumn = "1 / -1";
+          date.style.color = "var(--muted)";
+          date.textContent = (fixture.kickoff ? new Date(fixture.kickoff).toLocaleString("en-KE",{dateStyle:"medium",timeStyle:"short",timeZone:"Africa/Nairobi"}) + " EAT" : "Kick-off TBC") + (fixture.status ? " · " + fixture.status : "");
+          row.append(home,score,away,date);
+          list.appendChild(row);
+        });
+        leagueFixtureResults.appendChild(list);
+      } catch (error) {
+        leagueFixtureResults.replaceChildren(heading);
+        const note = document.createElement("div");
+        note.className = "empty-state";
+        note.textContent = "Could not load fixtures: " + error.message;
+        leagueFixtureResults.appendChild(note);
+      }
+    }
+
+    leagueSearch.addEventListener("input",renderLeagueCatalogue);
+    document.getElementById("league-directory-refresh").addEventListener("click",loadLeagueDirectory);
+
     document.getElementById("today-refresh").addEventListener("click",loadTodaysGames);
 
     async function refreshLiveScores() {
@@ -715,6 +871,7 @@
     refreshLiveScores();
     window.setInterval(refreshLiveScores, 30000);
     loadTodaysGames();
+    loadLeagueDirectory();
     window.setInterval(loadTodaysGames, 300000);
   </script>
 </body>
