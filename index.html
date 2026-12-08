@@ -334,6 +334,26 @@
     @media(max-width:640px){.chat-panel{width:100vw;border-radius:0;padding:16px}.chat-panel.is-maximised{width:100vw}.chat-launcher{right:14px;bottom:14px;min-height:46px}}
     @media(prefers-reduced-motion:reduce){.chat-panel{transition:none}}
 
+
+    /* Matching translucent live-match drawer */
+    .live-drawer{position:fixed!important;z-index:1190;top:0;right:0;bottom:0;left:auto!important;width:min(500px,94vw);height:100dvh;max-height:none!important;margin:0;padding:20px;display:flex;flex-direction:column;gap:12px;border:1px solid rgba(160,190,215,.28);border-right:0;border-radius:20px 0 0 20px;background:rgba(9,24,39,.70);box-shadow:-22px 0 70px rgba(0,0,0,.34);backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);transform:translateX(105%);opacity:.98;visibility:hidden;pointer-events:none;transition:transform .34s cubic-bezier(.2,.75,.25,1),visibility .34s}
+    .live-drawer.is-open{transform:translateX(0);visibility:visible;pointer-events:auto}
+    .live-drawer.is-closed{visibility:hidden}
+    .live-drawer .live-heading{position:relative;top:auto;z-index:2;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;margin:0;padding:0 0 14px;border-bottom:1px solid rgba(160,190,215,.2);background:transparent}
+    .live-drawer .live-title h3{font-size:1.12rem}
+    .live-drawer-subtitle{display:block;margin:7px 0 0 18px;color:rgba(220,232,244,.65);font-size:.72rem}
+    .live-window-actions{display:flex;align-items:center;gap:7px}
+    #live-close{width:36px;padding:0;font-size:1.35rem;line-height:1}
+    .live-drawer .live-tools{flex:0 0 auto;margin:0}
+    .live-drawer .match-list{flex:1;min-height:0;overflow-y:auto;padding:2px 4px 12px 0;overscroll-behavior:contain}
+    .live-drawer .refresh-note{flex:0 0 auto}
+    .live-drawer.is-maximised{width:min(1000px,96vw);background:rgba(9,24,39,.64);backdrop-filter:blur(26px) saturate(150%);-webkit-backdrop-filter:blur(26px) saturate(150%)}
+    .live-drawer.is-maximised .match-card{background:rgba(10,23,37,.55)}
+    .live-launcher{bottom:82px}
+    .chat-launcher[hidden]{display:none!important}
+    @media(max-width:640px){.live-drawer{width:100vw;border-radius:0;padding:16px}.live-drawer.is-maximised{width:100vw}.live-launcher{right:14px;bottom:72px}}
+    @media(prefers-reduced-motion:reduce){.live-drawer{transition:none}}
+
   </style>
 </head>
 <body>
@@ -373,12 +393,13 @@
         <p class="refresh-note" id="today-status" role="status">Fixtures and team statistics are loading from SportsPredict's football database.</p>
       </section>
       <div class="live-chat-overlay">
-      <aside class="panel dashboard-panel live-panel" id="live-centre" aria-label="Live matches">
-        <div class="live-heading"><div class="live-title"><span class="live-dot" aria-hidden="true"></span><h3>Live Matches</h3></div><span class="demo-tag" id="data-badge">LOADING</span></div>
+      <aside class="panel dashboard-panel live-panel live-drawer is-closed" id="live-centre" aria-label="Live matches" aria-hidden="true">
+        <div class="live-heading"><div><div class="live-title"><span class="live-dot" aria-hidden="true"></span><h3>Live Matches</h3></div><span class="live-drawer-subtitle">Live scores and match updates</span></div><div class="live-window-actions"><span class="demo-tag" id="data-badge">LOADING</span><button class="chat-toggle" id="live-expand" type="button" aria-label="Maximise live matches" aria-pressed="false">Maximise</button><button class="chat-toggle" id="live-close" type="button" aria-label="Close live matches">×</button></div></div>
         <div class="live-tools"><select id="league-filter" aria-label="Filter matches by league"><option value="all">All leagues</option><option value="Premier League">Premier League</option><option value="La Liga">La Liga</option><option value="Serie A">Serie A</option></select><button id="refresh-button" type="button">Refresh</button></div>
         <div class="match-list" id="match-list" aria-live="polite"></div>
         <p class="refresh-note" id="refresh-note" role="status">Loading cached live data…</p>
       </aside>
+      <button class="chat-launcher live-launcher" id="live-launcher" type="button" aria-controls="live-centre" aria-expanded="false"><span class="chat-launcher-dot"></span> Live matches <span class="chat-launcher-arrow">↗</span></button>
       <aside class="panel dashboard-panel chat-panel is-closed" id="community" aria-label="SportsPredict community chat" aria-hidden="true">
         <div class="chat-heading"><div><div class="demo-tag">COMMUNITY CHAT</div><span class="chat-drawer-subtitle">Join the football conversation</span></div><div class="chat-window-actions"><button class="chat-toggle" id="chat-expand" type="button" aria-label="Maximise chat window" aria-pressed="false">Maximise</button><button class="chat-toggle" id="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-content" aria-label="Close community chat">×</button></div></div>
         <div class="chat-content" id="chat-content">
@@ -1174,14 +1195,29 @@
     const chatPanel = document.getElementById("community");
     const chatLauncher = document.getElementById("chat-launcher");
     const chatExpand = document.getElementById("chat-expand");
+    const livePanel = document.getElementById("live-centre");
+    const liveLauncher = document.getElementById("live-launcher");
+    const liveClose = document.getElementById("live-close");
+    const liveExpand = document.getElementById("live-expand");
     function setChatOpen(open) {
+      if (open) setLiveOpen(false,false);
       chatPanel.classList.toggle("is-open",open);
       chatPanel.classList.toggle("is-closed",!open);
       chatPanel.setAttribute("aria-hidden",String(!open));
       chatLauncher.setAttribute("aria-expanded",String(open));
       chatLauncher.hidden = open;
       if (open) chatToggle.focus();
-      else { chatPanel.classList.remove("is-maximised"); chatExpand.textContent="Maximise"; chatExpand.setAttribute("aria-pressed","false"); chatLauncher.focus(); }
+      else { chatPanel.classList.remove("is-maximised"); chatExpand.textContent="Maximise"; chatExpand.setAttribute("aria-pressed","false"); if (document.activeElement===chatToggle) chatLauncher.focus(); }
+    }
+    function setLiveOpen(open,focus=true) {
+      if (open) setChatOpen(false);
+      livePanel.classList.toggle("is-open",open);
+      livePanel.classList.toggle("is-closed",!open);
+      livePanel.setAttribute("aria-hidden",String(!open));
+      liveLauncher.setAttribute("aria-expanded",String(open));
+      liveLauncher.hidden = open;
+      if (open && focus) liveClose.focus();
+      else if (!open) { livePanel.classList.remove("is-maximised"); liveExpand.textContent="Maximise"; liveExpand.setAttribute("aria-pressed","false"); if (document.activeElement===liveClose) liveLauncher.focus(); }
     }
     chatLauncher.addEventListener("click",() => setChatOpen(true));
     chatToggle.addEventListener("click",() => setChatOpen(false));
@@ -1191,12 +1227,27 @@
       chatExpand.setAttribute("aria-pressed",String(maximised));
       chatExpand.setAttribute("aria-label",maximised ? "Restore chat window size" : "Maximise chat window");
     });
+    liveLauncher.addEventListener("click",() => setLiveOpen(true));
+    liveClose.addEventListener("click",() => setLiveOpen(false));
+    liveExpand.addEventListener("click",() => {
+      const maximised = livePanel.classList.toggle("is-maximised");
+      liveExpand.textContent = maximised ? "Restore" : "Maximise";
+      liveExpand.setAttribute("aria-pressed",String(maximised));
+      liveExpand.setAttribute("aria-label",maximised ? "Restore live matches window size" : "Maximise live matches");
+    });
     document.addEventListener("keydown",event => {
-      if (event.key === "Escape" && chatPanel.classList.contains("is-open")) setChatOpen(false);
+      if (event.key === "Escape") {
+        if (chatPanel.classList.contains("is-open")) setChatOpen(false);
+        else if (livePanel.classList.contains("is-open")) setLiveOpen(false);
+      }
     });
     document.querySelector('nav a[href="#community"]')?.addEventListener("click",event => {
       event.preventDefault();
       setChatOpen(true);
+    });
+    document.querySelector('nav a[href="#live-centre"]')?.addEventListener("click",event => {
+      event.preventDefault();
+      setLiveOpen(true);
     });
 
     const chatFeed = document.getElementById("chat-feed");
