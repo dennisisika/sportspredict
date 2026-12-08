@@ -31,23 +31,61 @@ jobs:
           fi
 
           mkdir -p data
-          curl --fail --silent --show-error --max-time 20 \
+          PRIMARY_URL="https://sports.bzzoiro.com/api/v2/events/live/"
+          FALLBACK_URL="https://sports.bzzoiro.com/api/v2/events/?status=live&limit=200"
+
+          PRIMARY_CODE=$(curl --silent --show-error --max-time 20 \
             -H "Authorization: Token $BSD_API_TOKEN" \
             -H "Accept: application/json" \
-            "https://sports.bzzoiro.com/api/v2/events/live/" \
-            -o /tmp/live-response.json
+            -w "%{http_code}" "$PRIMARY_URL" -o /tmp/live-primary.json) || true
+          echo "Bzzoiro dedicated live endpoint HTTP: ${PRIMARY_CODE:-request_failed}"
+
+          FALLBACK_CODE=$(curl --silent --show-error --max-time 20 \
+            -H "Authorization: Token $BSD_API_TOKEN" \
+            -H "Accept: application/json" \
+            -w "%{http_code}" "$FALLBACK_URL" -o /tmp/live-fallback.json) || true
+          echo "Bzzoiro status-filtered events endpoint HTTP: ${FALLBACK_CODE:-request_failed}"
 
           python - <<'PY'
           import json
           from datetime import datetime, timezone
           from pathlib import Path
 
-          source = Path("/tmp/live-response.json")
-          with source.open(encoding="utf-8") as handle:
-              provider_data = json.load(handle)
+          def extract(payload):
+              if isinstance(payload, list):
+                  return payload
+              if not isinstance(payload, dict):
+                  return []
+              for key in ("events", "results", "data"):
+                  value = payload.get(key)
+                  if isinstance(value, list):
+                      return value
+                  if isinstance(value, dict):
+                      for nested in ("events", "results"):
+                          if isinstance(value.get(nested), list):
+                              return value[nested]
+              return []
 
+          primary = json.loads(Path("/tmp/live-primary.json").read_text(encoding="utf-8"))
+          fallback = json.loads(Path("/tmp/live-fallback.json").read_text(encoding="utf-8"))
+          primary_events = extract(primary)
+          fallback_events = extract(fallback)
+
+          if primary_events:
+              provider_data, source = primary, "events/live"
+          elif fallback_events:
+              provider_data, source = fallback, "events?status=live"
+          else:
+              provider_data, source = primary, "events/live (empty; fallback also empty)"
+
+          print(f"Live feed diagnostic: primary={len(primary_events)}, fallback={len(fallback_events)}, selected={source}")
           output = {
               "fetched_at": datetime.now(timezone.utc).isoformat(),
+              "source": source,
+              "diagnostics": {
+                  "primary_count": len(primary_events),
+                  "fallback_count": len(fallback_events)
+              },
               "provider_data": provider_data
           }
           Path("data/live.json").write_text(
@@ -58,6 +96,7 @@ jobs:
 
       - name: Sync live scores to Supabase
         env:
+          BSD_API_TOKEN: ${{ secrets.BSD_API_TOKEN }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
