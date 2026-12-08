@@ -85,6 +85,33 @@ jobs:
           else:
               events = []
 
+          # Attach minute-by-minute commentary for each live fixture.
+          # This endpoint includes goals, cards, substitutions, VAR and play-by-play.
+          import urllib.parse
+          import urllib.request
+
+          def fetch_commentary(event_id):
+              url = "https://sports.bzzoiro.com/api/v2/events/" + urllib.parse.quote(str(event_id), safe="") + "/commentary/"
+              request = urllib.request.Request(url, headers={
+                  "Authorization": "Token " + os.environ["BSD_API_TOKEN"],
+                  "Accept": "application/json"
+              })
+              try:
+                  with urllib.request.urlopen(request, timeout=12) as response:
+                      body = json.loads(response.read().decode("utf-8"))
+                  if isinstance(body, dict):
+                      return body.get("commentary") or body.get("events") or body.get("results") or []
+                  return body if isinstance(body, list) else []
+              except Exception as exc:
+                  print("Commentary unavailable for event " + str(event_id) + ": " + str(exc))
+                  return []
+
+          for event in events:
+              if isinstance(event, dict):
+                  event_id = event.get("id") or event.get("event_id") or event.get("fixture_id")
+                  if event_id is not None:
+                      event["commentary"] = fetch_commentary(event_id)
+
           def first(obj, *keys):
               if not isinstance(obj, dict):
                   return None
