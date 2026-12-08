@@ -309,6 +309,31 @@
     @media(max-width:900px){.content-grid{grid-template-columns:minmax(0,1fr)}.content-grid>.today-panel{grid-column:1;max-height:760px}.live-chat-overlay{grid-column:1;grid-row:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);align-items:start}.live-chat-overlay .live-panel{max-height:620px}.chat-panel{position:static;max-height:none}}
     @media(max-width:640px){.site-header{padding:16px 18px}.site-header nav{gap:7px 16px}.site-header nav a{font-size:.8rem}.page-wrap{padding:20px 14px 42px}.content-grid{gap:13px}.content-grid>.feature{min-height:165px;padding:20px}.live-chat-overlay{display:flex;flex-direction:column}.live-chat-overlay .live-panel{max-height:560px}.chat-panel{padding:14px}.chat-panel .chat-feed{height:180px}}
 
+
+    /* Right-side glass community chat drawer */
+    .chat-panel{position:fixed!important;z-index:1200;top:0;right:0;bottom:0;left:auto!important;width:min(430px,94vw);height:100dvh;max-height:none!important;margin:0;padding:20px;display:flex;flex-direction:column;gap:12px;border:1px solid rgba(160,190,215,.28);border-right:0;border-radius:20px 0 0 20px;background:rgba(9,24,39,.70);box-shadow:-22px 0 70px rgba(0,0,0,.34);backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);transform:translateX(105%);opacity:.98;visibility:hidden;pointer-events:none;transition:transform .34s cubic-bezier(.2,.75,.25,1),visibility .34s}
+    .chat-panel.is-open{transform:translateX(0);visibility:visible;pointer-events:auto}
+    .chat-panel .chat-heading{position:relative;top:auto;z-index:2;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;margin:0;padding:0 0 14px;border-bottom:1px solid rgba(160,190,215,.2);background:transparent}
+    .chat-drawer-subtitle{display:block;margin-top:7px;color:rgba(220,232,244,.65);font-size:.72rem}
+    .chat-window-actions{display:flex;align-items:center;gap:8px}
+    .chat-toggle{min-width:38px;min-height:36px;padding:0 11px;border:1px solid rgba(145,164,184,.28);border-radius:9px;background:rgba(255,255,255,.07);color:var(--text)}
+    #chat-toggle{width:36px;padding:0;font-size:1.35rem;line-height:1}
+    .chat-panel .chat-content{display:flex;flex:1;min-height:0;overflow:hidden}
+    .chat-panel .community-chat{display:flex;flex:1;min-height:0;flex-direction:column}
+    .chat-panel .chat-feed{flex:1;min-height:120px;height:auto;background:rgba(4,15,27,.34);border-color:rgba(160,190,215,.2)}
+    .chat-panel .chat-message{background:rgba(22,43,63,.58);border:1px solid rgba(160,190,215,.10)}
+    .chat-panel .chat-form input,.chat-panel .chat-form textarea{background:rgba(4,15,27,.48);border-color:rgba(160,190,215,.24)}
+    .chat-panel .chat-help,.chat-panel .chat-status{flex:0 0 auto}
+    .chat-launcher{position:fixed;z-index:1100;right:22px;bottom:22px;display:flex;align-items:center;gap:9px;min-height:48px;padding:0 17px;border:1px solid rgba(53,208,127,.48);border-radius:999px;background:rgba(9,27,42,.82);box-shadow:0 10px 32px rgba(0,0,0,.3);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#f5f7fa}
+    .chat-launcher-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(53,208,127,.13)}
+    .chat-launcher-arrow{color:var(--green);font-size:1rem}
+    .chat-panel.is-maximised{width:min(900px,94vw);background:rgba(9,24,39,.64);backdrop-filter:blur(26px) saturate(150%);-webkit-backdrop-filter:blur(26px) saturate(150%)}
+    .chat-panel.is-maximised .chat-feed{background:rgba(4,15,27,.22)}
+    .chat-panel.is-maximised .chat-message{background:rgba(22,43,63,.42)}
+    .chat-panel.is-closed{visibility:hidden}
+    @media(max-width:640px){.chat-panel{width:100vw;border-radius:0;padding:16px}.chat-panel.is-maximised{width:100vw}.chat-launcher{right:14px;bottom:14px;min-height:46px}}
+    @media(prefers-reduced-motion:reduce){.chat-panel{transition:none}}
+
   </style>
 </head>
 <body>
@@ -354,8 +379,8 @@
         <div class="match-list" id="match-list" aria-live="polite"></div>
         <p class="refresh-note" id="refresh-note" role="status">Loading cached live data…</p>
       </aside>
-      <aside class="panel dashboard-panel chat-panel" id="community" aria-label="SportsPredict community chat">
-        <div class="chat-heading"><div class="demo-tag">COMMUNITY CHAT</div><button class="chat-toggle" id="chat-toggle" type="button" aria-expanded="true" aria-controls="chat-content">Minimise</button></div>
+      <aside class="panel dashboard-panel chat-panel is-closed" id="community" aria-label="SportsPredict community chat" aria-hidden="true">
+        <div class="chat-heading"><div><div class="demo-tag">COMMUNITY CHAT</div><span class="chat-drawer-subtitle">Join the football conversation</span></div><div class="chat-window-actions"><button class="chat-toggle" id="chat-expand" type="button" aria-label="Maximise chat window" aria-pressed="false">Maximise</button><button class="chat-toggle" id="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-content" aria-label="Close community chat">×</button></div></div>
         <div class="chat-content" id="chat-content">
           <section class="community-chat">
           <div class="chat-feed" id="chat-feed" aria-live="polite"><div class="empty-state">Connecting to the community chat…</div></div>
@@ -369,6 +394,7 @@
           </section>
         </div>
       </aside>
+      <button class="chat-launcher" id="chat-launcher" type="button" aria-controls="community" aria-expanded="false"><span class="chat-launcher-dot"></span> Community chat <span class="chat-launcher-arrow">↗</span></button>
       </div>
 
     </div>
@@ -1146,11 +1172,31 @@
     refreshButton.addEventListener("click", refreshLiveScores);
     const chatToggle = document.getElementById("chat-toggle");
     const chatPanel = document.getElementById("community");
-    const chatContent = document.getElementById("chat-content");
-    chatToggle.addEventListener("click", () => {
-      const collapsed = chatPanel.classList.toggle("is-collapsed");
-      chatToggle.textContent = collapsed ? "Expand" : "Minimise";
-      chatToggle.setAttribute("aria-expanded", String(!collapsed));
+    const chatLauncher = document.getElementById("chat-launcher");
+    const chatExpand = document.getElementById("chat-expand");
+    function setChatOpen(open) {
+      chatPanel.classList.toggle("is-open",open);
+      chatPanel.classList.toggle("is-closed",!open);
+      chatPanel.setAttribute("aria-hidden",String(!open));
+      chatLauncher.setAttribute("aria-expanded",String(open));
+      chatLauncher.hidden = open;
+      if (open) chatToggle.focus();
+      else { chatPanel.classList.remove("is-maximised"); chatExpand.textContent="Maximise"; chatExpand.setAttribute("aria-pressed","false"); chatLauncher.focus(); }
+    }
+    chatLauncher.addEventListener("click",() => setChatOpen(true));
+    chatToggle.addEventListener("click",() => setChatOpen(false));
+    chatExpand.addEventListener("click",() => {
+      const maximised = chatPanel.classList.toggle("is-maximised");
+      chatExpand.textContent = maximised ? "Restore" : "Maximise";
+      chatExpand.setAttribute("aria-pressed",String(maximised));
+      chatExpand.setAttribute("aria-label",maximised ? "Restore chat window size" : "Maximise chat window");
+    });
+    document.addEventListener("keydown",event => {
+      if (event.key === "Escape" && chatPanel.classList.contains("is-open")) setChatOpen(false);
+    });
+    document.querySelector('nav a[href="#community"]')?.addEventListener("click",event => {
+      event.preventDefault();
+      setChatOpen(true);
     });
 
     const chatFeed = document.getElementById("chat-feed");
