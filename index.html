@@ -365,6 +365,26 @@
     @media(prefers-reduced-motion:reduce){.live-drawer{transition:none}}
 
 
+    /* Refined floating action buttons */
+    .chat-launcher{min-height:58px;gap:11px;padding:8px 16px;border:1px solid rgba(126,166,196,.34);border-radius:17px;background:linear-gradient(145deg,rgba(18,43,64,.96),rgba(7,20,33,.94));box-shadow:0 12px 34px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);color:#f5f7fa;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,background .2s ease}
+    .chat-launcher:hover{transform:translateY(-3px);border-color:rgba(53,208,127,.72);background:linear-gradient(145deg,rgba(24,58,79,.98),rgba(8,27,41,.97));box-shadow:0 16px 38px rgba(0,0,0,.4),0 0 0 3px rgba(53,208,127,.08)}
+    .chat-launcher:active{transform:translateY(-1px) scale(.98)}
+    .chat-launcher:focus-visible{outline:3px solid rgba(53,208,127,.75);outline-offset:4px}
+    .launcher-icon{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:11px;background:rgba(53,208,127,.13);color:#63e59e;font-size:1.15rem}
+    .launcher-copy{display:grid;gap:3px;text-align:left;line-height:1.1}
+    .launcher-copy strong{font-size:.8rem;font-weight:850;letter-spacing:.01em}
+    .launcher-copy small{color:#9db1c4;font-size:.62rem;font-weight:600}
+    .launcher-arrow{margin-left:3px;color:#63e59e;font-size:1rem}
+    .launcher-live{border-color:rgba(239,68,68,.42)}
+    .launcher-live .launcher-icon{background:rgba(239,68,68,.13);color:#ff7777}
+    .launcher-live:hover{border-color:rgba(239,68,68,.72)}
+    .launcher-live-dot{width:8px;height:8px;flex:0 0 8px;margin-left:3px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 4px rgba(239,68,68,.14);animation:live-pulse 1.4s ease-in-out infinite}
+    .launcher-chat{right:22px;bottom:22px}
+    .live-launcher{left:22px;right:auto;bottom:22px}
+    .chat-launcher[hidden]{display:none!important}
+    @media(max-width:640px){.chat-launcher{min-height:54px;padding:7px 12px;gap:9px;border-radius:15px}.launcher-icon{width:33px;height:33px;flex-basis:33px}.launcher-copy strong{font-size:.74rem}.launcher-copy small{font-size:.58rem}.launcher-chat{right:12px;bottom:12px}.live-launcher{left:12px;bottom:12px}}
+    @media(max-width:360px){.chat-launcher{padding:6px 9px;gap:7px}.launcher-copy small{display:none}.launcher-icon{width:30px;height:30px;flex-basis:30px}}
+    
     /* Live scores enter from the left; community chat remains on the right */
     .live-drawer{left:0!important;right:auto!important;border-left:0;border-right:1px solid rgba(160,190,215,.28);border-radius:0 20px 20px 0;box-shadow:22px 0 70px rgba(0,0,0,.34);transform:translateX(-105%)}
     .live-drawer.is-open{transform:translateX(0)}
@@ -423,7 +443,7 @@
         <div class="match-list" id="match-list" aria-live="polite"></div>
         <p class="refresh-note" id="refresh-note" role="status">Loading cached live data…</p>
       </aside>
-      <button class="chat-launcher live-launcher" id="live-launcher" type="button" aria-controls="live-centre" aria-expanded="false"><span class="chat-launcher-dot"></span> Live matches <span class="chat-launcher-arrow">↗</span></button>
+      <button class="chat-launcher live-launcher launcher-live" id="live-launcher" type="button" aria-controls="live-centre" aria-expanded="false"><span class="launcher-icon" aria-hidden="true">⚽</span><span class="launcher-copy"><strong>Live Scores</strong><small>Match centre</small></span><span class="launcher-live-dot" aria-hidden="true"></span></button>
       <aside class="panel dashboard-panel chat-panel is-closed" id="community" aria-label="SportsPredict community chat" aria-hidden="true">
         <div class="chat-heading"><div><div class="demo-tag">COMMUNITY CHAT</div><span class="chat-drawer-subtitle">Join the football conversation</span></div><div class="chat-window-actions"><button class="chat-toggle" id="chat-expand" type="button" aria-label="Maximise chat window" aria-pressed="false">Maximise</button><button class="chat-toggle" id="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-content" aria-label="Close community chat">×</button></div></div>
         <div class="chat-content" id="chat-content">
@@ -439,7 +459,7 @@
           </section>
         </div>
       </aside>
-      <button class="chat-launcher" id="chat-launcher" type="button" aria-controls="community" aria-expanded="false"><span class="chat-launcher-dot"></span> Community chat <span class="chat-launcher-arrow">↗</span></button>
+      <button class="chat-launcher launcher-chat" id="chat-launcher" type="button" aria-controls="community" aria-expanded="false"><span class="launcher-icon" aria-hidden="true">▤</span><span class="launcher-copy"><strong>Community Chat</strong><small>Join the conversation</small></span><span class="launcher-arrow" aria-hidden="true">↗</span></button>
       </div>
 
     </div>
