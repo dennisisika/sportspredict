@@ -908,23 +908,54 @@
     }
 
 
-    function calculateProjectedScore(fixture, standingMap) {
+    function poissonScoreMode(lambda) {
+      const rate = Math.max(0.15,Math.min(4.2,lambda));
+      let probability = Math.exp(-rate), bestScore = 0, bestProbability = probability;
+      for (let goals=1; goals<=6; goals++) {
+        probability *= rate/goals;
+        if (probability > bestProbability) { bestProbability = probability; bestScore = goals; }
+      }
+      return bestScore;
+    }
+
+    function calculateProjectedScore(fixture, standingMap, formMap) {
       const homeStanding = standingMap?.get(String(fixture.home_team_id) + ":" + String(fixture.league_id));
       const awayStanding = standingMap?.get(String(fixture.away_team_id) + ":" + String(fixture.league_id));
       const perGame = row => row && Number(row.played) > 0
         ? {for:Number(row.goals_for || 0) / Number(row.played),against:Number(row.goals_against || 0) / Number(row.played)}
         : null;
-      const home = perGame(homeStanding), away = perGame(awayStanding);
-      const expectedHome = home && away ? (home.for + away.against) / 2 : 1.4;
-      const expectedAway = home && away ? (away.for + home.against) / 2 : 1.1;
-      return {
-        home:Math.max(0,Math.min(5,Math.round(expectedHome))),
-        away:Math.max(0,Math.min(5,Math.round(expectedAway))),
-        basedOnStandings:Boolean(home && away)
-      };
+      const homeSeason = perGame(homeStanding), awaySeason = perGame(awayStanding);
+      const homeRecent = formMap?.get(String(fixture.home_team_id));
+      const awayRecent = formMap?.get(String(fixture.away_team_id));
+      const homeAttack = homeSeason ? homeSeason.for*0.65 + (homeRecent?.scored ?? homeSeason.for)*0.35 : (homeRecent?.scored ?? 1.35);
+      const awayAttack = awaySeason ? awaySeason.for*0.65 + (awayRecent?.scored ?? awaySeason.for)*0.35 : (awayRecent?.scored ?? 1.10);
+      const homeDefence = homeSeason ? homeSeason.against*0.65 + (homeRecent?.conceded ?? homeSeason.against)*0.35 : (homeRecent?.conceded ?? 1.10);
+      const awayDefence = awaySeason ? awaySeason.against*0.65 + (awayRecent?.conceded ?? awaySeason.against)*0.35 : (awayRecent?.conceded ?? 1.35);
+      const expectedHome = Math.max(0.15,Math.min(4.2,((homeAttack+awayDefence)/2)*1.08));
+      const expectedAway = Math.max(0.15,Math.min(4.2,((awayAttack+homeDefence)/2)*0.92));
+      return {home:poissonScoreMode(expectedHome),away:poissonScoreMode(expectedAway),expectedHome,expectedAway,
+        basedOnStandings:Boolean(homeSeason && awaySeason),basedOnForm:Boolean(homeRecent && awayRecent)};
     }
 
-    function renderMatchOfTheDay(item, standingMap) {
+    async function loadRecentFormForTeams(teamIds, cutoff) {
+      const ids = [...new Set(teamIds.filter(Boolean).map(String))];
+      if (!ids.length) return new Map();
+      const clauses = ids.flatMap(id => ["home_team_id.eq."+id,"away_team_id.eq."+id]);
+      const query = new URLSearchParams({select:"home_team_id,away_team_id,kickoff,status,home_score,away_score",
+        or:"("+clauses.join(",")+")",kickoff:"lt."+cutoff,order:"kickoff.desc",limit:"500"});
+      const response = await fetch(supabasePublicConfig.url+"/rest/v1/fixtures?"+query.toString(),{
+        headers:{apikey:supabasePublicConfig.publishable_key,Authorization:"Bearer "+supabasePublicConfig.publishable_key},cache:"no-store"});
+      if (!response.ok) throw new Error("Recent results lookup returned HTTP "+response.status);
+      const history = await response.json(), formMap = new Map();
+      ids.forEach(id => {
+        const form = calculateTeamForm(history,id);
+        if (form.length) formMap.set(id,{scored:form.reduce((sum,item)=>sum+item.scored,0)/form.length,
+          conceded:form.reduce((sum,item)=>sum+item.conceded,0)/form.length,matches:form.length});
+      });
+      return formMap;
+    }
+
+    function renderMatchOfTheDay(item, standingMap, formMap) {
       const competition = document.getElementById("motd-competition");
       const homeEl = document.getElementById("motd-home");
       const awayEl = document.getElementById("motd-away");
@@ -959,14 +990,14 @@
         scoreEl.textContent = (fixture.home_score ?? "—") + " : " + (fixture.away_score ?? "—");
         kickoffEl.textContent = fixture.status || "In progress";
       } else {
-        const projection = calculateProjectedScore(fixture,standingMap);
+        const projection = calculateProjectedScore(fixture,standingMap,formMap);
         labelEl.textContent = "PROJECTED SCORE";
         scoreEl.textContent = projection.home + " : " + projection.away;
         kickoffEl.textContent = fixture.kickoff ? new Date(fixture.kickoff).toLocaleString("en-KE",{weekday:"short",hour:"2-digit",minute:"2-digit",timeZone:"Africa/Nairobi"}) + " EAT" : "Kick-off TBC";
       }
     }
 
-    function renderPopularGames(fixtures, teamMap, leagueMap, standingMap) {
+    async function renderPopularGames(fixtures, teamMap, leagueMap, standingMap) {
       const list = document.getElementById("popular-games-list");
       const count = document.getElementById("popular-count");
       if (!list || !count) return;
@@ -994,8 +1025,14 @@
       }).filter(item => item.score > 0 && !item.isFinished)
         .sort((a,b) => b.score-a.score || new Date(a.fixture.kickoff || 0)-new Date(b.fixture.kickoff || 0))
         .slice(0,6);
+      const predictionTeamIds = ranked.flatMap(item => [item.fixture.home_team_id,item.fixture.away_team_id]);
+      let formMap = new Map();
+      try {
+        const firstKickoff = Math.min(...ranked.map(item=>new Date(item.fixture.kickoff || Date.now()).getTime()));
+        formMap = await loadRecentFormForTeams(predictionTeamIds,new Date(firstKickoff).toISOString());
+      } catch (error) { console.warn("Recent-form prediction data unavailable:",error.message); }
       const matchOfDay = ranked.find(item => !item.isLive) || ranked[0] || null;
-      renderMatchOfTheDay(matchOfDay,standingMap);
+      renderMatchOfTheDay(matchOfDay,standingMap,formMap);
       list.replaceChildren();
       if (!ranked.length) {
         const empty = document.createElement("div");
@@ -1040,10 +1077,10 @@
           scoreLabel.textContent = item.isLive ? "LIVE SCORE" : "SCORE";
           if (item.isLive) scoreLabel.classList.add("is-live");
         } else {
-          const projection = calculateProjectedScore(item.fixture,standingMap);
+          const projection = calculateProjectedScore(item.fixture,standingMap,formMap);
           score.textContent = projection.home + " - " + projection.away;
           scoreLabel.textContent = "PREDICTED";
-          scoreLabel.title = projection.basedOnStandings ? "Estimated from both teams' league goals-for and goals-against per game" : "Baseline estimate used because standings data is unavailable";
+          scoreLabel.title = "Model estimate: season scoring/conceding rates blended with recent form, then converted to the most likely score using a Poisson goal model. " + (projection.basedOnForm ? "Recent form included." : "Recent form unavailable; season or league baseline used.");
         }
         scoreWrap.append(score,scoreLabel);
         teams.append(makeTeam(item.home),scoreWrap,makeTeam(item.away));
