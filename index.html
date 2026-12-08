@@ -261,6 +261,29 @@
     @media(max-width:1100px) { .content-grid { grid-template-columns:minmax(0,1.6fr) minmax(250px,1fr); } .live-chat-overlay { min-height:620px; } }
     @media(max-width:760px) { .content-grid { grid-template-columns:minmax(0,1fr); } .dashboard-panel { max-height:680px; } .live-chat-overlay { grid-column:1; grid-row:auto; min-height:0; display:flex; flex-direction:column; gap:12px; } .live-chat-overlay .live-panel { height:auto; max-height:680px; padding-bottom:18px; } .chat-panel { position:static; max-height:none; background:rgba(13,27,43,.94); backdrop-filter:none; -webkit-backdrop-filter:none; } .chat-panel .chat-feed { height:180px; } .lower-grid { grid-template-columns:minmax(0,1fr); } }
     @media(max-width:520px) { .site-header { gap:15px; } .header-top { gap:10px; } .theme-toggle { min-height:33px; padding:0 9px; font-size:.72rem; } nav { align-self:flex-start; gap:12px 18px; } .page-wrap { padding-top:24px; } .panel { padding:17px; } }
+  
+    /* Popular Games spotlight */
+    .popular-panel{grid-column:1/-1;padding:20px;background:linear-gradient(125deg,rgba(24,55,78,.96),rgba(13,27,43,.98));border-color:rgba(53,208,127,.28)}
+    .popular-panel .section-heading{margin-bottom:13px}
+    .popular-heading{display:flex;align-items:center;gap:9px}
+    .popular-heading .eyebrow{margin:0 0 4px;font-size:.64rem}
+    .popular-heading h3{font-size:1.2rem}
+    .popular-subtitle{margin:4px 0 0;color:var(--muted);font-size:.75rem}
+    .popular-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+    .popular-card{position:relative;min-width:0;padding:13px;border:1px solid rgba(111,145,173,.24);border-radius:12px;background:rgba(5,17,29,.62);transition:transform .18s,border-color .18s}
+    .popular-card:hover{transform:translateY(-2px);border-color:rgba(53,208,127,.5)}
+    .popular-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;color:var(--muted);font-size:.65rem}
+    .popular-tag{padding:4px 7px;border-radius:999px;background:rgba(53,208,127,.12);color:var(--green);font-size:.58rem;font-weight:850;letter-spacing:.06em}
+    .popular-teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:7px}
+    .popular-team{display:grid;justify-items:center;gap:7px;min-width:0;text-align:center;font-size:.72rem;font-weight:750}
+    .popular-team img{width:34px;height:34px;object-fit:contain}
+    .popular-team span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .popular-vs{color:var(--muted);font-size:.68rem;font-weight:800}
+    .popular-card-bottom{display:flex;justify-content:space-between;gap:8px;margin-top:12px;padding-top:9px;border-top:1px solid rgba(111,145,173,.16);color:var(--muted);font-size:.64rem}
+    html[data-theme="light"] .popular-panel{background:linear-gradient(125deg,#e6f5ec,#fff);border-color:#c8e8d5}
+    html[data-theme="light"] .popular-card{background:rgba(244,249,246,.9);border-color:#d8e7de}
+    @media(max-width:520px){.popular-panel{padding:15px}.popular-grid{grid-template-columns:minmax(0,1fr)}}
+
   </style>
 </head>
 <body>
@@ -279,6 +302,18 @@
     <section class="page-intro"><p class="eyebrow">Football centre</p><h2>Follow the game.</h2><p>Live match information, results and team statistics in one place.</p></section>
     <div class="content-grid">
       <section class="panel feature" style="grid-column:1 / -1"><p class="eyebrow">SportsPredict</p><h3>Your football information hub</h3><p>Follow live match action, explore league standings and discuss football in one place.</p></section>
+
+      <section class="panel popular-panel" id="popular-games" aria-label="Popular games">
+        <div class="section-heading">
+          <div>
+            <div class="popular-heading"><span aria-hidden="true">🔥</span><div><p class="eyebrow">Featured fixtures</p><h3>Popular Games</h3></div></div>
+            <p class="popular-subtitle">A daily spotlight on major competitions, well-followed clubs and matches in progress.</p>
+          </div>
+          <span class="muted" id="popular-count">Updating…</span>
+        </div>
+        <div class="popular-grid" id="popular-games-list" aria-live="polite"><div class="empty-state">Finding today's featured fixtures…</div></div>
+      </section>
+
       <section class="panel today-panel" id="today-games" aria-label="Today's games">
         <div class="section-heading">
           <div><p class="eyebrow">Match Day</p><h3>Today's Games</h3><span class="muted" id="today-date">Loading today's fixtures…</span></div>
@@ -731,6 +766,87 @@
       }
     }
 
+
+    function renderPopularGames(fixtures, teamMap, leagueMap) {
+      const list = document.getElementById("popular-games-list");
+      const count = document.getElementById("popular-count");
+      if (!list || !count) return;
+      const majorLeagues = ["premier league","uefa champions league","champions league","la liga","serie a","bundesliga","ligue 1"," europa league","uefa europa league","world cup","fifa world cup","afc champions league"];
+      const notableClubs = ["real madrid","barcelona","manchester city","manchester united","liverpool","arsenal","chelsea","tottenham","bayern munich","borussia dortmund","paris saint-germain","psg","juventus","inter","internazionale","ac milan","napoli","atletico madrid","ajax","benfica","porto","sporting cp"];
+      const normal = value => String(value || "").toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\\s+/g," ").trim();
+      const now = Date.now();
+      const ranked = fixtures.map(fixture => {
+        const league = leagueMap.get(String(fixture.league_id)) || {};
+        const home = teamMap.get(String(fixture.home_team_id)) || {};
+        const away = teamMap.get(String(fixture.away_team_id)) || {};
+        const leagueName = normal(league.name);
+        const homeName = normal(home.name);
+        const awayName = normal(away.name);
+        const status = String(fixture.status || "").toUpperCase();
+        const isLive = /LIVE|IN.?PLAY|1H|2H|HT|ET|PEN|BREAK/.test(status);
+        const isFinished = /FT|FINISHED|AET|PENALTIES|ENDED|COMPLETE/.test(status);
+        const leagueIndex = majorLeagues.findIndex(name => leagueName.includes(name.trim()));
+        const teamCount = [homeName,awayName].filter(name => notableClubs.some(club => name.includes(club) || club.includes(name))).length;
+        const kickoff = fixture.kickoff ? new Date(fixture.kickoff).getTime() : NaN;
+        const hoursAway = Number.isFinite(kickoff) ? (kickoff-now)/3600000 : 99;
+        const soonBonus = hoursAway >= 0 && hoursAway <= 6 ? Math.max(0,6-hoursAway) : 0;
+        const score = (leagueIndex === -1 ? 0 : 10+(majorLeagues.length-leagueIndex)) + teamCount*7 + (isLive?16:0) + soonBonus - (isFinished?30:0);
+        return {fixture,league,home,away,score,isLive,isFinished};
+      }).filter(item => item.score > 0 && !item.isFinished)
+        .sort((a,b) => b.score-a.score || new Date(a.fixture.kickoff || 0)-new Date(b.fixture.kickoff || 0))
+        .slice(0,6);
+      list.replaceChildren();
+      if (!ranked.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "No featured fixtures found in today's synced schedule. Check back when more matches are available.";
+        list.appendChild(empty);
+        count.textContent = "No highlights";
+        return;
+      }
+      ranked.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "popular-card";
+        const top = document.createElement("div");
+        top.className = "popular-card-top";
+        const competition = document.createElement("span");
+        competition.textContent = item.league.name || "Football";
+        const tag = document.createElement("span");
+        tag.className = "popular-tag";
+        tag.textContent = item.isLive ? "LIVE NOW" : "FEATURED";
+        top.append(competition,tag);
+        const teams = document.createElement("div");
+        teams.className = "popular-teams";
+        const makeTeam = team => {
+          const wrapper = document.createElement("div");
+          wrapper.className = "popular-team";
+          const logo = safeLogo(team.logo_url,team.name);
+          if (logo) wrapper.appendChild(logo);
+          const name = document.createElement("span");
+          name.textContent = team.name || "TBC";
+          wrapper.appendChild(name);
+          return wrapper;
+        };
+        const score = document.createElement("strong");
+        score.className = "popular-vs";
+        const hasScore = item.fixture.home_score !== null && item.fixture.home_score !== undefined && item.fixture.away_score !== null && item.fixture.away_score !== undefined;
+        score.textContent = hasScore ? item.fixture.home_score+" - "+item.fixture.away_score : "VS";
+        teams.append(makeTeam(item.home),score,makeTeam(item.away));
+        const bottom = document.createElement("div");
+        bottom.className = "popular-card-bottom";
+        const kickoff = document.createElement("span");
+        kickoff.textContent = item.isLive ? (item.fixture.status || "In progress") : item.fixture.kickoff
+          ? new Date(item.fixture.kickoff).toLocaleTimeString("en-KE",{hour:"2-digit",minute:"2-digit",timeZone:"Africa/Nairobi"})+" EAT"
+          : "Kick-off TBC";
+        const country = document.createElement("span");
+        country.textContent = item.league.country || "Competition";
+        bottom.append(kickoff,country);
+        card.append(top,teams,bottom);
+        list.appendChild(card);
+      });
+      count.textContent = ranked.length+" highlighted";
+    }
+
     async function loadTodaysGames() {
       const list = document.getElementById("today-games-list");
       const status = document.getElementById("today-status");
@@ -784,6 +900,7 @@
         const [teams,leagues,standings] = await Promise.all([teamResponse.json(),leagueResponse.json(),standingResponse.json()]);
         const teamMap = new Map(teams.map(team=>[String(team.id),team]));
         const leagueMap = new Map(leagues.map(league=>[String(league.id),league]));
+        renderPopularGames(fixtures,teamMap,leagueMap);
         const standingMap = new Map();
         standings.forEach(row => {
           const key = String(row.team_id) + ":" + String(row.league_id);
