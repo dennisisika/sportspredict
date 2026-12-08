@@ -773,7 +773,7 @@
       if (!list || !count) return;
       const majorLeagues = ["premier league","uefa champions league","champions league","la liga","serie a","bundesliga","ligue 1"," europa league","uefa europa league","world cup","fifa world cup","afc champions league"];
       const notableClubs = ["real madrid","barcelona","manchester city","manchester united","liverpool","arsenal","chelsea","tottenham","bayern munich","borussia dortmund","paris saint-germain","psg","juventus","inter","internazionale","ac milan","napoli","atletico madrid","ajax","benfica","porto","sporting cp"];
-      const normal = value => String(value || "").toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\\s+/g," ").trim();
+      const normal = value => String(value || "").toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
       const now = Date.now();
       const ranked = fixtures.map(fixture => {
         const league = leagueMap.get(String(fixture.league_id)) || {};
