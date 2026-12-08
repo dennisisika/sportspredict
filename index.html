@@ -184,6 +184,17 @@
     .today-league-title{min-height:48px;padding:9px 13px;background:linear-gradient(90deg,rgba(31,57,78,.82),rgba(17,35,56,.52));border:0;font-size:.72rem;letter-spacing:.055em}
     .today-league-title:after{content:"⌄";font-size:1rem;transition:transform .2s}
     .today-league-group[open]>.today-league-title:after{transform:rotate(180deg)}
+    /* Refined expand / minimise controls for each Match Day league */
+    .today-league-title{display:flex;align-items:center;gap:10px;min-height:54px;padding:10px 13px;border-radius:0;color:var(--text);font-weight:800;text-align:left;cursor:pointer;user-select:none;transition:background .2s ease,color .2s ease}
+    .today-league-title:hover{background:linear-gradient(90deg,rgba(53,208,127,.13),rgba(17,35,56,.68));color:#fff}
+    .today-league-title:focus-visible{outline:2px solid var(--green);outline-offset:-3px;border-radius:9px}
+    .today-league-title:after{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;margin-left:8px;border:1px solid rgba(53,208,127,.28);border-radius:9px;background:rgba(53,208,127,.09);color:var(--green);font-size:1.05rem;line-height:1;transition:transform .22s ease,background .2s ease,border-color .2s ease}
+    .today-league-group[open]>.today-league-title{border-bottom:1px solid rgba(111,145,173,.16)}
+    .today-league-group[open]>.today-league-title:after{background:rgba(53,208,127,.17);border-color:rgba(53,208,127,.48)}
+    .today-league-count{margin-left:auto;padding:5px 9px;border:1px solid rgba(145,164,184,.2);border-radius:999px;background:rgba(145,164,184,.07);color:var(--muted);font-size:.64rem;font-weight:700;letter-spacing:0;text-transform:none;white-space:nowrap}
+    .today-league-title:hover .today-league-count{border-color:rgba(53,208,127,.28);color:var(--text)}
+    @media(max-width:480px){.today-league-title{gap:8px;min-height:50px;padding:9px 10px}.today-league-count{padding:4px 7px;font-size:.6rem}.today-league-title:after{flex-basis:26px;width:26px;height:26px}}
+
     .today-league-logo{width:25px;height:25px;flex-basis:25px;padding:2px;border-radius:7px;background:rgba(255,255,255,.06)}
     .today-league-count{margin-left:auto;padding:4px 8px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.62rem;letter-spacing:0;text-transform:none}
     .today-league-title:has(.today-league-count):after{margin-left:4px}
@@ -207,6 +218,12 @@
     html[data-theme="light"] .today-league-group{background:#f8fafc;border-color:#dce5ed}
     html[data-theme="light"] .today-league-group[open]{background:#fff;border-color:rgba(22,131,77,.35)}
     html[data-theme="light"] .today-league-title{background:linear-gradient(90deg,#e9f1f7,#f5f8fb)}
+    html[data-theme="light"] .today-league-title{color:#182a3b}
+    html[data-theme="light"] .today-league-title:hover{background:linear-gradient(90deg,#e3f6ec,#eef5f9);color:#102638}
+    html[data-theme="light"] .today-league-title:after{background:#e8f7ef;border-color:#c4ead3;color:#16834d}
+    html[data-theme="light"] .today-league-group[open]>.today-league-title:after{background:#d8f2e3;border-color:#9edbb8}
+    html[data-theme="light"] .today-league-count{background:#eef3f7;border-color:#d7e1e9;color:#607386}
+
     html[data-theme="light"] .today-fixture{background:linear-gradient(145deg,#fff,#f3f7fa);border-color:#dce5ed}
     html[data-theme="light"] .today-vs{background:#eaf0f5;color:#172334;border-color:#dce5ed}
     html[data-theme="light"] .today-team-stats{color:#607286;border-color:#dce5ed}
