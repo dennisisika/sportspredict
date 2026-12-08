@@ -738,6 +738,8 @@
         const priorityLeagues = ["Premier League","La Liga","Serie A","Bundesliga","Ligue 1","Primeira Liga"];
         const europeanCountries = new Set(["Albania","Andorra","Armenia","Austria","Azerbaijan","Belarus","Belgium","Bosnia and Herzegovina","Bulgaria","Croatia","Cyprus","Czech Republic","Czechia","Denmark","England","Estonia","Faroe Islands","Finland","France","Georgia","Germany","Gibraltar","Greece","Hungary","Iceland","Ireland","Israel","Italy","Kazakhstan","Kosovo","Latvia","Liechtenstein","Lithuania","Luxembourg","Malta","Moldova","Monaco","Montenegro","Netherlands","North Macedonia","Northern Ireland","Norway","Poland","Portugal","Romania","Russia","San Marino","Scotland","Serbia","Slovakia","Slovenia","Spain","Sweden","Switzerland","Turkey","Türkiye","Ukraine","Wales"]);
         const countryOrder = [...countries.keys()].sort((a,b) => {
+          if (a.trim().toLowerCase() === "europe") return -1;
+          if (b.trim().toLowerCase() === "europe") return 1;
           const ai = priorityCountries.findIndex(name => name.toLowerCase() === a.toLowerCase());
           const bi = priorityCountries.findIndex(name => name.toLowerCase() === b.toLowerCase());
           if (ai !== -1 || bi !== -1) return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
