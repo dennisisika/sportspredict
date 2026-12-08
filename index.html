@@ -354,6 +354,13 @@
     @media(max-width:640px){.live-drawer{width:100vw;border-radius:0;padding:16px}.live-drawer.is-maximised{width:100vw}.live-launcher{right:14px;bottom:72px}}
     @media(prefers-reduced-motion:reduce){.live-drawer{transition:none}}
 
+
+    /* Live scores enter from the left; community chat remains on the right */
+    .live-drawer{left:0!important;right:auto!important;border-left:0;border-right:1px solid rgba(160,190,215,.28);border-radius:0 20px 20px 0;box-shadow:22px 0 70px rgba(0,0,0,.34);transform:translateX(-105%)}
+    .live-drawer.is-open{transform:translateX(0)}
+    .live-launcher{left:22px;right:auto}
+    @media(max-width:640px){.live-drawer{border-radius:0}.live-launcher{left:14px;right:auto}}
+
   </style>
 </head>
 <body>
