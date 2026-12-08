@@ -264,6 +264,16 @@
   
     /* Popular Games spotlight */
     .popular-panel{grid-column:1/-1;padding:20px;background:linear-gradient(125deg,rgba(24,55,78,.96),rgba(13,27,43,.98));border-color:rgba(53,208,127,.28)}
+    .popular-panel,.dummy-ad-panel{min-height:360px}
+    .dummy-ad-panel{grid-column:1/-1;display:grid;place-items:center;position:relative;overflow:hidden;border:1px dashed rgba(145,164,184,.34);background:linear-gradient(125deg,rgba(17,35,56,.72),rgba(8,21,34,.82))}
+    .dummy-ad-content{text-align:center;display:grid;gap:8px;color:var(--muted)}
+    .dummy-ad-label{font-size:.62rem;font-weight:850;letter-spacing:.18em;text-transform:uppercase;color:#7890a7}
+    .dummy-ad-placeholder{font-size:.9rem;font-weight:700;color:#a8b8c8}
+    html[data-theme="light"] .dummy-ad-panel{background:linear-gradient(125deg,#f2f6f9,#e8eef3);border-color:#c6d2dc}
+    html[data-theme="light"] .dummy-ad-label{color:#718397}
+    html[data-theme="light"] .dummy-ad-placeholder{color:#536579}
+    @media(max-width:640px){.popular-panel,.dummy-ad-panel{min-height:320px}}
+
     .popular-panel .section-heading{margin-bottom:13px}
     .popular-heading{display:flex;align-items:center;gap:9px}
     .popular-heading .eyebrow{margin:0 0 4px;font-size:.64rem}
@@ -389,6 +399,13 @@
           <span class="muted" id="popular-count">Updating…</span>
         </div>
         <div class="popular-grid" id="popular-games-list" aria-live="polite"><div class="empty-state">Finding today's featured fixtures…</div></div>
+      </section>
+
+      <section class="panel dummy-ad-panel" id="ad-space-popular" aria-label="Advertisement space">
+        <div class="dummy-ad-content">
+          <span class="dummy-ad-label">Advertisement</span>
+          <span class="dummy-ad-placeholder">Ad space reserved</span>
+        </div>
       </section>
 
       <section class="panel today-panel" id="today-games" aria-label="Today's games">
