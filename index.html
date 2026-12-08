@@ -646,6 +646,25 @@
             h2hCompleted.length ? (away.name || "Away")+": "+awayWins+" wins" : ""
           ].filter(Boolean))
         );
+        const performanceLines = form => {
+          if (!form.length) return ["Not enough completed matches for a summary"];
+          const scored = form.reduce((sum,item)=>sum+item.scored,0);
+          const conceded = form.reduce((sum,item)=>sum+item.conceded,0);
+          const scoringMatches = form.filter(item=>item.scored>0).length;
+          const cleanSheets = form.filter(item=>item.conceded===0).length;
+          const points = form.reduce((sum,item)=>sum+(item.result==="W"?3:item.result==="D"?1:0),0);
+          return [
+            "Points earned: "+points+" / "+(form.length*3),
+            "Average goals scored: "+(scored/form.length).toFixed(1)+" per match",
+            "Average goals conceded: "+(conceded/form.length).toFixed(1)+" per match",
+            "Scored in: "+scoringMatches+" of "+form.length+" matches",
+            "Clean sheets: "+cleanSheets
+          ];
+        };
+        grid.append(
+          makeAnalysisBlock((home.name || "Home")+" · Performance indicators",performanceLines(homeForm)),
+          makeAnalysisBlock((away.name || "Away")+" · Performance indicators",performanceLines(awayForm))
+        );
         container.appendChild(grid);
         const insight = document.createElement("p");
         insight.className = "analysis-insight";
