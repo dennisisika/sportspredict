@@ -308,6 +308,9 @@
     .popular-team img{width:34px;height:34px;object-fit:contain}
     .popular-team span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .popular-vs{color:var(--muted);font-size:.68rem;font-weight:800}
+    .popular-score-wrap{display:grid;justify-items:center;gap:5px;min-width:54px}
+    .popular-score-label{color:var(--green);font-size:.49rem;font-weight:900;letter-spacing:.08em;white-space:nowrap}
+    .popular-score-label.is-live{color:#ef4444}
     .popular-card-bottom{display:flex;justify-content:space-between;gap:8px;margin-top:12px;padding-top:9px;border-top:1px solid rgba(111,145,173,.16);color:var(--muted);font-size:.64rem}
     html[data-theme="light"] .popular-panel{background:linear-gradient(125deg,#e6f5ec,#fff);border-color:#c8e8d5}
     html[data-theme="light"] .popular-card{background:rgba(244,249,246,.9);border-color:#d8e7de}
@@ -905,6 +908,22 @@
     }
 
 
+    function calculateProjectedScore(fixture, standingMap) {
+      const homeStanding = standingMap?.get(String(fixture.home_team_id) + ":" + String(fixture.league_id));
+      const awayStanding = standingMap?.get(String(fixture.away_team_id) + ":" + String(fixture.league_id));
+      const perGame = row => row && Number(row.played) > 0
+        ? {for:Number(row.goals_for || 0) / Number(row.played),against:Number(row.goals_against || 0) / Number(row.played)}
+        : null;
+      const home = perGame(homeStanding), away = perGame(awayStanding);
+      const expectedHome = home && away ? (home.for + away.against) / 2 : 1.4;
+      const expectedAway = home && away ? (away.for + home.against) / 2 : 1.1;
+      return {
+        home:Math.max(0,Math.min(5,Math.round(expectedHome))),
+        away:Math.max(0,Math.min(5,Math.round(expectedAway))),
+        basedOnStandings:Boolean(home && away)
+      };
+    }
+
     function renderMatchOfTheDay(item, standingMap) {
       const competition = document.getElementById("motd-competition");
       const homeEl = document.getElementById("motd-home");
@@ -940,16 +959,9 @@
         scoreEl.textContent = (fixture.home_score ?? "—") + " : " + (fixture.away_score ?? "—");
         kickoffEl.textContent = fixture.status || "In progress";
       } else {
-        const h = standingMap?.get(String(fixture.home_team_id) + ":" + String(fixture.league_id));
-        const a = standingMap?.get(String(fixture.away_team_id) + ":" + String(fixture.league_id));
-        const goals = row => row && Number(row.played) > 0 ? {for:Number(row.goals_for || 0)/Number(row.played),against:Number(row.goals_against || 0)/Number(row.played)} : null;
-        const hs = goals(h), as = goals(a);
-        const homeExpected = hs && as ? (hs.for + as.against)/2 : 1.4;
-        const awayExpected = hs && as ? (as.for + hs.against)/2 : 1.1;
-        const projectedHome = Math.max(0,Math.min(5,Math.round(homeExpected)));
-        const projectedAway = Math.max(0,Math.min(5,Math.round(awayExpected)));
+        const projection = calculateProjectedScore(fixture,standingMap);
         labelEl.textContent = "PROJECTED SCORE";
-        scoreEl.textContent = projectedHome + " : " + projectedAway;
+        scoreEl.textContent = projection.home + " : " + projection.away;
         kickoffEl.textContent = fixture.kickoff ? new Date(fixture.kickoff).toLocaleString("en-KE",{weekday:"short",hour:"2-digit",minute:"2-digit",timeZone:"Africa/Nairobi"}) + " EAT" : "Kick-off TBC";
       }
     }
@@ -1016,11 +1028,25 @@
           wrapper.appendChild(name);
           return wrapper;
         };
+        const scoreWrap = document.createElement("div");
+        scoreWrap.className = "popular-score-wrap";
         const score = document.createElement("strong");
         score.className = "popular-vs";
+        const scoreLabel = document.createElement("span");
+        scoreLabel.className = "popular-score-label";
         const hasScore = item.fixture.home_score !== null && item.fixture.home_score !== undefined && item.fixture.away_score !== null && item.fixture.away_score !== undefined;
-        score.textContent = hasScore ? item.fixture.home_score+" - "+item.fixture.away_score : "VS";
-        teams.append(makeTeam(item.home),score,makeTeam(item.away));
+        if (item.isLive || hasScore) {
+          score.textContent = item.fixture.home_score + " - " + item.fixture.away_score;
+          scoreLabel.textContent = item.isLive ? "LIVE SCORE" : "SCORE";
+          if (item.isLive) scoreLabel.classList.add("is-live");
+        } else {
+          const projection = calculateProjectedScore(item.fixture,standingMap);
+          score.textContent = projection.home + " - " + projection.away;
+          scoreLabel.textContent = "PREDICTED";
+          scoreLabel.title = projection.basedOnStandings ? "Estimated from both teams' league goals-for and goals-against per game" : "Baseline estimate used because standings data is unavailable";
+        }
+        scoreWrap.append(score,scoreLabel);
+        teams.append(makeTeam(item.home),scoreWrap,makeTeam(item.away));
         const bottom = document.createElement("div");
         bottom.className = "popular-card-bottom";
         const kickoff = document.createElement("span");
