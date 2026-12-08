@@ -248,7 +248,7 @@
       <h1 class="brand">Sports<span>Predict</span></h1>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">☀ Light mode</button>
     </div>
-    <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#leagues">Leagues</a><a href="#statistics">Statistics</a><a href="#news">News</a><a href="#guides">Guides</a><a href="#about">About</a></nav>
+    <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#statistics">Statistics</a><a href="#news">News</a><a href="#guides">Guides</a><a href="#about">About</a></nav>
   </header>
   <main class="page-wrap" id="home">
     <section class="page-intro"><p class="eyebrow">Football centre</p><h2>Follow the game.</h2><p>Live match information, results and team statistics in one place.</p></section>
@@ -291,12 +291,6 @@
       <section class="panel" id="statistics"><div class="section-heading"><h3>Statistics</h3><span class="muted">Coming next</span></div><div class="empty-state">This section will contain team and competition statistics once we build the next feature.</div></section>
       <section class="panel" id="news"><div class="section-heading"><h3>Latest football news</h3><span class="muted">Coming next</span></div><div class="empty-state">A dedicated football news section will be added after the live matches feature.</div></section>
     </div>
-    <section class="panel league-directory" id="leagues" aria-label="Football leagues">
-      <div class="section-heading"><div><p class="eyebrow">Competition directory</p><h3>Leagues &amp; Competitions</h3><span class="muted" id="league-directory-count">Loading competitions…</span></div><button id="league-directory-refresh" type="button">Refresh</button></div>
-      <input class="league-search" id="league-search" type="search" placeholder="Search leagues or countries…" aria-label="Search leagues or countries">
-      <div class="league-catalogue" id="league-catalogue" aria-live="polite"><div class="empty-state">Loading competitions…</div></div>
-      <div class="league-fixture-results" id="league-fixture-results" aria-live="polite"></div>
-    </section>
   </main>
   <footer class="site-footer page-wrap">
     <p class="footer-copy">Follow SportsPredict</p>
@@ -878,177 +872,6 @@
     }
 
 
-    const leagueCatalogue = document.getElementById("league-catalogue");
-    const leagueSearch = document.getElementById("league-search");
-    const leagueDirectoryCount = document.getElementById("league-directory-count");
-    const leagueFixtureResults = document.getElementById("league-fixture-results");
-    let directoryLeagues = [];
-
-    function renderLeagueCatalogue() {
-      const term = leagueSearch.value.trim().toLocaleLowerCase();
-      const matches = directoryLeagues.filter(league =>
-        (league.name || "").toLocaleLowerCase().includes(term) ||
-        (league.country || "").toLocaleLowerCase().includes(term)
-      );
-      leagueCatalogue.replaceChildren();
-      if (!matches.length) {
-        const empty = document.createElement("div");
-        empty.className = "empty-state";
-        empty.textContent = term ? "No competitions match your search." : "No competitions are available yet.";
-        leagueCatalogue.appendChild(empty);
-        return;
-      }
-
-      const priorityCountries = ["England","Spain","Italy","Germany","France","Portugal"];
-      const priorityLeagues = ["Premier League","La Liga","Serie A","Bundesliga","Ligue 1","Primeira Liga"];
-      const countryName = league => (league.country || "").trim() || "International / country not listed";
-      const groups = new Map();
-      matches.forEach(league => {
-        const country = countryName(league);
-        if (!groups.has(country)) groups.set(country,[]);
-        groups.get(country).push(league);
-      });
-      const countryOrder = [...groups.keys()].sort((a,b) => {
-        const ai = priorityCountries.findIndex(name => name.toLowerCase() === a.toLowerCase());
-        const bi = priorityCountries.findIndex(name => name.toLowerCase() === b.toLowerCase());
-        if (ai !== -1 || bi !== -1) return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
-        if (a === "International / country not listed") return 1;
-        if (b === "International / country not listed") return -1;
-        return a.localeCompare(b);
-      });
-
-      countryOrder.forEach(country => {
-        const leagues = groups.get(country).sort((a,b) => {
-          const ai = priorityLeagues.findIndex(name => name.toLowerCase() === (a.name || "").toLowerCase());
-          const bi = priorityLeagues.findIndex(name => name.toLowerCase() === (b.name || "").toLowerCase());
-          if (ai !== -1 || bi !== -1) return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
-          return (a.name || "").localeCompare(b.name || "");
-        });
-        const section = document.createElement("section");
-        section.className = "league-country-group";
-        const heading = document.createElement("h4");
-        heading.className = "league-country-heading";
-        heading.textContent = country;
-        const count = document.createElement("span");
-        count.textContent = leagues.length + (leagues.length === 1 ? " competition" : " competitions");
-        heading.appendChild(count);
-        const cards = document.createElement("div");
-        cards.className = "league-catalogue";
-        leagues.forEach(league => {
-          const card = document.createElement("article");
-          card.className = "league-card";
-          const logo = safeLogo(league.logo_url, league.name);
-          if (logo) card.appendChild(logo);
-          const info = document.createElement("div");
-          info.className = "league-card-info";
-          const name = document.createElement("strong");
-          name.textContent = league.name || "Unnamed competition";
-          const countryLabel = document.createElement("span");
-          countryLabel.textContent = country;
-          info.append(name,countryLabel);
-          const view = document.createElement("button");
-          view.type = "button";
-          view.textContent = "Fixtures";
-          view.setAttribute("aria-label","View fixtures for " + (league.name || "competition"));
-          view.addEventListener("click",() => loadLeagueFixtures(league));
-          card.append(info,view);
-          cards.appendChild(card);
-        });
-        section.append(heading,cards);
-        leagueCatalogue.appendChild(section);
-      });
-    }
-
-    async function loadLeagueDirectory() {
-      const button = document.getElementById("league-directory-refresh");
-      button.disabled = true;
-      leagueDirectoryCount.textContent = "Loading competitions…";
-      try {
-        if (!supabasePublicConfig) {
-          const configResponse = await fetch("data/supabase-public-config.json?cache=" + Date.now(),{cache:"no-store"});
-          if (!configResponse.ok) throw new Error("Football database configuration is unavailable.");
-          supabasePublicConfig = await configResponse.json();
-        }
-        const headers = {apikey:supabasePublicConfig.publishable_key,Authorization:"Bearer " + supabasePublicConfig.publishable_key};
-        const query = new URLSearchParams({select:"id,name,country,logo_url",order:"name.asc",limit:"1000"});
-        const response = await fetch(supabasePublicConfig.url + "/rest/v1/leagues?" + query.toString(),{headers,cache:"no-store"});
-        if (!response.ok) throw new Error("Competition catalogue returned HTTP " + response.status);
-        directoryLeagues = await response.json();
-        leagueDirectoryCount.textContent = directoryLeagues.length + " competitions in the football database";
-        renderLeagueCatalogue();
-      } catch (error) {
-        leagueDirectoryCount.textContent = "Could not load competitions";
-        leagueCatalogue.replaceChildren();
-        const note = document.createElement("div");
-        note.className = "empty-state";
-        note.textContent = "Competition directory unavailable: " + error.message;
-        leagueCatalogue.appendChild(note);
-      } finally {
-        button.disabled = false;
-      }
-    }
-
-    async function loadLeagueFixtures(league) {
-      leagueFixtureResults.replaceChildren();
-      const heading = document.createElement("h4");
-      heading.textContent = (league.name || "Competition") + " · Fixtures";
-      const loading = document.createElement("div");
-      loading.className = "empty-state";
-      loading.textContent = "Loading fixtures…";
-      leagueFixtureResults.append(heading,loading);
-      try {
-        const headers = {apikey:supabasePublicConfig.publishable_key,Authorization:"Bearer " + supabasePublicConfig.publishable_key};
-        const query = new URLSearchParams({select:"id,home_team_id,away_team_id,kickoff,status,home_score,away_score",league_id:"eq." + league.id,order:"kickoff.desc",limit:"100"});
-        const response = await fetch(supabasePublicConfig.url + "/rest/v1/fixtures?" + query.toString(),{headers,cache:"no-store"});
-        if (!response.ok) throw new Error("Fixtures query returned HTTP " + response.status);
-        const fixtures = await response.json();
-        leagueFixtureResults.replaceChildren(heading);
-        if (!fixtures.length) {
-          const empty = document.createElement("div");
-          empty.className = "empty-state";
-          empty.textContent = "No fixtures have been synced for this competition yet.";
-          leagueFixtureResults.appendChild(empty);
-          return;
-        }
-        const teamIds = [...new Set(fixtures.flatMap(f => [f.home_team_id,f.away_team_id]).filter(Boolean))];
-        const teamQuery = new URLSearchParams({select:"id,name",id:"in.(" + teamIds.join(",") + ")",limit:"200"});
-        const teamResponse = teamIds.length ? await fetch(supabasePublicConfig.url + "/rest/v1/teams?" + teamQuery.toString(),{headers,cache:"no-store"}) : null;
-        if (teamResponse && !teamResponse.ok) throw new Error("Team lookup returned HTTP " + teamResponse.status);
-        const teams = teamResponse ? await teamResponse.json() : [];
-        const teamMap = new Map(teams.map(team => [String(team.id),team.name]));
-        const list = document.createElement("div");
-        list.className = "league-fixture-list";
-        fixtures.forEach(fixture => {
-          const row = document.createElement("div");
-          row.className = "league-fixture-row";
-          const home = document.createElement("span");
-          home.textContent = teamMap.get(String(fixture.home_team_id)) || "Home team TBC";
-          const score = document.createElement("span");
-          score.className = "fixture-score";
-          score.textContent = fixture.home_score != null && fixture.away_score != null ? fixture.home_score + " - " + fixture.away_score : "VS";
-          const away = document.createElement("span");
-          away.className = "away";
-          away.textContent = teamMap.get(String(fixture.away_team_id)) || "Away team TBC";
-          const date = document.createElement("small");
-          date.style.gridColumn = "1 / -1";
-          date.style.color = "var(--muted)";
-          date.textContent = (fixture.kickoff ? new Date(fixture.kickoff).toLocaleString("en-KE",{dateStyle:"medium",timeStyle:"short",timeZone:"Africa/Nairobi"}) + " EAT" : "Kick-off TBC") + (fixture.status ? " · " + fixture.status : "");
-          row.append(home,score,away,date);
-          list.appendChild(row);
-        });
-        leagueFixtureResults.appendChild(list);
-      } catch (error) {
-        leagueFixtureResults.replaceChildren(heading);
-        const note = document.createElement("div");
-        note.className = "empty-state";
-        note.textContent = "Could not load fixtures: " + error.message;
-        leagueFixtureResults.appendChild(note);
-      }
-    }
-
-    leagueSearch.addEventListener("input",renderLeagueCatalogue);
-    document.getElementById("league-directory-refresh").addEventListener("click",loadLeagueDirectory);
-
     document.getElementById("today-refresh").addEventListener("click",loadTodaysGames);
 
     async function refreshLiveScores() {
@@ -1238,7 +1061,6 @@
     refreshLiveScores();
     window.setInterval(refreshLiveScores, 30000);
     loadTodaysGames();
-    loadLeagueDirectory();
     window.setInterval(loadTodaysGames, 300000);
   </script>
 </body>
