@@ -262,6 +262,25 @@
     @media(max-width:760px) { .content-grid { grid-template-columns:minmax(0,1fr); } .dashboard-panel { max-height:680px; } .live-chat-overlay { grid-column:1; grid-row:auto; min-height:0; display:flex; flex-direction:column; gap:12px; } .live-chat-overlay .live-panel { height:auto; max-height:680px; padding-bottom:18px; } .chat-panel { position:static; max-height:none; background:rgba(13,27,43,.94); backdrop-filter:none; -webkit-backdrop-filter:none; } .chat-panel .chat-feed { height:180px; } .lower-grid { grid-template-columns:minmax(0,1fr); } }
     @media(max-width:520px) { .site-header { gap:15px; } .header-top { gap:10px; } .theme-toggle { min-height:33px; padding:0 9px; font-size:.72rem; } nav { align-self:flex-start; gap:12px 18px; } .page-wrap { padding-top:24px; } .panel { padding:17px; } }
   
+    /* Match of the Day feature */
+    .motd-panel{grid-column:1/-1;min-height:205px;display:grid;grid-template-columns:minmax(220px,.85fr) minmax(0,1.5fr);align-items:center;gap:24px;padding:25px 30px;background:radial-gradient(ellipse at 82% 12%,rgba(53,208,127,.19),transparent 42%),linear-gradient(120deg,#12334a,#10243a 62%,#0d1b2b);border-color:rgba(53,208,127,.3)}
+    .motd-copy .eyebrow{margin-bottom:9px}
+    .motd-copy h3{font-size:clamp(1.55rem,3vw,2.15rem);letter-spacing:-.04em}
+    .motd-copy p:not(.eyebrow){margin:9px 0 0;color:#d0deea;font-size:.84rem}
+    .motd-note{display:block;margin-top:10px;color:#9db2c5;font-size:.65rem;line-height:1.45}
+    .motd-match{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;padding:19px;border:1px solid rgba(160,190,215,.2);border-radius:16px;background:rgba(4,17,29,.42)}
+    .motd-team{display:grid;justify-items:center;gap:9px;min-width:0;text-align:center}
+    .motd-team img,.motd-crest{display:grid;place-items:center;width:54px;height:54px;object-fit:contain;font-size:2rem}
+    .motd-team strong{max-width:100%;overflow-wrap:anywhere;font-size:.85rem}
+    .motd-projection{display:grid;justify-items:center;gap:7px;text-align:center}
+    .motd-projection-label{color:#73e3a5;font-size:.58rem;font-weight:900;letter-spacing:.15em}
+    .motd-projection strong{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+    .motd-kickoff{color:#a9bdce;font-size:.68rem}
+    html[data-theme="light"] .motd-panel{background:radial-gradient(ellipse at 82% 12%,rgba(53,208,127,.15),transparent 42%),linear-gradient(120deg,#e5f4ec,#edf4f8 62%,#fff);border-color:#c8e8d5}
+    html[data-theme="light"] .motd-copy p:not(.eyebrow),html[data-theme="light"] .motd-note,html[data-theme="light"] .motd-kickoff{color:#52677b}
+    html[data-theme="light"] .motd-match{background:rgba(255,255,255,.68);border-color:#d3e1e9}
+    @media(max-width:700px){.motd-panel{grid-template-columns:minmax(0,1fr);gap:17px;padding:21px}.motd-match{gap:8px;padding:14px}.motd-team img,.motd-crest{width:42px;height:42px}.motd-team strong{font-size:.72rem}}
+    
     /* Popular Games spotlight */
     .popular-panel{grid-column:1/-1;padding:20px;background:linear-gradient(125deg,rgba(24,55,78,.96),rgba(13,27,43,.98));border-color:rgba(53,208,127,.28)}
     .popular-panel,.dummy-ad-panel{min-height:360px}
@@ -408,7 +427,10 @@
   <main class="page-wrap" id="home">
     <section class="page-intro"><p class="eyebrow">Football centre</p><h2>Follow the game.</h2><p>Live match information, results and team statistics in one place.</p></section>
     <div class="content-grid">
-      <section class="panel feature" style="grid-column:1 / -1"><p class="eyebrow">SportsPredict</p><h3>Your football information hub</h3><p>Follow live match action, explore league standings and discuss football in one place.</p></section>
+      <section class="panel feature motd-panel" id="match-of-the-day" aria-label="Match of the day">
+        <div class="motd-copy"><p class="eyebrow">Today's spotlight</p><h3>Match of the Day</h3><p id="motd-competition">Finding today's standout fixture…</p><span class="motd-note">A statistical score projection based on available league performance data</span></div>
+        <div class="motd-match" id="motd-match" aria-live="polite"><div class="motd-team"><span class="motd-crest" id="motd-home-logo">⚽</span><strong id="motd-home">Home team</strong></div><div class="motd-projection"><span class="motd-projection-label" id="motd-label">PROJECTED SCORE</span><strong id="motd-score">— : —</strong><span class="motd-kickoff" id="motd-kickoff">Kick-off TBC</span></div><div class="motd-team"><span class="motd-crest" id="motd-away-logo">⚽</span><strong id="motd-away">Away team</strong></div></div>
+      </section>
 
       <section class="panel popular-panel" id="popular-games" aria-label="Popular games">
         <div class="section-heading">
@@ -883,7 +905,56 @@
     }
 
 
-    function renderPopularGames(fixtures, teamMap, leagueMap) {
+    function renderMatchOfTheDay(item, standingMap) {
+      const competition = document.getElementById("motd-competition");
+      const homeEl = document.getElementById("motd-home");
+      const awayEl = document.getElementById("motd-away");
+      const scoreEl = document.getElementById("motd-score");
+      const labelEl = document.getElementById("motd-label");
+      const kickoffEl = document.getElementById("motd-kickoff");
+      const homeLogoEl = document.getElementById("motd-home-logo");
+      const awayLogoEl = document.getElementById("motd-away-logo");
+      if (!competition || !homeEl || !awayEl || !scoreEl) return;
+      if (!item) {
+        competition.textContent = "No standout fixture is currently available.";
+        homeEl.textContent = "Home team"; awayEl.textContent = "Away team"; scoreEl.textContent = "— : —";
+        return;
+      }
+      const {fixture,league,home,away,isLive} = item;
+      competition.textContent = (league.name || "Football") + (league.country ? " · " + league.country : "");
+      homeEl.textContent = home.name || "Home team";
+      awayEl.textContent = away.name || "Away team";
+      const setLogo = (node,team) => {
+        const url = team.logo_url;
+        if (url) {
+          const img = document.createElement("img");
+          img.src = url; img.alt = (team.name || "Team") + " crest"; img.loading = "lazy";
+          img.onerror = () => { node.textContent = "⚽"; };
+          node.replaceWith(img);
+          img.id = node.id;
+        } else node.textContent = "⚽";
+      };
+      setLogo(homeLogoEl,home); setLogo(awayLogoEl,away);
+      if (isLive) {
+        labelEl.textContent = "LIVE SCORE";
+        scoreEl.textContent = (fixture.home_score ?? "—") + " : " + (fixture.away_score ?? "—");
+        kickoffEl.textContent = fixture.status || "In progress";
+      } else {
+        const h = standingMap?.get(String(fixture.home_team_id) + ":" + String(fixture.league_id));
+        const a = standingMap?.get(String(fixture.away_team_id) + ":" + String(fixture.league_id));
+        const goals = row => row && Number(row.played) > 0 ? {for:Number(row.goals_for || 0)/Number(row.played),against:Number(row.goals_against || 0)/Number(row.played)} : null;
+        const hs = goals(h), as = goals(a);
+        const homeExpected = hs && as ? (hs.for + as.against)/2 : 1.4;
+        const awayExpected = hs && as ? (as.for + hs.against)/2 : 1.1;
+        const projectedHome = Math.max(0,Math.min(5,Math.round(homeExpected)));
+        const projectedAway = Math.max(0,Math.min(5,Math.round(awayExpected)));
+        labelEl.textContent = "PROJECTED SCORE";
+        scoreEl.textContent = projectedHome + " : " + projectedAway;
+        kickoffEl.textContent = fixture.kickoff ? new Date(fixture.kickoff).toLocaleString("en-KE",{weekday:"short",hour:"2-digit",minute:"2-digit",timeZone:"Africa/Nairobi"}) + " EAT" : "Kick-off TBC";
+      }
+    }
+
+    function renderPopularGames(fixtures, teamMap, leagueMap, standingMap) {
       const list = document.getElementById("popular-games-list");
       const count = document.getElementById("popular-count");
       if (!list || !count) return;
@@ -911,6 +982,8 @@
       }).filter(item => item.score > 0 && !item.isFinished)
         .sort((a,b) => b.score-a.score || new Date(a.fixture.kickoff || 0)-new Date(b.fixture.kickoff || 0))
         .slice(0,6);
+      const matchOfDay = ranked.find(item => !item.isLive) || ranked[0] || null;
+      renderMatchOfTheDay(matchOfDay,standingMap);
       list.replaceChildren();
       if (!ranked.length) {
         const empty = document.createElement("div");
@@ -1016,12 +1089,12 @@
         const [teams,leagues,standings] = await Promise.all([teamResponse.json(),leagueResponse.json(),standingResponse.json()]);
         const teamMap = new Map(teams.map(team=>[String(team.id),team]));
         const leagueMap = new Map(leagues.map(league=>[String(league.id),league]));
-        renderPopularGames(fixtures,teamMap,leagueMap);
         const standingMap = new Map();
         standings.forEach(row => {
           const key = String(row.team_id) + ":" + String(row.league_id);
           if (!standingMap.has(key)) standingMap.set(key,row);
         });
+        renderPopularGames(fixtures,teamMap,leagueMap,standingMap);
         const countries = new Map();
         fixtures.forEach(fixture => {
           const league = leagueMap.get(String(fixture.league_id));
