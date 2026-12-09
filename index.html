@@ -141,6 +141,9 @@
     .match-card { padding:11px 10px; border:1px solid var(--line); border-radius:11px; background:#0a1725; }
     .match-meta { display:flex; align-items:center; justify-content:flex-start; gap:7px; margin-bottom:7px; color:var(--muted); font-size:.68rem; line-height:1; }
     .match-status { display:inline-flex; align-items:center; gap:6px; color:var(--green); font-weight:850; letter-spacing:.035em; white-space:nowrap; }
+    .match-status { padding:5px 8px; border:1px solid rgba(53,208,127,.35); border-radius:999px; background:rgba(53,208,127,.09); font-size:.68rem; }
+    .today-status.is-live,.popular-phase.is-live { display:inline-flex; align-items:center; gap:5px; padding:4px 8px; border:1px solid rgba(53,208,127,.4); border-radius:999px; background:rgba(53,208,127,.1); color:var(--green); font-size:.62rem; font-weight:900; letter-spacing:.04em; }
+    .popular-phase { margin-top:3px; }
     .match-status::before { content:""; width:6px; height:6px; flex:0 0 6px; border-radius:50%; background:var(--green); box-shadow:0 0 0 3px rgba(53,208,127,.12); }
     .match-card.is-finished .match-status::before { background:var(--muted); box-shadow:none; }
     .match-time { color:var(--muted); font-weight:700; white-space:nowrap; }
@@ -1215,6 +1218,12 @@
           scoreLabel.title = "Model estimate: season scoring/conceding rates blended with recent form, then converted to the most likely score using a Poisson goal model. " + (projection.basedOnForm ? "Recent form included." : "Recent form unavailable; season or league baseline used.");
         }
         scoreWrap.append(score,scoreLabel);
+        if (item.isLive) {
+          const phase = document.createElement("span");
+          phase.className = "popular-phase is-live";
+          phase.textContent = displayMatchStatus(item.fixture.status || "INPROGRESS");
+          scoreWrap.appendChild(phase);
+        }
         teams.append(makeTeam(item.home),scoreWrap,makeTeam(item.away));
         const bottom = document.createElement("div");
         bottom.className = "popular-card-bottom";
@@ -1373,8 +1382,9 @@
               kickoff.textContent = fixture.kickoff ? new Date(fixture.kickoff).toLocaleTimeString("en-KE",{hour:"2-digit",minute:"2-digit",timeZone:"Africa/Nairobi"}) + " EAT" : "Time TBC";
               if (fixture.kickoff) kickoff.dateTime = fixture.kickoff;
               const matchStatus = document.createElement("span");
-              matchStatus.className = "today-status";
-              matchStatus.textContent = isLiveMatch(event) ? displayMatchStatus(event.status) : (event.status || "SCHEDULED");
+              const liveToday = isLiveMatch(event);
+              matchStatus.className = "today-status" + (liveToday ? " is-live" : "");
+              matchStatus.textContent = liveToday ? displayMatchStatus(event.status) : (event.status || "SCHEDULED");
               meta.append(kickoff,matchStatus);
               const row = document.createElement("div");
               row.className = "today-team-line";
