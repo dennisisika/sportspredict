@@ -1,6 +1,6 @@
 {
   "source": "Bzzoiro Football API v2",
-  "fetched_at": "2026-12-09T14:10:59.170997+00:00",
+  "fetched_at": "2026-12-09T14:23:07.830304+00:00",
   "date_from": "2026-12-09",
   "date_to": "2026-12-11",
   "predictions": [
@@ -13,8 +13,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.5537,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 44.9
+      },
+      "match_result": {
+        "prob_home": 55.4,
+        "prob_draw": 26.8,
+        "prob_away": 17.8
+      }
     },
     {
       "event_id": "656626",
@@ -25,8 +31,14 @@
       "score": {
         "most_likely": "1-0"
       },
-      "confidence": 0.4355,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 52.5
+      },
+      "match_result": {
+        "prob_home": 43.5,
+        "prob_draw": 28.3,
+        "prob_away": 28.2
+      }
     },
     {
       "event_id": "656627",
@@ -37,8 +49,14 @@
       "score": {
         "most_likely": "1-0"
       },
-      "confidence": 0.5919,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 43.8
+      },
+      "match_result": {
+        "prob_home": 59.2,
+        "prob_draw": 24.8,
+        "prob_away": 16.0
+      }
     },
     {
       "event_id": "629389",
@@ -49,8 +67,14 @@
       "score": {
         "most_likely": "2-1"
       },
-      "confidence": 0.3808,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 58.2
+      },
+      "match_result": {
+        "prob_home": 34.3,
+        "prob_draw": 27.6,
+        "prob_away": 38.1
+      }
     },
     {
       "event_id": "629391",
@@ -61,8 +85,14 @@
       "score": {
         "most_likely": "2-0"
       },
-      "confidence": 0.5483,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 46.9
+      },
+      "match_result": {
+        "prob_home": 54.8,
+        "prob_draw": 26.1,
+        "prob_away": 19.1
+      }
     },
     {
       "event_id": "629393",
@@ -73,8 +103,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.609,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 52.6
+      },
+      "match_result": {
+        "prob_home": 17.0,
+        "prob_draw": 22.1,
+        "prob_away": 60.9
+      }
     },
     {
       "event_id": "629390",
@@ -85,8 +121,14 @@
       "score": {
         "most_likely": "2-0"
       },
-      "confidence": 0.6376,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 55.3
+      },
+      "match_result": {
+        "prob_home": 63.8,
+        "prob_draw": 20.4,
+        "prob_away": 15.8
+      }
     },
     {
       "event_id": "629388",
@@ -97,8 +139,14 @@
       "score": {
         "most_likely": "2-1"
       },
-      "confidence": 0.4389,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 64.5
+      },
+      "match_result": {
+        "prob_home": 43.9,
+        "prob_draw": 24.9,
+        "prob_away": 31.2
+      }
     },
     {
       "event_id": "629387",
@@ -109,8 +157,14 @@
       "score": {
         "most_likely": "2-0"
       },
-      "confidence": 0.57,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 47.9
+      },
+      "match_result": {
+        "prob_home": 57.0,
+        "prob_draw": 25.1,
+        "prob_away": 17.9
+      }
     },
     {
       "event_id": "629392",
@@ -121,8 +175,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.4835,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 57.6
+      },
+      "match_result": {
+        "prob_home": 25.9,
+        "prob_draw": 25.8,
+        "prob_away": 48.4
+      }
     },
     {
       "event_id": "629394",
@@ -133,8 +193,14 @@
       "score": {
         "most_likely": "2-0"
       },
-      "confidence": 0.5615,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 53.0
+      },
+      "match_result": {
+        "prob_home": 56.1,
+        "prob_draw": 24.3,
+        "prob_away": 19.5
+      }
     },
     {
       "event_id": "655566",
@@ -145,8 +211,14 @@
       "score": {
         "most_likely": "0-0"
       },
-      "confidence": 0.3773,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 40.1
+      },
+      "match_result": {
+        "prob_home": 28.5,
+        "prob_draw": 33.8,
+        "prob_away": 37.7
+      }
     },
     {
       "event_id": "655568",
@@ -157,8 +229,14 @@
       "score": {
         "most_likely": "2-0"
       },
-      "confidence": 0.8237,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 29.1
+      },
+      "match_result": {
+        "prob_home": 82.4,
+        "prob_draw": 13.0,
+        "prob_away": 4.6
+      }
     },
     {
       "event_id": "656723",
@@ -169,8 +247,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.7092,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 51.5
+      },
+      "match_result": {
+        "prob_home": 70.9,
+        "prob_draw": 17.5,
+        "prob_away": 11.5
+      }
     },
     {
       "event_id": "656536",
@@ -181,8 +265,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.3988,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 49.8
+      },
+      "match_result": {
+        "prob_home": 39.9,
+        "prob_draw": 29.8,
+        "prob_away": 30.3
+      }
     },
     {
       "event_id": "604379",
@@ -193,8 +283,14 @@
       "score": {
         "most_likely": "1-0"
       },
-      "confidence": 0.398,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 44.3
+      },
+      "match_result": {
+        "prob_home": 39.8,
+        "prob_draw": 31.2,
+        "prob_away": 29.0
+      }
     },
     {
       "event_id": "215328",
@@ -205,8 +301,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.4931,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 55.4
+      },
+      "match_result": {
+        "prob_home": 24.0,
+        "prob_draw": 26.7,
+        "prob_away": 49.3
+      }
     },
     {
       "event_id": "601082",
@@ -217,8 +319,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.3808,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 65.4
+      },
+      "match_result": {
+        "prob_home": 36.5,
+        "prob_draw": 25.5,
+        "prob_away": 38.1
+      }
     },
     {
       "event_id": "601164",
@@ -229,8 +337,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.5772,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 54.6
+      },
+      "match_result": {
+        "prob_home": 18.6,
+        "prob_draw": 23.7,
+        "prob_away": 57.7
+      }
     },
     {
       "event_id": "605756",
@@ -241,8 +355,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.547,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 52.7
+      },
+      "match_result": {
+        "prob_home": 54.7,
+        "prob_draw": 25.3,
+        "prob_away": 20.0
+      }
     },
     {
       "event_id": "215330",
@@ -253,8 +373,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.3941,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 51.4
+      },
+      "match_result": {
+        "prob_home": 30.6,
+        "prob_draw": 29.9,
+        "prob_away": 39.4
+      }
     },
     {
       "event_id": "605755",
@@ -265,8 +391,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.3928,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 51.3
+      },
+      "match_result": {
+        "prob_home": 39.3,
+        "prob_draw": 30.3,
+        "prob_away": 30.5
+      }
     },
     {
       "event_id": "605750",
@@ -277,8 +409,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.3836,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 51.1
+      },
+      "match_result": {
+        "prob_home": 31.3,
+        "prob_draw": 30.3,
+        "prob_away": 38.4
+      }
     },
     {
       "event_id": "215331",
@@ -289,8 +427,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.5564,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 50.1
+      },
+      "match_result": {
+        "prob_home": 55.6,
+        "prob_draw": 25.1,
+        "prob_away": 19.3
+      }
     },
     {
       "event_id": "605754",
@@ -301,8 +445,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.4533,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 52.4
+      },
+      "match_result": {
+        "prob_home": 45.3,
+        "prob_draw": 29.0,
+        "prob_away": 25.6
+      }
     },
     {
       "event_id": "605758",
@@ -313,8 +463,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.5151,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 56.6
+      },
+      "match_result": {
+        "prob_home": 51.5,
+        "prob_draw": 25.3,
+        "prob_away": 23.2
+      }
     },
     {
       "event_id": "588361",
@@ -325,8 +481,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.5266,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 59.4
+      },
+      "match_result": {
+        "prob_home": 52.7,
+        "prob_draw": 24.1,
+        "prob_away": 23.2
+      }
     },
     {
       "event_id": "214211",
@@ -337,8 +499,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.4163,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 51.3
+      },
+      "match_result": {
+        "prob_home": 29.4,
+        "prob_draw": 29.0,
+        "prob_away": 41.6
+      }
     },
     {
       "event_id": "588357",
@@ -349,8 +517,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.4042,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 70.5
+      },
+      "match_result": {
+        "prob_home": 36.1,
+        "prob_draw": 23.5,
+        "prob_away": 40.4
+      }
     },
     {
       "event_id": "214210",
@@ -361,8 +535,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.3555,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 50.7
+      },
+      "match_result": {
+        "prob_home": 35.5,
+        "prob_draw": 29.3,
+        "prob_away": 35.1
+      }
     },
     {
       "event_id": "588362",
@@ -373,8 +553,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.5875,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 57.1
+      },
+      "match_result": {
+        "prob_home": 18.8,
+        "prob_draw": 22.4,
+        "prob_away": 58.8
+      }
     },
     {
       "event_id": "214212",
@@ -385,8 +571,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.3776,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 51.0
+      },
+      "match_result": {
+        "prob_home": 32.7,
+        "prob_draw": 29.5,
+        "prob_away": 37.8
+      }
     },
     {
       "event_id": "588363",
@@ -397,8 +589,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.5307,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 60.6
+      },
+      "match_result": {
+        "prob_home": 53.1,
+        "prob_draw": 23.2,
+        "prob_away": 23.7
+      }
     },
     {
       "event_id": "601095",
@@ -409,8 +607,14 @@
       "score": {
         "most_likely": "2-1"
       },
-      "confidence": 0.5105,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 65.7
+      },
+      "match_result": {
+        "prob_home": 25.5,
+        "prob_draw": 23.5,
+        "prob_away": 51.0
+      }
     },
     {
       "event_id": "655447",
@@ -421,8 +625,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.4851,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 47.3
+      },
+      "match_result": {
+        "prob_home": 48.5,
+        "prob_draw": 28.3,
+        "prob_away": 23.2
+      }
     },
     {
       "event_id": "601134",
@@ -433,8 +643,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.4143,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 67.0
+      },
+      "match_result": {
+        "prob_home": 33.4,
+        "prob_draw": 25.2,
+        "prob_away": 41.4
+      }
     },
     {
       "event_id": "601066",
@@ -445,8 +661,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.3938,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 67.0
+      },
+      "match_result": {
+        "prob_home": 35.0,
+        "prob_draw": 25.6,
+        "prob_away": 39.4
+      }
     },
     {
       "event_id": "601043",
@@ -457,8 +679,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.424,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 60.1
+      },
+      "match_result": {
+        "prob_home": 42.4,
+        "prob_draw": 25.2,
+        "prob_away": 32.4
+      }
     },
     {
       "event_id": "656727",
@@ -469,8 +697,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.3748,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 47.1
+      },
+      "match_result": {
+        "prob_home": 37.5,
+        "prob_draw": 31.3,
+        "prob_away": 31.3
+      }
     },
     {
       "event_id": "655347",
@@ -481,8 +715,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.3596,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 51.9
+      },
+      "match_result": {
+        "prob_home": 34.9,
+        "prob_draw": 29.2,
+        "prob_away": 36.0
+      }
     },
     {
       "event_id": "214213",
@@ -493,8 +733,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.5836,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 58.5
+      },
+      "match_result": {
+        "prob_home": 58.4,
+        "prob_draw": 22.2,
+        "prob_away": 19.4
+      }
     },
     {
       "event_id": "601145",
@@ -505,8 +751,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.4802,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 64.0
+      },
+      "match_result": {
+        "prob_home": 48.0,
+        "prob_draw": 24.6,
+        "prob_away": 27.3
+      }
     },
     {
       "event_id": "655348",
@@ -517,8 +769,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.6077,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 53.1
+      },
+      "match_result": {
+        "prob_home": 60.8,
+        "prob_draw": 21.8,
+        "prob_away": 17.4
+      }
     },
     {
       "event_id": "601052",
@@ -529,8 +787,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.629,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 58.3
+      },
+      "match_result": {
+        "prob_home": 62.9,
+        "prob_draw": 20.8,
+        "prob_away": 16.3
+      }
     },
     {
       "event_id": "601118",
@@ -541,8 +805,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.3936,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 67.5
+      },
+      "match_result": {
+        "prob_home": 39.4,
+        "prob_draw": 24.9,
+        "prob_away": 35.8
+      }
     },
     {
       "event_id": "656638",
@@ -553,8 +823,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.6264,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 46.0
+      },
+      "match_result": {
+        "prob_home": 62.6,
+        "prob_draw": 22.4,
+        "prob_away": 14.9
+      }
     },
     {
       "event_id": "656629",
@@ -565,8 +841,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.4848,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 54.5
+      },
+      "match_result": {
+        "prob_home": 48.5,
+        "prob_draw": 26.6,
+        "prob_away": 25.0
+      }
     },
     {
       "event_id": "656628",
@@ -577,8 +859,14 @@
       "score": {
         "most_likely": "1-0"
       },
-      "confidence": 0.5417,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 51.4
+      },
+      "match_result": {
+        "prob_home": 54.2,
+        "prob_draw": 25.7,
+        "prob_away": 20.1
+      }
     },
     {
       "event_id": "656295",
@@ -589,8 +877,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.4562,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 58.8
+      },
+      "match_result": {
+        "prob_home": 31.8,
+        "prob_draw": 22.6,
+        "prob_away": 45.6
+      }
     },
     {
       "event_id": "654220",
@@ -601,8 +895,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.4094,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 55.4
+      },
+      "match_result": {
+        "prob_home": 40.9,
+        "prob_draw": 26.9,
+        "prob_away": 32.2
+      }
     },
     {
       "event_id": "655567",
@@ -613,8 +913,14 @@
       "score": {
         "most_likely": "0-1"
       },
-      "confidence": 0.3626,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 37.6
+      },
+      "match_result": {
+        "prob_home": 30.5,
+        "prob_draw": 33.2,
+        "prob_away": 36.3
+      }
     },
     {
       "event_id": "654221",
@@ -625,8 +931,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.3684,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 57.9
+      },
+      "match_result": {
+        "prob_home": 36.8,
+        "prob_draw": 27.2,
+        "prob_away": 36.0
+      }
     },
     {
       "event_id": "601339",
@@ -637,8 +949,14 @@
       "score": {
         "most_likely": "0-1"
       },
-      "confidence": 0.3961,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 51.7
+      },
+      "match_result": {
+        "prob_home": 31.0,
+        "prob_draw": 29.4,
+        "prob_away": 39.6
+      }
     },
     {
       "event_id": "654345",
@@ -649,8 +967,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.5343,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 56.6
+      },
+      "match_result": {
+        "prob_home": 53.4,
+        "prob_draw": 24.2,
+        "prob_away": 22.4
+      }
     },
     {
       "event_id": "601284",
@@ -661,8 +985,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.3786,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 64.3
+      },
+      "match_result": {
+        "prob_home": 36.5,
+        "prob_draw": 25.6,
+        "prob_away": 37.9
+      }
     },
     {
       "event_id": "601335",
@@ -673,8 +1003,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.6284,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 54.4
+      },
+      "match_result": {
+        "prob_home": 15.9,
+        "prob_draw": 21.2,
+        "prob_away": 62.8
+      }
     },
     {
       "event_id": "601235",
@@ -685,8 +1021,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.5679,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 59.6
+      },
+      "match_result": {
+        "prob_home": 20.7,
+        "prob_draw": 22.5,
+        "prob_away": 56.8
+      }
     },
     {
       "event_id": "601229",
@@ -697,8 +1039,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.7404,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 52.7
+      },
+      "match_result": {
+        "prob_home": 10.4,
+        "prob_draw": 15.6,
+        "prob_away": 74.0
+      }
     },
     {
       "event_id": "601257",
@@ -709,8 +1057,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.6171,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 53.5
+      },
+      "match_result": {
+        "prob_home": 16.4,
+        "prob_draw": 21.9,
+        "prob_away": 61.7
+      }
     },
     {
       "event_id": "601404",
@@ -721,8 +1075,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.5236,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 54.5
+      },
+      "match_result": {
+        "prob_home": 52.4,
+        "prob_draw": 25.2,
+        "prob_away": 22.5
+      }
     },
     {
       "event_id": "601183",
@@ -733,8 +1093,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.6747,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 55.6
+      },
+      "match_result": {
+        "prob_home": 67.5,
+        "prob_draw": 18.7,
+        "prob_away": 13.8
+      }
     },
     {
       "event_id": "601401",
@@ -745,8 +1111,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.5872,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 58.8
+      },
+      "match_result": {
+        "prob_home": 18.9,
+        "prob_draw": 22.3,
+        "prob_away": 58.7
+      }
     },
     {
       "event_id": "601302",
@@ -757,8 +1129,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.5376,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 58.5
+      },
+      "match_result": {
+        "prob_home": 53.8,
+        "prob_draw": 23.9,
+        "prob_away": 22.3
+      }
     },
     {
       "event_id": "601342",
@@ -769,8 +1147,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.5102,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 57.5
+      },
+      "match_result": {
+        "prob_home": 51.0,
+        "prob_draw": 25.2,
+        "prob_away": 23.8
+      }
     },
     {
       "event_id": "601373",
@@ -781,8 +1165,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.796,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 38.6
+      },
+      "match_result": {
+        "prob_home": 79.6,
+        "prob_draw": 13.7,
+        "prob_away": 6.7
+      }
     },
     {
       "event_id": "601389",
@@ -793,8 +1183,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.7177,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 53.7
+      },
+      "match_result": {
+        "prob_home": 10.9,
+        "prob_draw": 17.3,
+        "prob_away": 71.8
+      }
     },
     {
       "event_id": "601278",
@@ -805,8 +1201,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.4353,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 62.1
+      },
+      "match_result": {
+        "prob_home": 30.9,
+        "prob_draw": 25.6,
+        "prob_away": 43.5
+      }
     },
     {
       "event_id": "601418",
@@ -817,8 +1219,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.6508,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 55.0
+      },
+      "match_result": {
+        "prob_home": 65.1,
+        "prob_draw": 19.6,
+        "prob_away": 15.3
+      }
     },
     {
       "event_id": "601407",
@@ -829,8 +1237,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.508,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 57.3
+      },
+      "match_result": {
+        "prob_home": 24.1,
+        "prob_draw": 25.1,
+        "prob_away": 50.8
+      }
     },
     {
       "event_id": "601422",
@@ -841,8 +1255,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.5139,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 56.1
+      },
+      "match_result": {
+        "prob_home": 23.2,
+        "prob_draw": 25.4,
+        "prob_away": 51.4
+      }
     },
     {
       "event_id": "601275",
@@ -853,8 +1273,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.4207,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 56.9
+      },
+      "match_result": {
+        "prob_home": 42.1,
+        "prob_draw": 27.0,
+        "prob_away": 31.0
+      }
     },
     {
       "event_id": "601216",
@@ -865,8 +1291,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.6724,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 59.7
+      },
+      "match_result": {
+        "prob_home": 14.8,
+        "prob_draw": 18.0,
+        "prob_away": 67.2
+      }
     },
     {
       "event_id": "607692",
@@ -877,8 +1309,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.389,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 57.1
+      },
+      "match_result": {
+        "prob_home": 38.9,
+        "prob_draw": 27.8,
+        "prob_away": 33.3
+      }
     },
     {
       "event_id": "601290",
@@ -889,8 +1327,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.4745,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 62.6
+      },
+      "match_result": {
+        "prob_home": 47.4,
+        "prob_draw": 24.5,
+        "prob_away": 28.1
+      }
     },
     {
       "event_id": "601388",
@@ -901,8 +1345,14 @@
       "score": {
         "most_likely": "2-0"
       },
-      "confidence": 0.5259,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 54.3
+      },
+      "match_result": {
+        "prob_home": 52.6,
+        "prob_draw": 25.7,
+        "prob_away": 21.7
+      }
     },
     {
       "event_id": "601321",
@@ -913,8 +1363,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.4825,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 59.8
+      },
+      "match_result": {
+        "prob_home": 25.6,
+        "prob_draw": 26.2,
+        "prob_away": 48.2
+      }
     },
     {
       "event_id": "601242",
@@ -925,8 +1381,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.3833,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 59.3
+      },
+      "match_result": {
+        "prob_home": 34.6,
+        "prob_draw": 27.0,
+        "prob_away": 38.3
+      }
     },
     {
       "event_id": "601353",
@@ -937,8 +1399,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.4817,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 58.1
+      },
+      "match_result": {
+        "prob_home": 26.6,
+        "prob_draw": 25.3,
+        "prob_away": 48.2
+      }
     },
     {
       "event_id": "601378",
@@ -949,8 +1417,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.644,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 56.6
+      },
+      "match_result": {
+        "prob_home": 64.4,
+        "prob_draw": 20.2,
+        "prob_away": 15.4
+      }
     },
     {
       "event_id": "601410",
@@ -961,8 +1435,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.472,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 63.1
+      },
+      "match_result": {
+        "prob_home": 27.6,
+        "prob_draw": 25.2,
+        "prob_away": 47.2
+      }
     },
     {
       "event_id": "224262",
@@ -973,8 +1453,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.5528,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 60.9
+      },
+      "match_result": {
+        "prob_home": 55.3,
+        "prob_draw": 22.6,
+        "prob_away": 22.1
+      }
     },
     {
       "event_id": "601392",
@@ -985,8 +1471,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.3763,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 55.1
+      },
+      "match_result": {
+        "prob_home": 37.6,
+        "prob_draw": 28.1,
+        "prob_away": 34.3
+      }
     },
     {
       "event_id": "601192",
@@ -997,8 +1489,14 @@
       "score": {
         "most_likely": "2-0"
       },
-      "confidence": 0.8417,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 49.3
+      },
+      "match_result": {
+        "prob_home": 84.2,
+        "prob_draw": 10.1,
+        "prob_away": 5.8
+      }
     },
     {
       "event_id": "601198",
@@ -1009,8 +1507,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.7618,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 53.3
+      },
+      "match_result": {
+        "prob_home": 76.2,
+        "prob_draw": 14.5,
+        "prob_away": 9.3
+      }
     },
     {
       "event_id": "601248",
@@ -1021,8 +1525,14 @@
       "score": {
         "most_likely": "2-0"
       },
-      "confidence": 0.5482,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 51.7
+      },
+      "match_result": {
+        "prob_home": 54.8,
+        "prob_draw": 24.9,
+        "prob_away": 20.2
+      }
     },
     {
       "event_id": "601188",
@@ -1033,8 +1543,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.6291,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 61.6
+      },
+      "match_result": {
+        "prob_home": 62.9,
+        "prob_draw": 19.9,
+        "prob_away": 17.2
+      }
     },
     {
       "event_id": "601329",
@@ -1045,8 +1561,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.6333,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 55.2
+      },
+      "match_result": {
+        "prob_home": 63.3,
+        "prob_draw": 20.7,
+        "prob_away": 15.9
+      }
     },
     {
       "event_id": "601376",
@@ -1057,8 +1579,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.4152,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 58.8
+      },
+      "match_result": {
+        "prob_home": 41.5,
+        "prob_draw": 27.3,
+        "prob_away": 31.2
+      }
     },
     {
       "event_id": "601288",
@@ -1069,8 +1597,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.8288,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 51.0
+      },
+      "match_result": {
+        "prob_home": 82.9,
+        "prob_draw": 11.2,
+        "prob_away": 5.9
+      }
     },
     {
       "event_id": "601175",
@@ -1081,8 +1615,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.5387,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 52.4
+      },
+      "match_result": {
+        "prob_home": 53.9,
+        "prob_draw": 24.9,
+        "prob_away": 21.2
+      }
     },
     {
       "event_id": "601270",
@@ -1093,8 +1633,14 @@
       "score": {
         "most_likely": "1-1"
       },
-      "confidence": 0.415,
-      "model_version": "dc-blend-v1"
+      "btts": {
+        "prob_yes": 56.4
+      },
+      "match_result": {
+        "prob_home": 41.5,
+        "prob_draw": 27.3,
+        "prob_away": 31.2
+      }
     }
   ]
 }
