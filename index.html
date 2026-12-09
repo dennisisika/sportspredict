@@ -139,8 +139,18 @@
     .match-group-heading { margin:0; padding:9px 11px; border-left:3px solid var(--green); border-radius:5px; background:#122337; color:#e7eef6; font-size:.75rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; }
     .match-group-matches { display:grid; gap:8px; }
     .match-card { padding:11px 10px; border:1px solid var(--line); border-radius:11px; background:#0a1725; }
-    .match-meta { display:flex; justify-content:flex-end; margin-bottom:9px; color:var(--muted); font-size:.69rem; }
-    .match-status { color:var(--green); font-weight:800; letter-spacing:.04em; white-space:nowrap; }
+    .match-meta { display:flex; align-items:center; justify-content:flex-start; gap:7px; margin-bottom:7px; color:var(--muted); font-size:.68rem; line-height:1; }
+    .match-status { display:inline-flex; align-items:center; gap:6px; color:var(--green); font-weight:850; letter-spacing:.035em; white-space:nowrap; }
+    .match-status::before { content:""; width:6px; height:6px; flex:0 0 6px; border-radius:50%; background:var(--green); box-shadow:0 0 0 3px rgba(53,208,127,.12); }
+    .match-card.is-finished .match-status::before { background:var(--muted); box-shadow:none; }
+    .match-time { color:var(--muted); font-weight:700; white-space:nowrap; }
+    .live-commentary { margin-top:8px; padding-top:7px; border-top:1px solid rgba(145,164,184,.14); }
+    .live-commentary summary { display:flex; align-items:center; gap:7px; min-height:25px; color:var(--muted); font-size:.65rem; font-weight:800; cursor:pointer; list-style:none; }
+    .live-commentary summary::-webkit-details-marker { display:none; }
+    .live-commentary summary::before { content:"›"; color:var(--green); font-size:1rem; transition:transform .15s ease; }
+    .live-commentary[open] summary::before { transform:rotate(90deg); }
+    .live-commentary-count { margin-left:auto; color:var(--muted); font-size:.62rem; font-weight:600; }
+    .live-commentary-body { display:grid; gap:5px; padding-top:6px; }
     .match-row { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:7px; font-size:.82rem; font-weight:600; }
     .team-home,.team-away { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
     .team-away { text-align:right; }
@@ -623,8 +633,15 @@
           meta.className = "match-meta";
           const status = document.createElement("span");
           status.className = "match-status";
-          status.textContent = [match.status, match.minute].filter(Boolean).join(" · ");
+          const readableStatus = String(match.status || "LIVE").replace(/_/g," ").replace(/INPROGRESS/i,"IN PROGRESS").replace(/INPLAY/i,"IN PLAY");
+          status.textContent = readableStatus;
           meta.appendChild(status);
+          if (match.minute) {
+            const time = document.createElement("span");
+            time.className = "match-time";
+            time.textContent = "· " + match.minute;
+            meta.appendChild(time);
+          }
 
           const row = document.createElement("div");
           row.className = "match-row";
@@ -640,14 +657,19 @@
           row.append(home, score, away);
           card.append(meta, row);
 
-          const timeline = document.createElement("div");
+          const timeline = document.createElement("details");
           timeline.className = "live-commentary";
           const lines = (match.commentary || []).slice(-8).reverse();
+          const timelineTitle = document.createElement("summary");
+          timelineTitle.append("MATCH EVENTS");
+          const count = document.createElement("span");
+          count.className = "live-commentary-count";
+          count.textContent = lines.length ? lines.length + " updates" : "No updates yet";
+          timelineTitle.appendChild(count);
+          timeline.appendChild(timelineTitle);
+          const timelineBody = document.createElement("div");
+          timelineBody.className = "live-commentary-body";
           if (lines.length) {
-            const timelineTitle = document.createElement("div");
-            timelineTitle.className = "live-commentary-title";
-            timelineTitle.textContent = "MATCH EVENTS";
-            timeline.appendChild(timelineTitle);
             lines.forEach(line => {
               const item = document.createElement("div");
               item.className = "live-event" + (line.important ? " is-important" : "");
@@ -662,14 +684,15 @@
               const side = line.team === "home" ? match.home : line.team === "away" ? match.away : "";
               detail.textContent = line.text || [type,player,side].filter(Boolean).join(" · ") || "Match update";
               item.append(minute,detail);
-              timeline.appendChild(item);
+              timelineBody.appendChild(item);
             });
           } else {
             const unavailable = document.createElement("p");
             unavailable.className = "live-commentary-empty";
             unavailable.textContent = "No play-by-play updates available for this match yet.";
-            timeline.appendChild(unavailable);
+            timelineBody.appendChild(unavailable);
           }
+          timeline.appendChild(timelineBody);
           card.appendChild(timeline);
           groupMatches.appendChild(card);
         });
