@@ -155,6 +155,12 @@
     .team-home,.team-away { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
     .team-away { text-align:right; }
     .score { white-space:nowrap; font-size:.92rem; font-weight:800; font-variant-numeric:tabular-nums; color:#ef4444; }
+    .score.has-scored { animation:score-pop .9s cubic-bezier(.2,.8,.2,1); transform-origin:center; }
+    .goal-alert { display:flex; align-items:center; gap:8px; margin-top:9px; padding:8px 11px; border:1px solid rgba(53,208,127,.5); border-radius:9px; background:linear-gradient(100deg,rgba(53,208,127,.2),rgba(53,208,127,.06)); color:#8ff0b8; font-size:.78rem; font-weight:900; letter-spacing:.08em; animation:goal-in .35s ease-out both; }
+    .goal-alert::before { content:"⚽"; font-size:1rem; }
+    @keyframes score-pop { 0% { transform:scale(1); color:var(--text); } 35% { transform:scale(1.42); color:#8ff0b8; text-shadow:0 0 18px rgba(53,208,127,.65); } 100% { transform:scale(1); color:#ef4444; } }
+    @keyframes goal-in { from { opacity:0; transform:translateY(-5px); } to { opacity:1; transform:translateY(0); } }
+    @media (prefers-reduced-motion:reduce) { .score.has-scored,.goal-alert { animation:none; } }
     .match-card.is-finished .score,.match-card.is-finished .match-status { color:var(--muted); }
     .live-commentary{display:grid;gap:6px;margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
     .live-commentary-title{color:var(--muted);font-size:.59rem;font-weight:850;letter-spacing:.14em}
@@ -601,7 +607,43 @@
       return ["LIVE","INPROGRESS","INPLAY","1H","HT","2H","ET","AET","PEN","P","BREAK","PAUSED"].includes(status);
     }
 
+    const previousLiveScores = new Map();
+    const activeGoalAlerts = new Map();
+
+    function liveMatchKey(match) {
+      return String(match.id ?? (match.home + "-" + match.away));
+    }
+
+    function scoreNumbers(score) {
+      const values = String(score || "").match(/[0-9]+/g);
+      return values && values.length >= 2 ? [Number(values[0]),Number(values[1])] : null;
+    }
+
     function renderMatches() {
+      const newlyScored = new Map();
+      cachedMatches.forEach(match => {
+        const key = liveMatchKey(match);
+        const current = scoreNumbers(match.score);
+        const previous = previousLiveScores.get(key);
+        if (current && previous && (current[0] > previous[0] || current[1] > previous[1])) {
+          const scoringHome = current[0] > previous[0];
+          const scoringTeam = scoringHome ? match.home : match.away;
+          const goalLine = (match.commentary || []).find(line => /goal|scores|scored/i.test(String(line.type || "") + " " + String(line.text || "")));
+          const player = goalLine && goalLine.player && goalLine.player.name ? goalLine.player.name : "";
+          const token = String(Date.now()) + "-" + key;
+          const alert = {text:"GOAL! " + scoringTeam + (player ? " · " + player : ""),token:token};
+          activeGoalAlerts.set(key,alert);
+          newlyScored.set(key,true);
+          window.setTimeout(() => {
+            const currentAlert = activeGoalAlerts.get(key);
+            if (!currentAlert || currentAlert.token !== token) return;
+            activeGoalAlerts.delete(key);
+            const banners = document.querySelectorAll(".goal-alert");
+            banners.forEach(node => { if (node.dataset.goalKey === key && node.dataset.goalToken === token) node.remove(); });
+          },10000);
+        }
+        if (current) previousLiveScores.set(key,current);
+      });
       const selectedLeague = leagueFilter.value;
       const matches = cachedMatches.filter(match => isLiveMatch(match) && (selectedLeague === "all" || match.league === selectedLeague))
         .sort((a,b) => Number(isFinishedMatch(a)) - Number(isFinishedMatch(b)));
@@ -649,13 +691,24 @@
           home.className = "team-home";
           home.textContent = match.home;
           const score = document.createElement("span");
-          score.className = "score";
+          const matchKey = liveMatchKey(match);
+          score.className = "score" + (newlyScored.has(matchKey) ? " has-scored" : "");
           score.textContent = match.score;
           const away = document.createElement("span");
           away.className = "team-away";
           away.textContent = match.away;
           row.append(home, score, away);
           card.append(meta, row);
+          const goalAlert = activeGoalAlerts.get(matchKey);
+          if (goalAlert) {
+            const banner = document.createElement("div");
+            banner.className = "goal-alert";
+            banner.dataset.goalKey = matchKey;
+            banner.dataset.goalToken = goalAlert.token;
+            banner.setAttribute("role","status");
+            banner.textContent = goalAlert.text;
+            card.appendChild(banner);
+          }
 
           const timeline = document.createElement("details");
           timeline.className = "live-commentary";
