@@ -1382,19 +1382,14 @@
         kickoffEl.textContent = displayMatchStatus(fixture.status || "INPROGRESS",fixture.minute ?? fixture.elapsed ?? fixture.match_minute);
       } else {
         const fallback = calculateProjectedScore(fixture,standingMap,formMap);
-        const apiMostLikelyScore = provider?.markets?.score?.most_likely
-          ?? provider?.score?.most_likely
-          ?? provider?.most_likely_score;
-        const providerScore = typeof apiMostLikelyScore === "string"
-          ? apiMostLikelyScore.trim()
-          : "";
-        labelEl.textContent = providerScore ? "PREDICTED SCORE" : "PREDICTED SCORE";
-        scoreEl.textContent = providerScore || (fallback.home + " : " + fallback.away);
         const btts = provider?.markets?.btts || provider?.btts || {};
-        const bttsValue = predictionPercent(btts.prob_yes ?? btts.yes ?? btts.probability);
-        if (insightsEl) insightsEl.textContent = bttsValue === null
-          ? "Both teams to score: unavailable"
-          : "Both teams to score: " + bttsValue.toFixed(1) + "%";
+        const providerBtts = predictionPercent(btts.prob_yes ?? btts.yes ?? btts.probability);
+        const bttsValue = providerBtts ?? (Number.isFinite(Number(fallback.btts)) ? Number(fallback.btts) : null);
+        labelEl.textContent = "BOTH TEAMS TO SCORE";
+        scoreEl.textContent = bttsValue === null ? "—" : bttsValue.toFixed(1) + "%";
+        if (insightsEl) insightsEl.textContent = providerBtts === null
+          ? (bttsValue === null ? "Probability unavailable" : "TeamPredict statistical estimate")
+          : "Chance of both teams scoring";
         const result = provider?.markets?.match_result || provider?.match_result || {};
         const apiValues = [
           predictionPercent(result.prob_home ?? result.home),
