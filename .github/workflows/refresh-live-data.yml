@@ -99,7 +99,8 @@ jobs:
               "fetched_at": datetime.now(timezone.utc).isoformat(),
               "source": source,
               "diagnostics": {
-                  "primary_count": len(primary_events),\n                  "primary_verified_live_count": len(primary_live),
+                  "primary_count": len(primary_events),
+                  "primary_verified_live_count": len(primary_live),
                   "fallback_count": len(fallback_events),
                   "fallback_verified_live_count": len(fallback_live),
                   "fallback_statuses": status_samples
