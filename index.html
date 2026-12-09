@@ -307,7 +307,7 @@
     .motd-projection-label{color:#73e3a5;font-size:.58rem;font-weight:900;letter-spacing:.15em}
     .motd-projection strong{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;letter-spacing:.04em;font-variant-numeric:tabular-nums}
     .motd-kickoff{color:#a9bdce;font-size:.68rem}
-    .motd-insights{max-width:340px;color:#b9d1c5;font-size:.68rem;line-height:1.5;text-align:center}
+    .motd-insights{max-width:340px;color:#b9d1c5;font-size:.68rem;line-height:1.5;text-align:center}\n    .motd-outcomes{display:grid;grid-template-columns:repeat(3,minmax(58px,1fr));gap:6px;width:min(100%,310px);margin-top:3px}\n    .motd-outcome{padding:7px 5px;border:1px solid rgba(145,164,184,.22);border-radius:8px;background:rgba(255,255,255,.045);display:grid;gap:3px}\n    .motd-outcome span{font-size:.56rem;color:#a9bdce;white-space:nowrap}\n    .motd-outcome strong{font-size:.85rem;font-variant-numeric:tabular-nums}\n    html[data-theme="light"] .motd-outcome span{color:#52677b}
     html[data-theme="light"] .motd-insights{color:#52677b}
     html[data-theme="light"] .motd-panel{background:radial-gradient(ellipse at 82% 12%,rgba(53,208,127,.15),transparent 42%),linear-gradient(120deg,#e5f4ec,#edf4f8 62%,#fff);border-color:#c8e8d5}
     html[data-theme="light"] .motd-copy p:not(.eyebrow),html[data-theme="light"] .motd-note,html[data-theme="light"] .motd-kickoff{color:#52677b}
@@ -528,7 +528,7 @@
     <div class="content-grid">
       <section class="panel feature motd-panel" id="match-of-the-day" aria-label="Match of the day">
         <div class="motd-copy"><p class="eyebrow">Today's spotlight</p><h3>Match of the Day</h3><p id="motd-competition">Finding today's standout fixture…</p><span class="motd-note">Match spotlight · stats and score projection</span></div>
-        <div class="motd-match" id="motd-match" aria-live="polite"><div class="motd-team"><span class="motd-crest" id="motd-home-logo">⚽</span><strong id="motd-home">Home team</strong></div><div class="motd-projection"><span class="motd-projection-label" id="motd-label">PROJECTED SCORE</span><strong id="motd-score">— : —</strong><span class="motd-kickoff" id="motd-kickoff">Kick-off TBC</span><span class="motd-insights" id="motd-insights">Loading match insights…</span></div><div class="motd-team"><span class="motd-crest" id="motd-away-logo">⚽</span><strong id="motd-away">Away team</strong></div></div><div class="motd-prediction-actions"><button type="button" id="motd-prediction-toggle" aria-expanded="false">View predictions</button></div><div class="motd-prediction-panel" id="motd-prediction-panel" hidden aria-live="polite"></div>
+        <div class="motd-match" id="motd-match" aria-live="polite"><div class="motd-team"><span class="motd-crest" id="motd-home-logo">⚽</span><strong id="motd-home">Home team</strong></div><div class="motd-projection"><span class="motd-projection-label" id="motd-label">PROJECTED SCORE</span><strong id="motd-score">— : —</strong><span class="motd-kickoff" id="motd-kickoff">Kick-off TBC</span><span class="motd-insights" id="motd-insights">Loading match insights…</span><div class="motd-outcomes" id="motd-outcomes" aria-label="Match outcome probabilities"></div></div><div class="motd-team"><span class="motd-crest" id="motd-away-logo">⚽</span><strong id="motd-away">Away team</strong></div></div><div class="motd-prediction-actions"><button type="button" id="motd-prediction-toggle" aria-expanded="false">View predictions</button></div><div class="motd-prediction-panel" id="motd-prediction-panel" hidden aria-live="polite"></div>
       </section>
 
       <section class="panel popular-panel" id="popular-games" aria-label="Popular games">
@@ -1263,8 +1263,8 @@
       const btts=markets.btts || prediction.btts || {};
       const score=markets.score || prediction.score || {};
       const corners=markets.corners || prediction.corners || {};
-      const model=prediction.model || {};
-      const confidence=prediction.confidence ?? model.confidence;
+
+
       const header=document.createElement("div"); header.className="motd-prediction-heading";
       const heading=document.createElement("strong"); heading.textContent="BZZOIRO MATCH FORECAST";
       const updated=document.createElement("span");
@@ -1318,7 +1318,7 @@
       const note=document.createElement("p");note.className="motd-prediction-note";
       const confidenceNumber=Number(confidence);
       const confidenceText=Number.isFinite(confidenceNumber)?" · Model confidence "+(confidenceNumber<=1?(confidenceNumber*100).toFixed(1):confidenceNumber.toFixed(1))+"%":"";
-      note.textContent="Forecast probabilities are estimates, not guaranteed results."+(model.version?" Model: "+model.version:prediction.model_version?" Model: "+prediction.model_version:"")+confidenceText;
+      note.textContent="Forecast probabilities are estimates, not guaranteed results.";
       panel.appendChild(note);
     }
 
@@ -1329,7 +1329,7 @@
       const scoreEl = document.getElementById("motd-score");
       const labelEl = document.getElementById("motd-label");
       const kickoffEl = document.getElementById("motd-kickoff");
-      const insightsEl = document.getElementById("motd-insights");
+      const insightsEl = document.getElementById("motd-insights");\n      const outcomesEl = document.getElementById("motd-outcomes");
       const homeLogoEl = document.getElementById("motd-home-logo");
       const awayLogoEl = document.getElementById("motd-away-logo");
       const predictionButton = document.getElementById("motd-prediction-toggle");
@@ -1376,7 +1376,7 @@
       };
       setLogo(homeLogoEl,home); setLogo(awayLogoEl,away);
       if (isLive) {
-        if (insightsEl) insightsEl.textContent = "Live match — pre-match projection hidden.";
+        if (insightsEl) insightsEl.textContent = "Live match — pre-match projection hidden.";\n        if (outcomesEl) outcomesEl.replaceChildren();
         labelEl.textContent = "LIVE SCORE";
         scoreEl.textContent = (fixture.home_score ?? "—") + " : " + (fixture.away_score ?? "—");
         kickoffEl.textContent = displayMatchStatus(fixture.status || "INPROGRESS",fixture.minute ?? fixture.elapsed ?? fixture.match_minute);
@@ -1390,14 +1390,27 @@
           : "";
         labelEl.textContent = providerScore ? "PREDICTED SCORE" : "PREDICTED SCORE";
         scoreEl.textContent = providerScore || (fallback.home + " : " + fallback.away);
-        const expected = provider?.markets?.expected_goals || provider?.expected_goals;
-        if (insightsEl) {
-          if (expected && Number.isFinite(Number(expected.home)) && Number.isFinite(Number(expected.away))) {
-            const confidence = Number.isFinite(Number(provider.model?.confidence ?? provider.confidence)) ? " · Model confidence " + Math.round(Number(provider.model?.confidence ?? provider.confidence)*100) + "%" : "";
-            insightsEl.textContent = "Expected goals: " + Number(expected.home).toFixed(2) + " – " + Number(expected.away).toFixed(2) + confidence + ((provider.model?.version || provider.model_version) ? " · Model " + (provider.model?.version || provider.model_version) : "");
-          } else {
-            insightsEl.textContent = "Provider forecast unavailable — showing our local statistical estimate.";
-          }
+        const btts = provider?.markets?.btts || provider?.btts || {};
+        const bttsValue = predictionPercent(btts.prob_yes ?? btts.yes ?? btts.probability);
+        if (insightsEl) insightsEl.textContent = bttsValue === null
+          ? "Both teams to score: unavailable"
+          : "Both teams to score: " + bttsValue.toFixed(1) + "%";
+        const result = provider?.markets?.match_result || provider?.match_result || {};
+        const apiValues = [
+          predictionPercent(result.prob_home ?? result.home),
+          predictionPercent(result.prob_draw ?? result.draw),
+          predictionPercent(result.prob_away ?? result.away)
+        ];
+        const values = apiValues.every(value => value !== null)
+          ? apiValues : [fallback.prob_home, fallback.prob_draw, fallback.prob_away];
+        if (outcomesEl) {
+          outcomesEl.replaceChildren();
+          ["HOME WIN","DRAW","AWAY WIN"].forEach((name,index) => {
+            const card = document.createElement("div"); card.className = "motd-outcome";
+            const label = document.createElement("span"); label.textContent = name;
+            const value = document.createElement("strong"); value.textContent = Number(values[index]).toFixed(1) + "%";
+            card.append(label,value); outcomesEl.appendChild(card);
+          });
         }
         kickoffEl.textContent = fixture.kickoff ? new Date(fixture.kickoff).toLocaleString("en-KE",{weekday:"short",hour:"2-digit",minute:"2-digit",timeZone:"Africa/Nairobi"}) + " EAT" : "Kick-off TBC";
       }
