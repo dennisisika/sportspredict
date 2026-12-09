@@ -86,7 +86,8 @@ jobs:
                   markets = item.get("markets") if isinstance(item.get("markets"), dict) else {}
                   expected = markets.get("expected_goals") if isinstance(markets.get("expected_goals"), dict) else {}
                   score = markets.get("score") if isinstance(markets.get("score"), dict) else {}
-                  model = item.get("model") if isinstance(item.get("model"), dict) else {}
+                  btts = markets.get("btts") if isinstance(markets.get("btts"), dict) else {}
+                  match_result = markets.get("match_result") if isinstance(markets.get("match_result"), dict) else {}
                   home_xg, away_xg = expected.get("home"), expected.get("away")
                   if home_xg is None and away_xg is None and not score.get("most_likely"):
                       continue
@@ -101,8 +102,12 @@ jobs:
                       "score": {
                           "most_likely": score.get("most_likely")
                       },
-                      "confidence": model.get("confidence"),
-                      "model_version": model.get("version")
+                      "btts": {"prob_yes": btts.get("prob_yes")},
+                      "match_result": {
+                          "prob_home": match_result.get("prob_home"),
+                          "prob_draw": match_result.get("prob_draw"),
+                          "prob_away": match_result.get("prob_away")
+                      }
                   })
               if not page or len(page) < page_size:
                   break
