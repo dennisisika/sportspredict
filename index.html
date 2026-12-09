@@ -675,8 +675,22 @@
           meta.className = "match-meta";
           const status = document.createElement("span");
           status.className = "match-status";
-          const readableStatus = String(match.status || "LIVE").replace(/_/g," ").replace(/INPROGRESS/i,"IN PROGRESS").replace(/INPLAY/i,"IN PLAY");
-          status.textContent = readableStatus;
+          const statusCode = String(match.status || "LIVE").toUpperCase().replace(/[^A-Z]/g,"");
+          const statusLabels = {
+            LIVE:"LIVE",
+            INPROGRESS:"IN PROGRESS",
+            INPLAY:"IN PLAY",
+            "1H":"FIRST HALF",
+            HT:"HALF-TIME",
+            "2H":"SECOND HALF",
+            ET:"EXTRA TIME",
+            AET:"AFTER EXTRA TIME",
+            PEN:"PENALTY SHOOTOUT",
+            P:"PENALTY SHOOTOUT",
+            BREAK:"MATCH BREAK",
+            PAUSED:"PAUSED"
+          };
+          status.textContent = statusLabels[statusCode] || String(match.status || "LIVE").replace(/_/g," ");
           meta.appendChild(status);
           if (match.minute) {
             const time = document.createElement("span");
