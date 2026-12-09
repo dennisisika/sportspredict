@@ -1269,7 +1269,7 @@
       const heading=document.createElement("strong"); heading.textContent="BZZOIRO MATCH FORECAST";
       const updated=document.createElement("span");
       const stamp=prediction.updated_at || prediction.created_at;
-      updated.textContent=stamp ? "Updated "+new Date(stamp).toLocaleString("en-KE",{timeZone:"Africa/Nairobi"})+" EAT" : (model.version || prediction.model_version || "Provider forecast");
+      updated.textContent=stamp ? "Updated "+new Date(stamp).toLocaleString("en-KE",{timeZone:"Africa/Nairobi"})+" EAT" : "Match forecast";
       header.append(heading,updated); panel.appendChild(header);
 
       const grid=document.createElement("div"); grid.className="motd-prediction-grid";
