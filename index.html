@@ -909,6 +909,10 @@
           }
         }
       }
+      const providerId = team && (team.provider_id || team.bsd_id || team.external_id);
+      if (providerId && /^\\d+$/.test(String(providerId))) return "https://sports.bzzoiro.com/img/team/" + encodeURIComponent(String(providerId)) + "/?bg=transparent";
+      const eventProviderId = event && (side === "home" ? (event.home_team_id || event.home_id) : (event.away_team_id || event.away_id));
+      if (eventProviderId && /^\\d+$/.test(String(eventProviderId))) return "https://sports.bzzoiro.com/img/team/" + encodeURIComponent(String(eventProviderId)) + "/?bg=transparent";
       return null;
     }
 
@@ -1144,7 +1148,7 @@
       homeEl.textContent = home.name || "Home team";
       awayEl.textContent = away.name || "Away team";
       const setLogo = (node,team) => {
-        const url = team.logo_url;
+        const url = team.logo_url || (team.provider_id ? "https://sports.bzzoiro.com/img/team/" + encodeURIComponent(String(team.provider_id)) + "/?bg=transparent" : "");
         if (url) {
           const img = document.createElement("img");
           img.src = url; img.alt = (team.name || "Team") + " crest"; img.loading = "lazy";
@@ -1240,7 +1244,7 @@
         const makeTeam = team => {
           const wrapper = document.createElement("div");
           wrapper.className = "popular-team";
-          const logo = safeLogo(team.logo_url,team.name);
+          const logo = safeLogo(resolveTeamLogo(team,item.fixture,team === item.home ? "home" : "away"),team.name);
           if (logo) wrapper.appendChild(logo);
           const name = document.createElement("span");
           name.textContent = team.name || "TBC";
@@ -1328,8 +1332,8 @@
         const teamIds = [...new Set(fixtures.flatMap(fixture => [fixture.home_team_id, fixture.away_team_id]).filter(Boolean))];
         const leagueIds = [...new Set(fixtures.map(fixture => fixture.league_id).filter(Boolean))];
         const inFilter = values => "in.(" + values.map(value => String(value).replace(/[(),]/g, "")).join(",") + ")";
-        const teamQuery = new URLSearchParams({select:"id,name,logo_url",id:inFilter(teamIds),limit:"200"});
-        const leagueQuery = new URLSearchParams({select:"id,name,country,logo_url",id:inFilter(leagueIds),limit:"100"});
+        const teamQuery = new URLSearchParams({select:"id,provider_id,name,logo_url",id:inFilter(teamIds),limit:"200"});
+        const leagueQuery = new URLSearchParams({select:"id,provider_id,name,country,logo_url",id:inFilter(leagueIds),limit:"100"});
         const standingQuery = new URLSearchParams({select:"team_id,league_id,position,played,wins,draws,losses,goals_for,goals_against,points,updated_at",team_id:inFilter(teamIds),order:"updated_at.desc",limit:"500"});
         const [teamResponse,leagueResponse,standingResponse] = await Promise.all([
           teamIds.length ? fetch(supabasePublicConfig.url + "/rest/v1/teams?" + teamQuery.toString(),{headers,cache:"no-store"}) : Promise.resolve({ok:true,json:async()=>[]}),
@@ -1406,7 +1410,7 @@
             leagueGroup.open = true;
             const leagueHeading = document.createElement("summary");
             leagueHeading.className = "today-league-title";
-            const leagueLogo = safeLogo(matches[0]?.league?.logo_url,leagueName);
+            const leagueLogo = safeLogo(matches[0]?.league?.logo_url || (matches[0]?.league?.provider_id ? "https://sports.bzzoiro.com/img/league/" + encodeURIComponent(String(matches[0].league.provider_id)) + "/?bg=transparent" : ""),leagueName);
             if (leagueLogo) {
               leagueLogo.className = "today-league-logo";
               leagueLogo.alt = leagueName + " logo";
