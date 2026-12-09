@@ -157,7 +157,7 @@
     .match-row { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:7px; font-size:.82rem; font-weight:600; }
     .team-home,.team-away { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
     .live-team { display:flex; align-items:center; gap:clamp(4px,.8vw,7px); min-width:0; width:100%; }
-    .live-team.team-away { justify-content:flex-end; }
+    .live-team.team-away { justify-content:flex-start; flex-direction:row-reverse; }
     .live-team img { width:clamp(17px,2.2vw,24px); height:clamp(17px,2.2vw,24px); flex:0 0 clamp(17px,2.2vw,24px); object-fit:contain; display:block; }
     .live-team-name { min-width:0; flex:1 1 auto; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
     .match-row { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:clamp(4px,1vw,8px); }
