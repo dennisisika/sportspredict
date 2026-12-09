@@ -1388,7 +1388,7 @@
         const providerScore = typeof apiMostLikelyScore === "string"
           ? apiMostLikelyScore.trim()
           : "";
-        labelEl.textContent = providerScore ? "API MOST LIKELY SCORE" : "LOCAL STATISTICAL ESTIMATE";
+        labelEl.textContent = providerScore ? "PREDICTED SCORE" : "PREDICTED SCORE";
         scoreEl.textContent = providerScore || (fallback.home + " : " + fallback.away);
         const expected = provider?.markets?.expected_goals || provider?.expected_goals;
         if (insightsEl) {
