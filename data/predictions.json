@@ -1,0 +1,1100 @@
+{
+  "source": "Bzzoiro Football API v2",
+  "fetched_at": "2026-12-09T14:10:59.170997+00:00",
+  "date_from": "2026-12-09",
+  "date_to": "2026-12-11",
+  "predictions": [
+    {
+      "event_id": "656567",
+      "expected_goals": {
+        "home": 1.66,
+        "away": 1.01
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.5537,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "656626",
+      "expected_goals": {
+        "home": 1.46,
+        "away": 0.91
+      },
+      "score": {
+        "most_likely": "1-0"
+      },
+      "confidence": 0.4355,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "656627",
+      "expected_goals": {
+        "home": 1.4,
+        "away": 0.77
+      },
+      "score": {
+        "most_likely": "1-0"
+      },
+      "confidence": 0.5919,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "629389",
+      "expected_goals": {
+        "home": 2.46,
+        "away": 1.22
+      },
+      "score": {
+        "most_likely": "2-1"
+      },
+      "confidence": 0.3808,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "629391",
+      "expected_goals": {
+        "home": 2.75,
+        "away": 0.64
+      },
+      "score": {
+        "most_likely": "2-0"
+      },
+      "confidence": 0.5483,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "629393",
+      "expected_goals": {
+        "home": 1.55,
+        "away": 1.43
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.609,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "629390",
+      "expected_goals": {
+        "home": 2.91,
+        "away": 0.99
+      },
+      "score": {
+        "most_likely": "2-0"
+      },
+      "confidence": 0.6376,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "629388",
+      "expected_goals": {
+        "home": 2.32,
+        "away": 1.28
+      },
+      "score": {
+        "most_likely": "2-1"
+      },
+      "confidence": 0.4389,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "629387",
+      "expected_goals": {
+        "home": 2.84,
+        "away": 0.76
+      },
+      "score": {
+        "most_likely": "2-0"
+      },
+      "confidence": 0.57,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "629392",
+      "expected_goals": {
+        "home": 1.85,
+        "away": 1.47
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.4835,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "629394",
+      "expected_goals": {
+        "home": 2.53,
+        "away": 0.9
+      },
+      "score": {
+        "most_likely": "2-0"
+      },
+      "confidence": 0.5615,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "655566",
+      "expected_goals": {
+        "home": 0.92,
+        "away": 0.96
+      },
+      "score": {
+        "most_likely": "0-0"
+      },
+      "confidence": 0.3773,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "655568",
+      "expected_goals": {
+        "home": 2.04,
+        "away": 0.28
+      },
+      "score": {
+        "most_likely": "2-0"
+      },
+      "confidence": 0.8237,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "656723",
+      "expected_goals": {
+        "home": 1.39,
+        "away": 1.68
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.7092,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "656536",
+      "expected_goals": {
+        "home": 1.65,
+        "away": 0.97
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.3988,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "604379",
+      "expected_goals": {
+        "home": 1.38,
+        "away": 0.74
+      },
+      "score": {
+        "most_likely": "1-0"
+      },
+      "confidence": 0.398,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "215328",
+      "expected_goals": {
+        "home": 1.08,
+        "away": 1.56
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.4931,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601082",
+      "expected_goals": {
+        "home": 1.69,
+        "away": 1.69
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.3808,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601164",
+      "expected_goals": {
+        "home": 2.05,
+        "away": 1.16
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.5772,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "605756",
+      "expected_goals": {
+        "home": 1.25,
+        "away": 1.27
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.547,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "215330",
+      "expected_goals": {
+        "home": 1.12,
+        "away": 1.26
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.3941,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "605755",
+      "expected_goals": {
+        "home": 1.31,
+        "away": 1.19
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.3928,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "605750",
+      "expected_goals": {
+        "home": 1.58,
+        "away": 1.08
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.3836,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "215331",
+      "expected_goals": {
+        "home": 1.35,
+        "away": 1.11
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.5564,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "605754",
+      "expected_goals": {
+        "home": 1.49,
+        "away": 1.19
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.4533,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "605758",
+      "expected_goals": {
+        "home": 1.86,
+        "away": 1.01
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.5151,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "588361",
+      "expected_goals": {
+        "home": 1.87,
+        "away": 1.35
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.5266,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "214211",
+      "expected_goals": {
+        "home": 1.61,
+        "away": 1.06
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.4163,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "588357",
+      "expected_goals": {
+        "home": 1.84,
+        "away": 1.64
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.4042,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "214210",
+      "expected_goals": {
+        "home": 1.45,
+        "away": 1.21
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.3555,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "588362",
+      "expected_goals": {
+        "home": 1.24,
+        "away": 1.87
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.5875,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "214212",
+      "expected_goals": {
+        "home": 1.35,
+        "away": 1.25
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.3776,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "588363",
+      "expected_goals": {
+        "home": 1.93,
+        "away": 1.37
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.5307,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601095",
+      "expected_goals": {
+        "home": 2.48,
+        "away": 1.45
+      },
+      "score": {
+        "most_likely": "2-1"
+      },
+      "confidence": 0.5105,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "655447",
+      "expected_goals": {
+        "home": 1.67,
+        "away": 0.98
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.4851,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601134",
+      "expected_goals": {
+        "home": 1.89,
+        "away": 1.7
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.4143,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601066",
+      "expected_goals": {
+        "home": 1.81,
+        "away": 1.71
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.3938,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601043",
+      "expected_goals": {
+        "home": 1.91,
+        "away": 1.34
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.424,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "656727",
+      "expected_goals": {
+        "home": 1.1,
+        "away": 0.98
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.3748,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "655347",
+      "expected_goals": {
+        "home": 1.43,
+        "away": 1.17
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.3596,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "214213",
+      "expected_goals": {
+        "home": 1.92,
+        "away": 1.0
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.5836,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601145",
+      "expected_goals": {
+        "home": 1.87,
+        "away": 1.25
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.4802,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "655348",
+      "expected_goals": {
+        "home": 1.76,
+        "away": 0.95
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.6077,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601052",
+      "expected_goals": {
+        "home": 1.53,
+        "away": 1.54
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.629,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601118",
+      "expected_goals": {
+        "home": 1.72,
+        "away": 1.92
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.3936,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "656638",
+      "expected_goals": {
+        "home": 1.32,
+        "away": 1.12
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.6264,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "656629",
+      "expected_goals": {
+        "home": 1.42,
+        "away": 0.93
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.4848,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "656628",
+      "expected_goals": {
+        "home": 1.54,
+        "away": 0.85
+      },
+      "score": {
+        "most_likely": "1-0"
+      },
+      "confidence": 0.5417,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "656295",
+      "expected_goals": {
+        "home": 1.6,
+        "away": 1.88
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.4562,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "654220",
+      "expected_goals": {
+        "home": 1.36,
+        "away": 1.25
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.4094,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "655567",
+      "expected_goals": {
+        "home": 0.74,
+        "away": 1.08
+      },
+      "score": {
+        "most_likely": "0-1"
+      },
+      "confidence": 0.3626,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "654221",
+      "expected_goals": {
+        "home": 1.48,
+        "away": 1.55
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.3684,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601339",
+      "expected_goals": {
+        "home": 0.86,
+        "away": 1.92
+      },
+      "score": {
+        "most_likely": "0-1"
+      },
+      "confidence": 0.3961,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "654345",
+      "expected_goals": {
+        "home": 1.5,
+        "away": 1.11
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.5343,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601284",
+      "expected_goals": {
+        "home": 1.83,
+        "away": 1.11
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.3786,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601335",
+      "expected_goals": {
+        "home": 1.21,
+        "away": 1.58
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.6284,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601235",
+      "expected_goals": {
+        "home": 1.9,
+        "away": 1.22
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.5679,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601229",
+      "expected_goals": {
+        "home": 1.11,
+        "away": 1.57
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.7404,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601257",
+      "expected_goals": {
+        "home": 1.18,
+        "away": 1.8
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.6171,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601404",
+      "expected_goals": {
+        "home": 1.41,
+        "away": 1.44
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.5236,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601183",
+      "expected_goals": {
+        "home": 1.91,
+        "away": 1.11
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.6747,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601401",
+      "expected_goals": {
+        "home": 1.72,
+        "away": 1.38
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.5872,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601302",
+      "expected_goals": {
+        "home": 1.94,
+        "away": 1.35
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.5376,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601342",
+      "expected_goals": {
+        "home": 1.84,
+        "away": 1.17
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.5102,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601373",
+      "expected_goals": {
+        "home": 1.22,
+        "away": 1.31
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.796,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601389",
+      "expected_goals": {
+        "home": 1.06,
+        "away": 1.88
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.7177,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601278",
+      "expected_goals": {
+        "home": 1.34,
+        "away": 1.66
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.4353,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601418",
+      "expected_goals": {
+        "home": 1.75,
+        "away": 1.05
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.6508,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601407",
+      "expected_goals": {
+        "home": 1.46,
+        "away": 1.49
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.508,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601422",
+      "expected_goals": {
+        "home": 1.28,
+        "away": 1.39
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.5139,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601275",
+      "expected_goals": {
+        "home": 1.89,
+        "away": 1.16
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.4207,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601216",
+      "expected_goals": {
+        "home": 1.48,
+        "away": 1.55
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.6724,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "607692",
+      "expected_goals": {
+        "home": 1.64,
+        "away": 1.01
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.389,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601290",
+      "expected_goals": {
+        "home": 2.04,
+        "away": 1.21
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.4745,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601388",
+      "expected_goals": {
+        "home": 2.11,
+        "away": 0.9
+      },
+      "score": {
+        "most_likely": "2-0"
+      },
+      "confidence": 0.5259,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601321",
+      "expected_goals": {
+        "home": 1.43,
+        "away": 1.59
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.4825,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601242",
+      "expected_goals": {
+        "home": 1.62,
+        "away": 1.43
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.3833,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601353",
+      "expected_goals": {
+        "home": 1.62,
+        "away": 1.43
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.4817,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601378",
+      "expected_goals": {
+        "home": 2.03,
+        "away": 1.22
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.644,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601410",
+      "expected_goals": {
+        "home": 1.58,
+        "away": 1.64
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.472,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "224262",
+      "expected_goals": {
+        "home": 1.89,
+        "away": 1.08
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.5528,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601392",
+      "expected_goals": {
+        "home": 1.69,
+        "away": 1.12
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.3763,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601192",
+      "expected_goals": {
+        "home": 2.6,
+        "away": 0.78
+      },
+      "score": {
+        "most_likely": "2-0"
+      },
+      "confidence": 0.8417,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601198",
+      "expected_goals": {
+        "home": 1.79,
+        "away": 1.22
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.7618,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601248",
+      "expected_goals": {
+        "home": 2.07,
+        "away": 0.73
+      },
+      "score": {
+        "most_likely": "2-0"
+      },
+      "confidence": 0.5482,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601188",
+      "expected_goals": {
+        "home": 1.73,
+        "away": 1.33
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.6291,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601329",
+      "expected_goals": {
+        "home": 1.79,
+        "away": 1.14
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.6333,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601376",
+      "expected_goals": {
+        "home": 1.71,
+        "away": 1.39
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.4152,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601288",
+      "expected_goals": {
+        "home": 1.75,
+        "away": 1.4
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.8288,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601175",
+      "expected_goals": {
+        "home": 1.92,
+        "away": 0.97
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.5387,
+      "model_version": "dc-blend-v1"
+    },
+    {
+      "event_id": "601270",
+      "expected_goals": {
+        "home": 1.32,
+        "away": 1.42
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "confidence": 0.415,
+      "model_version": "dc-blend-v1"
+    }
+  ]
+}
