@@ -77,11 +77,12 @@ jobs:
                   value = value.get("short") or value.get("name") or value.get("code") or value.get("type")
               return str(value or "").strip().upper().replace(" ", "_").replace("-", "_")
 
-          live_statuses = {"LIVE", "IN_PLAY", "INPLAY", "1H", "HT", "2H", "ET", "AET", "PEN", "P", "BREAK", "PAUSED"}
+          live_statuses = {"LIVE", "IN_PROGRESS", "INPROGRESS", "IN_PLAY", "INPLAY", "1H", "HT", "2H", "ET", "AET", "PEN", "P", "BREAK", "PAUSED"}
+          primary_live = [event for event in primary_events if isinstance(event, dict) and status_text(event) in live_statuses]
           fallback_live = [event for event in fallback_events if isinstance(event, dict) and status_text(event) in live_statuses]
 
-          if primary_events:
-              provider_data, selected_events, source = primary, primary_events, "events/live"
+          if primary_live:
+              provider_data, selected_events, source = {"events": primary_live}, primary_live, "events/live (status-verified)"
           elif fallback_live:
               provider_data, selected_events, source = {"events": fallback_live}, fallback_live, "events?status=live (status-verified)"
           else:
@@ -98,7 +99,7 @@ jobs:
               "fetched_at": datetime.now(timezone.utc).isoformat(),
               "source": source,
               "diagnostics": {
-                  "primary_count": len(primary_events),
+                  "primary_count": len(primary_events),\n                  "primary_verified_live_count": len(primary_live),
                   "fallback_count": len(fallback_events),
                   "fallback_verified_live_count": len(fallback_live),
                   "fallback_statuses": status_samples
