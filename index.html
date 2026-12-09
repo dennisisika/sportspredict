@@ -156,11 +156,18 @@
     .live-commentary-body { display:grid; gap:5px; padding-top:6px; }
     .match-row { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:7px; font-size:.82rem; font-weight:600; }
     .team-home,.team-away { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-    .live-team { display:flex; align-items:center; gap:7px; min-width:0; }
+    .live-team { display:flex; align-items:center; gap:clamp(4px,.8vw,7px); min-width:0; width:100%; }
     .live-team.team-away { justify-content:flex-end; }
-    .live-team img { width:25px; height:25px; flex:0 0 25px; object-fit:contain; }
-    .live-team-name { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-    @media(max-width:520px){.live-team{gap:5px}.live-team img{width:21px;height:21px;flex-basis:21px}.match-row{font-size:.76rem}}
+    .live-team img { width:clamp(17px,2.2vw,24px); height:clamp(17px,2.2vw,24px); flex:0 0 clamp(17px,2.2vw,24px); object-fit:contain; display:block; }
+    .live-team-name { min-width:0; flex:1 1 auto; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .match-row { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:clamp(4px,1vw,8px); }
+    .team-away .live-team-name { text-align:right; }
+    @media(max-width:520px){
+      .live-team { gap:4px; }
+      .live-team img { width:clamp(16px,5vw,20px); height:clamp(16px,5vw,20px); flex-basis:clamp(16px,5vw,20px); }
+      .match-row { font-size:.72rem; gap:4px; }
+      .score { font-size:.86rem; }
+    }
     .team-away { text-align:right; }
     .score { white-space:nowrap; font-size:.92rem; font-weight:800; font-variant-numeric:tabular-nums; color:#ef4444; }
     .score.has-scored { animation:score-pop .9s cubic-bezier(.2,.8,.2,1); transform-origin:center; }
