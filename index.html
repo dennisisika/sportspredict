@@ -1192,14 +1192,69 @@
       line.append(name,result); parent.appendChild(line);
     }
 
-    function renderMotdPredictionDetails(prediction,home,away,panel) {
+    function poissonProbabilities(lambda) {
+      const rate=Math.max(0.05,Math.min(6,Number(lambda)||0.05));
+      const values=[Math.exp(-rate)];
+      for(let goals=1;goals<=10;goals++) values.push(values[goals-1]*rate/goals);
+      return values;
+    }
+
+    function buildLocalMatchForecast(fixture,standingMap,formMap) {
+      const projection=calculateProjectedScore(fixture,standingMap,formMap);
+      const home=poissonProbabilities(projection.expectedHome),away=poissonProbabilities(projection.expectedAway);
+      let homeWin=0,draw=0,awayWin=0,over15=0,over25=0,over35=0,btts=0;
+      for(let h=0;h<home.length;h++) for(let a=0;a<away.length;a++) {
+        const p=home[h]*away[a];
+        if(h>a) homeWin+=p; else if(h===a) draw+=p; else awayWin+=p;
+        if(h+a>=2) over15+=p;
+        if(h+a>=3) over25+=p;
+        if(h+a>=4) over35+=p;
+        if(h>0&&a>0) btts+=p;
+      }
+      const total=homeWin+draw+awayWin;
+      return {score:projection.home+" - "+projection.away,prob_home:homeWin/total*100,prob_draw:draw/total*100,prob_away:awayWin/total*100,
+        expected_home:projection.expectedHome,expected_away:projection.expectedAway,over15:over15*100,over25:over25*100,over35:over35*100,
+        btts:btts*100,dnbHome:homeWin/(homeWin+awayWin)*100,basedOnForm:projection.basedOnForm};
+    }
+
+    function renderMotdPredictionDetails(prediction,home,away,panel,localForecast) {
       panel.replaceChildren();
-      if (!prediction) {
-        const note=document.createElement("p");
-        note.className="motd-prediction-note";
-        note.textContent="No Bzzoiro forecast is currently available for this fixture. Please check again closer to kick-off.";
-        panel.appendChild(note);
-        return;
+      if (!prediction && !localForecast) {
+        const note=document.createElement("p");note.className="motd-prediction-note";
+        note.textContent="Forecast data is unavailable. Recent results or league statistics may not yet be synced.";
+        panel.appendChild(note);return;
+      }
+      if (!prediction && localForecast) {
+        const heading=document.createElement("div");heading.className="motd-prediction-heading";
+        const title=document.createElement("strong");title.textContent="TEAM PREDICT · STATISTICAL MODEL";
+        const source=document.createElement("span");source.textContent="Local estimate";
+        heading.append(title,source);panel.appendChild(heading);
+        const grid=document.createElement("div");grid.className="motd-prediction-grid";
+        [[(home.name||"Home")+" win",localForecast.prob_home],["Draw",localForecast.prob_draw],[(away.name||"Away")+" win",localForecast.prob_away]].forEach(([label,value])=>{
+          const card=document.createElement("div");card.className="motd-prediction-stat";
+          const small=document.createElement("small");small.textContent=label;
+          const strong=document.createElement("strong");strong.textContent=value.toFixed(1)+"%";
+          card.append(small,strong);grid.appendChild(card);
+        });
+        panel.appendChild(grid);
+        const bar=document.createElement("div");bar.className="motd-prediction-bar";
+        [localForecast.prob_home,localForecast.prob_draw,localForecast.prob_away].forEach(value=>{const segment=document.createElement("span");segment.style.width=value+"%";bar.appendChild(segment);});
+        panel.appendChild(bar);
+        const markets=document.createElement("div");markets.className="motd-prediction-grid";
+        const makeCard=(headingText,rows)=>{
+          const card=document.createElement("section");card.className="motd-prediction-stat";
+          const small=document.createElement("small");small.textContent=headingText;card.appendChild(small);
+          rows.forEach(([label,value])=>appendPredictionLine(card,label,value));return card;
+        };
+        markets.append(
+          makeCard("GOALS",[["Expected "+(home.name||"Home"),localForecast.expected_home.toFixed(2)],["Expected "+(away.name||"Away"),localForecast.expected_away.toFixed(2)],
+            ["Over 1.5",localForecast.over15.toFixed(1)+"%"],["Over 2.5",localForecast.over25.toFixed(1)+"%"],["Over 3.5",localForecast.over35.toFixed(1)+"%"]]),
+          makeCard("OTHER MARKETS",[["Both teams to score",localForecast.btts.toFixed(1)+"%"],["Most likely score",localForecast.score],["Draw no bet · Home",localForecast.dnbHome.toFixed(1)+"%"]])
+        );
+        panel.appendChild(markets);
+        const note=document.createElement("p");note.className="motd-prediction-note";
+        note.textContent="Based on available season scoring/conceding rates"+(localForecast.basedOnForm?" and recent form.":". Recent form unavailable; league baseline used.")+" Probabilities are estimates, not guarantees. Corner markets and provider confidence are not available in this local model.";
+        panel.appendChild(note);return;
       }
       const markets=prediction.markets || prediction;
       const result=markets.match_result || prediction.match_result || {};
@@ -1300,7 +1355,10 @@
           predictionPanel.hidden = !opening;
           predictionButton.setAttribute("aria-expanded",String(opening));
           predictionButton.textContent = opening ? "Hide predictions" : "View predictions";
-          if (opening) renderMotdPredictionDetails(provider,home,away,predictionPanel);
+          if (opening) {
+            const localForecast=provider?null:buildLocalMatchForecast(fixture,standingMap,formMap);
+            renderMotdPredictionDetails(provider,home,away,predictionPanel,localForecast);
+          }
         };
       }
       competition.textContent = (league.name || "Football") + (league.country ? " · " + league.country : "");
