@@ -1178,6 +1178,7 @@
     }
 
     function predictionPercent(value) {
+      if (value === null || value === undefined || value === "") return null;
       const number = Number(value);
       return Number.isFinite(number) ? Math.max(0,Math.min(100,number)) : null;
     }
@@ -1243,8 +1244,8 @@
       };
       marketsGrid.append(
         marketCard("GOALS",[
-          ["Expected "+(home.name||"Home"),Number.isFinite(Number(expected.home))?Number(expected.home).toFixed(2):null],
-          ["Expected "+(away.name||"Away"),Number.isFinite(Number(expected.away))?Number(expected.away).toFixed(2):null],
+          ["Expected "+(home.name||"Home"),expected.home !== null && expected.home !== undefined && Number.isFinite(Number(expected.home))?Number(expected.home).toFixed(2):null],
+          ["Expected "+(away.name||"Away"),expected.away !== null && expected.away !== undefined && Number.isFinite(Number(expected.away))?Number(expected.away).toFixed(2):null],
           ["Over 1.5",predictionPercent(goals.prob_over_15)],
           ["Over 2.5",predictionPercent(goals.prob_over_25)],
           ["Over 3.5",predictionPercent(goals.prob_over_35)]
