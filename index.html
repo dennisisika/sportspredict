@@ -434,6 +434,47 @@
     .live-launcher{left:22px;right:auto}
     @media(max-width:640px){.live-drawer{border-radius:0}.live-launcher{left:14px;right:auto}}
 
+  
+    /* Match of the Day — clean, balanced spotlight */
+    .motd-panel{
+      grid-column:1/-1;min-height:0;display:grid;grid-template-columns:1fr;
+      justify-items:center;gap:16px;padding:24px clamp(16px,3vw,32px);
+      text-align:center;overflow:hidden;
+      background:radial-gradient(ellipse at 50% 0%,rgba(53,208,127,.16),transparent 55%),linear-gradient(135deg,#102a40,#0b1929 72%);
+      border:1px solid rgba(53,208,127,.3);
+    }
+    .motd-copy{width:100%;display:grid;justify-items:center;gap:6px}
+    .motd-copy .eyebrow{margin:0;font-size:.68rem;letter-spacing:.16em}
+    .motd-copy h3{margin:0;font-size:clamp(1.35rem,2.6vw,1.8rem);letter-spacing:-.035em}
+    .motd-copy p:not(.eyebrow){margin:0;color:#c1d2e0;font-size:.78rem}
+    .motd-note{display:none}
+    .motd-match{
+      width:min(760px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,.7fr) minmax(0,1fr);
+      align-items:center;gap:clamp(8px,2vw,22px);padding:clamp(15px,2.5vw,24px);
+      border:1px solid rgba(160,190,215,.18);border-radius:14px;background:rgba(3,13,24,.42);
+    }
+    .motd-team{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+    .motd-team img,.motd-crest{width:clamp(48px,7vw,68px);height:clamp(48px,7vw,68px);object-fit:contain;font-size:2.2rem}
+    .motd-team strong{font-size:clamp(.76rem,1.5vw,.95rem);line-height:1.3;overflow-wrap:anywhere}
+    .motd-projection{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+    .motd-projection-label{color:#73e3a5;font-size:.62rem;font-weight:900;letter-spacing:.12em}
+    .motd-projection strong{font-size:clamp(1.8rem,4vw,2.65rem);line-height:1;font-weight:900;letter-spacing:.02em}
+    .motd-kickoff{font-size:.7rem;color:#b4c6d6}
+    .motd-insights{max-width:420px;font-size:.68rem;line-height:1.45;color:#b9d1c5}
+    html[data-theme="light"] .motd-panel{background:radial-gradient(ellipse at 50% 0%,rgba(53,208,127,.12),transparent 55%),linear-gradient(135deg,#e5f4ec,#f5f8fa);border-color:#c8e8d5}
+    html[data-theme="light"] .motd-match{background:rgba(255,255,255,.72);border-color:#d3e1e9}
+    html[data-theme="light"] .motd-copy p:not(.eyebrow),html[data-theme="light"] .motd-kickoff{color:#52677b}
+    @media(max-width:520px){
+      .motd-panel{padding:18px 13px;gap:13px}
+      .motd-match{grid-template-columns:minmax(0,1fr) minmax(82px,.72fr) minmax(0,1fr);gap:5px;padding:13px 8px}
+      .motd-team{gap:8px}
+      .motd-team img,.motd-crest{width:42px;height:42px}
+      .motd-team strong{font-size:.68rem}
+      .motd-projection strong{font-size:1.75rem}
+      .motd-projection-label{font-size:.52rem;letter-spacing:.08em}
+      .motd-insights{font-size:.62rem}
+    }
+
   </style>
 </head>
 <body>
@@ -452,7 +493,7 @@
     <section class="page-intro"><p class="eyebrow">Football centre</p><h2>Follow the game.</h2><p>Live match information, results and team statistics in one place.</p></section>
     <div class="content-grid">
       <section class="panel feature motd-panel" id="match-of-the-day" aria-label="Match of the day">
-        <div class="motd-copy"><p class="eyebrow">Today's spotlight</p><h3>Match of the Day</h3><p id="motd-competition">Finding today's standout fixture…</p><span class="motd-note">A statistical score projection based on available league performance data</span></div>
+        <div class="motd-copy"><p class="eyebrow">Today's spotlight</p><h3>Match of the Day</h3><p id="motd-competition">Finding today's standout fixture…</p><span class="motd-note">Match spotlight · stats and score projection</span></div>
         <div class="motd-match" id="motd-match" aria-live="polite"><div class="motd-team"><span class="motd-crest" id="motd-home-logo">⚽</span><strong id="motd-home">Home team</strong></div><div class="motd-projection"><span class="motd-projection-label" id="motd-label">PROJECTED SCORE</span><strong id="motd-score">— : —</strong><span class="motd-kickoff" id="motd-kickoff">Kick-off TBC</span><span class="motd-insights" id="motd-insights">Loading match insights…</span></div><div class="motd-team"><span class="motd-crest" id="motd-away-logo">⚽</span><strong id="motd-away">Away team</strong></div></div>
       </section>
 
