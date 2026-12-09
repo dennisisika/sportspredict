@@ -586,9 +586,14 @@
       return ["FT","FINISHED","FULLTIME","AET","AFTEREXTRATIME","PEN","PENALTIES","ENDED","COMPLETE","COMPLETED"].includes(status);
     }
 
+    function isLiveMatch(match) {
+      const status = String(match.status || "").toUpperCase().replace(/[^A-Z]/g,"");
+      return ["LIVE","INPROGRESS","INPLAY","1H","HT","2H","ET","AET","PEN","P","BREAK","PAUSED"].includes(status);
+    }
+
     function renderMatches() {
       const selectedLeague = leagueFilter.value;
-      const matches = cachedMatches.filter(match => selectedLeague === "all" || match.league === selectedLeague)
+      const matches = cachedMatches.filter(match => isLiveMatch(match) && (selectedLeague === "all" || match.league === selectedLeague))
         .sort((a,b) => Number(isFinishedMatch(a)) - Number(isFinishedMatch(b)));
       matchList.replaceChildren();
       if (!matches.length) {
