@@ -1,9 +1,9 @@
 {
-  "fetched_at": "2026-12-09T11:30:52.030438+00:00",
+  "fetched_at": "2026-12-09T11:36:54.903623+00:00",
   "source": "events/live (status-verified)",
   "diagnostics": {
-    "primary_count": 10,
-    "primary_verified_live_count": 9,
+    "primary_count": 9,
+    "primary_verified_live_count": 8,
     "fallback_count": 200,
     "fallback_verified_live_count": 0,
     "fallback_statuses": {
@@ -12,30 +12,6 @@
   },
   "provider_data": {
     "events": [
-      {
-        "id": 629389,
-        "league_id": 51,
-        "league_name": "Emperor Cup",
-        "home_team_id": 1939,
-        "home_team": "Gamba Osaka",
-        "away_team_id": 1935,
-        "away_team": "Urawa Red Diamonds",
-        "event_date": "2026-12-09T09:00:00Z",
-        "status": "inprogress",
-        "period": "extra_time",
-        "current_minute": 105,
-        "period_started_at": "2026-12-09T11:17:00Z",
-        "home_score": 2,
-        "away_score": 1,
-        "penalty_shootout": null,
-        "extra_time_score": null,
-        "home_score_ht": 1,
-        "away_score_ht": 1,
-        "live_websocket": true,
-        "websocket_plus": false,
-        "realtime_odds": true,
-        "last_updated": "2026-12-09T11:30:13Z"
-      },
       {
         "id": 629387,
         "league_id": 51,
@@ -47,7 +23,7 @@
         "event_date": "2026-12-09T10:00:00Z",
         "status": "inprogress",
         "period": "2nd_half",
-        "current_minute": 70,
+        "current_minute": 76,
         "period_started_at": "2026-12-09T11:04:23Z",
         "home_score": 1,
         "away_score": 1,
@@ -58,7 +34,7 @@
         "live_websocket": true,
         "websocket_plus": false,
         "realtime_odds": true,
-        "last_updated": "2026-12-09T11:30:13Z"
+        "last_updated": "2026-12-09T11:36:10Z"
       },
       {
         "id": 629388,
@@ -71,7 +47,7 @@
         "event_date": "2026-12-09T10:00:00Z",
         "status": "inprogress",
         "period": "2nd_half",
-        "current_minute": 66,
+        "current_minute": 72,
         "period_started_at": "2026-12-09T11:09:08Z",
         "home_score": 0,
         "away_score": 2,
@@ -82,7 +58,7 @@
         "live_websocket": true,
         "websocket_plus": false,
         "realtime_odds": true,
-        "last_updated": "2026-12-09T11:30:13Z"
+        "last_updated": "2026-12-09T11:36:10Z"
       },
       {
         "id": 629390,
@@ -95,7 +71,7 @@
         "event_date": "2026-12-09T10:00:00Z",
         "status": "inprogress",
         "period": "2nd_half",
-        "current_minute": 73,
+        "current_minute": 79,
         "period_started_at": "2026-12-09T11:01:45Z",
         "home_score": 2,
         "away_score": 0,
@@ -106,31 +82,7 @@
         "live_websocket": true,
         "websocket_plus": false,
         "realtime_odds": true,
-        "last_updated": "2026-12-09T11:30:13Z"
-      },
-      {
-        "id": 629392,
-        "league_id": 51,
-        "league_name": "Emperor Cup",
-        "home_team_id": 1930,
-        "home_team": "Kyoto Sanga FC",
-        "away_team_id": 1933,
-        "away_team": "Sanfrecce Hiroshima",
-        "event_date": "2026-12-09T10:00:00Z",
-        "status": "inprogress",
-        "period": "2nd_half",
-        "current_minute": 68,
-        "period_started_at": "2026-12-09T11:06:35Z",
-        "home_score": 0,
-        "away_score": 2,
-        "penalty_shootout": null,
-        "extra_time_score": null,
-        "home_score_ht": 0,
-        "away_score_ht": 1,
-        "live_websocket": true,
-        "websocket_plus": false,
-        "realtime_odds": true,
-        "last_updated": "2026-12-09T11:30:13Z"
+        "last_updated": "2026-12-09T11:36:10Z"
       },
       {
         "id": 629393,
@@ -143,7 +95,7 @@
         "event_date": "2026-12-09T10:00:00Z",
         "status": "inprogress",
         "period": "2nd_half",
-        "current_minute": 72,
+        "current_minute": 78,
         "period_started_at": "2026-12-09T11:02:30Z",
         "home_score": 1,
         "away_score": 1,
@@ -154,7 +106,7 @@
         "live_websocket": true,
         "websocket_plus": false,
         "realtime_odds": true,
-        "last_updated": "2026-12-09T11:30:13Z"
+        "last_updated": "2026-12-09T11:36:10Z"
       },
       {
         "id": 629394,
@@ -167,8 +119,8 @@
         "event_date": "2026-12-09T10:00:00Z",
         "status": "inprogress",
         "period": "2nd_half",
-        "current_minute": 69,
-        "period_started_at": "2026-12-09T11:05:45Z",
+        "current_minute": 76,
+        "period_started_at": "2026-12-09T11:04:45Z",
         "home_score": 3,
         "away_score": 0,
         "penalty_shootout": null,
@@ -178,7 +130,7 @@
         "live_websocket": true,
         "websocket_plus": false,
         "realtime_odds": true,
-        "last_updated": "2026-12-09T11:30:13Z"
+        "last_updated": "2026-12-09T11:36:10Z"
       },
       {
         "id": 656665,
@@ -191,7 +143,7 @@
         "event_date": "2026-12-09T10:00:00Z",
         "status": "inprogress",
         "period": "2nd_half",
-        "current_minute": 70,
+        "current_minute": 76,
         "period_started_at": "2026-12-09T11:04:15Z",
         "home_score": 1,
         "away_score": 1,
@@ -202,7 +154,31 @@
         "live_websocket": true,
         "websocket_plus": false,
         "realtime_odds": true,
-        "last_updated": "2026-12-09T11:30:13Z"
+        "last_updated": "2026-12-09T11:36:10Z"
+      },
+      {
+        "id": 629392,
+        "league_id": 51,
+        "league_name": "Emperor Cup",
+        "home_team_id": 1930,
+        "home_team": "Kyoto Sanga FC",
+        "away_team_id": 1933,
+        "away_team": "Sanfrecce Hiroshima",
+        "event_date": "2026-12-09T10:00:00Z",
+        "status": "inprogress",
+        "period": "2nd_half",
+        "current_minute": 74,
+        "period_started_at": "2026-12-09T11:06:35Z",
+        "home_score": 0,
+        "away_score": 2,
+        "penalty_shootout": null,
+        "extra_time_score": null,
+        "home_score_ht": 0,
+        "away_score_ht": 1,
+        "live_websocket": true,
+        "websocket_plus": false,
+        "realtime_odds": true,
+        "last_updated": "2026-12-09T11:36:10Z"
       },
       {
         "id": 656574,
@@ -215,8 +191,8 @@
         "event_date": "2026-12-09T11:00:00Z",
         "status": "inprogress",
         "period": "1st_half",
-        "current_minute": 29,
-        "period_started_at": "2026-12-09T11:00:26Z",
+        "current_minute": 34,
+        "period_started_at": "2026-12-09T11:01:33Z",
         "home_score": 0,
         "away_score": 0,
         "penalty_shootout": null,
@@ -226,7 +202,7 @@
         "live_websocket": true,
         "websocket_plus": false,
         "realtime_odds": true,
-        "last_updated": "2026-12-09T11:30:13Z"
+        "last_updated": "2026-12-09T11:36:10Z"
       }
     ]
   }
