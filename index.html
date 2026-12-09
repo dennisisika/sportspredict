@@ -156,6 +156,11 @@
     .live-commentary-body { display:grid; gap:5px; padding-top:6px; }
     .match-row { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:7px; font-size:.82rem; font-weight:600; }
     .team-home,.team-away { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .live-team { display:flex; align-items:center; gap:7px; min-width:0; }
+    .live-team.team-away { justify-content:flex-end; }
+    .live-team img { width:25px; height:25px; flex:0 0 25px; object-fit:contain; }
+    .live-team-name { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    @media(max-width:520px){.live-team{gap:5px}.live-team img{width:21px;height:21px;flex-basis:21px}.match-row{font-size:.76rem}}
     .team-away { text-align:right; }
     .score { white-space:nowrap; font-size:.92rem; font-weight:800; font-variant-numeric:tabular-nums; color:#ef4444; }
     .score.has-scored { animation:score-pop .9s cubic-bezier(.2,.8,.2,1); transform-origin:center; }
@@ -624,6 +629,9 @@
       const minuteValue = pick(event, ["minute", "current_minute", "elapsed", "time_elapsed", "match_minute"]) ?? (timeValue && typeof timeValue === "object" ? pick(timeValue, ["elapsed", "minute", "current"]) : timeValue);
       return {
         id: pick(event, ["id","event_id","fixture_id"]),
+        home_team_id: pick(event, ["home_team_id","home_id"]) ?? (home && typeof home === "object" ? pick(home, ["id","team_id"]) : undefined),
+        away_team_id: pick(event, ["away_team_id","away_id"]) ?? (away && typeof away === "object" ? pick(away, ["id","team_id"]) : undefined),
+        league_id: pick(event, ["league_id","competition_id"]) ?? (leagueValue && typeof leagueValue === "object" ? pick(leagueValue, ["id","league_id"]) : undefined),
         league: typeof leagueValue === "string" ? leagueValue : teamName(leagueValue) === "TBC" ? "Football" : teamName(leagueValue),
         home: teamName(home),
         away: teamName(away),
@@ -755,16 +763,28 @@
 
           const row = document.createElement("div");
           row.className = "match-row";
-          const home = document.createElement("span");
-          home.className = "team-home";
-          home.textContent = match.home;
+          const home = document.createElement("div");
+          home.className = "team-home live-team";
+          const homeLogoUrl = resolveTeamLogo({provider_id:match.home_team_id},match,"home");
+          const homeLogo = safeLogo(homeLogoUrl,match.home + " crest");
+          if (homeLogo) home.appendChild(homeLogo);
+          const homeName = document.createElement("span");
+          homeName.className = "live-team-name";
+          homeName.textContent = match.home;
+          home.appendChild(homeName);
           const score = document.createElement("span");
           const matchKey = liveMatchKey(match);
           score.className = "score" + (newlyScored.has(matchKey) ? " has-scored" : "");
           score.textContent = match.score;
-          const away = document.createElement("span");
-          away.className = "team-away";
-          away.textContent = match.away;
+          const away = document.createElement("div");
+          away.className = "team-away live-team";
+          const awayLogoUrl = resolveTeamLogo({provider_id:match.away_team_id},match,"away");
+          const awayLogo = safeLogo(awayLogoUrl,match.away + " crest");
+          if (awayLogo) away.appendChild(awayLogo);
+          const awayName = document.createElement("span");
+          awayName.className = "live-team-name";
+          awayName.textContent = match.away;
+          away.appendChild(awayName);
           row.append(home, score, away);
           card.append(meta, row);
           const goalAlert = activeGoalAlerts.get(matchKey);
