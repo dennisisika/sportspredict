@@ -314,6 +314,28 @@
     html[data-theme="light"] .motd-match{background:rgba(255,255,255,.68);border-color:#d3e1e9}
     @media(max-width:700px){.motd-panel{grid-template-columns:minmax(0,1fr);gap:17px;padding:21px}.motd-match{gap:8px;padding:14px}.motd-team img,.motd-crest{width:42px;height:42px}.motd-team strong{font-size:.72rem}}
     
+    .motd-prediction-actions{grid-column:1/-1;display:flex;justify-content:center;margin-top:-8px}
+    .motd-prediction-actions button{min-width:190px;border-color:rgba(53,208,127,.5);background:rgba(53,208,127,.12);color:#8ff0b8}
+    .motd-prediction-panel{grid-column:1/-1;display:grid;gap:12px;padding:16px;border:1px solid rgba(53,208,127,.28);border-radius:13px;background:rgba(4,17,29,.48)}
+    .motd-prediction-panel[hidden]{display:none}
+    .motd-prediction-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .motd-prediction-heading strong{font-size:.82rem;letter-spacing:.04em}
+    .motd-prediction-heading span,.motd-prediction-note{color:var(--muted);font-size:.65rem}
+    .motd-prediction-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+    .motd-prediction-stat{min-width:0;padding:10px;border:1px solid var(--line);border-radius:9px;background:rgba(8,21,34,.48)}
+    .motd-prediction-stat small{display:block;color:var(--muted);font-size:.62rem;margin-bottom:6px}
+    .motd-prediction-stat strong{font-size:1rem;font-variant-numeric:tabular-nums}
+    .motd-prediction-stat p{margin:4px 0 0;color:var(--muted);font-size:.62rem}
+    .motd-prediction-bar{display:flex;height:8px;overflow:hidden;border-radius:99px;background:#26394c}
+    .motd-prediction-bar span:nth-child(1){background:#35d07f}
+    .motd-prediction-bar span:nth-child(2){background:#91a4b8}
+    .motd-prediction-bar span:nth-child(3){background:#e6a34a}
+    .motd-prediction-market{display:grid;gap:6px}
+    .motd-prediction-market h4{margin:0;color:#73e3a5;font-size:.67rem;letter-spacing:.08em;text-transform:uppercase}
+    .motd-prediction-line{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid rgba(145,164,184,.12);font-size:.72rem}
+    .motd-prediction-line span{color:var(--muted)}
+    @media(max-width:520px){.motd-prediction-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.motd-prediction-panel{padding:11px}}
+
     /* Popular Games spotlight */
     .popular-panel{grid-column:1/-1;padding:20px;background:linear-gradient(125deg,rgba(24,55,78,.96),rgba(13,27,43,.98));border-color:rgba(53,208,127,.28)}
     .popular-panel,.dummy-ad-panel{min-height:360px}
@@ -506,7 +528,7 @@
     <div class="content-grid">
       <section class="panel feature motd-panel" id="match-of-the-day" aria-label="Match of the day">
         <div class="motd-copy"><p class="eyebrow">Today's spotlight</p><h3>Match of the Day</h3><p id="motd-competition">Finding today's standout fixture…</p><span class="motd-note">Match spotlight · stats and score projection</span></div>
-        <div class="motd-match" id="motd-match" aria-live="polite"><div class="motd-team"><span class="motd-crest" id="motd-home-logo">⚽</span><strong id="motd-home">Home team</strong></div><div class="motd-projection"><span class="motd-projection-label" id="motd-label">PROJECTED SCORE</span><strong id="motd-score">— : —</strong><span class="motd-kickoff" id="motd-kickoff">Kick-off TBC</span><span class="motd-insights" id="motd-insights">Loading match insights…</span></div><div class="motd-team"><span class="motd-crest" id="motd-away-logo">⚽</span><strong id="motd-away">Away team</strong></div></div>
+        <div class="motd-match" id="motd-match" aria-live="polite"><div class="motd-team"><span class="motd-crest" id="motd-home-logo">⚽</span><strong id="motd-home">Home team</strong></div><div class="motd-projection"><span class="motd-projection-label" id="motd-label">PROJECTED SCORE</span><strong id="motd-score">— : —</strong><span class="motd-kickoff" id="motd-kickoff">Kick-off TBC</span><span class="motd-insights" id="motd-insights">Loading match insights…</span></div><div class="motd-team"><span class="motd-crest" id="motd-away-logo">⚽</span><strong id="motd-away">Away team</strong></div></div><div class="motd-prediction-actions"><button type="button" id="motd-prediction-toggle" aria-expanded="false">View predictions</button></div><div class="motd-prediction-panel" id="motd-prediction-panel" hidden aria-live="polite"></div>
       </section>
 
       <section class="panel popular-panel" id="popular-games" aria-label="Popular games">
@@ -1143,14 +1165,105 @@
         if (!response.ok) throw new Error("Prediction cache HTTP " + response.status);
         const payload = await response.json();
         const map = new Map();
-        (payload.predictions || []).forEach(item => {
-          if (item.event_id !== null && item.event_id !== undefined) map.set(String(item.event_id),item);
+        const predictions = Array.isArray(payload) ? payload : (payload.predictions || payload.results || []);
+        predictions.forEach(item => {
+          const eventId = item.event_id ?? item.event?.id ?? item.fixture_id;
+          if (eventId !== null && eventId !== undefined) map.set(String(eventId),item);
         });
         return map;
       } catch (error) {
         console.warn("Provider predictions unavailable:",error.message);
         return new Map();
       }
+    }
+
+    function predictionPercent(value) {
+      const number = Number(value);
+      return Number.isFinite(number) ? Math.max(0,Math.min(100,number)) : null;
+    }
+
+    function appendPredictionLine(parent,label,value) {
+      if (value === null || value === undefined || value === "") return;
+      const line=document.createElement("div");
+      line.className="motd-prediction-line";
+      const name=document.createElement("span"); name.textContent=label;
+      const result=document.createElement("strong"); result.textContent=String(value);
+      line.append(name,result); parent.appendChild(line);
+    }
+
+    function renderMotdPredictionDetails(prediction,home,away,panel) {
+      panel.replaceChildren();
+      if (!prediction) {
+        const note=document.createElement("p");
+        note.className="motd-prediction-note";
+        note.textContent="No Bzzoiro forecast is currently available for this fixture. Please check again closer to kick-off.";
+        panel.appendChild(note);
+        return;
+      }
+      const markets=prediction.markets || prediction;
+      const result=markets.match_result || prediction.match_result || {};
+      const expected=markets.expected_goals || prediction.expected_goals || {};
+      const goals=markets.over_under || prediction.over_under || {};
+      const btts=markets.btts || prediction.btts || {};
+      const score=markets.score || prediction.score || {};
+      const corners=markets.corners || prediction.corners || {};
+      const model=prediction.model || {};
+      const confidence=prediction.confidence ?? model.confidence;
+      const header=document.createElement("div"); header.className="motd-prediction-heading";
+      const heading=document.createElement("strong"); heading.textContent="BZZOIRO MATCH FORECAST";
+      const updated=document.createElement("span");
+      const stamp=prediction.updated_at || prediction.created_at;
+      updated.textContent=stamp ? "Updated "+new Date(stamp).toLocaleString("en-KE",{timeZone:"Africa/Nairobi"})+" EAT" : (model.version || prediction.model_version || "Provider forecast");
+      header.append(heading,updated); panel.appendChild(header);
+
+      const grid=document.createElement("div"); grid.className="motd-prediction-grid";
+      const outcomes=[
+        {label:(home.name || "Home")+" win",value:predictionPercent(result.prob_home)},
+        {label:"Draw",value:predictionPercent(result.prob_draw)},
+        {label:(away.name || "Away")+" win",value:predictionPercent(result.prob_away)}
+      ];
+      outcomes.forEach(item=>{
+        const card=document.createElement("div"); card.className="motd-prediction-stat";
+        const small=document.createElement("small"); small.textContent=item.label;
+        const strong=document.createElement("strong"); strong.textContent=item.value===null?"—":item.value.toFixed(1)+"%";
+        card.append(small,strong); grid.appendChild(card);
+      });
+      panel.appendChild(grid);
+      if(outcomes.every(item=>item.value!==null)){
+        const bar=document.createElement("div"); bar.className="motd-prediction-bar";
+        outcomes.forEach(item=>{const segment=document.createElement("span");segment.style.width=item.value+"%";bar.appendChild(segment);});
+        panel.appendChild(bar);
+      }
+      const marketsGrid=document.createElement("div"); marketsGrid.className="motd-prediction-grid";
+      const marketCard=(title,lines)=>{
+        const block=document.createElement("section");block.className="motd-prediction-stat";
+        const h=document.createElement("small");h.textContent=title;block.appendChild(h);
+        lines.forEach(([label,value])=>appendPredictionLine(block,label,value===null||value===undefined?null:(typeof value==="number"?value.toFixed(1)+"%":value)));
+        return block;
+      };
+      marketsGrid.append(
+        marketCard("GOALS",[
+          ["Expected "+(home.name||"Home"),Number.isFinite(Number(expected.home))?Number(expected.home).toFixed(2):null],
+          ["Expected "+(away.name||"Away"),Number.isFinite(Number(expected.away))?Number(expected.away).toFixed(2):null],
+          ["Over 1.5",predictionPercent(goals.prob_over_15)],
+          ["Over 2.5",predictionPercent(goals.prob_over_25)],
+          ["Over 3.5",predictionPercent(goals.prob_over_35)]
+        ]),
+        marketCard("OTHER MARKETS",[
+          ["Both teams score",predictionPercent(btts.prob_yes)],
+          ["Most likely score",score.most_likely],
+          ["Draw no bet · Home",predictionPercent((markets.draw_no_bet||{}).prob_home)],
+          ["Corners over 8.5",predictionPercent(corners?.prob_over_85)],
+          ["Corners over 9.5",predictionPercent(corners?.prob_over_95)],
+          ["Corners over 10.5",predictionPercent(corners?.prob_over_105)]
+        ])
+      );
+      panel.appendChild(marketsGrid);
+      const note=document.createElement("p");note.className="motd-prediction-note";
+      const confidenceNumber=Number(confidence);
+      const confidenceText=Number.isFinite(confidenceNumber)?" · Model confidence "+(confidenceNumber<=1?(confidenceNumber*100).toFixed(1):confidenceNumber.toFixed(1))+"%":"";
+      note.textContent="Forecast probabilities are estimates, not guaranteed results."+(model.version?" Model: "+model.version:prediction.model_version?" Model: "+prediction.model_version:"")+confidenceText;
+      panel.appendChild(note);
     }
 
     function renderMatchOfTheDay(item, standingMap, formMap, providerPredictions) {
@@ -1163,14 +1276,32 @@
       const insightsEl = document.getElementById("motd-insights");
       const homeLogoEl = document.getElementById("motd-home-logo");
       const awayLogoEl = document.getElementById("motd-away-logo");
+      const predictionButton = document.getElementById("motd-prediction-toggle");
+      const predictionPanel = document.getElementById("motd-prediction-panel");
       if (!competition || !homeEl || !awayEl || !scoreEl) return;
       if (!item) {
         competition.textContent = "No standout fixture is currently available.";
         homeEl.textContent = "Home team"; awayEl.textContent = "Away team"; scoreEl.textContent = "— : —";
         if (insightsEl) insightsEl.textContent = "Provider match insights will appear when available.";
+        if (predictionButton) predictionButton.hidden = true;
+        if (predictionPanel) predictionPanel.hidden = true;
         return;
       }
       const {fixture,league,home,away,isLive} = item;
+      const provider = providerPredictions?.get(String(fixture.provider_id));
+      if (predictionButton && predictionPanel) {
+        predictionButton.hidden = Boolean(isLive);
+        predictionPanel.hidden = true;
+        predictionButton.setAttribute("aria-expanded","false");
+        predictionButton.textContent = "View predictions";
+        predictionButton.onclick = () => {
+          const opening = predictionPanel.hidden;
+          predictionPanel.hidden = !opening;
+          predictionButton.setAttribute("aria-expanded",String(opening));
+          predictionButton.textContent = opening ? "Hide predictions" : "View predictions";
+          if (opening) renderMotdPredictionDetails(provider,home,away,predictionPanel);
+        };
+      }
       competition.textContent = (league.name || "Football") + (league.country ? " · " + league.country : "");
       homeEl.textContent = home.name || "Home team";
       awayEl.textContent = away.name || "Away team";
@@ -1191,16 +1322,15 @@
         scoreEl.textContent = (fixture.home_score ?? "—") + " : " + (fixture.away_score ?? "—");
         kickoffEl.textContent = displayMatchStatus(fixture.status || "INPROGRESS",fixture.minute ?? fixture.elapsed ?? fixture.match_minute);
       } else {
-        const provider = providerPredictions?.get(String(fixture.provider_id));
         const fallback = calculateProjectedScore(fixture,standingMap,formMap);
-        const providerScore = provider?.score?.most_likely;
+        const providerScore = provider?.markets?.score?.most_likely || provider?.score?.most_likely;
         labelEl.textContent = providerScore ? "PROVIDER PROJECTED SCORE" : "STATISTICAL ESTIMATE";
         scoreEl.textContent = providerScore || (fallback.home + " : " + fallback.away);
-        const expected = provider?.expected_goals;
+        const expected = provider?.markets?.expected_goals || provider?.expected_goals;
         if (insightsEl) {
           if (expected && Number.isFinite(Number(expected.home)) && Number.isFinite(Number(expected.away))) {
-            const confidence = Number.isFinite(Number(provider.confidence)) ? " · Model confidence " + Math.round(Number(provider.confidence)*100) + "%" : "";
-            insightsEl.textContent = "Expected goals: " + Number(expected.home).toFixed(2) + " – " + Number(expected.away).toFixed(2) + confidence + (provider.model_version ? " · Model " + provider.model_version : "");
+            const confidence = Number.isFinite(Number(provider.model?.confidence ?? provider.confidence)) ? " · Model confidence " + Math.round(Number(provider.model?.confidence ?? provider.confidence)*100) + "%" : "";
+            insightsEl.textContent = "Expected goals: " + Number(expected.home).toFixed(2) + " – " + Number(expected.away).toFixed(2) + confidence + ((provider.model?.version || provider.model_version) ? " · Model " + (provider.model?.version || provider.model_version) : "");
           } else {
             insightsEl.textContent = "Provider forecast unavailable — showing our local statistical estimate.";
           }
