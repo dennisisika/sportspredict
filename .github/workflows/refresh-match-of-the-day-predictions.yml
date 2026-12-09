@@ -121,12 +121,24 @@ jobs:
 
       - name: Publish prediction cache
         run: |
-          if git diff --quiet -- data/predictions.json; then
+          test -s data/predictions.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          payload = json.loads(Path("data/predictions.json").read_text(encoding="utf-8"))
+          predictions = payload.get("predictions") if isinstance(payload, dict) else None
+          if not isinstance(predictions, list):
+              raise SystemExit("Prediction cache has an invalid format.")
+          print(f"Validated {len(predictions)} provider forecasts.")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Stage first: git diff ignores untracked files, which caused the cache
+          # to be skipped even though the API fetch succeeded.
+          git add data/predictions.json
+          if git diff --cached --quiet -- data/predictions.json; then
             echo "Prediction cache has not changed; no commit is needed."
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/predictions.json
           git commit -m "Refresh Match of the Day provider forecasts"
           git push
