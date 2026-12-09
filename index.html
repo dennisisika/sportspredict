@@ -1382,8 +1382,13 @@
         kickoffEl.textContent = displayMatchStatus(fixture.status || "INPROGRESS",fixture.minute ?? fixture.elapsed ?? fixture.match_minute);
       } else {
         const fallback = calculateProjectedScore(fixture,standingMap,formMap);
-        const providerScore = provider?.markets?.score?.most_likely || provider?.score?.most_likely;
-        labelEl.textContent = providerScore ? "PROVIDER PROJECTED SCORE" : "STATISTICAL ESTIMATE";
+        const apiMostLikelyScore = provider?.markets?.score?.most_likely
+          ?? provider?.score?.most_likely
+          ?? provider?.most_likely_score;
+        const providerScore = typeof apiMostLikelyScore === "string"
+          ? apiMostLikelyScore.trim()
+          : "";
+        labelEl.textContent = providerScore ? "API MOST LIKELY SCORE" : "LOCAL STATISTICAL ESTIMATE";
         scoreEl.textContent = providerScore || (fallback.home + " : " + fallback.away);
         const expected = provider?.markets?.expected_goals || provider?.expected_goals;
         if (insightsEl) {
