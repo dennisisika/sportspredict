@@ -1,9 +1,9 @@
 {
-  "fetched_at": "2026-12-09T14:30:18.642711+00:00",
-  "source": "events/live (status-verified)",
+  "fetched_at": "2026-12-09T21:59:25.968308+00:00",
+  "source": "no verified live events",
   "diagnostics": {
-    "primary_count": 3,
-    "primary_verified_live_count": 3,
+    "primary_count": 12,
+    "primary_verified_live_count": 0,
     "fallback_count": 200,
     "fallback_verified_live_count": 0,
     "fallback_statuses": {
@@ -11,79 +11,6 @@
     }
   },
   "provider_data": {
-    "events": [
-      {
-        "id": 655568,
-        "league_id": 47,
-        "league_name": "Tunisian Ligue Professionnelle 1",
-        "home_team_id": 591,
-        "home_team": "Espérance Sportive De Tunis",
-        "away_team_id": 4985,
-        "away_team": "ES Hammam-Sousse",
-        "event_date": "2026-12-09T13:00:00Z",
-        "status": "inprogress",
-        "period": "2nd_half",
-        "current_minute": 63,
-        "period_started_at": "2026-12-09T14:11:00Z",
-        "home_score": 0,
-        "away_score": 0,
-        "penalty_shootout": null,
-        "extra_time_score": null,
-        "home_score_ht": 0,
-        "away_score_ht": 0,
-        "live_websocket": true,
-        "websocket_plus": false,
-        "realtime_odds": true,
-        "last_updated": "2026-12-09T14:29:06Z"
-      },
-      {
-        "id": 655566,
-        "league_id": 47,
-        "league_name": "Tunisian Ligue Professionnelle 1",
-        "home_team_id": 1908,
-        "home_team": "Etoile Sportive Du Sahel",
-        "away_team_id": 1899,
-        "away_team": "Club Africain",
-        "event_date": "2026-12-09T13:00:00Z",
-        "status": "inprogress",
-        "period": "2nd_half",
-        "current_minute": 61,
-        "period_started_at": "2026-12-09T14:13:00Z",
-        "home_score": 1,
-        "away_score": 1,
-        "penalty_shootout": null,
-        "extra_time_score": null,
-        "home_score_ht": 1,
-        "away_score_ht": 1,
-        "live_websocket": true,
-        "websocket_plus": false,
-        "realtime_odds": true,
-        "last_updated": "2026-12-09T14:29:06Z"
-      },
-      {
-        "id": 656723,
-        "league_id": 46,
-        "league_name": "Puchar Polski",
-        "home_team_id": 429,
-        "home_team": "Górnik Zabrze",
-        "away_team_id": 1768,
-        "away_team": "MKS Avia Świdnik",
-        "event_date": "2026-12-09T14:00:00Z",
-        "status": "inprogress",
-        "period": "1st_half",
-        "current_minute": 28,
-        "period_started_at": "2026-12-09T14:00:40Z",
-        "home_score": 1,
-        "away_score": 0,
-        "penalty_shootout": null,
-        "extra_time_score": null,
-        "home_score_ht": 0,
-        "away_score_ht": 0,
-        "live_websocket": true,
-        "websocket_plus": false,
-        "realtime_odds": true,
-        "last_updated": "2026-12-09T14:29:06Z"
-      }
-    ]
+    "events": []
   }
 }
