@@ -597,6 +597,25 @@
       matchList.appendChild(empty);
     }
 
+    function displayMatchStatus(status) {
+      const code = String(status || "LIVE").toUpperCase().replace(/[^A-Z]/g,"");
+      const labels = {
+        LIVE:"LIVE",
+        INPROGRESS:"IN PROGRESS",
+        INPLAY:"IN PLAY",
+        "1H":"FIRST HALF",
+        HT:"HALF-TIME",
+        "2H":"SECOND HALF",
+        ET:"EXTRA TIME",
+        AET:"AFTER EXTRA TIME",
+        PEN:"PENALTY SHOOTOUT",
+        P:"PENALTY SHOOTOUT",
+        BREAK:"MATCH BREAK",
+        PAUSED:"PAUSED"
+      };
+      return labels[code] || String(status || "LIVE").replace(/_/g," ");
+    }
+
     function isFinishedMatch(match) {
       const status = String(match.status || "").toUpperCase().replace(/[^A-Z]/g,"");
       return ["FT","FINISHED","FULLTIME","AET","AFTEREXTRATIME","PEN","PENALTIES","ENDED","COMPLETE","COMPLETED"].includes(status);
@@ -675,22 +694,7 @@
           meta.className = "match-meta";
           const status = document.createElement("span");
           status.className = "match-status";
-          const statusCode = String(match.status || "LIVE").toUpperCase().replace(/[^A-Z]/g,"");
-          const statusLabels = {
-            LIVE:"LIVE",
-            INPROGRESS:"IN PROGRESS",
-            INPLAY:"IN PLAY",
-            "1H":"FIRST HALF",
-            HT:"HALF-TIME",
-            "2H":"SECOND HALF",
-            ET:"EXTRA TIME",
-            AET:"AFTER EXTRA TIME",
-            PEN:"PENALTY SHOOTOUT",
-            P:"PENALTY SHOOTOUT",
-            BREAK:"MATCH BREAK",
-            PAUSED:"PAUSED"
-          };
-          status.textContent = statusLabels[statusCode] || String(match.status || "LIVE").replace(/_/g," ");
+          status.textContent = displayMatchStatus(match.status);
           meta.appendChild(status);
           if (match.minute) {
             const time = document.createElement("span");
@@ -1104,7 +1108,7 @@
         if (insightsEl) insightsEl.textContent = "Live match — pre-match projection hidden.";
         labelEl.textContent = "LIVE SCORE";
         scoreEl.textContent = (fixture.home_score ?? "—") + " : " + (fixture.away_score ?? "—");
-        kickoffEl.textContent = fixture.status || "In progress";
+        kickoffEl.textContent = displayMatchStatus(fixture.status || "INPROGRESS");
       } else {
         const provider = providerPredictions?.get(String(fixture.provider_id));
         const fallback = calculateProjectedScore(fixture,standingMap,formMap);
@@ -1215,7 +1219,7 @@
         const bottom = document.createElement("div");
         bottom.className = "popular-card-bottom";
         const kickoff = document.createElement("span");
-        kickoff.textContent = item.isLive ? (item.fixture.status || "In progress") : item.fixture.kickoff
+        kickoff.textContent = item.isLive ? displayMatchStatus(item.fixture.status || "INPROGRESS") : item.fixture.kickoff
           ? new Date(item.fixture.kickoff).toLocaleTimeString("en-KE",{hour:"2-digit",minute:"2-digit",timeZone:"Africa/Nairobi"})+" EAT"
           : "Kick-off TBC";
         const country = document.createElement("span");
@@ -1370,7 +1374,7 @@
               if (fixture.kickoff) kickoff.dateTime = fixture.kickoff;
               const matchStatus = document.createElement("span");
               matchStatus.className = "today-status";
-              matchStatus.textContent = event.status || "SCHEDULED";
+              matchStatus.textContent = isLiveMatch(event) ? displayMatchStatus(event.status) : (event.status || "SCHEDULED");
               meta.append(kickoff,matchStatus);
               const row = document.createElement("div");
               row.className = "today-team-line";
