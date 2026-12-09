@@ -276,6 +276,8 @@
     .motd-projection-label{color:#73e3a5;font-size:.58rem;font-weight:900;letter-spacing:.15em}
     .motd-projection strong{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;letter-spacing:.04em;font-variant-numeric:tabular-nums}
     .motd-kickoff{color:#a9bdce;font-size:.68rem}
+    .motd-insights{max-width:340px;color:#b9d1c5;font-size:.68rem;line-height:1.5;text-align:center}
+    html[data-theme="light"] .motd-insights{color:#52677b}
     html[data-theme="light"] .motd-panel{background:radial-gradient(ellipse at 82% 12%,rgba(53,208,127,.15),transparent 42%),linear-gradient(120deg,#e5f4ec,#edf4f8 62%,#fff);border-color:#c8e8d5}
     html[data-theme="light"] .motd-copy p:not(.eyebrow),html[data-theme="light"] .motd-note,html[data-theme="light"] .motd-kickoff{color:#52677b}
     html[data-theme="light"] .motd-match{background:rgba(255,255,255,.68);border-color:#d3e1e9}
@@ -432,7 +434,7 @@
     <div class="content-grid">
       <section class="panel feature motd-panel" id="match-of-the-day" aria-label="Match of the day">
         <div class="motd-copy"><p class="eyebrow">Today's spotlight</p><h3>Match of the Day</h3><p id="motd-competition">Finding today's standout fixture…</p><span class="motd-note">A statistical score projection based on available league performance data</span></div>
-        <div class="motd-match" id="motd-match" aria-live="polite"><div class="motd-team"><span class="motd-crest" id="motd-home-logo">⚽</span><strong id="motd-home">Home team</strong></div><div class="motd-projection"><span class="motd-projection-label" id="motd-label">PROJECTED SCORE</span><strong id="motd-score">— : —</strong><span class="motd-kickoff" id="motd-kickoff">Kick-off TBC</span></div><div class="motd-team"><span class="motd-crest" id="motd-away-logo">⚽</span><strong id="motd-away">Away team</strong></div></div>
+        <div class="motd-match" id="motd-match" aria-live="polite"><div class="motd-team"><span class="motd-crest" id="motd-home-logo">⚽</span><strong id="motd-home">Home team</strong></div><div class="motd-projection"><span class="motd-projection-label" id="motd-label">PROJECTED SCORE</span><strong id="motd-score">— : —</strong><span class="motd-kickoff" id="motd-kickoff">Kick-off TBC</span><span class="motd-insights" id="motd-insights">Loading match insights…</span></div><div class="motd-team"><span class="motd-crest" id="motd-away-logo">⚽</span><strong id="motd-away">Away team</strong></div></div>
       </section>
 
       <section class="panel popular-panel" id="popular-games" aria-label="Popular games">
@@ -955,19 +957,37 @@
       return formMap;
     }
 
-    function renderMatchOfTheDay(item, standingMap, formMap) {
+    async function loadProviderPredictions() {
+      try {
+        const response = await fetch("data/predictions.json?cache=" + Date.now(), {cache:"no-store"});
+        if (!response.ok) throw new Error("Prediction cache HTTP " + response.status);
+        const payload = await response.json();
+        const map = new Map();
+        (payload.predictions || []).forEach(item => {
+          if (item.event_id !== null && item.event_id !== undefined) map.set(String(item.event_id),item);
+        });
+        return map;
+      } catch (error) {
+        console.warn("Provider predictions unavailable:",error.message);
+        return new Map();
+      }
+    }
+
+    function renderMatchOfTheDay(item, standingMap, formMap, providerPredictions) {
       const competition = document.getElementById("motd-competition");
       const homeEl = document.getElementById("motd-home");
       const awayEl = document.getElementById("motd-away");
       const scoreEl = document.getElementById("motd-score");
       const labelEl = document.getElementById("motd-label");
       const kickoffEl = document.getElementById("motd-kickoff");
+      const insightsEl = document.getElementById("motd-insights");
       const homeLogoEl = document.getElementById("motd-home-logo");
       const awayLogoEl = document.getElementById("motd-away-logo");
       if (!competition || !homeEl || !awayEl || !scoreEl) return;
       if (!item) {
         competition.textContent = "No standout fixture is currently available.";
         homeEl.textContent = "Home team"; awayEl.textContent = "Away team"; scoreEl.textContent = "— : —";
+        if (insightsEl) insightsEl.textContent = "Provider match insights will appear when available.";
         return;
       }
       const {fixture,league,home,away,isLive} = item;
@@ -986,13 +1006,25 @@
       };
       setLogo(homeLogoEl,home); setLogo(awayLogoEl,away);
       if (isLive) {
+        if (insightsEl) insightsEl.textContent = "Live match — pre-match projection hidden.";
         labelEl.textContent = "LIVE SCORE";
         scoreEl.textContent = (fixture.home_score ?? "—") + " : " + (fixture.away_score ?? "—");
         kickoffEl.textContent = fixture.status || "In progress";
       } else {
-        const projection = calculateProjectedScore(fixture,standingMap,formMap);
-        labelEl.textContent = "PROJECTED SCORE";
-        scoreEl.textContent = projection.home + " : " + projection.away;
+        const provider = providerPredictions?.get(String(fixture.provider_id));
+        const fallback = calculateProjectedScore(fixture,standingMap,formMap);
+        const providerScore = provider?.score?.most_likely;
+        labelEl.textContent = providerScore ? "PROVIDER PROJECTED SCORE" : "STATISTICAL ESTIMATE";
+        scoreEl.textContent = providerScore || (fallback.home + " : " + fallback.away);
+        const expected = provider?.expected_goals;
+        if (insightsEl) {
+          if (expected && Number.isFinite(Number(expected.home)) && Number.isFinite(Number(expected.away))) {
+            const confidence = Number.isFinite(Number(provider.confidence)) ? " · Model confidence " + Math.round(Number(provider.confidence)*100) + "%" : "";
+            insightsEl.textContent = "Expected goals: " + Number(expected.home).toFixed(2) + " – " + Number(expected.away).toFixed(2) + confidence + (provider.model_version ? " · Model " + provider.model_version : "");
+          } else {
+            insightsEl.textContent = "Provider forecast unavailable — showing our local statistical estimate.";
+          }
+        }
         kickoffEl.textContent = fixture.kickoff ? new Date(fixture.kickoff).toLocaleString("en-KE",{weekday:"short",hour:"2-digit",minute:"2-digit",timeZone:"Africa/Nairobi"}) + " EAT" : "Kick-off TBC";
       }
     }
@@ -1031,8 +1063,9 @@
         const firstKickoff = Math.min(...ranked.map(item=>new Date(item.fixture.kickoff || Date.now()).getTime()));
         formMap = await loadRecentFormForTeams(predictionTeamIds,new Date(firstKickoff).toISOString());
       } catch (error) { console.warn("Recent-form prediction data unavailable:",error.message); }
+      const providerPredictions = await loadProviderPredictions();
       const matchOfDay = ranked.find(item => !item.isLive) || ranked[0] || null;
-      renderMatchOfTheDay(matchOfDay,standingMap,formMap);
+      renderMatchOfTheDay(matchOfDay,standingMap,formMap,providerPredictions);
       list.replaceChildren();
       if (!ranked.length) {
         const empty = document.createElement("div");
