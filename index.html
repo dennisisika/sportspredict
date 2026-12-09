@@ -600,7 +600,7 @@
       matchList.appendChild(empty);
     }
 
-    function displayMatchStatus(status) {
+    function displayMatchStatus(status, minute) {
       const code = String(status || "LIVE").toUpperCase().replace(/[^A-Z]/g,"");
       const labels = {
         LIVE:"LIVE",
@@ -616,6 +616,12 @@
         BREAK:"MATCH BREAK",
         PAUSED:"PAUSED"
       };
+      // Some feeds only provide IN_PROGRESS plus an elapsed minute.
+      // Infer the half only for these generic statuses; explicit phases always win.
+      if (["LIVE","INPROGRESS","INPLAY"].includes(code) && minute !== undefined && minute !== null && minute !== "") {
+        const elapsed = Number.parseInt(String(minute).replace(/[^0-9]/g,""),10);
+        if (Number.isFinite(elapsed) && elapsed > 0) return elapsed <= 45 ? "FIRST HALF" : "SECOND HALF";
+      }
       return labels[code] || String(status || "LIVE").replace(/_/g," ");
     }
 
@@ -697,7 +703,7 @@
           meta.className = "match-meta";
           const status = document.createElement("span");
           status.className = "match-status";
-          status.textContent = displayMatchStatus(match.status);
+          status.textContent = displayMatchStatus(match.status,match.minute);
           meta.appendChild(status);
           if (match.minute) {
             const time = document.createElement("span");
@@ -1111,7 +1117,7 @@
         if (insightsEl) insightsEl.textContent = "Live match — pre-match projection hidden.";
         labelEl.textContent = "LIVE SCORE";
         scoreEl.textContent = (fixture.home_score ?? "—") + " : " + (fixture.away_score ?? "—");
-        kickoffEl.textContent = displayMatchStatus(fixture.status || "INPROGRESS");
+        kickoffEl.textContent = displayMatchStatus(fixture.status || "INPROGRESS",fixture.minute ?? fixture.elapsed ?? fixture.match_minute);
       } else {
         const provider = providerPredictions?.get(String(fixture.provider_id));
         const fallback = calculateProjectedScore(fixture,standingMap,formMap);
@@ -1221,7 +1227,7 @@
         if (item.isLive) {
           const phase = document.createElement("span");
           phase.className = "popular-phase is-live";
-          phase.textContent = displayMatchStatus(item.fixture.status || "INPROGRESS");
+          phase.textContent = displayMatchStatus(item.fixture.status || "INPROGRESS",item.fixture.minute ?? item.fixture.elapsed ?? item.fixture.match_minute);
           scoreWrap.appendChild(phase);
         }
         teams.append(makeTeam(item.home),scoreWrap,makeTeam(item.away));
@@ -1384,7 +1390,7 @@
               const matchStatus = document.createElement("span");
               const liveToday = isLiveMatch(event);
               matchStatus.className = "today-status" + (liveToday ? " is-live" : "");
-              matchStatus.textContent = liveToday ? displayMatchStatus(event.status) : (event.status || "SCHEDULED");
+              matchStatus.textContent = liveToday ? displayMatchStatus(event.status,event.minute ?? event.elapsed ?? event.match_minute) : (event.status || "SCHEDULED");
               meta.append(kickoff,matchStatus);
               const row = document.createElement("div");
               row.className = "today-team-line";
