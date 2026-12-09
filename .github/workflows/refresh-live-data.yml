@@ -5,6 +5,9 @@ on:
     # GitHub Actions scheduled workflows run no more frequently than every 5 minutes.
     - cron: "*/5 * * * *"
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/refresh-live-data.yml"
 
 permissions:
   contents: write
