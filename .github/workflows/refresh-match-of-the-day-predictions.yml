@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "11 */6 * * *"
   workflow_dispatch:
+  # Run immediately when this workflow is repaired; cache commits do not
+  # retrigger it because the path filter only watches this workflow file.
+  push:
+    paths:
+      - ".github/workflows/refresh-match-of-the-day-predictions.yml"
 
 permissions:
   contents: write
