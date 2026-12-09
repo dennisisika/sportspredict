@@ -937,9 +937,9 @@
         }
       }
       const providerId = team && (team.provider_id || team.bsd_id || team.external_id);
-      if (providerId && /^\\d+$/.test(String(providerId))) return "https://sports.bzzoiro.com/img/team/" + encodeURIComponent(String(providerId)) + "/?bg=transparent";
+      if (providerId && /^\d+$/.test(String(providerId))) return "https://sports.bzzoiro.com/img/team/" + encodeURIComponent(String(providerId)) + "/?bg=transparent";
       const eventProviderId = event && (side === "home" ? (event.home_team_id || event.home_id) : (event.away_team_id || event.away_id));
-      if (eventProviderId && /^\\d+$/.test(String(eventProviderId))) return "https://sports.bzzoiro.com/img/team/" + encodeURIComponent(String(eventProviderId)) + "/?bg=transparent";
+      if (eventProviderId && /^\d+$/.test(String(eventProviderId))) return "https://sports.bzzoiro.com/img/team/" + encodeURIComponent(String(eventProviderId)) + "/?bg=transparent";
       return null;
     }
 
