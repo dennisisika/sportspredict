@@ -1,9 +1,9 @@
 {
-  "fetched_at": "2026-12-10T10:13:07.187024+00:00",
-  "source": "no verified live events",
+  "fetched_at": "2026-12-10T14:38:41.883072+00:00",
+  "source": "events/live (status-verified)",
   "diagnostics": {
-    "primary_count": 0,
-    "primary_verified_live_count": 0,
+    "primary_count": 2,
+    "primary_verified_live_count": 1,
     "fallback_count": 200,
     "fallback_verified_live_count": 0,
     "fallback_statuses": {
@@ -11,6 +11,31 @@
     }
   },
   "provider_data": {
-    "events": []
+    "events": [
+      {
+        "id": 655567,
+        "league_id": 47,
+        "league_name": "Tunisian Ligue Professionnelle 1",
+        "home_team_id": 1900,
+        "home_team": "Avenir Sportif De La Marsa",
+        "away_team_id": 1905,
+        "away_team": "CS Sfaxien",
+        "event_date": "2026-12-10T13:00:00Z",
+        "status": "inprogress",
+        "period": "2nd_half",
+        "current_minute": 77,
+        "period_started_at": "2026-12-10T14:06:00Z",
+        "home_score": 0,
+        "away_score": 1,
+        "penalty_shootout": null,
+        "extra_time_score": null,
+        "home_score_ht": 0,
+        "away_score_ht": 1,
+        "live_websocket": true,
+        "websocket_plus": false,
+        "realtime_odds": true,
+        "last_updated": "2026-12-10T14:38:06Z"
+      }
+    ]
   }
 }
