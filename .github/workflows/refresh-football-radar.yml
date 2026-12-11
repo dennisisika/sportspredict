@@ -173,6 +173,7 @@ jobs:
                           if gd is None and isinstance(gf, int) and isinstance(ga, int):
                               gd = gf - ga
                           output.append({
+                              "team_id": (team.get("id") if isinstance(team, dict) else row.get("team_id")) or row.get("team_id"),
                               "position": row.get("position"),
                               "team": row.get("team_name") or team_label or "Unknown",
                               "played": row.get("played"), "won": row.get("won"),
@@ -333,11 +334,62 @@ jobs:
                   "moments": moments[:10]
               })
 
+          # Team Intelligence: top five clubs per tracked league.
+          from concurrent.futures import ThreadPoolExecutor, as_completed
+          team_jobs = []
+          for league in league_watch:
+              for row in (league.get("standings") or [])[:5]:
+                  team_id = row.get("team_id")
+                  if team_id is not None:
+                      team_jobs.append((league, row, str(team_id)))
+
+          def fetch_team_intelligence(job):
+              league, standing, team_id = job
+              base = "https://sports.bzzoiro.com/api/v2/teams/" + urllib.parse.quote(team_id, safe="")
+              params = urllib.parse.urlencode({"last": 5, "league_id": league.get("id")})
+              fixture_params = urllib.parse.urlencode({"status": "upcoming", "limit": 5, "league_id": league.get("id")})
+              output = {"id": team_id, "name": standing.get("team") or "Unknown",
+                        "league": league.get("name") or "", "league_id": league.get("id"),
+                        "season": league.get("season") or "", "position": standing.get("position"),
+                        "points": standing.get("points"), "played": standing.get("played"),
+                        "form": None, "fixtures": []}
+              for endpoint, key, query in (("form/", "form", params), ("fixtures/", "fixtures", fixture_params)):
+                  try:
+                      request = urllib.request.Request(base + "/" + endpoint + "?" + query, headers=headers)
+                      with urllib.request.urlopen(request, timeout=15) as response:
+                          payload = json.loads(response.read().decode("utf-8"))
+                      if key == "form":
+                          overall = payload.get("overall", {}) if isinstance(payload, dict) else {}
+                          output["form"] = {"matches": overall.get("matches"), "won": overall.get("won"),
+                                            "drawn": overall.get("drawn"), "lost": overall.get("lost"),
+                                            "goals_for": overall.get("goals_for"), "goals_against": overall.get("goals_against"),
+                                            "points_per_match": overall.get("points_per_match"), "sequence": overall.get("form")}
+                      else:
+                          output["fixtures"] = [{"id": event.get("id") or event.get("event_id"),
+                                                 "date": event.get("event_date") or event.get("date") or event.get("kickoff"),
+                                                 "home": team_name(event, "home_team"), "away": team_name(event, "away_team"),
+                                                 "status": event.get("status") or "upcoming"}
+                                                for event in api_rows(payload, "fixtures", "events") if isinstance(event, dict)]
+                  except Exception as exc:
+                      print("Team Intelligence " + key + " unavailable for " + team_id + ": " + str(exc))
+              return output
+
+          team_intelligence = []
+          with ThreadPoolExecutor(max_workers=10) as pool:
+              futures = [pool.submit(fetch_team_intelligence, job) for job in team_jobs]
+              for future in as_completed(futures):
+                  try:
+                      team_intelligence.append(future.result())
+                  except Exception as exc:
+                      print("Team Intelligence team failed: " + str(exc))
+          team_intelligence.sort(key=lambda item: (item.get("league", ""), int(item.get("position") or 999)))
+
           result = {
               "fetched_at": datetime.now(timezone.utc).isoformat(),
               "headlines": headlines[:20],
               "players": players[:12],
               "leagues": league_watch,
+              "teams": team_intelligence,
               "videos": clean_social(videos, "video")[:20],
               "tweets": clean_social(tweets, "tweet")[:12],
               "transfers": transfer_rows[:20],
@@ -346,6 +398,7 @@ jobs:
                   "headlines": len(headlines),
                   "players": len(players),
                   "leagues": len(league_watch),
+                  "teams": len(team_intelligence),
                   "videos": len(clean_social(videos, "video")),
                   "tweets": len(clean_social(tweets, "tweet")),
                   "transfers": len(transfer_rows),
