@@ -222,12 +222,14 @@ jobs:
 
           result = {
               "fetched_at": datetime.now(timezone.utc).isoformat(),
-              "headlines": headlines[:20],\n              "videos": clean_social(videos, "video")[:20],
+              "headlines": headlines[:20],
+              "videos": clean_social(videos, "video")[:20],
               "tweets": clean_social(tweets, "tweet")[:12],
               "transfers": transfer_rows[:20],
               "pulse": pulse_matches,
               "counts": {
-                  "headlines": len(headlines),\n                  "videos": len(clean_social(videos, "video")),
+                  "headlines": len(headlines),
+                  "videos": len(clean_social(videos, "video")),
                   "tweets": len(clean_social(tweets, "tweet")),
                   "transfers": len(transfer_rows),
                   "pulse_matches": len(pulse_matches),
