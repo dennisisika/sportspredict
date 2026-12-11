@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-11T19:29:57.772583+00:00",
+  "fetched_at": "2026-12-11T19:31:54.263275+00:00",
   "headlines": [
     {
       "title": "England drawn with Colombia for 2027 Women's World Cup",
@@ -140,6 +140,128 @@
       "summary": "Blackburn forward Andri Gudjohnsen, one of the Championship's finest finishers this term, speaks to BBC Sport about his impressive form and father Eidur's path in English football.",
       "published_at": "Fri, 11 Dec 2026 10:06:21 GMT",
       "source": "BBC Sport"
+    }
+  ],
+  "players": [
+    {
+      "id": 2466,
+      "name": "Harry Kane",
+      "team": "FC Bayern München",
+      "position": "ST",
+      "nationality": "England",
+      "rating": 97,
+      "market_value_eur": 65000000,
+      "photo": ""
+    },
+    {
+      "id": 21280,
+      "name": "Aitana Bonmatí",
+      "team": "Fútbol Club Barcelona",
+      "position": "CM",
+      "nationality": "Spain",
+      "rating": 97,
+      "market_value_eur": null,
+      "photo": ""
+    },
+    {
+      "id": 594,
+      "name": "Kylian Mbappé",
+      "team": "Real Madrid",
+      "position": "ST",
+      "nationality": "France",
+      "rating": 95,
+      "market_value_eur": 212000000,
+      "photo": ""
+    },
+    {
+      "id": 333,
+      "name": "Mohamed Salah",
+      "team": "Trabzonspor",
+      "position": "RW",
+      "nationality": "Egypt",
+      "rating": 94,
+      "market_value_eur": 16399999,
+      "photo": ""
+    },
+    {
+      "id": 2467,
+      "name": "Michael Olise",
+      "team": "FC Bayern München",
+      "position": "RW",
+      "nationality": "France",
+      "rating": 94,
+      "market_value_eur": 173000000,
+      "photo": ""
+    },
+    {
+      "id": 17614,
+      "name": "Alexia Putellas",
+      "team": "London City Lionesses",
+      "position": "CM",
+      "nationality": "Spain",
+      "rating": 94,
+      "market_value_eur": null,
+      "photo": ""
+    },
+    {
+      "id": 455,
+      "name": "Bukayo Saka",
+      "team": "Arsenal",
+      "position": "RW",
+      "nationality": "England",
+      "rating": 93,
+      "market_value_eur": 115000000,
+      "photo": ""
+    },
+    {
+      "id": 2253,
+      "name": "Ousmane Dembélé",
+      "team": "Paris Saint-Germain",
+      "position": "ST",
+      "nationality": "France",
+      "rating": 93,
+      "market_value_eur": 97000000,
+      "photo": ""
+    },
+    {
+      "id": 17612,
+      "name": "Caroline Graham Hansen",
+      "team": "Fútbol Club Barcelona",
+      "position": "RW",
+      "nationality": "Norway",
+      "rating": 93,
+      "market_value_eur": null,
+      "photo": ""
+    },
+    {
+      "id": 322,
+      "name": "Alisson",
+      "team": "Liverpool FC",
+      "position": "GK",
+      "nationality": "Brazil",
+      "rating": 92,
+      "market_value_eur": 16500000,
+      "photo": ""
+    },
+    {
+      "id": 325,
+      "name": "Virgil van Dijk",
+      "team": "Liverpool FC",
+      "position": "CB",
+      "nationality": "Netherlands",
+      "rating": 92,
+      "market_value_eur": 15500000,
+      "photo": ""
+    },
+    {
+      "id": 447,
+      "name": "Martin Ødegaard",
+      "team": "Arsenal",
+      "position": "CM",
+      "nationality": "Norway",
+      "rating": 92,
+      "market_value_eur": 88000000,
+      "photo": ""
     }
   ],
   "videos": [
@@ -578,6 +700,98 @@
   ],
   "pulse": [
     {
+      "id": 214673,
+      "league": "Superliga",
+      "home": "FC Universitatea Cluj",
+      "away": "CFR 1907 Cluj",
+      "home_score": 2,
+      "away_score": 0,
+      "status": "inprogress",
+      "period": "2nd_half",
+      "moments": [
+        {
+          "id": "d09eaa39ebde0ed9",
+          "minute": 67,
+          "type": "goal",
+          "team": "home",
+          "player": "D. Codrea",
+          "text": "Goal! FC Universitatea Cluj 2-0 CFR 1907 Cluj. D. Codrea (FC Universitatea Cluj) scores."
+        },
+        {
+          "id": "499d1b9306cd3991",
+          "minute": 66,
+          "type": "shot_saved",
+          "team": "home",
+          "player": "M. Drammeh",
+          "text": "Attempt saved. M. Drammeh (FC Universitatea Cluj), right-footed shot from a throw-in. xG 0.06."
+        },
+        {
+          "id": "cbc20340804033a1",
+          "minute": 66,
+          "type": "corner",
+          "team": "home",
+          "player": "",
+          "text": "Corner, FC Universitatea Cluj."
+        },
+        {
+          "id": "04e6e7756947f751",
+          "minute": 65,
+          "type": "substitution",
+          "team": "home",
+          "player": "J. Stanojev",
+          "text": "Substitution, FC Universitatea Cluj: D. Codrea comes on for J. Stanojev."
+        },
+        {
+          "id": "e41182451cf876fa",
+          "minute": 62,
+          "type": "yellow_card",
+          "team": "away",
+          "player": "B. Omrani",
+          "text": "Yellow card for B. Omrani (CFR 1907 Cluj) for argument."
+        },
+        {
+          "id": "09185f6c240154ff",
+          "minute": 61,
+          "type": "corner",
+          "team": "home",
+          "player": "",
+          "text": "Corner, FC Universitatea Cluj."
+        },
+        {
+          "id": "65c96c8eef5e1df6",
+          "minute": 60,
+          "type": "shot_blocked",
+          "team": "home",
+          "player": "M. Ștefănescu",
+          "text": "Attempt blocked. M. Ștefănescu (FC Universitatea Cluj), left-footed shot. xG 0.07."
+        },
+        {
+          "id": "769d1381defffbbc",
+          "minute": 59,
+          "type": "corner",
+          "team": "away",
+          "player": "",
+          "text": "Corner, CFR 1907 Cluj."
+        },
+        {
+          "id": "de551ef8fec72361",
+          "minute": 53,
+          "type": "shot_saved",
+          "team": "away",
+          "player": "A. Fica",
+          "text": "Attempt saved. A. Fica (CFR 1907 Cluj), left-footed shot. xG 0.03."
+        },
+        {
+          "id": "31ece22800a33060",
+          "minute": 50,
+          "type": "shot_blocked",
+          "team": "home",
+          "player": "J. Lukić",
+          "text": "Attempt blocked. J. Lukić (FC Universitatea Cluj), header. xG 0.09."
+        }
+      ]
+    },
+    {
       "id": 220933,
       "league": "Liga 3",
       "home": "CD Mafra",
@@ -587,6 +801,38 @@
       "status": "inprogress",
       "period": "2nd_half",
       "moments": [
+        {
+          "id": "792b430c41054214",
+          "minute": 66,
+          "type": "yellow_card",
+          "team": "home",
+          "player": "C. Raposo",
+          "text": "Yellow card for C. Raposo (CD Mafra)."
+        },
+        {
+          "id": "1d2e93c7f50e7466",
+          "minute": 65,
+          "type": "substitution",
+          "team": "home",
+          "player": "L. Alves",
+          "text": "Substitution, CD Mafra: A. Ngom comes on for L. Alves."
+        },
+        {
+          "id": "bd5dfbe800c8cec2",
+          "minute": 65,
+          "type": "substitution",
+          "team": "home",
+          "player": "F. Ferreira",
+          "text": "Substitution, CD Mafra: C. Raposo comes on for F. Ferreira."
+        },
+        {
+          "id": "6458cdf03f97c004",
+          "minute": 60,
+          "type": "substitution",
+          "team": "away",
+          "player": "Euri",
+          "text": "Substitution, Lusitano Ginásio Clube: D. Silva comes on for Euri."
+        },
         {
           "id": "3b1ae3d901e33534",
           "minute": 51,
@@ -634,22 +880,6 @@
           "team": "home",
           "player": "L. Gabriel",
           "text": "Substitution, CD Mafra: R. Matos comes on for L. Gabriel."
-        },
-        {
-          "id": "91b7ead683b983b0",
-          "minute": 3,
-          "type": "yellow_card",
-          "team": "home",
-          "player": "K. Alves",
-          "text": "Yellow card for K. Alves (CD Mafra)."
-        },
-        {
-          "id": "275ba4d537711c8f",
-          "minute": 1,
-          "type": "period_start",
-          "team": "",
-          "player": "",
-          "text": "Kick-off: CD Mafra vs Lusitano Ginásio Clube."
         }
       ]
     },
@@ -663,6 +893,22 @@
       "status": "inprogress",
       "period": "2nd_half",
       "moments": [
+        {
+          "id": "d8ca1d57530d3db4",
+          "minute": 69,
+          "type": "substitution",
+          "team": "home",
+          "player": "Y. Zghoudi",
+          "text": "Substitution, Kawkab Athletic Club Marrakech: J. Rhabra comes on for Y. Zghoudi."
+        },
+        {
+          "id": "09fae5e4b1066346",
+          "minute": 69,
+          "type": "substitution",
+          "team": "home",
+          "player": "Y. Riani",
+          "text": "Substitution, Kawkab Athletic Club Marrakech: M. Dadssi comes on for Y. Riani."
+        },
         {
           "id": "11dbe7f5ce79a349",
           "minute": 63,
@@ -710,98 +956,6 @@
           "team": "",
           "player": "",
           "text": "Kick-off: Kawkab Athletic Club Marrakech vs Moghreb Atlético Tetuán."
-        }
-      ]
-    },
-    {
-      "id": 214673,
-      "league": "Superliga",
-      "home": "FC Universitatea Cluj",
-      "away": "CFR 1907 Cluj",
-      "home_score": 1,
-      "away_score": 0,
-      "status": "inprogress",
-      "period": "2nd_half",
-      "moments": [
-        {
-          "id": "7fc21b1ad4621569",
-          "minute": 66,
-          "type": "shot_saved",
-          "team": "home",
-          "player": "M. Drammeh",
-          "text": "Attempt saved. M. Drammeh (FC Universitatea Cluj), right-footed shot from a throw-in. xG 0.06."
-        },
-        {
-          "id": "cbc20340804033a1",
-          "minute": 66,
-          "type": "corner",
-          "team": "home",
-          "player": "",
-          "text": "Corner, FC Universitatea Cluj."
-        },
-        {
-          "id": "04e6e7756947f751",
-          "minute": 65,
-          "type": "substitution",
-          "team": "home",
-          "player": "J. Stanojev",
-          "text": "Substitution, FC Universitatea Cluj: D. Codrea comes on for J. Stanojev."
-        },
-        {
-          "id": "e41182451cf876fa",
-          "minute": 62,
-          "type": "yellow_card",
-          "team": "away",
-          "player": "B. Omrani",
-          "text": "Yellow card for B. Omrani (CFR 1907 Cluj) for argument."
-        },
-        {
-          "id": "09185f6c240154ff",
-          "minute": 61,
-          "type": "corner",
-          "team": "home",
-          "player": "",
-          "text": "Corner, FC Universitatea Cluj."
-        },
-        {
-          "id": "71e4202358a2a784",
-          "minute": 60,
-          "type": "shot_blocked",
-          "team": "home",
-          "player": "M. Ștefănescu",
-          "text": "Attempt blocked. M. Ștefănescu (FC Universitatea Cluj), left-footed shot. xG 0.07."
-        },
-        {
-          "id": "769d1381defffbbc",
-          "minute": 59,
-          "type": "corner",
-          "team": "away",
-          "player": "",
-          "text": "Corner, CFR 1907 Cluj."
-        },
-        {
-          "id": "e7964fe0c291e432",
-          "minute": 53,
-          "type": "shot_saved",
-          "team": "away",
-          "player": "A. Fica",
-          "text": "Attempt saved. A. Fica (CFR 1907 Cluj), left-footed shot. xG 0.03."
-        },
-        {
-          "id": "1843d2025431d13e",
-          "minute": 50,
-          "type": "shot_blocked",
-          "team": "home",
-          "player": "J. Lukić",
-          "text": "Attempt blocked. J. Lukić (FC Universitatea Cluj), header. xG 0.09."
-        },
-        {
-          "id": "7ba6070000e2e924",
-          "minute": 47,
-          "type": "yellow_card",
-          "team": "home",
-          "player": "D. Mikanović",
-          "text": "Yellow card for D. Mikanović (FC Universitatea Cluj) for foul."
         }
       ]
     },
@@ -898,282 +1052,6 @@
       ]
     },
     {
-      "id": 580599,
-      "league": "Ligue 2",
-      "home": "Nantes",
-      "away": "Annecy FC",
-      "home_score": 1,
-      "away_score": 1,
-      "status": "inprogress",
-      "period": "1st_half",
-      "moments": [
-        {
-          "id": "f1dc3b6ed2e48930",
-          "minute": 27,
-          "type": "offside",
-          "team": "home",
-          "player": "",
-          "text": "Offside, Nantes."
-        },
-        {
-          "id": "3650fec3f5f40aa2",
-          "minute": 25,
-          "type": "goal",
-          "team": "home",
-          "player": "T. Robinet",
-          "text": "Goal! Nantes 1-1 Annecy FC. T. Robinet (Nantes) scores, assisted by M. Cafaro."
-        },
-        {
-          "id": "209e061f7ee7fdca",
-          "minute": 22,
-          "type": "penalty_goal",
-          "team": "away",
-          "player": "T. Rambaud",
-          "text": "Goal! Nantes 0-1 Annecy FC. T. Rambaud (Annecy FC) converts the penalty."
-        },
-        {
-          "id": "585b6899cef54e23",
-          "minute": 21,
-          "type": "yellow_card",
-          "team": "home",
-          "player": "F. Guilbert",
-          "text": "Yellow card for F. Guilbert (Nantes) for argument."
-        },
-        {
-          "id": "397496fde0a9659c",
-          "minute": 18,
-          "type": "yellow_card",
-          "team": "home",
-          "player": "F. Centonze",
-          "text": "Yellow card for F. Centonze (Nantes) for foul."
-        },
-        {
-          "id": "e05f19e3bdd392ad",
-          "minute": 17,
-          "type": "yellow_card",
-          "team": "home",
-          "player": "B. Pierret",
-          "text": "Yellow card for B. Pierret (Nantes) for foul."
-        },
-        {
-          "id": "d9205240f39f4426",
-          "minute": 16,
-          "type": "shot_saved",
-          "team": "home",
-          "player": "T. Robinet",
-          "text": "Attempt saved. T. Robinet (Nantes), header. xG 0.04."
-        },
-        {
-          "id": "6daa007666cd3899",
-          "minute": 12,
-          "type": "offside",
-          "team": "away",
-          "player": "",
-          "text": "Offside, Annecy FC."
-        },
-        {
-          "id": "6e87590efa5bb277",
-          "minute": 10,
-          "type": "shot_missed",
-          "team": "away",
-          "player": "J. Kouadio",
-          "text": "Attempt missed. J. Kouadio (Annecy FC), right-footed shot. xG 0.06."
-        },
-        {
-          "id": "2b593d9659463959",
-          "minute": 8,
-          "type": "yellow_card",
-          "team": "away",
-          "player": "M. Koné",
-          "text": "Yellow card for M. Koné (Annecy FC) for foul."
-        }
-      ]
-    },
-    {
-      "id": 580603,
-      "league": "Ligue 2",
-      "home": "Stade Lavallois",
-      "away": "USL Dunkerque",
-      "home_score": 2,
-      "away_score": 0,
-      "status": "inprogress",
-      "period": "1st_half",
-      "moments": [
-        {
-          "id": "8c53a87ad7f7e1bb",
-          "minute": 28,
-          "type": "shot_saved",
-          "team": "away",
-          "player": "S. Keita",
-          "text": "Attempt saved. S. Keita (USL Dunkerque), right-footed shot. xG 0.03."
-        },
-        {
-          "id": "f9420963cc5f0710",
-          "minute": 26,
-          "type": "shot_blocked",
-          "team": "home",
-          "player": "C. Mandouki",
-          "text": "Attempt blocked. C. Mandouki (Stade Lavallois), right-footed shot. xG 0.04."
-        },
-        {
-          "id": "aef3778c594b9327",
-          "minute": 26,
-          "type": "shot_blocked",
-          "team": "away",
-          "player": "K. Ayari",
-          "text": "Attempt blocked. K. Ayari (USL Dunkerque), left-footed shot. xG 0.02."
-        },
-        {
-          "id": "64911471fff13e73",
-          "minute": 25,
-          "type": "shot_saved",
-          "team": "away",
-          "player": "A. Nade",
-          "text": "Attempt saved. A. Nade (USL Dunkerque), right-footed shot. xG 0.10."
-        },
-        {
-          "id": "29d5d1bc8ec8eef7",
-          "minute": 25,
-          "type": "corner",
-          "team": "away",
-          "player": "",
-          "text": "Corner, USL Dunkerque."
-        },
-        {
-          "id": "1b2de6b49521c42f",
-          "minute": 17,
-          "type": "shot_blocked",
-          "team": "away",
-          "player": "J. Morel",
-          "text": "Attempt blocked. J. Morel (USL Dunkerque), left-footed shot. xG 0.04."
-        },
-        {
-          "id": "de8d8e6b2b847b2a",
-          "minute": 16,
-          "type": "offside",
-          "team": "home",
-          "player": "",
-          "text": "Offside, Stade Lavallois."
-        },
-        {
-          "id": "6203a165e60b1429",
-          "minute": 12,
-          "type": "goal",
-          "team": "home",
-          "player": "E. Clavreul",
-          "text": "Goal! Stade Lavallois 2-0 USL Dunkerque. E. Clavreul (Stade Lavallois) scores, assisted by A. Lô."
-        },
-        {
-          "id": "a586bfb513705941",
-          "minute": 10,
-          "type": "goal",
-          "team": "home",
-          "player": "W. Bianda",
-          "text": "Goal! Stade Lavallois 1-0 USL Dunkerque. W. Bianda (Stade Lavallois) scores, assisted by C. Mandouki."
-        },
-        {
-          "id": "a0bf1bdbd643edf9",
-          "minute": 9,
-          "type": "corner",
-          "team": "home",
-          "player": "",
-          "text": "Corner, Stade Lavallois."
-        }
-      ]
-    },
-    {
-      "id": 580604,
-      "league": "Ligue 2",
-      "home": "US Boulogne Côte-d'Opale",
-      "away": "Rodez AF",
-      "home_score": 2,
-      "away_score": 0,
-      "status": "inprogress",
-      "period": "1st_half",
-      "moments": [
-        {
-          "id": "3da780da8912e311",
-          "minute": 28,
-          "type": "goal",
-          "team": "home",
-          "player": "T. Epailly",
-          "text": "Goal! US Boulogne Côte-d'Opale 2-0 Rodez AF. T. Epailly (US Boulogne Côte-d'Opale) scores, assisted by A. Hbouch."
-        },
-        {
-          "id": "113f573c8e014cbc",
-          "minute": 27,
-          "type": "shot_missed",
-          "team": "away",
-          "player": "N. Nsingi",
-          "text": "Attempt missed. N. Nsingi (Rodez AF), right-footed shot. xG 0.37."
-        },
-        {
-          "id": "ed8c8203e42b3a18",
-          "minute": 25,
-          "type": "yellow_card",
-          "team": "away",
-          "player": "L. Laurent",
-          "text": "Yellow card for L. Laurent (Rodez AF) for foul."
-        },
-        {
-          "id": "d5dc20ba5669db83",
-          "minute": 19,
-          "type": "shot_saved",
-          "team": "home",
-          "player": "T. Epailly",
-          "text": "Attempt saved. T. Epailly (US Boulogne Côte-d'Opale), left-footed shot. xG 0.06."
-        },
-        {
-          "id": "1cec90b444184afd",
-          "minute": 17,
-          "type": "corner",
-          "team": "home",
-          "player": "",
-          "text": "Corner, US Boulogne Côte-d'Opale."
-        },
-        {
-          "id": "01484b6a44b6bf51",
-          "minute": 17,
-          "type": "shot_saved",
-          "team": "home",
-          "player": "T. Brusco",
-          "text": "Attempt saved. T. Brusco (US Boulogne Côte-d'Opale), right-footed shot from a set piece. xG 0.04."
-        },
-        {
-          "id": "112275a3c1e5f2d4",
-          "minute": 15,
-          "type": "shot_saved",
-          "team": "away",
-          "player": "N. Nsingi",
-          "text": "Attempt saved. N. Nsingi (Rodez AF), right-footed shot. xG 0.23."
-        },
-        {
-          "id": "bfe5773f92907a5a",
-          "minute": 9,
-          "type": "shot_blocked",
-          "team": "home",
-          "player": "N. Binet",
-          "text": "Cleared off the line! N. Binet (US Boulogne Côte-d'Opale), right-footed shot. xG 0.08."
-        },
-        {
-          "id": "35a74aa29715d0fa",
-          "minute": 7,
-          "type": "shot_missed",
-          "team": "home",
-          "player": "N. Fatar",
-          "text": "Attempt missed. N. Fatar (US Boulogne Côte-d'Opale), left-footed shot. xG 0.10."
-        },
-        {
-          "id": "cce7786ff9f83a62",
-          "minute": 7,
-          "type": "goal",
-          "team": "home",
-          "player": "A. Hbouch",
-          "text": "Goal! US Boulogne Côte-d'Opale 1-0 Rodez AF. A. Hbouch (US Boulogne Côte-d'Opale) scores."
-        }
-      ]
-    },
-    {
       "id": 603966,
       "league": "Challenger Pro League",
       "home": "KAS Eupen",
@@ -1184,6 +1062,14 @@
       "period": "1st_half",
       "moments": [
         {
+          "id": "d4341bf372ce455d",
+          "minute": 28,
+          "type": "goal",
+          "team": "home",
+          "player": "C. Nadje",
+          "text": "Goal! KAS Eupen 2-0 KAA Gent Reserve U23. C. Nadje (KAS Eupen) scores, assisted by N. Gavory."
+        },
+        {
           "id": "7ff2ad23a37144b9",
           "minute": 25,
           "type": "corner",
@@ -1192,7 +1078,7 @@
           "text": "Corner, KAS Eupen."
         },
         {
-          "id": "e3d1e3bab2463d85",
+          "id": "d7a2baf45809066f",
           "minute": 25,
           "type": "shot_blocked",
           "team": "home",
@@ -1200,12 +1086,20 @@
           "text": "Attempt blocked. M. Precious (KAS Eupen), right-footed shot from a corner. xG 0.13."
         },
         {
-          "id": "d7a2baf45809066f",
+          "id": "a8db011b86d62adf",
           "minute": 25,
           "type": "shot_blocked",
           "team": "home",
           "player": "L. Delaurier-Chaubet",
           "text": "Attempt blocked. L. Delaurier-Chaubet (KAS Eupen), left-footed shot from a corner. xG 0.05."
+        },
+        {
+          "id": "4244e5f5cf09cc5c",
+          "minute": 24,
+          "type": "shot_missed",
+          "team": "home",
+          "player": "C. Nadje",
+          "text": "Attempt missed. C. Nadje (KAS Eupen), left-footed shot from a set piece. xG 0.05."
         },
         {
           "id": "91b221b1dfa86c05",
@@ -1224,7 +1118,7 @@
           "text": "Corner, KAS Eupen."
         },
         {
-          "id": "1b5f604392a0f53e",
+          "id": "5caddabba405ad82",
           "minute": 17,
           "type": "shot_saved",
           "team": "home",
@@ -1246,14 +1140,82 @@
           "team": "home",
           "player": "M. Fixelles",
           "text": "Goal! KAS Eupen 1-0 KAA Gent Reserve U23. M. Fixelles (KAS Eupen) scores, assisted by M. Precious."
+        }
+      ]
+    },
+    {
+      "id": 603967,
+      "league": "Challenger Pro League",
+      "home": "Royal Excelsior Virton",
+      "away": "RFC Liège",
+      "home_score": 0,
+      "away_score": 1,
+      "status": "inprogress",
+      "period": "1st_half",
+      "moments": [
+        {
+          "id": "ac758e88672c9131",
+          "minute": 25,
+          "type": "corner",
+          "team": "home",
+          "player": "",
+          "text": "Corner, Royal Excelsior Virton."
         },
         {
-          "id": "a9abbec716c69cab",
-          "minute": 8,
+          "id": "2d57cf9463fbc8b7",
+          "minute": 14,
           "type": "offside",
           "team": "away",
           "player": "",
-          "text": "Offside, KAA Gent Reserve U23."
+          "text": "Offside, RFC Liège."
+        },
+        {
+          "id": "fcd1aac097f36001",
+          "minute": 13,
+          "type": "shot_saved",
+          "team": "away",
+          "player": "V. Guillaume",
+          "text": "Attempt saved. V. Guillaume (RFC Liège), right-footed shot on the counter. xG 0.13."
+        },
+        {
+          "id": "fdc0319ab257a2af",
+          "minute": 12,
+          "type": "corner",
+          "team": "home",
+          "player": "",
+          "text": "Corner, Royal Excelsior Virton."
+        },
+        {
+          "id": "8d9fe8a5086fc048",
+          "minute": 8,
+          "type": "goal",
+          "team": "away",
+          "player": "P. Ngawa",
+          "text": "Goal! Royal Excelsior Virton 0-1 RFC Liège. P. Ngawa (RFC Liège) scores, assisted by V. Guillaume."
+        },
+        {
+          "id": "00a726c6b00dba44",
+          "minute": 7,
+          "type": "corner",
+          "team": "away",
+          "player": "",
+          "text": "Corner, RFC Liège."
+        },
+        {
+          "id": "f4a3269b56182a65",
+          "minute": 6,
+          "type": "shot_missed",
+          "team": "away",
+          "player": "K. Ruiz-Atil",
+          "text": "Attempt missed. K. Ruiz-Atil (RFC Liège), left-footed shot. xG 0.11."
+        },
+        {
+          "id": "06d8eedeaa69f4f9",
+          "minute": 3,
+          "type": "yellow_card",
+          "team": "home",
+          "player": "A. Tchaptchet",
+          "text": "Yellow card for A. Tchaptchet (Royal Excelsior Virton) for foul."
         },
         {
           "id": "275ba4d537711c8f",
@@ -1261,17 +1223,186 @@
           "type": "period_start",
           "team": "",
           "player": "",
-          "text": "Kick-off: KAS Eupen vs KAA Gent Reserve U23."
+          "text": "Kick-off: Royal Excelsior Virton vs RFC Liège."
+        }
+      ]
+    },
+    {
+      "id": 649549,
+      "league": "Eerste Divisie",
+      "home": "Almere City FC",
+      "away": "VVV-Venlo",
+      "home_score": 1,
+      "away_score": 1,
+      "status": "inprogress",
+      "period": "1st_half",
+      "moments": [
+        {
+          "id": "455dc14dd7caa795",
+          "minute": 27,
+          "type": "corner",
+          "team": "away",
+          "player": "",
+          "text": "Corner, VVV-Venlo."
+        },
+        {
+          "id": "1992b2612a7ae118",
+          "minute": 27,
+          "type": "shot_missed",
+          "team": "away",
+          "player": "A. Rais",
+          "text": "Attempt missed. A. Rais (VVV-Venlo), right-footed shot from a corner. xG 0.02."
+        },
+        {
+          "id": "c3f17f2f41ba8281",
+          "minute": 19,
+          "type": "goal",
+          "team": "home",
+          "player": "M. Dors",
+          "text": "Goal! Almere City FC 1-1 VVV-Venlo. M. Dors (Almere City FC) scores, assisted by J. R. v. d. Kamp."
+        },
+        {
+          "id": "13f8d40f7060b91f",
+          "minute": 17,
+          "type": "corner",
+          "team": "home",
+          "player": "",
+          "text": "Corner, Almere City FC."
+        },
+        {
+          "id": "f65483fb1cf168a1",
+          "minute": 16,
+          "type": "shot_missed",
+          "team": "away",
+          "player": "T. Schenkhuizen",
+          "text": "Attempt missed. T. Schenkhuizen (VVV-Venlo), left-footed shot. xG 0.05."
+        },
+        {
+          "id": "5f25efc7ad1f1717",
+          "minute": 15,
+          "type": "shot_blocked",
+          "team": "away",
+          "player": "I. M'Hand",
+          "text": "Attempt blocked. I. M'Hand (VVV-Venlo), left-footed shot. xG 0.05."
+        },
+        {
+          "id": "01216a6e0b82197d",
+          "minute": 14,
+          "type": "offside",
+          "team": "away",
+          "player": "",
+          "text": "Offside, VVV-Venlo."
+        },
+        {
+          "id": "0360d102d8686a0d",
+          "minute": 11,
+          "type": "goal",
+          "team": "away",
+          "player": "E. Zuliani",
+          "text": "Goal! Almere City FC 0-1 VVV-Venlo. E. Zuliani (VVV-Venlo) scores."
+        },
+        {
+          "id": "1ea765d4e59fc38e",
+          "minute": 11,
+          "type": "shot_blocked",
+          "team": "away",
+          "player": "L. G. Schmidt",
+          "text": "Attempt blocked. L. G. Schmidt (VVV-Venlo), right-footed shot. xG 0.16."
+        },
+        {
+          "id": "ada0b0b81fe6ffbe",
+          "minute": 10,
+          "type": "shot_missed",
+          "team": "home",
+          "player": "F. Druijf",
+          "text": "Attempt missed. F. Druijf (Almere City FC), right-footed shot on the counter. xG 0.01."
+        }
+      ]
+    },
+    {
+      "id": 649550,
+      "league": "Eerste Divisie",
+      "home": "De Graafschap",
+      "away": "FC Dordrecht",
+      "home_score": 0,
+      "away_score": 0,
+      "status": "inprogress",
+      "period": "1st_half",
+      "moments": [
+        {
+          "id": "5e6b82a753a467b0",
+          "minute": 29,
+          "type": "shot_missed",
+          "team": "home",
+          "player": "D. Warmerdam",
+          "text": "Attempt missed. D. Warmerdam (De Graafschap), header from a set piece. xG 0.04."
+        },
+        {
+          "id": "51b752714db43d06",
+          "minute": 20,
+          "type": "shot_blocked",
+          "team": "away",
+          "player": "D. Sits",
+          "text": "Attempt blocked. D. Sits (FC Dordrecht), right-footed shot on the counter. xG 0.03."
+        },
+        {
+          "id": "eddb4b009628878d",
+          "minute": 17,
+          "type": "corner",
+          "team": "home",
+          "player": "",
+          "text": "Corner, De Graafschap."
+        },
+        {
+          "id": "2f87c1dd98ab08e0",
+          "minute": 17,
+          "type": "shot_blocked",
+          "team": "home",
+          "player": "J. Wieckhoff",
+          "text": "Attempt blocked. J. Wieckhoff (De Graafschap), right-footed shot from a corner. xG 0.03."
+        },
+        {
+          "id": "f880ef57423ec29b",
+          "minute": 14,
+          "type": "offside",
+          "team": "home",
+          "player": "",
+          "text": "Offside, De Graafschap."
+        },
+        {
+          "id": "985e8af57d18cabd",
+          "minute": 9,
+          "type": "shot_missed",
+          "team": "away",
+          "player": "S. Henderikx",
+          "text": "Attempt missed. S. Henderikx (FC Dordrecht), header from a set piece. xG 0.01."
+        },
+        {
+          "id": "de6326de576b95ed",
+          "minute": 5,
+          "type": "shot_post",
+          "team": "home",
+          "player": "J. Kania",
+          "text": "Off the woodwork! J. Kania (De Graafschap), right-footed shot. xG 0.04."
+        },
+        {
+          "id": "275ba4d537711c8f",
+          "minute": 1,
+          "type": "period_start",
+          "team": "",
+          "player": "",
+          "text": "Kick-off: De Graafschap vs FC Dordrecht."
         }
       ]
     }
   ],
   "counts": {
     "headlines": 20,
+    "players": 12,
     "videos": 20,
     "tweets": 20,
     "transfers": 30,
     "pulse_matches": 8,
-    "pulse_moments": 74
+    "pulse_moments": 75
   }
 }
