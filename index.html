@@ -1896,10 +1896,26 @@
     document.getElementById("radar-updated").textContent = stamp ? "Last updated: " + stamp + " · Source: Bzzoiro" : "Source: Bzzoiro";
   }
   document.querySelectorAll("[data-radar-tab]").forEach(button => button.addEventListener("click", () => { activeTab = button.dataset.radarTab; render(); }));
-  fetch("data/radar.json?t=" + Date.now(), {cache:"no-store"})
-    .then(response => { if (!response.ok) throw new Error("Radar cache unavailable"); return response.json(); })
-    .then(data => { radarData = data; render(); })
-    .catch(() => { feed.innerHTML = '<div class="radar-empty">Football Radar is warming up. The first feed refresh is still running—please check again shortly.</div>'; });
+  let radarLoading = false;
+  async function refreshRadar() {
+    if (radarLoading || document.visibilityState === "hidden") return;
+    radarLoading = true;
+    try {
+      const response = await fetch("data/radar.json?t=" + Date.now(), {cache:"no-store"});
+      if (!response.ok) throw new Error("Radar cache unavailable");
+      const data = await response.json();
+      if (!data || !Array.isArray(data.videos) || !Array.isArray(data.transfers)) throw new Error("Invalid Radar cache");
+      radarData = data;
+      render();
+    } catch (error) {
+      if (!radarData) feed.innerHTML = '<div class="radar-empty">Football Radar is warming up. The first feed refresh is still running—please check again shortly.</div>';
+    } finally {
+      radarLoading = false;
+    }
+  }
+  refreshRadar();
+  // Refresh the displayed cache while the page is open; the server-side feed itself updates every 10 minutes.
+  window.setInterval(refreshRadar, 60 * 1000);
 })();
 </script>
 
