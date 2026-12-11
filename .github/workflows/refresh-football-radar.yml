@@ -115,6 +115,7 @@ jobs:
               })
 
           # Resolve current seasons dynamically; never hardcode season identifiers.
+          headers = {"Authorization": "Token " + os.environ["BSD_API_TOKEN"], "Accept": "application/json"}
           league_rows = rows("leagues", ("leagues",))
           wanted = [
               ("Premier League", ("premier league",), ("england",)),
@@ -185,8 +186,6 @@ jobs:
                       for group_name, group_rows in raw_groups.items():
                           groups.append({"name": str(group_name), "standings": normalize_rows(group_rows)})
                   flat = normalize_rows((table_payload.get("standings") or table_payload.get("results") or []) if isinstance(table_payload, dict) else [])
-                  if not flat and not groups:
-                      flat = normalize_rows(api_rows(table_payload, "standings"))
                   league_watch.append({
                       "id": league_id, "name": label, "competition": league_name(league),
                       "country": league_country(league),
