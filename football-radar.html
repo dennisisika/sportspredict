@@ -150,7 +150,7 @@ nav{display:flex;flex-wrap:wrap;gap:20px;margin-top:16px}nav a{color:#d7e0eb;tex
     } else if (activeTab === "leagues") {
       const tableHtml = rows => {
         if (!rows || !rows.length) return '<div class="radar-empty">Standings are not available for this table yet.</div>';
-        return '<div class="radar-league-table-wrap"><table><thead><tr><th>#</th><th>Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th><th>Zone</th></tr></thead><tbody>' + rows.map(row => {
+        return '<div class="radar-league-table-wrap"><table><thead><tr><th>#</th><th>Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th><th>Form</th><th>Zone</th></tr></thead><tbody>' + rows.map(row => {
           const zone = row.zone && typeof row.zone === "object" ? row.zone : null;
           const zoneLabel = zone ? (zone.label || zone.type || "") : "";
           return '<tr><td>'+escapeHtml(row.position ?? "—")+'</td><td>'+escapeHtml(row.team || "Unknown")+(row.live ? '<span class="league-live">● LIVE</span>' : '')+'</td><td>'+escapeHtml(row.played ?? "—")+'</td><td>'+escapeHtml(row.won ?? "—")+'</td><td>'+escapeHtml(row.drawn ?? "—")+'</td><td>'+escapeHtml(row.lost ?? "—")+'</td><td>'+escapeHtml(row.gd ?? "—")+'</td><td><b>'+escapeHtml(row.points ?? "—")+'</b></td><td>'+(zoneLabel ? '<span class="league-zone" title="'+escapeHtml(zoneLabel)+'">'+escapeHtml(zoneLabel)+'</span>' : '—')+'</td></tr>';
