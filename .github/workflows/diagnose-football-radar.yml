@@ -117,3 +117,5 @@ jobs:
           name: football-radar-diagnostic
           path: football-radar-diagnostic.json
           retention-days: 2
+
+# Trigger a fresh diagnostic run after confirming the workflow page is accessible.
