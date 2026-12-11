@@ -50,6 +50,7 @@ jobs:
           fetch_feed tweets "$BASE/social/?type=tweet&limit=20"
           fetch_feed transfers "$BASE/transfers/?limit=30"
           fetch_feed live "$BASE/events/live/"
+          curl --silent --show-error --max-time 25 "https://feeds.bbci.co.uk/sport/football/rss.xml" -o /tmp/headlines.xml || echo "<rss><channel></channel></rss>" > /tmp/headlines.xml
 
           python - <<'PY'
           import json
@@ -71,6 +72,20 @@ jobs:
               else:
                   values = []
               return [x for x in values if isinstance(x, dict)] if isinstance(values, list) else []
+
+          import xml.etree.ElementTree as ET
+          headlines = []
+          try:
+              root = ET.parse("/tmp/headlines.xml").getroot()
+              for item in root.findall(".//item")[:20]:
+                  title = (item.findtext("title") or "").strip()
+                  link = (item.findtext("link") or "").strip()
+                  description = (item.findtext("description") or "").strip()
+                  pub_date = (item.findtext("pubDate") or "").strip()
+                  if title and link.startswith("https://"):
+                      headlines.append({"title": title, "url": link, "summary": description, "published_at": pub_date, "source": "BBC Sport"})
+          except Exception as exc:
+              print("Headlines RSS unavailable:", exc)
 
           videos = rows("videos", ("videos",))
           tweets = rows("tweets", ("tweets",))
@@ -207,12 +222,12 @@ jobs:
 
           result = {
               "fetched_at": datetime.now(timezone.utc).isoformat(),
-              "videos": clean_social(videos, "video")[:20],
+              "headlines": headlines[:20],\n              "videos": clean_social(videos, "video")[:20],
               "tweets": clean_social(tweets, "tweet")[:12],
               "transfers": transfer_rows[:20],
               "pulse": pulse_matches,
               "counts": {
-                  "videos": len(clean_social(videos, "video")),
+                  "headlines": len(headlines),\n                  "videos": len(clean_social(videos, "video")),
                   "tweets": len(clean_social(tweets, "tweet")),
                   "transfers": len(transfer_rows),
                   "pulse_matches": len(pulse_matches),
