@@ -49,6 +49,7 @@ jobs:
           fetch_feed videos "$BASE/social/?type=video&limit=30"
           fetch_feed tweets "$BASE/social/?type=tweet&limit=20"
           fetch_feed transfers "$BASE/transfers/?limit=30"
+          fetch_feed players "$BASE/players/?ordering=-rating&limit=12&gender=all"
           fetch_feed live "$BASE/events/live/"
           curl --silent --show-error --max-time 25 "https://feeds.bbci.co.uk/sport/football/rss.xml" -o /tmp/headlines.xml || echo "<rss><channel></channel></rss>" > /tmp/headlines.xml
 
@@ -90,6 +91,27 @@ jobs:
           videos = rows("videos", ("videos",))
           tweets = rows("tweets", ("tweets",))
           transfers = rows("transfers", ("transfers",))
+          player_rows = rows("players", ("players",))
+          players = []
+          for item in player_rows:
+              name = item.get("name") or item.get("display_name") or ""
+              if not name:
+                  continue
+              team = item.get("team") or item.get("current_team") or {}
+              if isinstance(team, dict):
+                  team_name = team.get("name") or ""
+              else:
+                  team_name = str(team or "")
+              players.append({
+                  "id": item.get("id"),
+                  "name": name,
+                  "team": team_name,
+                  "position": item.get("specific_position") or item.get("position") or "",
+                  "nationality": item.get("nationality") or item.get("nationality_name") or "",
+                  "rating": item.get("rating"),
+                  "market_value_eur": item.get("market_value_eur"),
+                  "photo": item.get("photo") or item.get("image") or ""
+              })
 
           def clean_social(items, kind):
               output, seen = [], set()
@@ -223,12 +245,14 @@ jobs:
           result = {
               "fetched_at": datetime.now(timezone.utc).isoformat(),
               "headlines": headlines[:20],
+              "players": players[:12],
               "videos": clean_social(videos, "video")[:20],
               "tweets": clean_social(tweets, "tweet")[:12],
               "transfers": transfer_rows[:20],
               "pulse": pulse_matches,
               "counts": {
                   "headlines": len(headlines),
+                  "players": len(players),
                   "videos": len(clean_social(videos, "video")),
                   "tweets": len(clean_social(tweets, "tweet")),
                   "transfers": len(transfer_rows),
