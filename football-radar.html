@@ -15,9 +15,16 @@ nav{display:flex;flex-wrap:wrap;gap:20px;margin-top:16px}nav a{color:#d7e0eb;tex
     .radar-top h3 { margin:0 0 5px; font-size:1.25rem; }
     .radar-top p { margin:0; color:var(--muted); font-size:.88rem; line-height:1.5; }
     .radar-live-tag { white-space:nowrap; border:1px solid rgba(53,208,127,.35); color:var(--green); background:rgba(53,208,127,.08); border-radius:999px; padding:6px 10px; font-size:.68rem; font-weight:800; letter-spacing:.08em; }
-    .radar-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
-    .radar-tab { border:1px solid var(--line); border-radius:999px; background:var(--panel-soft); color:var(--muted); padding:9px 14px; font:inherit; font-size:.82rem; font-weight:700; cursor:pointer; }
-    .radar-tab[aria-selected="true"] { color:#07111f; border-color:var(--green); background:var(--green); }
+    .radar-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; margin:18px 0 20px; padding:10px; border:1px solid rgba(145,164,184,.13); border-radius:15px; background:linear-gradient(135deg,rgba(17,35,56,.88),rgba(8,21,34,.92)); }
+    .radar-tab { display:flex; align-items:center; gap:10px; min-width:0; min-height:54px; padding:9px 12px; border:1px solid transparent; border-radius:10px; background:rgba(255,255,255,.025); color:#c4d0dd; text-align:left; font:inherit; font-size:.82rem; font-weight:750; line-height:1.2; cursor:pointer; transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease; }
+    .radar-tab:hover { background:rgba(53,208,127,.08); border-color:rgba(53,208,127,.22); color:#fff; transform:translateY(-1px); }
+    .radar-tab:focus-visible { outline:2px solid var(--green); outline-offset:2px; }
+    .radar-tab .tab-icon { display:grid; place-items:center; flex:0 0 34px; width:34px; height:34px; border-radius:9px; background:rgba(145,164,184,.1); font-size:1rem; }
+    .radar-tab .tab-label { min-width:0; overflow-wrap:anywhere; }
+    .radar-tab[aria-selected="true"] { color:#07111f; border-color:rgba(53,208,127,.9); background:linear-gradient(110deg,#35d07f,#75e5a8); box-shadow:0 5px 18px rgba(53,208,127,.12); }
+    .radar-tab[aria-selected="true"] .tab-icon { background:rgba(7,17,31,.12); }
+    @media(max-width:900px){ .radar-tabs { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; padding:8px; } .radar-tab { min-height:50px; padding:8px 10px; font-size:.78rem; } }
+    @media(max-width:380px){ .radar-tabs { gap:6px; padding:6px; } .radar-tab { gap:7px; min-height:48px; padding:7px; font-size:.72rem; } .radar-tab .tab-icon { flex-basis:30px; width:30px; height:30px; font-size:.92rem; } }
     .radar-feed { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
     .radar-card { min-width:0; overflow:hidden; border:1px solid var(--line); border-radius:11px; background:#0a1725; }
     .radar-thumb { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; background:#122337; }
@@ -96,15 +103,15 @@ nav{display:flex;flex-wrap:wrap;gap:20px;margin-top:16px}nav a{color:#d7e0eb;tex
           <div><p class="eyebrow">Beyond the score</p><h3>Football Radar</h3><p>Highlights, club updates and confirmed player movements from across the football world.</p></div>
           <span class="radar-live-tag">RADAR FEED</span>
         </div>
-        <div class="radar-tabs" role="tablist" aria-label="Football Radar feeds">
-          <button class="radar-tab" type="button" role="tab" aria-selected="false" data-radar-tab="headlines">📰 Headlines</button>
-          <button class="radar-tab" type="button" role="tab" aria-selected="false" data-radar-tab="players">⭐ Player Spotlight</button>
-          <button class="radar-tab" type="button" role="tab" aria-selected="false" data-radar-tab="leagues">🏆 League Watch</button>
-          <button class="radar-tab" type="button" role="tab" aria-selected="false" data-radar-tab="teams">📊 Team Intelligence</button>
-          <button class="radar-tab" type="button" role="tab" aria-selected="true" data-radar-tab="videos">🎬 Football Buzz</button>
-          <button class="radar-tab" type="button" role="tab" aria-selected="false" data-radar-tab="tweets">💬 Club Posts</button>
-          <button class="radar-tab" type="button" role="tab" aria-selected="false" data-radar-tab="transfers">🔁 Transfer Radar</button>
-          <button class="radar-tab" type="button" role="tab" aria-selected="false" data-radar-tab="pulse">⚡ Matchday Pulse</button>
+        <div class="radar-tabs" role="tablist" aria-label="Football Radar sections">
+          <button class="radar-tab" type="button" role="tab" aria-controls="radar-feed" aria-selected="false" data-radar-tab="headlines"><span class="tab-icon" aria-hidden="true">📰</span><span class="tab-label">Headlines</span></button>
+          <button class="radar-tab" type="button" role="tab" aria-controls="radar-feed" aria-selected="false" data-radar-tab="players"><span class="tab-icon" aria-hidden="true">⭐</span><span class="tab-label">Player Spotlight</span></button>
+          <button class="radar-tab" type="button" role="tab" aria-controls="radar-feed" aria-selected="false" data-radar-tab="leagues"><span class="tab-icon" aria-hidden="true">🏆</span><span class="tab-label">League Watch</span></button>
+          <button class="radar-tab" type="button" role="tab" aria-controls="radar-feed" aria-selected="false" data-radar-tab="teams"><span class="tab-icon" aria-hidden="true">📊</span><span class="tab-label">Team Intelligence</span></button>
+          <button class="radar-tab" type="button" role="tab" aria-controls="radar-feed" aria-selected="true" data-radar-tab="videos"><span class="tab-icon" aria-hidden="true">🎬</span><span class="tab-label">Football Buzz</span></button>
+          <button class="radar-tab" type="button" role="tab" aria-controls="radar-feed" aria-selected="false" data-radar-tab="tweets"><span class="tab-icon" aria-hidden="true">💬</span><span class="tab-label">Club Posts</span></button>
+          <button class="radar-tab" type="button" role="tab" aria-controls="radar-feed" aria-selected="false" data-radar-tab="transfers"><span class="tab-icon" aria-hidden="true">🔁</span><span class="tab-label">Transfer Radar</span></button>
+          <button class="radar-tab" type="button" role="tab" aria-controls="radar-feed" aria-selected="false" data-radar-tab="pulse"><span class="tab-icon" aria-hidden="true">⚡</span><span class="tab-label">Matchday Pulse</span></button>
         </div>
         <div class="radar-feed" id="radar-feed" aria-live="polite"><div class="radar-empty">Loading the latest football radar…</div></div>
         <p class="radar-foot" id="radar-updated">Radar data is refreshed automatically.</p>
