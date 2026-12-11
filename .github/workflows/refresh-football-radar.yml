@@ -2,7 +2,7 @@ name: Refresh Football Radar
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "*/10 * * * *"
   workflow_dispatch:
   push:
     paths:
@@ -49,11 +49,13 @@ jobs:
           fetch_feed videos "$BASE/social/?type=video&limit=30"
           fetch_feed tweets "$BASE/social/?type=tweet&limit=20"
           fetch_feed transfers "$BASE/transfers/?limit=30"
+          fetch_feed live "$BASE/events/live/"
 
           python - <<'PY'
           import json
           from datetime import datetime, timezone
           from pathlib import Path
+          import os, urllib.parse, urllib.request
 
           def rows(name, keys):
               try:
@@ -111,15 +113,110 @@ jobs:
                   "date": item.get("transfer_date") or item.get("date") or ""
               })
 
+
+          def api_rows(payload, *keys):
+              if isinstance(payload, list):
+                  return payload
+              if isinstance(payload, dict):
+                  for key in keys + ("results", "data", "events", "items"):
+                      value = payload.get(key)
+                      if isinstance(value, list):
+                          return value
+                      if isinstance(value, dict):
+                          for nested in ("results", "events", "items"):
+                              if isinstance(value.get(nested), list):
+                                  return value[nested]
+              return []
+
+          def team_name(event, key):
+              value = event.get(key)
+              if isinstance(value, dict):
+                  return value.get("name") or value.get("display_name") or "Unknown"
+              return value or "Unknown"
+
+          try:
+              live_payload = json.loads(Path("/tmp/live.json").read_text(encoding="utf-8"))
+          except Exception:
+              live_payload = {}
+          live_events = api_rows(live_payload, "events")
+          live_statuses = {"inprogress", "in_progress", "live", "in_play", "1h", "2h", "ht", "et", "pen"}
+          active_events = []
+          for event in live_events:
+              status = str(event.get("status") or event.get("state") or "").lower().replace(" ", "_")
+              if status in live_statuses:
+                  active_events.append(event)
+          pulse_matches = []
+          headers = {"Authorization": "Token " + os.environ["BSD_API_TOKEN"], "Accept": "application/json"}
+          for event in active_events[:8]:
+              event_id = event.get("id") or event.get("event_id") or event.get("fixture_id")
+              if event_id is None:
+                  continue
+              details = {}
+              for endpoint in ("commentary", "incidents"):
+                  url = "https://sports.bzzoiro.com/api/v2/events/" + urllib.parse.quote(str(event_id), safe="") + "/" + endpoint + "/"
+                  try:
+                      request = urllib.request.Request(url, headers=headers)
+                      with urllib.request.urlopen(request, timeout=15) as response:
+                          payload = json.loads(response.read().decode("utf-8"))
+                      details[endpoint] = api_rows(payload, endpoint)
+                  except Exception as exc:
+                      print(f"{endpoint} unavailable for {event_id}: {exc}")
+                      details[endpoint] = []
+              commentary = details.get("commentary") or []
+              incidents = details.get("incidents") or []
+              chosen = commentary if commentary else incidents
+              moments = []
+              for item in chosen:
+                  if not isinstance(item, dict):
+                      continue
+                  player = item.get("player") or item.get("player_name") or ""
+                  if isinstance(player, dict):
+                      player = player.get("name") or ""
+                  text = item.get("text") or item.get("description") or ""
+                  kind = item.get("type") or item.get("kind") or "update"
+                  if not text:
+                      text = str(kind).replace("_", " ").replace("-", " ").title()
+                      if player:
+                          text += " · " + str(player)
+                  moments.append({
+                      "id": item.get("id"),
+                      "minute": item.get("minute"),
+                      "type": kind,
+                      "team": item.get("team") or "",
+                      "player": player,
+                      "text": text
+                  })
+              moments.sort(key=lambda x: (int(x["minute"]) if str(x.get("minute") or "").isdigit() else -1), reverse=True)
+              score = event.get("score") or {}
+              home_score = event.get("home_score")
+              away_score = event.get("away_score")
+              if isinstance(score, dict):
+                  home_score = home_score if home_score is not None else score.get("home")
+                  away_score = away_score if away_score is not None else score.get("away")
+              pulse_matches.append({
+                  "id": event_id,
+                  "league": event.get("league_name") or event.get("league") or "",
+                  "home": team_name(event, "home_team"),
+                  "away": team_name(event, "away_team"),
+                  "home_score": home_score,
+                  "away_score": away_score,
+                  "status": event.get("status") or event.get("state") or "LIVE",
+                  "period": event.get("period") or "",
+                  "moments": moments[:10]
+              })
+
           result = {
               "fetched_at": datetime.now(timezone.utc).isoformat(),
               "videos": clean_social(videos, "video")[:20],
               "tweets": clean_social(tweets, "tweet")[:12],
               "transfers": transfer_rows[:20],
+              "pulse": pulse_matches,
               "counts": {
                   "videos": len(clean_social(videos, "video")),
                   "tweets": len(clean_social(tweets, "tweet")),
-                  "transfers": len(transfer_rows)
+                  "transfers": len(transfer_rows),
+                  "pulse_matches": len(pulse_matches),
+                  "pulse_moments": sum(len(match["moments"]) for match in pulse_matches)
               }
           }
           Path("data/radar.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
