@@ -1859,7 +1859,7 @@
     document.getElementById("radar-updated").textContent = stamp ? "Last updated: " + stamp + " · Source: Bzzoiro" : "Source: Bzzoiro";
   }
   document.querySelectorAll("[data-radar-tab]").forEach(button => button.addEventListener("click", () => { activeTab = button.dataset.radarTab; render(); }));
-  fetch("data/radar.json? t=" .replace(" ", "") + Date.now(), {cache:"no-store"})
+  fetch("data/radar.json?t=" + Date.now(), {cache:"no-store"})
     .then(response => { if (!response.ok) throw new Error("Radar cache unavailable"); return response.json(); })
     .then(data => { radarData = data; render(); })
     .catch(() => { feed.innerHTML = '<div class="radar-empty">Football Radar is warming up. The first feed refresh is still running—please check again shortly.</div>'; });
