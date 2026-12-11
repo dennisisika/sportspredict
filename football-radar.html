@@ -124,7 +124,7 @@ nav{display:flex;flex-wrap:wrap;gap:20px;margin-top:16px}nav a{color:#d7e0eb;tex
       }).join("");
     } else if (activeTab === "players") {
       feed.innerHTML = items.map(item => {
-        const id = /^\\d+$/.test(String(item.id || "")) ? String(item.id) : "";
+        const id = /^[0-9]+$/.test(String(item.id || "")) ? String(item.id) : "";
         const photo = id ? "https://sports.bzzoiro.com/img/player/" + id + "/?sor=true&bg=transparent" : "";
         const rating = item.rating != null && Number.isFinite(Number(item.rating)) ? Number(item.rating).toFixed(1) : "—";
         const value = item.market_value_eur != null && Number.isFinite(Number(item.market_value_eur)) ? "€" + (Number(item.market_value_eur) >= 1000000 ? (Number(item.market_value_eur)/1000000).toFixed(1) + "m" : Math.round(Number(item.market_value_eur)/1000) + "k") : "Not listed";
