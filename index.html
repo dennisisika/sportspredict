@@ -514,6 +514,20 @@
     @media(max-width:900px){.radar-feed{grid-template-columns:repeat(2,minmax(0,1fr));}}
     @media(max-width:560px){.radar-feed{grid-template-columns:1fr 1fr;gap:8px}.radar-panel{padding:15px}.radar-card-body{padding:9px}.radar-card h4{font-size:.78rem}.radar-card p{font-size:.7rem}.radar-top{gap:8px}.radar-live-tag{font-size:.58rem;padding:5px 7px}}
     @media(max-width:380px){.radar-feed{grid-template-columns:1fr}}
+
+    .radar-match { grid-column:1/-1; padding:14px; }
+    .radar-match-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:11px; border-bottom:1px solid var(--line); }
+    .radar-match-league { color:var(--muted); font-size:.68rem; text-transform:uppercase; letter-spacing:.08em; font-weight:800; }
+    .radar-match-score { display:flex; align-items:center; gap:9px; margin-top:5px; font-size:1rem; font-weight:800; }
+    .radar-match-score b { color:var(--green); font-size:1.08rem; font-variant-numeric:tabular-nums; }
+    .radar-match-status { color:var(--green); font-size:.68rem; font-weight:800; white-space:nowrap; text-transform:uppercase; }
+    .radar-moments { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding-top:11px; }
+    .radar-moment { display:flex; align-items:flex-start; gap:9px; min-width:0; padding:9px; border-radius:8px; background:var(--panel-soft); }
+    .radar-moment-icon { flex:0 0 auto; font-size:.9rem; }
+    .radar-moment-copy { min-width:0; color:#d7e0eb; font-size:.76rem; line-height:1.45; overflow-wrap:anywhere; }
+    .radar-moment-minute { display:block; margin-bottom:3px; color:var(--green); font-size:.66rem; font-weight:800; }
+    .radar-no-moments { grid-column:1/-1; color:var(--muted); font-size:.76rem; padding:8px 2px 2px; }
+    @media(max-width:560px){.radar-moments{grid-template-columns:1fr}.radar-match{padding:11px}.radar-match-score{font-size:.88rem}}
 </style>
 </head>
 <body>
@@ -563,6 +577,7 @@
           <button class="radar-tab" type="button" role="tab" aria-selected="true" data-radar-tab="videos">🎬 Football Buzz</button>
           <button class="radar-tab" type="button" role="tab" aria-selected="false" data-radar-tab="tweets">💬 Club Posts</button>
           <button class="radar-tab" type="button" role="tab" aria-selected="false" data-radar-tab="transfers">🔁 Transfer Radar</button>
+          <button class="radar-tab" type="button" role="tab" aria-selected="false" data-radar-tab="pulse">⚡ Matchday Pulse</button>
         </div>
         <div class="radar-feed" id="radar-feed" aria-live="polite"><div class="radar-empty">Loading the latest football radar…</div></div>
         <p class="radar-foot" id="radar-updated">Radar data is refreshed automatically.</p>
@@ -1842,7 +1857,29 @@
     if (!radarData) return;
     const items = radarData[activeTab] || [];
     document.querySelectorAll("[data-radar-tab]").forEach(button => button.setAttribute("aria-selected", String(button.dataset.radarTab === activeTab)));
-    if (!items.length) {
+    if (activeTab === "pulse") {
+      if (!items.length) {
+        feed.innerHTML = '<div class="radar-empty">No live matches are being tracked right now. Matchday Pulse will populate when fixtures go live.</div>';
+      } else {
+        const iconFor = type => {
+          const t = String(type || "").toLowerCase();
+          if (t.includes("goal")) return "⚽";
+          if (t.includes("yellow")) return "🟨";
+          if (t.includes("red")) return "🟥";
+          if (t.includes("sub")) return "🔄";
+          if (t.includes("var")) return "📺";
+          if (t.includes("shot")) return "🎯";
+          if (t.includes("corner")) return "🚩";
+          return "⏱";
+        };
+        feed.innerHTML = items.map(match => {
+          const score = (match.home_score ?? "—") + " : " + (match.away_score ?? "—");
+          const moments = (match.moments || []).slice(0,6);
+          const momentHtml = moments.length ? moments.map(moment => '<div class="radar-moment"><span class="radar-moment-icon">'+iconFor(moment.type)+'</span><div class="radar-moment-copy"><span class="radar-moment-minute">'+escapeHtml(moment.minute != null ? moment.minute + "'" : "Update")+'</span>'+escapeHtml(moment.text || moment.type || "Match update")+'</div></div>').join("") : '<div class="radar-no-moments">Live match detected. Match events will appear here as the feed updates.</div>';
+          return '<article class="radar-card radar-match"><div class="radar-match-head"><div><span class="radar-match-league">'+escapeHtml(match.league || "Live fixture")+'</span><div class="radar-match-score"><span>'+escapeHtml(match.home)+'</span><b>'+escapeHtml(score)+'</b><span>'+escapeHtml(match.away)+'</span></div></div><span class="radar-match-status">● '+escapeHtml(match.period || match.status || "LIVE")+'</span></div><div class="radar-moments">'+momentHtml+'</div></article>';
+        }).join("");
+      }
+    } else if (!items.length) {
       feed.innerHTML = '<div class="radar-empty">No items are available in this feed right now. Check back after the next refresh.</div>';
     } else if (activeTab === "transfers") {
       feed.innerHTML = items.map(item => '<article class="radar-card radar-transfer"><span class="radar-meta">'+escapeHtml(formatDate(item.date))+'</span><strong>'+escapeHtml(item.player)+'</strong><div class="radar-move">'+escapeHtml(item.from)+' <span class="radar-arrow">→</span> '+escapeHtml(item.to)+'</div></article>').join("");
