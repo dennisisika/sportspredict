@@ -352,6 +352,10 @@ jobs:
 
       - name: Publish Radar cache
         run: |
+          cp data/radar.json /tmp/radar-cache.json
+          git fetch origin main
+          git reset --hard origin/main
+          cp /tmp/radar-cache.json data/radar.json
           git add data/radar.json
           if git diff --cached --quiet -- data/radar.json; then
             echo "Radar cache unchanged."
@@ -360,5 +364,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Refresh Football Radar data"
-          git pull --rebase origin main
           git push
