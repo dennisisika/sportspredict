@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-11T19:08:19.582468+00:00",
+  "fetched_at": "2026-12-11T19:14:52.789149+00:00",
   "videos": [
     {
       "id": 1018882,
@@ -434,9 +434,653 @@
       "date": "2026-12-09"
     }
   ],
+  "pulse": [
+    {
+      "id": 655920,
+      "league": "Frauen-Bundesliga",
+      "home": "FC Bayern München",
+      "away": "1. FC Nürnberg",
+      "home_score": 5,
+      "away_score": 0,
+      "status": "inprogress",
+      "period": "2nd_half",
+      "moments": [
+        {
+          "id": "57eb4e63ed4c2736",
+          "minute": 85,
+          "type": "shot_blocked",
+          "team": "home",
+          "player": "S. Proost",
+          "text": "Attempt blocked. S. Proost (FC Bayern München), header from a throw-in. xG 0.08."
+        },
+        {
+          "id": "4246d32989f127a4",
+          "minute": 85,
+          "type": "corner",
+          "team": "home",
+          "player": "",
+          "text": "Corner, FC Bayern München."
+        },
+        {
+          "id": "ec2f320ff4275e0f",
+          "minute": 83,
+          "type": "yellow_card",
+          "team": "away",
+          "player": "C. Coutel",
+          "text": "Yellow card for C. Coutel (1. FC Nürnberg) for foul."
+        },
+        {
+          "id": "ba5277a3e5bfeb69",
+          "minute": 80,
+          "type": "substitution",
+          "team": "away",
+          "player": "L. Miller",
+          "text": "Substitution, 1. FC Nürnberg: C. Coutel comes on for L. Miller."
+        },
+        {
+          "id": "f543b421022c8d0b",
+          "minute": 80,
+          "type": "substitution",
+          "team": "away",
+          "player": "L. Meroni",
+          "text": "Substitution, 1. FC Nürnberg: J. Baumgärtel comes on for L. Meroni."
+        },
+        {
+          "id": "03a64e2f55227fb0",
+          "minute": 79,
+          "type": "corner",
+          "team": "home",
+          "player": "",
+          "text": "Corner, FC Bayern München."
+        },
+        {
+          "id": "fe5ab634f959c964",
+          "minute": 79,
+          "type": "shot_missed",
+          "team": "home",
+          "player": "A. Şehitler",
+          "text": "Attempt missed. A. Şehitler (FC Bayern München), left-footed shot from a corner. xG 0.08."
+        },
+        {
+          "id": "f33d439b242f193d",
+          "minute": 79,
+          "type": "shot_missed",
+          "team": "home",
+          "player": "L. Oberdorf",
+          "text": "Attempt missed. L. Oberdorf (FC Bayern München), header from a corner. xG 0.05."
+        },
+        {
+          "id": "cd4a1afb0f1967c1",
+          "minute": 77,
+          "type": "corner",
+          "team": "home",
+          "player": "",
+          "text": "Corner, FC Bayern München."
+        },
+        {
+          "id": "bc89597705befaaf",
+          "minute": 76,
+          "type": "goal",
+          "team": "home",
+          "player": "S. Proost",
+          "text": "Goal! FC Bayern München 5-0 1. FC Nürnberg. S. Proost (FC Bayern München) scores, assisted by P. Harder."
+        }
+      ]
+    },
+    {
+      "id": 602749,
+      "league": "2. Bundesliga",
+      "home": "1. FC Magdeburg",
+      "away": "1. FC Nürnberg",
+      "home_score": 0,
+      "away_score": 0,
+      "status": "inprogress",
+      "period": "2nd_half",
+      "moments": [
+        {
+          "id": "aad853d260568587",
+          "minute": 74,
+          "type": "shot_missed",
+          "team": "home",
+          "player": "A. Nollenberger",
+          "text": "Attempt missed. A. Nollenberger (1. FC Magdeburg), right-footed shot from a corner. xG 0.05."
+        },
+        {
+          "id": "ecac3e98c369dbff",
+          "minute": 73,
+          "type": "corner",
+          "team": "home",
+          "player": "",
+          "text": "Corner, 1. FC Magdeburg."
+        },
+        {
+          "id": "1e85a07e66495945",
+          "minute": 72,
+          "type": "offside",
+          "team": "home",
+          "player": "",
+          "text": "Offside, 1. FC Magdeburg."
+        },
+        {
+          "id": "dbba07e04090b789",
+          "minute": 71,
+          "type": "offside",
+          "team": "away",
+          "player": "",
+          "text": "Offside, 1. FC Nürnberg."
+        },
+        {
+          "id": "5f82077b3b5d1480",
+          "minute": 71,
+          "type": "substitution",
+          "team": "away",
+          "player": "S. Haugen",
+          "text": "Substitution, 1. FC Nürnberg: P. Scobel comes on for S. Haugen."
+        },
+        {
+          "id": "241c68cde6689b30",
+          "minute": 69,
+          "type": "var",
+          "team": "away",
+          "player": "S. Haugen",
+          "text": "VAR check complete: the goal for 1. FC Nürnberg stands."
+        },
+        {
+          "id": "c8a862de03cc5c51",
+          "minute": 68,
+          "type": "shot_missed",
+          "team": "away",
+          "player": "R. Lubach",
+          "text": "Attempt missed. R. Lubach (1. FC Nürnberg), right-footed shot. xG 0.05."
+        },
+        {
+          "id": "89b221cc296aecd0",
+          "minute": 68,
+          "type": "goal",
+          "team": "away",
+          "player": "S. Haugen",
+          "text": "Goal! 1. FC Magdeburg 0-1 1. FC Nürnberg. S. Haugen (1. FC Nürnberg) scores."
+        },
+        {
+          "id": "bdc8a30411e3c1b0",
+          "minute": 66,
+          "type": "shot_missed",
+          "team": "away",
+          "player": "E. Porstner",
+          "text": "Attempt missed. E. Porstner (1. FC Nürnberg), left-footed shot from a corner. xG 0.13."
+        },
+        {
+          "id": "2e25f1b9db3bef8c",
+          "minute": 66,
+          "type": "shot_missed",
+          "team": "away",
+          "player": "E. Porstner",
+          "text": "Attempt missed. E. Porstner (1. FC Nürnberg), left-footed shot from a corner. xG 0.06."
+        }
+      ]
+    },
+    {
+      "id": 602750,
+      "league": "2. Bundesliga",
+      "home": "Arminia Bielefeld",
+      "away": "1. FC Kaiserslautern",
+      "home_score": 2,
+      "away_score": 1,
+      "status": "inprogress",
+      "period": "2nd_half",
+      "moments": [
+        {
+          "id": "8e6058a7c0136ce3",
+          "minute": 83,
+          "type": "corner",
+          "team": "away",
+          "player": "",
+          "text": "Corner, 1. FC Kaiserslautern."
+        },
+        {
+          "id": "3e31dbda52e27e40",
+          "minute": 80,
+          "type": "shot_missed",
+          "team": "away",
+          "player": "I. Kanate",
+          "text": "Attempt missed. I. Kanate (1. FC Kaiserslautern), right-footed shot from a corner. xG 0.01."
+        },
+        {
+          "id": "c2da33ecdb716ac5",
+          "minute": 79,
+          "type": "corner",
+          "team": "away",
+          "player": "",
+          "text": "Corner, 1. FC Kaiserslautern."
+        },
+        {
+          "id": "290957fc86a95163",
+          "minute": 77,
+          "type": "corner",
+          "team": "home",
+          "player": "",
+          "text": "Corner, Arminia Bielefeld."
+        },
+        {
+          "id": "2857fa9924a3833e",
+          "minute": 76,
+          "type": "substitution",
+          "team": "away",
+          "player": "N. Skyttä",
+          "text": "Substitution, 1. FC Kaiserslautern: M. Ritter comes on for N. Skyttä."
+        },
+        {
+          "id": "147237ae0c95cfb9",
+          "minute": 76,
+          "type": "substitution",
+          "team": "away",
+          "player": "M. Sauer",
+          "text": "Substitution, 1. FC Kaiserslautern: I. Prtajin comes on for M. Sauer."
+        },
+        {
+          "id": "315df08f6ac7685d",
+          "minute": 75,
+          "type": "shot_missed",
+          "team": "away",
+          "player": "N. Skyttä",
+          "text": "Attempt missed. N. Skyttä (1. FC Kaiserslautern), right-footed shot. xG 0.05."
+        },
+        {
+          "id": "9d49ad651c74c78f",
+          "minute": 69,
+          "type": "shot_blocked",
+          "team": "home",
+          "player": "D. Min",
+          "text": "Attempt blocked. D. Min (Arminia Bielefeld), right-footed shot on the counter. xG 0.03."
+        },
+        {
+          "id": "d24fd0a9df33cdd4",
+          "minute": 69,
+          "type": "corner",
+          "team": "home",
+          "player": "",
+          "text": "Corner, Arminia Bielefeld."
+        },
+        {
+          "id": "cc959732ddb6a9d8",
+          "minute": 67,
+          "type": "substitution",
+          "team": "away",
+          "player": "M. Gyamfi",
+          "text": "Substitution, 1. FC Kaiserslautern: E. Yardımcı comes on for M. Gyamfi."
+        }
+      ]
+    },
+    {
+      "id": 654347,
+      "league": "Saudi Pro League",
+      "home": "Al-Ittihad",
+      "away": "Al-Ahli",
+      "home_score": 1,
+      "away_score": 1,
+      "status": "inprogress",
+      "period": "2nd_half",
+      "moments": [
+        {
+          "id": "a62b907fc4ca3c84",
+          "minute": 80,
+          "type": "penalty_goal",
+          "team": "home",
+          "player": "S. Bergwijn",
+          "text": "Goal! Al-Ittihad 1-1 Al-Ahli. S. Bergwijn (Al-Ittihad) converts the penalty."
+        },
+        {
+          "id": "bf2d4ece66bbddf2",
+          "minute": 77,
+          "type": "var",
+          "team": "home",
+          "player": "D. Lopy",
+          "text": "VAR: no penalty for Al-Ittihad."
+        },
+        {
+          "id": "621be1740ad4df36",
+          "minute": 75,
+          "type": "corner",
+          "team": "home",
+          "player": "",
+          "text": "Corner, Al-Ittihad."
+        },
+        {
+          "id": "fc7004e245fa35a2",
+          "minute": 74,
+          "type": "shot_missed",
+          "team": "home",
+          "player": "A. Faris",
+          "text": "Attempt missed. A. Faris (Al-Ittihad), left-footed shot from a corner. xG 0.01."
+        },
+        {
+          "id": "6305c85e1037659e",
+          "minute": 73,
+          "type": "corner",
+          "team": "home",
+          "player": "",
+          "text": "Corner, Al-Ittihad."
+        },
+        {
+          "id": "2c07347deff98ed7",
+          "minute": 72,
+          "type": "shot_blocked",
+          "team": "away",
+          "player": "M. Gonçalves",
+          "text": "Attempt blocked. M. Gonçalves (Al-Ahli), left-footed shot. xG 0.02."
+        },
+        {
+          "id": "343e25d111a1ac0c",
+          "minute": 71,
+          "type": "corner",
+          "team": "away",
+          "player": "",
+          "text": "Corner, Al-Ahli."
+        },
+        {
+          "id": "d73b764521506617",
+          "minute": 71,
+          "type": "shot_blocked",
+          "team": "away",
+          "player": "M. Demiral",
+          "text": "Attempt blocked. M. Demiral (Al-Ahli), right-footed shot. xG 0.12."
+        },
+        {
+          "id": "acd4e5a4ff8e135d",
+          "minute": 70,
+          "type": "corner",
+          "team": "away",
+          "player": "",
+          "text": "Corner, Al-Ahli."
+        },
+        {
+          "id": "52254131180a8eb3",
+          "minute": 70,
+          "type": "shot_saved",
+          "team": "away",
+          "player": "M. Gonçalves",
+          "text": "Attempt saved. M. Gonçalves (Al-Ahli), left-footed shot from a free kick. xG 0.04."
+        }
+      ]
+    },
+    {
+      "id": 655577,
+      "league": "Botola Pro",
+      "home": "Kawkab Athletic Club Marrakech",
+      "away": "Moghreb Atlético Tetuán",
+      "home_score": 0,
+      "away_score": 0,
+      "status": "inprogress",
+      "period": "2nd_half",
+      "moments": [
+        {
+          "id": "8f22f83fcdb42d35",
+          "minute": 45,
+          "type": "period_end",
+          "team": "",
+          "player": "",
+          "text": "Half-time. Kawkab Athletic Club Marrakech 0-0 Moghreb Atlético Tetuán."
+        },
+        {
+          "id": "b4361ee7ca411489",
+          "minute": 9,
+          "type": "substitution",
+          "team": "away",
+          "player": "W. Erbati",
+          "text": "Substitution, Moghreb Atlético Tetuán: A. Zerri comes on for W. Erbati."
+        },
+        {
+          "id": "275ba4d537711c8f",
+          "minute": 1,
+          "type": "period_start",
+          "team": "",
+          "player": "",
+          "text": "Kick-off: Kawkab Athletic Club Marrakech vs Moghreb Atlético Tetuán."
+        }
+      ]
+    },
+    {
+      "id": 214673,
+      "league": "Superliga",
+      "home": "FC Universitatea Cluj",
+      "away": "CFR 1907 Cluj",
+      "home_score": 1,
+      "away_score": 0,
+      "status": "inprogress",
+      "period": "2nd_half",
+      "moments": [
+        {
+          "id": "7ba6070000e2e924",
+          "minute": 47,
+          "type": "yellow_card",
+          "team": "home",
+          "player": "D. Mikanović",
+          "text": "Yellow card for D. Mikanović (FC Universitatea Cluj) for foul."
+        },
+        {
+          "id": "f4fc89adb0ae903e",
+          "minute": 46,
+          "type": "period_start",
+          "team": "",
+          "player": "",
+          "text": "The second half is under way."
+        },
+        {
+          "id": "965c46c176e0f0b3",
+          "minute": 45,
+          "type": "shot_blocked",
+          "team": "away",
+          "player": "L. Biliboc",
+          "text": "Attempt blocked. L. Biliboc (CFR 1907 Cluj), right-footed shot. xG 0.03."
+        },
+        {
+          "id": "ffddcfd30f870d8a",
+          "minute": 45,
+          "type": "added_time",
+          "team": "",
+          "player": "",
+          "text": "2 minutes of added time."
+        },
+        {
+          "id": "186c6ef965e5fffa",
+          "minute": 45,
+          "type": "corner",
+          "team": "away",
+          "player": "",
+          "text": "Corner, CFR 1907 Cluj."
+        },
+        {
+          "id": "6dca75a24fa1177a",
+          "minute": 45,
+          "type": "shot_missed",
+          "team": "away",
+          "player": "S. Dražić",
+          "text": "Attempt missed. S. Dražić (CFR 1907 Cluj), header from a corner. xG 0.12."
+        },
+        {
+          "id": "79bf0b8485e273ca",
+          "minute": 45,
+          "type": "shot_blocked",
+          "team": "away",
+          "player": "L. Biliboc",
+          "text": "Attempt blocked. L. Biliboc (CFR 1907 Cluj), left-footed shot. xG 0.09."
+        },
+        {
+          "id": "8f22f83fcdb42d35",
+          "minute": 45,
+          "type": "period_end",
+          "team": "",
+          "player": "",
+          "text": "Half-time. FC Universitatea Cluj 1-0 CFR 1907 Cluj."
+        },
+        {
+          "id": "0e95a67ecfde9f2b",
+          "minute": 43,
+          "type": "shot_missed",
+          "team": "away",
+          "player": "O. Perianu",
+          "text": "Attempt missed. O. Perianu (CFR 1907 Cluj), right-footed shot. xG 0.03."
+        },
+        {
+          "id": "c28b25c96d311067",
+          "minute": 41,
+          "type": "goal",
+          "team": "home",
+          "player": "F. Poulolo",
+          "text": "Goal! FC Universitatea Cluj 1-0 CFR 1907 Cluj. F. Poulolo (FC Universitatea Cluj) scores."
+        }
+      ]
+    },
+    {
+      "id": 220933,
+      "league": "Liga 3",
+      "home": "CD Mafra",
+      "away": "Lusitano Ginásio Clube",
+      "home_score": 2,
+      "away_score": 0,
+      "status": "inprogress",
+      "period": "2nd_half",
+      "moments": [
+        {
+          "id": "596981314825d8a0",
+          "minute": 45,
+          "type": "own_goal",
+          "team": "home",
+          "player": "M. Baixinho",
+          "text": "Goal! CD Mafra 1-0 Lusitano Ginásio Clube. Own goal by M. Baixinho."
+        },
+        {
+          "id": "8f22f83fcdb42d35",
+          "minute": 45,
+          "type": "period_end",
+          "team": "",
+          "player": "",
+          "text": "Half-time. CD Mafra 1-0 Lusitano Ginásio Clube."
+        },
+        {
+          "id": "f151b30ced730e61",
+          "minute": 15,
+          "type": "substitution",
+          "team": "home",
+          "player": "L. Gabriel",
+          "text": "Substitution, CD Mafra: R. Matos comes on for L. Gabriel."
+        },
+        {
+          "id": "91b7ead683b983b0",
+          "minute": 3,
+          "type": "yellow_card",
+          "team": "home",
+          "player": "K. Alves",
+          "text": "Yellow card for K. Alves (CD Mafra)."
+        },
+        {
+          "id": "275ba4d537711c8f",
+          "minute": 1,
+          "type": "period_start",
+          "team": "",
+          "player": "",
+          "text": "Kick-off: CD Mafra vs Lusitano Ginásio Clube."
+        }
+      ]
+    },
+    {
+      "id": 603833,
+      "league": "Austrian Bundesliga",
+      "home": "SC Austria Lustenau",
+      "away": "TSV Hartberg",
+      "home_score": 0,
+      "away_score": 2,
+      "status": "inprogress",
+      "period": "1st_half",
+      "moments": [
+        {
+          "id": "e92ebd52cbb8c4ad",
+          "minute": 41,
+          "type": "shot_saved",
+          "team": "away",
+          "player": "N. Feldhofer",
+          "text": "Attempt saved. N. Feldhofer (TSV Hartberg), right-footed shot. xG 0.04."
+        },
+        {
+          "id": "204ca4f7e8cb413a",
+          "minute": 33,
+          "type": "goal",
+          "team": "away",
+          "player": "M. Hoffmann",
+          "text": "Goal! SC Austria Lustenau 0-2 TSV Hartberg. M. Hoffmann (TSV Hartberg) scores, assisted by A. Gattermayer."
+        },
+        {
+          "id": "233bed639e8fc589",
+          "minute": 26,
+          "type": "shot_saved",
+          "team": "away",
+          "player": "M. Hoffmann",
+          "text": "Attempt saved. M. Hoffmann (TSV Hartberg), right-footed shot on the counter. xG 0.22."
+        },
+        {
+          "id": "cea2324c7cd43490",
+          "minute": 20,
+          "type": "corner",
+          "team": "away",
+          "player": "",
+          "text": "Corner, TSV Hartberg."
+        },
+        {
+          "id": "6a537d82e90a4c38",
+          "minute": 20,
+          "type": "shot_saved",
+          "team": "away",
+          "player": "L. Pazourek",
+          "text": "Attempt saved. L. Pazourek (TSV Hartberg), left-footed shot from a throw-in. xG 0.10."
+        },
+        {
+          "id": "949fa1e89f0e4638",
+          "minute": 18,
+          "type": "corner",
+          "team": "away",
+          "player": "",
+          "text": "Corner, TSV Hartberg."
+        },
+        {
+          "id": "b601efc8128cab6a",
+          "minute": 18,
+          "type": "shot_saved",
+          "team": "away",
+          "player": "L. Spendlhofer",
+          "text": "Attempt saved. L. Spendlhofer (TSV Hartberg), header from a corner. xG 0.24."
+        },
+        {
+          "id": "7e33209155c537a3",
+          "minute": 18,
+          "type": "shot_saved",
+          "team": "away",
+          "player": "A. Gattermayer",
+          "text": "Attempt saved. A. Gattermayer (TSV Hartberg), right-footed shot. xG 0.07."
+        },
+        {
+          "id": "0e1ec4bdabb9c0ca",
+          "minute": 9,
+          "type": "goal",
+          "team": "away",
+          "player": "M. Hoffmann",
+          "text": "Goal! SC Austria Lustenau 0-1 TSV Hartberg. M. Hoffmann (TSV Hartberg) scores, assisted by M. Pfeifer."
+        },
+        {
+          "id": "83c9b74779b75ed6",
+          "minute": 5,
+          "type": "corner",
+          "team": "away",
+          "player": "",
+          "text": "Corner, TSV Hartberg."
+        }
+      ]
+    }
+  ],
   "counts": {
     "videos": 20,
     "tweets": 20,
-    "transfers": 30
+    "transfers": 30,
+    "pulse_matches": 8,
+    "pulse_moments": 68
   }
 }
