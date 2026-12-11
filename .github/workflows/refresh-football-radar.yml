@@ -1,0 +1,139 @@
+name: Refresh Football Radar
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/refresh-football-radar.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-football-radar
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Fetch and normalize Radar feeds
+        env:
+          BSD_API_TOKEN: ${{ secrets.BSD_API_TOKEN }}
+        run: |
+          set -e
+          if [ -z "$BSD_API_TOKEN" ]; then
+            echo "::error::Repository secret BSD_API_TOKEN is not configured."
+            exit 1
+          fi
+          mkdir -p data
+          fetch_feed() {
+            name="$1"
+            url="$2"
+            code=$(curl --silent --show-error --max-time 25 \
+              -H "Authorization: Token $BSD_API_TOKEN" \
+              -H "Accept: application/json" \
+              -w "%{http_code}" "$url" -o "/tmp/$name.json") || true
+            echo "$name HTTP: ${code:-request_failed}"
+            if [ "${code:-}" != "200" ]; then
+              echo "{}" > "/tmp/$name.json"
+            fi
+          }
+          BASE="https://sports.bzzoiro.com/api/v2"
+          fetch_feed videos "$BASE/social/?type=video&limit=30"
+          fetch_feed tweets "$BASE/social/?type=tweet&limit=20"
+          fetch_feed transfers "$BASE/transfers/?limit=30"
+
+          python - <<'PY'
+          import json
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          def rows(name, keys):
+              try:
+                  payload = json.loads(Path(f"/tmp/{name}.json").read_text(encoding="utf-8"))
+              except Exception:
+                  return []
+              if isinstance(payload, list):
+                  values = payload
+              elif isinstance(payload, dict):
+                  values = payload.get("results") or payload.get("data") or payload.get(keys[0]) or []
+                  if isinstance(values, dict):
+                      values = values.get("results") or values.get("items") or []
+              else:
+                  values = []
+              return [x for x in values if isinstance(x, dict)] if isinstance(values, list) else []
+
+          videos = rows("videos", ("videos",))
+          tweets = rows("tweets", ("tweets",))
+          transfers = rows("transfers", ("transfers",))
+
+          def clean_social(items, kind):
+              output, seen = [], set()
+              for item in items:
+                  url = item.get("url") or item.get("link")
+                  if not url or url in seen:
+                      continue
+                  seen.add(url)
+                  output.append({
+                      "id": item.get("id"),
+                      "type": kind,
+                      "url": url,
+                      "title": item.get("title") or "",
+                      "text": item.get("text") or item.get("description") or "",
+                      "thumbnail": item.get("thumbnail") or item.get("image") or "",
+                      "published_at": item.get("published_at") or item.get("created_at") or ""
+                  })
+              return output
+
+          transfer_rows = []
+          for item in transfers:
+              player = item.get("player") or {}
+              if isinstance(player, str):
+                  player_name = player
+              elif isinstance(player, dict):
+                  player_name = player.get("name") or player.get("display_name") or ""
+              else:
+                  player_name = ""
+              if not player_name:
+                  continue
+              transfer_rows.append({
+                  "id": item.get("id"),
+                  "player": player_name,
+                  "from": item.get("from_team_name") or item.get("from_team") or "Unknown",
+                  "to": item.get("to_team_name") or item.get("to_team") or "Unknown",
+                  "date": item.get("transfer_date") or item.get("date") or ""
+              })
+
+          result = {
+              "fetched_at": datetime.now(timezone.utc).isoformat(),
+              "videos": clean_social(videos, "video")[:20],
+              "tweets": clean_social(tweets, "tweet")[:12],
+              "transfers": transfer_rows[:20],
+              "counts": {
+                  "videos": len(clean_social(videos, "video")),
+                  "tweets": len(clean_social(tweets, "tweet")),
+                  "transfers": len(transfer_rows)
+              }
+          }
+          Path("data/radar.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print("Radar cache:", json.dumps(result["counts"]))
+          PY
+
+      - name: Publish Radar cache
+        run: |
+          if git diff --quiet -- data/radar.json; then
+            echo "Radar cache unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/radar.json
+          git commit -m "Refresh Football Radar data"
+          git push
