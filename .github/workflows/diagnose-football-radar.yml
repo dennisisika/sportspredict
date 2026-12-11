@@ -70,12 +70,14 @@ jobs:
           def clean(value, depth=0):
               if depth > 3: return None
               if isinstance(value, dict):
-                  return {k: clean(v, depth+1) for k,v in value.items() if k in allowed and v is not None and not isinstance(v, (dict,list))}
+                  return {k: clean(v, depth+1) for k,v in value.items() if k in allowed and v is not None}
               if isinstance(value, list): return [clean(x, depth+1) for x in value[:30]]
               return value
 
           checks = [
               ("social", "/social/", {"limit": 30}),
+              ("social_tweets", "/social/", {"type": "tweet", "limit": 20}),
+              ("social_videos", "/social/", {"type": "video", "limit": 20}),
               ("transfers", "/transfers/", {"limit": 30, "ordering": "-date", "date_from": "2026-11-01", "date_to": "2026-12-11"}),
               ("today_events", "/events/", {"date_from": "2026-12-11", "date_to": "2026-12-11", "limit": 40}),
               ("live", "/events/live/", None)
@@ -97,7 +99,7 @@ jobs:
           # Pull incidents and commentary for up to two matches scheduled today.
           event_rows = payloads.get("today_events", [])
           event_details = []
-          for event in event_rows[:2]:
+          for event in (payloads.get("live", [])[:2] or event_rows[:2]):
               if not isinstance(event, dict): continue
               event_id = event.get("id") or event.get("event_id")
               if event_id is None: continue
@@ -114,7 +116,7 @@ jobs:
       - name: Upload diagnostic report
         uses: actions/upload-artifact@v4
         with:
-          name: football-radar-diagnostic
+          name: football-radar-diagnostic-v2
           path: football-radar-diagnostic.json
           retention-days: 2
 
