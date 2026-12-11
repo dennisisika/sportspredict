@@ -132,9 +132,16 @@ jobs:
               return str(value.get("name") or "") if isinstance(value, dict) else str(value)
           selected_leagues = []
           for label, name_terms, country_terms in wanted:
-              match = next((item for item in league_rows
+              candidates = [item for item in league_rows
                             if any(term in league_name(item).lower() for term in name_terms)
-                            and any(term in league_country(item).lower() for term in country_terms)), None)
+                            and any(term in league_country(item).lower() for term in country_terms)]
+              if label == "Bundesliga":
+                  candidates = [item for item in candidates
+                                if not any(term in league_name(item).lower() for term in ("2. bundesliga", "frauen", "women"))]
+              if label == "Serie A":
+                  candidates = [item for item in candidates
+                                if not any(term in league_name(item).lower() for term in ("women", "femminile"))]
+              match = next((item for item in candidates if league_name(item).lower() in name_terms), candidates[0] if candidates else None)
               if match and match.get("id") is not None:
                   selected_leagues.append((label, match))
           league_watch = []
