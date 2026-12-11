@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#07111f">
+<title>Football Radar | SportsPredict</title>
+<style>
+:root{color-scheme:dark;--page:#07111f;--panel:#0d1b2b;--panel-soft:#112338;--line:#20354b;--text:#f5f7fa;--muted:#91a4b8;--green:#35d07f}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--page);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+.site-header{padding:22px clamp(18px,5vw,64px);border-bottom:1px solid rgba(145,164,184,.12)}.brand{margin:0;font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;letter-spacing:-.06em}.brand span{color:var(--green)}
+nav{display:flex;flex-wrap:wrap;gap:20px;margin-top:16px}nav a{color:#d7e0eb;text-decoration:none;font-weight:700;font-size:.9rem}nav a:hover{color:var(--green)}
+.page-wrap{width:min(1440px,100%);margin:0 auto;padding:34px clamp(16px,4vw,52px) 60px}.page-intro{margin-bottom:22px}.eyebrow{margin:0 0 9px;color:var(--green);font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.page-intro h2{margin:0 0 8px;font-size:clamp(1.7rem,3vw,2.4rem);letter-spacing:-.04em}.page-intro p{margin:0;color:var(--muted);line-height:1.6}
+    /* Football Radar */
+    .radar-panel { grid-column:1 / -1; padding:20px; min-width:0; }
+    .radar-top { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:16px; }
+    .radar-top h3 { margin:0 0 5px; font-size:1.25rem; }
+    .radar-top p { margin:0; color:var(--muted); font-size:.88rem; line-height:1.5; }
+    .radar-live-tag { white-space:nowrap; border:1px solid rgba(53,208,127,.35); color:var(--green); background:rgba(53,208,127,.08); border-radius:999px; padding:6px 10px; font-size:.68rem; font-weight:800; letter-spacing:.08em; }
+    .radar-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+    .radar-tab { border:1px solid var(--line); border-radius:999px; background:var(--panel-soft); color:var(--muted); padding:9px 14px; font:inherit; font-size:.82rem; font-weight:700; cursor:pointer; }
+    .radar-tab[aria-selected="true"] { color:#07111f; border-color:var(--green); background:var(--green); }
+    .radar-feed { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .radar-card { min-width:0; overflow:hidden; border:1px solid var(--line); border-radius:11px; background:#0a1725; }
+    .radar-thumb { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; background:#122337; }
+    .radar-card-body { padding:12px; }
+    .radar-card h4 { margin:0 0 7px; font-size:.9rem; line-height:1.4; }
+    .radar-card p { margin:0 0 10px; color:var(--muted); font-size:.78rem; line-height:1.5; overflow-wrap:anywhere; }
+    .radar-card a { color:var(--green); font-size:.78rem; font-weight:800; text-decoration:none; }
+    .radar-meta { display:block; margin-bottom:8px; color:var(--muted); font-size:.68rem; }
+    .radar-transfer { display:flex; flex-direction:column; justify-content:center; min-height:132px; padding:14px; }
+    .radar-transfer strong { font-size:.9rem; margin-bottom:9px; }
+    .radar-transfer .radar-move { color:var(--muted); font-size:.78rem; line-height:1.55; }
+    .radar-transfer .radar-arrow { color:var(--green); font-weight:900; padding:0 5px; }
+    .radar-empty { grid-column:1/-1; padding:22px; border:1px dashed var(--line); border-radius:10px; color:var(--muted); text-align:center; font-size:.85rem; }
+    .radar-foot { margin:14px 0 0; color:var(--muted); font-size:.7rem; }
+    @media(max-width:900px){.radar-feed{grid-template-columns:repeat(2,minmax(0,1fr));}}
+    @media(max-width:560px){.radar-feed{grid-template-columns:1fr 1fr;gap:8px}.radar-panel{padding:15px}.radar-card-body{padding:9px}.radar-card h4{font-size:.78rem}.radar-card p{font-size:.7rem}.radar-top{gap:8px}.radar-live-tag{font-size:.58rem;padding:5px 7px}}
+    @media(max-width:380px){.radar-feed{grid-template-columns:1fr}}
+
+    .radar-match { grid-column:1/-1; padding:14px; }
+    .radar-match-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:11px; border-bottom:1px solid var(--line); }
+    .radar-match-league { color:var(--muted); font-size:.68rem; text-transform:uppercase; letter-spacing:.08em; font-weight:800; }
+    .radar-match-score { display:flex; align-items:center; gap:9px; margin-top:5px; font-size:1rem; font-weight:800; }
+    .radar-match-score b { color:var(--green); font-size:1.08rem; font-variant-numeric:tabular-nums; }
+    .radar-match-status { color:var(--green); font-size:.68rem; font-weight:800; white-space:nowrap; text-transform:uppercase; }
+    .radar-moments { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding-top:11px; }
+    .radar-moment { display:flex; align-items:flex-start; gap:9px; min-width:0; padding:9px; border-radius:8px; background:var(--panel-soft); }
+    .radar-moment-icon { flex:0 0 auto; font-size:.9rem; }
+    .radar-moment-copy { min-width:0; color:#d7e0eb; font-size:.76rem; line-height:1.45; overflow-wrap:anywhere; }
+    .radar-moment-minute { display:block; margin-bottom:3px; color:var(--green); font-size:.66rem; font-weight:800; }
+    .radar-no-moments { grid-column:1/-1; color:var(--muted); font-size:.76rem; padding:8px 2px 2px; }
+    @media(max-width:560px){.radar-moments{grid-template-columns:1fr}.radar-match{padding:11px}.radar-match-score{font-size:.88rem}}
+
+</style></head><body>
+<header class="site-header"><h1 class="brand">Sports<span>Predict</span></h1><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="index.html#today-games">Match Day</a><a href="football-radar.html" aria-current="page">Football Radar</a></nav></header>
+<main class="page-wrap"><section class="page-intro"><p class="eyebrow">The football world, in one place</p><h2>Football Radar</h2><p>Highlights, club updates, confirmed player movements and live match developments. No fixture list—just the latest football stories.</p></section>
+      <section class="panel radar-panel" id="football-radar" aria-label="Football Radar">
+        <div class="radar-top">
+          <div><p class="eyebrow">Beyond the score</p><h3>Football Radar</h3><p>Highlights, club updates and confirmed player movements from across the football world.</p></div>
+          <span class="radar-live-tag">RADAR FEED</span>
+        </div>
+        <div class="radar-tabs" role="tablist" aria-label="Football Radar feeds">
+          <button class="radar-tab" type="button" role="tab" aria-selected="true" data-radar-tab="videos">🎬 Football Buzz</button>
+          <button class="radar-tab" type="button" role="tab" aria-selected="false" data-radar-tab="tweets">💬 Club Posts</button>
+          <button class="radar-tab" type="button" role="tab" aria-selected="false" data-radar-tab="transfers">🔁 Transfer Radar</button>
+          <button class="radar-tab" type="button" role="tab" aria-selected="false" data-radar-tab="pulse">⚡ Matchday Pulse</button>
+        </div>
+        <div class="radar-feed" id="radar-feed" aria-live="polite"><div class="radar-empty">Loading the latest football radar…</div></div>
+        <p class="radar-foot" id="radar-updated">Radar data is refreshed automatically.</p>
+      </section>
+
+
+</main>
+<script>
+(() => {
+  const feed = document.getElementById("radar-feed");
+  if (!feed) return;
+  let radarData = null;
+  let activeTab = "videos";
+  const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+  const safeUrl = value => {
+    try { const url = new URL(value, window.location.href); return ["https:","http:"].includes(url.protocol) ? url.href : ""; }
+    catch (_) { return ""; }
+  };
+  const formatDate = value => {
+    if (!value) return "";
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
+  };
+  function render() {
+    if (!radarData) return;
+    const items = radarData[activeTab] || [];
+    document.querySelectorAll("[data-radar-tab]").forEach(button => button.setAttribute("aria-selected", String(button.dataset.radarTab === activeTab)));
+    if (activeTab === "pulse") {
+      if (!items.length) {
+        feed.innerHTML = '<div class="radar-empty">No live matches are being tracked right now. Matchday Pulse will populate when fixtures go live.</div>';
+      } else {
+        const iconFor = type => {
+          const t = String(type || "").toLowerCase();
+          if (t.includes("goal")) return "⚽";
+          if (t.includes("yellow")) return "🟨";
+          if (t.includes("red")) return "🟥";
+          if (t.includes("sub")) return "🔄";
+          if (t.includes("var")) return "📺";
+          if (t.includes("shot")) return "🎯";
+          if (t.includes("corner")) return "🚩";
+          return "⏱";
+        };
+        feed.innerHTML = items.map(match => {
+          const score = (match.home_score ?? "—") + " : " + (match.away_score ?? "—");
+          const moments = (match.moments || []).slice(0,6);
+          const momentHtml = moments.length ? moments.map(moment => '<div class="radar-moment"><span class="radar-moment-icon">'+iconFor(moment.type)+'</span><div class="radar-moment-copy"><span class="radar-moment-minute">'+escapeHtml(moment.minute != null ? moment.minute + "'" : "Update")+'</span>'+escapeHtml(moment.text || moment.type || "Match update")+'</div></div>').join("") : '<div class="radar-no-moments">Live match detected. Match events will appear here as the feed updates.</div>';
+          return '<article class="radar-card radar-match"><div class="radar-match-head"><div><span class="radar-match-league">'+escapeHtml(match.league || "Live fixture")+'</span><div class="radar-match-score"><span>'+escapeHtml(match.home)+'</span><b>'+escapeHtml(score)+'</b><span>'+escapeHtml(match.away)+'</span></div></div><span class="radar-match-status">● '+escapeHtml(match.period || match.status || "LIVE")+'</span></div><div class="radar-moments">'+momentHtml+'</div></article>';
+        }).join("");
+      }
+    } else if (!items.length) {
+      feed.innerHTML = '<div class="radar-empty">No items are available in this feed right now. Check back after the next refresh.</div>';
+    } else if (activeTab === "transfers") {
+      feed.innerHTML = items.map(item => '<article class="radar-card radar-transfer"><span class="radar-meta">'+escapeHtml(formatDate(item.date))+'</span><strong>'+escapeHtml(item.player)+'</strong><div class="radar-move">'+escapeHtml(item.from)+' <span class="radar-arrow">→</span> '+escapeHtml(item.to)+'</div></article>').join("");
+    } else {
+      feed.innerHTML = items.map(item => {
+        const url = safeUrl(item.url);
+        const title = item.title || item.text || (activeTab === "videos" ? "Football highlight" : "Club update");
+        const body = item.title && item.text && item.title !== item.text ? item.text : "";
+        const imageUrl = safeUrl(item.thumbnail);
+        return '<article class="radar-card">'+(imageUrl ? '<img class="radar-thumb" loading="lazy" src="'+escapeHtml(imageUrl)+'" alt="" referrerpolicy="no-referrer">' : '<div class="radar-thumb"></div>')+'<div class="radar-card-body"><span class="radar-meta">'+escapeHtml(formatDate(item.published_at))+'</span><h4>'+escapeHtml(title)+'</h4>'+(body ? '<p>'+escapeHtml(body.slice(0,180))+'</p>' : '')+(url ? '<a href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer">'+(activeTab === "videos" ? "Watch highlight ↗" : "View club post ↗")+'</a>' : '')+'</div></article>';
+      }).join("");
+    }
+    const stamp = radarData.fetched_at ? new Date(radarData.fetched_at).toLocaleString() : "";
+    document.getElementById("radar-updated").textContent = stamp ? "Last updated: " + stamp + " · Source: Bzzoiro" : "Source: Bzzoiro";
+  }
+  document.querySelectorAll("[data-radar-tab]").forEach(button => button.addEventListener("click", () => { activeTab = button.dataset.radarTab; render(); }));
+  let radarLoading = false;
+  async function refreshRadar() {
+    if (radarLoading || document.visibilityState === "hidden") return;
+    radarLoading = true;
+    try {
+      const response = await fetch("data/radar.json?t=" + Date.now(), {cache:"no-store"});
+      if (!response.ok) throw new Error("Radar cache unavailable");
+      const data = await response.json();
+      if (!data || !Array.isArray(data.videos) || !Array.isArray(data.transfers)) throw new Error("Invalid Radar cache");
+      radarData = data;
+      render();
+    } catch (error) {
+      if (!radarData) feed.innerHTML = '<div class="radar-empty">Football Radar is warming up. The first feed refresh is still running—please check again shortly.</div>';
+    } finally {
+      radarLoading = false;
+    }
+  }
+  refreshRadar();
+  // Refresh the displayed cache while the page is open; the server-side feed itself updates every 10 minutes.
+  window.setInterval(refreshRadar, 60 * 1000);
+})();
+</script>
+</body></html>
