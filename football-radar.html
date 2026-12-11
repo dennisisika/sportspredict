@@ -51,6 +51,28 @@ nav{display:flex;flex-wrap:wrap;gap:20px;margin-top:16px}nav a{color:#d7e0eb;tex
     @media(max-width:560px){.radar-moments{grid-template-columns:1fr}.radar-match{padding:11px}.radar-match-score{font-size:.88rem}}
 
 
+    .team-intel { grid-column:1/-1; padding:16px; }
+    .team-intel-controls { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:14px; }
+    .team-intel-controls label { color:var(--muted); font-size:.78rem; font-weight:700; }
+    .team-intel-controls select { max-width:100%; min-width:min(100%,280px); padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:var(--panel-soft); color:var(--text); font:inherit; }
+    .team-intel-title { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; align-items:center; padding-bottom:12px; border-bottom:1px solid var(--line); }
+    .team-intel-title h4 { margin:0; font-size:1.15rem; }
+    .team-intel-title p { margin:4px 0 0; color:var(--muted); font-size:.75rem; }
+    .team-intel-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:14px 0; }
+    .team-intel-stat { padding:12px 9px; border-radius:9px; background:var(--panel-soft); }
+    .team-intel-stat b { display:block; color:var(--green); font-size:1.1rem; }
+    .team-intel-stat span { color:var(--muted); font-size:.65rem; }
+    .team-intel-section { margin-top:16px; }
+    .team-intel-section h5 { margin:0 0 9px; font-size:.82rem; }
+    .team-form { display:flex; flex-wrap:wrap; gap:7px; }
+    .team-form span { display:grid; place-items:center; width:30px; height:30px; border-radius:7px; font-size:.72rem; font-weight:900; color:#07111f; }
+    .team-form .W { background:#35d07f; }.team-form .D { background:#e8b44c; }.team-form .L { background:#f06b75; }
+    .team-fixtures { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    .team-fixture { padding:11px; border:1px solid var(--line); border-radius:9px; background:#0a1725; }
+    .team-fixture time { display:block; margin-bottom:6px; color:var(--muted); font-size:.68rem; }
+    .team-fixture strong { display:block; font-size:.78rem; line-height:1.45; }
+    .team-intel-note { margin:12px 0 0; color:var(--muted); font-size:.68rem; line-height:1.5; }
+    @media(max-width:560px){.team-intel-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.team-fixtures{grid-template-columns:1fr}}
     .radar-league { grid-column:1/-1; padding:14px; }
     .radar-league-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:12px; }
     .radar-league-head h4 { margin:0 0 5px; font-size:1rem; }
@@ -78,6 +100,7 @@ nav{display:flex;flex-wrap:wrap;gap:20px;margin-top:16px}nav a{color:#d7e0eb;tex
           <button class="radar-tab" type="button" role="tab" aria-selected="false" data-radar-tab="headlines">📰 Headlines</button>
           <button class="radar-tab" type="button" role="tab" aria-selected="false" data-radar-tab="players">⭐ Player Spotlight</button>
           <button class="radar-tab" type="button" role="tab" aria-selected="false" data-radar-tab="leagues">🏆 League Watch</button>
+          <button class="radar-tab" type="button" role="tab" aria-selected="false" data-radar-tab="teams">📊 Team Intelligence</button>
           <button class="radar-tab" type="button" role="tab" aria-selected="true" data-radar-tab="videos">🎬 Football Buzz</button>
           <button class="radar-tab" type="button" role="tab" aria-selected="false" data-radar-tab="tweets">💬 Club Posts</button>
           <button class="radar-tab" type="button" role="tab" aria-selected="false" data-radar-tab="transfers">🔁 Transfer Radar</button>
@@ -95,6 +118,7 @@ nav{display:flex;flex-wrap:wrap;gap:20px;margin-top:16px}nav a{color:#d7e0eb;tex
   if (!feed) return;
   let radarData = null;
   let activeTab = "videos";
+  let selectedTeamId = "";
   const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
   const safeUrl = value => {
     try { const url = new URL(value, window.location.href); return ["https:","http:"].includes(url.protocol) ? url.href : ""; }
@@ -163,6 +187,27 @@ nav{display:flex;flex-wrap:wrap;gap:20px;margin-top:16px}nav a{color:#d7e0eb;tex
         return '<article class="radar-card radar-league"><div class="radar-league-head"><div><h4>'+escapeHtml(league.name || league.competition || "League")+'</h4><p>'+escapeHtml(league.country || "Competition")+' · '+escapeHtml(league.season || "Current season")+'</p></div><span class="radar-live-tag">TABLE</span></div>'+tables+'</article>';
       }).join("");
       if (!items.length) feed.innerHTML = '<div class="radar-empty">League standings are being prepared. They will appear after the next successful data refresh.</div>';
+    } else if (activeTab === "teams") {
+      const teams = items;
+      if (!teams.length) {
+        feed.innerHTML = '<div class="radar-empty">Team Intelligence data is being prepared. It will appear after the next successful refresh.</div>';
+      } else {
+        if (!selectedTeamId || !teams.some(team => String(team.id) === selectedTeamId)) selectedTeamId = String(teams[0].id);
+        const team = teams.find(item => String(item.id) === selectedTeamId) || teams[0];
+        const form = team.form || {};
+        const sequence = String(form.sequence || "").toUpperCase().replace(/[^WDL]/g, "").slice(0,10);
+        const formHtml = sequence ? sequence.split("").map(letter => '<span class="'+letter+'" title="'+({W:"Win",D:"Draw",L:"Loss"}[letter])+'">'+letter+'</span>').join("") : '<span class="team-intel-note">Recent form not published</span>';
+        const fixtures = (team.fixtures || []).slice(0,5);
+        const fixtureHtml = fixtures.length ? fixtures.map(fixture => {
+          const date = fixture.date ? new Date(fixture.date) : null;
+          const dateText = date && !Number.isNaN(date.getTime()) ? date.toLocaleString(undefined,{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}) : "Date TBC";
+          return '<div class="team-fixture"><time>'+escapeHtml(dateText)+'</time><strong>'+escapeHtml(fixture.home || "Home")+' <span style="color:var(--green)">vs</span> '+escapeHtml(fixture.away || "Away")+'</strong></div>';
+        }).join("") : '<div class="radar-empty">No upcoming fixtures are currently listed for this club in this competition.</div>';
+        const stat = (value, label) => '<div class="team-intel-stat"><b>'+escapeHtml(value ?? "—")+'</b><span>'+label+'</span></div>';
+        feed.innerHTML = '<article class="radar-card team-intel"><div class="team-intel-controls"><label for="team-intel-select">Choose club</label><select id="team-intel-select">'+teams.map(item => '<option value="'+escapeHtml(item.id)+'" '+(String(item.id)===String(team.id)?"selected":"")+'>'+escapeHtml(item.name)+' · '+escapeHtml(item.league)+'</option>').join("")+'</select></div><div class="team-intel-title"><div><h4>'+escapeHtml(team.name)+'</h4><p>'+escapeHtml(team.league)+' · '+escapeHtml(team.season)+' · League position '+escapeHtml(team.position ?? "—")+'</p></div><span class="radar-live-tag">TEAM PROFILE</span></div><div class="team-intel-stats">'+stat(form.matches, "Recent matches")+stat(form.won, "Wins")+stat(form.drawn, "Draws")+stat(form.lost, "Losses")+stat(form.goals_for, "Goals scored")+stat(form.goals_against, "Goals conceded")+stat(form.points_per_match != null ? Number(form.points_per_match).toFixed(2) : null, "Points / match")+stat(team.points, "League points")+'</div><div class="team-intel-section"><h5>Recent form · most recent first</h5><div class="team-form">'+formHtml+'</div></div><div class="team-intel-section"><h5>Upcoming fixtures</h5><div class="team-fixtures">'+fixtureHtml+'</div></div><p class="team-intel-note">Form and fixtures are supplied by Bzzoiro for this competition. Upcoming matches may change. The initial club list covers the top five teams in each tracked league.</p></article>';
+        const selector = document.getElementById("team-intel-select");
+        if (selector) selector.addEventListener("change", () => { selectedTeamId = selector.value; render(); });
+      }
     } else if (activeTab === "transfers") {
       feed.innerHTML = items.map(item => '<article class="radar-card radar-transfer"><span class="radar-meta">'+escapeHtml(formatDate(item.date))+'</span><strong>'+escapeHtml(item.player)+'</strong><div class="radar-move">'+escapeHtml(item.from)+' <span class="radar-arrow">→</span> '+escapeHtml(item.to)+'</div></article>').join("");
     } else {
