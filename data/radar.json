@@ -1,0 +1,442 @@
+{
+  "fetched_at": "2026-12-11T19:08:19.582468+00:00",
+  "videos": [
+    {
+      "id": 1018882,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=73tIJ12Sddc",
+      "title": "Al-Kholood 2 - 2 Al-Hilal — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/73tIJ12Sddc/maxresdefault.jpg",
+      "published_at": "2026-12-11T17:56:36Z"
+    },
+    {
+      "id": 1018879,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=3XRf5HKT2rs",
+      "title": "Orléans 4 - 2 SM Caen",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/3XRf5HKT2rs/maxresdefault.jpg",
+      "published_at": "2026-12-11T15:44:23Z"
+    },
+    {
+      "id": 1018869,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=_-emQvgbUao",
+      "title": "Al-Qadsiah 2 - 1 Al-Fateh",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/_-emQvgbUao/maxresdefault.jpg",
+      "published_at": "2026-12-11T14:51:53Z"
+    },
+    {
+      "id": 1018870,
+      "type": "video",
+      "url": "https://x.com/thmanyahsports/status/2131390209329959333",
+      "title": "Al Anwar 2 - 1 Al-Okhdood",
+      "text": "84' Mohamed Al-Ghamdi",
+      "thumbnail": "https://pbs.twimg.com/amplify_video_thumb/2131390040261406721/img/GzaQ4zWGTgpdYp_-?format=webp&name=large",
+      "published_at": "2026-12-11T14:10:18Z"
+    },
+    {
+      "id": 1018876,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=fR-X6foJwmE",
+      "title": "Shkëndija 4 - 1 Shkëndija Haraçinë",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/fR-X6foJwmE/hqdefault.jpg",
+      "published_at": "2026-12-11T14:00:13Z"
+    },
+    {
+      "id": 1018871,
+      "type": "video",
+      "url": "https://x.com/thmanyahsports/status/2131384113407930409",
+      "title": "Al Anwar 1 - 1 Al-Okhdood",
+      "text": "50' Reda Bensayah, Penalty",
+      "thumbnail": "https://pbs.twimg.com/amplify_video_thumb/2131383714584178688/img/poj_AFPulSQUt2ZM?format=webp&name=large",
+      "published_at": "2026-12-11T13:43:12Z"
+    },
+    {
+      "id": 1018880,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=hzVJwniSKGg",
+      "title": "Şamaxı 0 - 3 Sumqayıt",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/hzVJwniSKGg/hqdefault.jpg",
+      "published_at": "2026-12-11T13:11:20Z"
+    },
+    {
+      "id": 1018867,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=6k_fM4UKhTg",
+      "title": "Perth Glory 0 - 1 Melbourne City — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/6k_fM4UKhTg/hqdefault.jpg",
+      "published_at": "2026-12-11T13:09:19Z"
+    },
+    {
+      "id": 1018872,
+      "type": "video",
+      "url": "https://x.com/thmanyahsports/status/2131366096594743782",
+      "title": "Al Anwar 0 - 1 Al-Okhdood",
+      "text": "12' Rui Pedro",
+      "thumbnail": "https://pbs.twimg.com/amplify_video_thumb/2131365683665477633/img/lAROBAdPxs2dZ7Xa?format=webp&name=large",
+      "published_at": "2026-12-11T12:34:30Z"
+    },
+    {
+      "id": 1018878,
+      "type": "video",
+      "url": "https://x.com/aleaguemen/status/2131360657408749901",
+      "title": "Perth Glory 0 - 1 Melbourne City",
+      "text": "60' Medin Memeti",
+      "thumbnail": "https://pbs.twimg.com/media/HZQdM_QXwAEj1Qd?format=webp&name=large",
+      "published_at": "2026-12-11T12:11:05Z"
+    },
+    {
+      "id": 1018874,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=d7oIpDh8b-Y&pp=ygUQRkMgTm9yZHNqw6ZsbGFuZA%3D%3D",
+      "title": "Hajduk 0 - 4 Nordsjælland",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/d7oIpDh8b-Y/hqdefault.jpg",
+      "published_at": "2026-12-11T11:46:38Z"
+    },
+    {
+      "id": 1018865,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=PB6sV72oaUI",
+      "title": "Adelaide United 0 - 1 Macarthur — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/PB6sV72oaUI/hqdefault.jpg",
+      "published_at": "2026-12-11T11:42:51Z"
+    },
+    {
+      "id": 1018866,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=21cIJ5v3vmA",
+      "title": "Getafe 4 - 1 Inter — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/21cIJ5v3vmA/hqdefault.jpg",
+      "published_at": "2026-12-11T11:09:23Z"
+    },
+    {
+      "id": 1018862,
+      "type": "video",
+      "url": "https://x.com/aleaguemen/status/2131319080225312793",
+      "title": "Adelaide United 0 - 1 Macarthur",
+      "text": "39' Ryan Fraser",
+      "thumbnail": "https://pbs.twimg.com/media/HZP3Y8VWIAAZle0?format=webp&name=large",
+      "published_at": "2026-12-11T09:25:41Z"
+    },
+    {
+      "id": 1018847,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=_E3czNDf1_0",
+      "title": "Lyon 2 - 2 USG — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/_E3czNDf1_0/hqdefault.jpg",
+      "published_at": "2026-12-11T07:37:33Z"
+    },
+    {
+      "id": 1018843,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=J_Z5m5ZoGDM",
+      "title": "Bournemouth 2 - 3 Viktoria Plzeň — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/J_Z5m5ZoGDM/hqdefault.jpg",
+      "published_at": "2026-12-11T07:37:16Z"
+    },
+    {
+      "id": 1018840,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=6R5NJN7IpVA&pp=0gcJCccIAYcqIYzv",
+      "title": "Celje 1 - 1 Olympiacos — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/6R5NJN7IpVA/hqdefault.jpg",
+      "published_at": "2026-12-11T07:36:41Z"
+    },
+    {
+      "id": 1018845,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=MVxd7PEuVEM",
+      "title": "Marseille 1 - 1 Celta — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/MVxd7PEuVEM/hqdefault.jpg",
+      "published_at": "2026-12-11T07:36:02Z"
+    },
+    {
+      "id": 1018836,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=hQcrBQ6I1wY&pp=ygURUmVkIEJ1bGwgU2FsemJ1cmc%3D",
+      "title": "RB Salzburg 1 - 0 Sparta Praha — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/hQcrBQ6I1wY/hqdefault.jpg",
+      "published_at": "2026-12-11T07:32:11Z"
+    },
+    {
+      "id": 1018844,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=X0uV9XihwNs",
+      "title": "Hearts 1 - 0 Borac — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/X0uV9XihwNs/hqdefault.jpg",
+      "published_at": "2026-12-11T07:30:05Z"
+    }
+  ],
+  "tweets": [
+    {
+      "id": 1017902,
+      "type": "tweet",
+      "url": "https://x.com/FCDallas/status/2131066025403650326",
+      "title": "",
+      "text": "A chance to impress 🇯🇲\n\nForward Nick Simmonds has been called up by @jff_football for next Sunday's friendly against the @USMNT!\n\n➡️",
+      "thumbnail": "https://pbs.twimg.com/media/HZMJGORWUAI3mdR.jpg",
+      "published_at": "2026-12-10T16:38:28Z"
+    },
+    {
+      "id": 1017888,
+      "type": "tweet",
+      "url": "https://x.com/fckoeln/status/2131064801053057080",
+      "title": "",
+      "text": "@Besiktas İki eski bisiklet, tüm banliyöden daha güzelse. Köln’den sevgiler! ❤️",
+      "thumbnail": "",
+      "published_at": "2026-12-10T16:33:36Z"
+    },
+    {
+      "id": 1017903,
+      "type": "tweet",
+      "url": "https://x.com/FCKobenhavn/status/2131064313712705752",
+      "title": "",
+      "text": "Start-11 mod FC Lugano\n#fcklive #startXI #uecl",
+      "thumbnail": "https://pbs.twimg.com/media/HZMPdn9WcAAEScz.jpg",
+      "published_at": "2026-12-10T16:31:40Z"
+    },
+    {
+      "id": 1017889,
+      "type": "tweet",
+      "url": "https://x.com/fcunion/status/2131061713139024312",
+      "title": "",
+      "text": "🎄 Bis zum 18.12. gibt es Weihnachtsbäume vom Werderaner Tannenhof am Fanhaus:\n\n✅ 5 Euro Rabatt mit Dauerkarte oder Mitgliedsausweis\n🎁 Pro verkauftem Baum gehen 5 Euro an die Stiftung\n📍 Fanhaus des 1. FC Union Berlin (Lindenstraße 18-19)\n🕘 9 bis 19 Uhr (Mo-Fr), 9 bis 18 Uhr",
+      "thumbnail": "https://pbs.twimg.com/media/HZMNMv0XwAAd6yl.jpg",
+      "published_at": "2026-12-10T16:21:20Z"
+    },
+    {
+      "id": 1017900,
+      "type": "tweet",
+      "url": "https://x.com/Everton/status/2131059818681016331",
+      "title": "",
+      "text": "Have you subscribed yet? ▶️\n \nIntroducing Everton Originals – exclusive content series available as part of our new YouTube Channel Memberships.\n\nOut now: 24/7 with Thierno Barry!",
+      "thumbnail": "",
+      "published_at": "2026-12-10T16:13:48Z"
+    },
+    {
+      "id": 1017898,
+      "type": "tweet",
+      "url": "https://x.com/elchecf/status/2131059179934855433",
+      "title": "",
+      "text": "Este viernes, la zona afectada no podrá utilizarse para la entrada y salida de vehículos ni para la salida peatonal. Solo para la entrada de peatones.\n\nSe pide encarecidamente a los aficionados de Preferencia y Anillo Preferencia que salgan por lo accesos de Fondo Sur para evitar",
+      "thumbnail": "",
+      "published_at": "2026-12-10T16:11:16Z"
+    },
+    {
+      "id": 1017899,
+      "type": "tweet",
+      "url": "https://x.com/elchecf/status/2131057284197290267",
+      "title": "",
+      "text": "📝 𝐂𝐨𝐦𝐮𝐧𝐢𝐜𝐚𝐝𝐨 𝐨𝐟𝐢𝐜𝐢𝐚𝐥\n\nEl Elche CF rechaza una actuación unilateral de Astonquer SL que afecta a los accesos y a una salida de evacuación del Martínez Valero",
+      "thumbnail": "",
+      "published_at": "2026-12-10T16:03:44Z"
+    },
+    {
+      "id": 1017887,
+      "type": "tweet",
+      "url": "https://x.com/FCH1846/status/2131057088449196139",
+      "title": "",
+      "text": "Tim Radöhl unterschreibt Profivertrag beim FCH! ✍️\nDer deutsche Juniorennationalspieler aus der U19 trägt bereits seit über 6 Jahren das Heidenheimer Trikot und feierte erst am Sonntag sein Debüt bei den FCH Profis in der 2. Bundesliga.\nZur Meldung:",
+      "thumbnail": "https://pbs.twimg.com/media/HZMG6dUWEAATVpu.jpg",
+      "published_at": "2026-12-10T16:02:57Z"
+    },
+    {
+      "id": 1017905,
+      "type": "tweet",
+      "url": "https://x.com/Flamengo/status/2131057000448442773",
+      "title": "",
+      "text": "Alguém acertou o vencedor por aí? 👀😅",
+      "thumbnail": "https://pbs.twimg.com/amplify_video_thumb/2131056938959986689/img/vMsCRgZSeXlpFBwV.jpg",
+      "published_at": "2026-12-10T16:02:36Z"
+    },
+    {
+      "id": 1017901,
+      "type": "tweet",
+      "url": "https://x.com/FCBarcelona/status/2131048795089908149",
+      "title": "",
+      "text": "Some nights are simply unforgettable ❤️ @FundacioFCB",
+      "thumbnail": "https://pbs.twimg.com/media/HZL0XmNXcAAJeQC.jpg",
+      "published_at": "2026-12-10T15:30:00Z"
+    },
+    {
+      "id": 1017907,
+      "type": "tweet",
+      "url": "https://x.com/FCMetz/status/2131048772247392326",
+      "title": "",
+      "text": "À deux jours de la réception du @StadeDeReims, Grégory Proment s'est exprimé en conférence de presse.        \n\nEn intégralité sur Youtube 📺",
+      "thumbnail": "https://pbs.twimg.com/media/HZMBbHtXcAAPXqL.jpg",
+      "published_at": "2026-12-10T15:29:54Z"
+    },
+    {
+      "id": 1017906,
+      "type": "tweet",
+      "url": "https://x.com/FCLorient/status/2131046222412878090",
+      "title": "",
+      "text": "Du rythme, du jeu, de l'envie ! 🚀⚽️",
+      "thumbnail": "https://pbs.twimg.com/amplify_video_thumb/2131042471303860224/img/-ascyY_EWSG8P8RQ.jpg",
+      "published_at": "2026-12-10T15:19:47Z"
+    }
+  ],
+  "transfers": [
+    {
+      "id": 1302010,
+      "player": "Min-jun Yoo",
+      "from": "Seongnam FC",
+      "to": "TNT FC",
+      "date": "2026-12-10"
+    },
+    {
+      "id": 1302007,
+      "player": "Luke Benbow",
+      "from": "Rushall Olympic FC",
+      "to": "Stourbridge",
+      "date": "2026-12-10"
+    },
+    {
+      "id": 1302006,
+      "player": "Alex Cobo",
+      "from": "No team",
+      "to": "RB Linense",
+      "date": "2026-12-10"
+    },
+    {
+      "id": 1302004,
+      "player": "Keydenshaay Bowen",
+      "from": "San Pedro Pirates FC",
+      "to": "Progresso FC",
+      "date": "2026-12-10"
+    },
+    {
+      "id": 1302003,
+      "player": "Wilian Marcilio",
+      "from": "No team",
+      "to": "MOI Kompong Dewa FC",
+      "date": "2026-12-10"
+    },
+    {
+      "id": 1301998,
+      "player": "Bruno Costa",
+      "from": "No team",
+      "to": "Leixões SC",
+      "date": "2026-12-10"
+    },
+    {
+      "id": 1301997,
+      "player": "Samuel Lavelle",
+      "from": "Hartlepool United",
+      "to": "Grimsby Town",
+      "date": "2026-12-10"
+    },
+    {
+      "id": 1301996,
+      "player": "Winston Ceesay",
+      "from": "Gela",
+      "to": "Licata",
+      "date": "2026-12-10"
+    },
+    {
+      "id": 1301994,
+      "player": "Matty MacArthur",
+      "from": "Dartford",
+      "to": "Walton & Hersham FC",
+      "date": "2026-12-10"
+    },
+    {
+      "id": 1301991,
+      "player": "Liam Dulson",
+      "from": "Woking",
+      "to": "Chelmsford City",
+      "date": "2026-12-10"
+    },
+    {
+      "id": 1301982,
+      "player": "George Smith",
+      "from": "Stanway Rovers",
+      "to": "Brightlingsea Regent",
+      "date": "2026-12-10"
+    },
+    {
+      "id": 1301979,
+      "player": "Christos Karakostas",
+      "from": "AO Ionikos Nikeas",
+      "to": "GS Doxa Dramas",
+      "date": "2026-12-10"
+    },
+    {
+      "id": 1301973,
+      "player": "Felipe Pelles",
+      "from": "São Caetano",
+      "to": "Amazonas FC",
+      "date": "2026-12-10"
+    },
+    {
+      "id": 1301972,
+      "player": "Ibrahim Olateju",
+      "from": "AFC Totton",
+      "to": "Shaftesbury FC",
+      "date": "2026-12-10"
+    },
+    {
+      "id": 1301971,
+      "player": "Millar Matthews-Lewis",
+      "from": "AFC Fylde",
+      "to": "Burton Albion",
+      "date": "2026-12-10"
+    },
+    {
+      "id": 1301967,
+      "player": "Jeff Beljour",
+      "from": "Eagles Realest FC",
+      "to": "Forbes Soccer Academy",
+      "date": "2026-12-10"
+    },
+    {
+      "id": 1302024,
+      "player": "Ákos Balogh",
+      "from": "Szombathelyi Haladás FC",
+      "to": "FC BAWAG Pinggau-Friedberg",
+      "date": "2026-12-09"
+    },
+    {
+      "id": 1302011,
+      "player": "Musah Mohammed",
+      "from": "Sivasspor",
+      "to": "No team",
+      "date": "2026-12-09"
+    },
+    {
+      "id": 1301993,
+      "player": "Lewis Hilton",
+      "from": "FC Tampa Bay Rowdies",
+      "to": "Colorado Springs Switchbacks FC",
+      "date": "2026-12-09"
+    },
+    {
+      "id": 1301984,
+      "player": "Amani Aguinaldo",
+      "from": "Brunei DPMM FC",
+      "to": "No team",
+      "date": "2026-12-09"
+    }
+  ],
+  "counts": {
+    "videos": 20,
+    "tweets": 20,
+    "transfers": 30
+  }
+}
