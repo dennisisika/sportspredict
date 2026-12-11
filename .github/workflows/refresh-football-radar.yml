@@ -50,6 +50,7 @@ jobs:
           fetch_feed tweets "$BASE/social/?type=tweet&limit=20"
           fetch_feed transfers "$BASE/transfers/?limit=30"
           fetch_feed players "$BASE/players/?ordering=-rating&limit=12&gender=all"
+          fetch_feed leagues "$BASE/leagues/?limit=200"
           fetch_feed live "$BASE/events/live/"
           curl --silent --show-error --max-time 25 "https://feeds.bbci.co.uk/sport/football/rss.xml" -o /tmp/headlines.xml || echo "<rss><channel></channel></rss>" > /tmp/headlines.xml
 
@@ -112,6 +113,90 @@ jobs:
                   "market_value_eur": item.get("market_value_eur"),
                   "photo": item.get("photo") or item.get("image") or ""
               })
+
+          # Resolve current seasons dynamically; never hardcode season identifiers.
+          league_rows = rows("leagues", ("leagues",))
+          wanted = [
+              ("Premier League", ("premier league",), ("england",)),
+              ("La Liga", ("la liga", "primera division"), ("spain",)),
+              ("Serie A", ("serie a",), ("italy",)),
+              ("Bundesliga", ("bundesliga",), ("germany",)),
+              ("Ligue 1", ("ligue 1",), ("france",)),
+              ("Kenyan Premier League", ("premier league", "fkf premier league", "kenyan premier league"), ("kenya",))
+          ]
+          def league_name(item):
+              return str(item.get("name") or item.get("display_name") or "").strip()
+          def league_country(item):
+              value = item.get("country") or item.get("country_name") or ""
+              return str(value.get("name") or "") if isinstance(value, dict) else str(value)
+          selected_leagues = []
+          for label, name_terms, country_terms in wanted:
+              match = next((item for item in league_rows
+                            if any(term in league_name(item).lower() for term in name_terms)
+                            and any(term in league_country(item).lower() for term in country_terms)), None)
+              if match and match.get("id") is not None:
+                  selected_leagues.append((label, match))
+          league_watch = []
+          for label, league in selected_leagues:
+              league_id = league.get("id")
+              try:
+                  season_url = "https://sports.bzzoiro.com/api/v2/leagues/" + urllib.parse.quote(str(league_id), safe="") + "/season/"
+                  request = urllib.request.Request(season_url, headers=headers)
+                  with urllib.request.urlopen(request, timeout=18) as response:
+                      season_payload = json.loads(response.read().decode("utf-8"))
+                  season = season_payload.get("season") if isinstance(season_payload, dict) and isinstance(season_payload.get("season"), dict) else season_payload
+                  season_id = season.get("id") if isinstance(season, dict) else None
+                  if season_id is None:
+                      print("No current season for " + label)
+                      continue
+                  table_url = "https://sports.bzzoiro.com/api/v2/leagues/" + urllib.parse.quote(str(league_id), safe="") + "/standings/?season_id=" + urllib.parse.quote(str(season_id), safe="")
+                  request = urllib.request.Request(table_url, headers=headers)
+                  with urllib.request.urlopen(request, timeout=18) as response:
+                      table_payload = json.loads(response.read().decode("utf-8"))
+                  def normalize_rows(values):
+                      output = []
+                      for row in values if isinstance(values, list) else []:
+                          if not isinstance(row, dict):
+                              continue
+                          team = row.get("team") or {}
+                          team_label = team.get("name") if isinstance(team, dict) else team
+                          gf, ga = row.get("gf"), row.get("ga")
+                          gd = row.get("gd")
+                          if gd is None and isinstance(gf, int) and isinstance(ga, int):
+                              gd = gf - ga
+                          output.append({
+                              "position": row.get("position"),
+                              "team": row.get("team_name") or team_label or "Unknown",
+                              "played": row.get("played"), "won": row.get("won"),
+                              "drawn": row.get("drawn"), "lost": row.get("lost"),
+                              "gf": gf, "ga": ga, "gd": gd,
+                              "points": row.get("pts", row.get("points")),
+                              "form": row.get("form") or "",
+                              "live": bool(row.get("live")), "zone": row.get("zone")
+                          })
+                      return output
+                  groups = []
+                  raw_groups = table_payload.get("groups") if isinstance(table_payload, dict) else None
+                  if isinstance(raw_groups, list):
+                      for group in raw_groups:
+                          if isinstance(group, dict):
+                              groups.append({"name": group.get("name") or group.get("group_name") or "Group", "standings": normalize_rows(group.get("standings") or group.get("table") or group.get("rows") or [])})
+                  elif isinstance(raw_groups, dict):
+                      for group_name, group_rows in raw_groups.items():
+                          groups.append({"name": str(group_name), "standings": normalize_rows(group_rows)})
+                  flat = normalize_rows((table_payload.get("standings") or table_payload.get("results") or []) if isinstance(table_payload, dict) else [])
+                  if not flat and not groups:
+                      flat = normalize_rows(api_rows(table_payload, "standings"))
+                  league_watch.append({
+                      "id": league_id, "name": label, "competition": league_name(league),
+                      "country": league_country(league),
+                      "season": season.get("name") or str(season.get("year") or ""),
+                      "standings": flat, "groups": groups,
+                      "zones": table_payload.get("zones", []) if isinstance(table_payload, dict) else []
+                  })
+                  print("League Watch: " + label + " · " + str(len(flat)) + " rows · " + str(len(groups)) + " groups")
+              except Exception as exc:
+                  print("League Watch unavailable for " + label + ": " + str(exc))
 
           def clean_social(items, kind):
               output, seen = [], set()
@@ -246,6 +331,7 @@ jobs:
               "fetched_at": datetime.now(timezone.utc).isoformat(),
               "headlines": headlines[:20],
               "players": players[:12],
+              "leagues": league_watch,
               "videos": clean_social(videos, "video")[:20],
               "tweets": clean_social(tweets, "tweet")[:12],
               "transfers": transfer_rows[:20],
@@ -253,6 +339,7 @@ jobs:
               "counts": {
                   "headlines": len(headlines),
                   "players": len(players),
+                  "leagues": len(league_watch),
                   "videos": len(clean_social(videos, "video")),
                   "tweets": len(clean_social(tweets, "tweet")),
                   "transfers": len(transfer_rows),
