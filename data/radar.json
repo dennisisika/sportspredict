@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-11T19:36:56.943182+00:00",
+  "fetched_at": "2026-12-11T19:41:49.940935+00:00",
   "headlines": [
     {
       "title": "England drawn with Colombia for 2027 Women's World Cup",
@@ -273,6 +273,7 @@
       "season": "Premier League 26/27",
       "standings": [
         {
+          "team_id": 18,
           "position": 1,
           "team": "Arsenal",
           "played": 14,
@@ -292,6 +293,7 @@
           }
         },
         {
+          "team_id": 12,
           "position": 2,
           "team": "Manchester City",
           "played": 14,
@@ -311,6 +313,7 @@
           }
         },
         {
+          "team_id": 1,
           "position": 3,
           "team": "Liverpool FC",
           "played": 14,
@@ -330,6 +333,7 @@
           }
         },
         {
+          "team_id": 5,
           "position": 4,
           "team": "Brighton & Hove Albion",
           "played": 14,
@@ -349,6 +353,7 @@
           }
         },
         {
+          "team_id": 19,
           "position": 5,
           "team": "Leeds United",
           "played": 14,
@@ -368,6 +373,7 @@
           }
         },
         {
+          "team_id": 16,
           "position": 6,
           "team": "Brentford",
           "played": 14,
@@ -383,6 +389,7 @@
           "zone": null
         },
         {
+          "team_id": 13,
           "position": 7,
           "team": "Chelsea",
           "played": 14,
@@ -398,6 +405,7 @@
           "zone": null
         },
         {
+          "team_id": 2,
           "position": 8,
           "team": "Bournemouth",
           "played": 14,
@@ -413,6 +421,7 @@
           "zone": null
         },
         {
+          "team_id": 204,
           "position": 9,
           "team": "Hull City",
           "played": 14,
@@ -428,6 +437,7 @@
           "zone": null
         },
         {
+          "team_id": 9,
           "position": 10,
           "team": "Tottenham Hotspur",
           "played": 14,
@@ -443,6 +453,7 @@
           "zone": null
         },
         {
+          "team_id": 3,
           "position": 11,
           "team": "Aston Villa",
           "played": 14,
@@ -458,6 +469,7 @@
           "zone": null
         },
         {
+          "team_id": 4,
           "position": 12,
           "team": "Newcastle United",
           "played": 14,
@@ -473,6 +485,7 @@
           "zone": null
         },
         {
+          "team_id": 20,
           "position": 13,
           "team": "Everton",
           "played": 14,
@@ -488,6 +501,7 @@
           "zone": null
         },
         {
+          "team_id": 203,
           "position": 14,
           "team": "Coventry City",
           "played": 14,
@@ -503,6 +517,7 @@
           "zone": null
         },
         {
+          "team_id": 15,
           "position": 15,
           "team": "Nottingham Forest",
           "played": 14,
@@ -518,6 +533,7 @@
           "zone": null
         },
         {
+          "team_id": 6,
           "position": 16,
           "team": "Fulham",
           "played": 14,
@@ -533,6 +549,7 @@
           "zone": null
         },
         {
+          "team_id": 200,
           "position": 17,
           "team": "Ipswich Town",
           "played": 14,
@@ -548,6 +565,7 @@
           "zone": null
         },
         {
+          "team_id": 7,
           "position": 18,
           "team": "Sunderland",
           "played": 14,
@@ -567,6 +585,7 @@
           }
         },
         {
+          "team_id": 17,
           "position": 19,
           "team": "Manchester United",
           "played": 14,
@@ -586,6 +605,7 @@
           }
         },
         {
+          "team_id": 14,
           "position": 20,
           "team": "Crystal Palace",
           "played": 14,
@@ -638,6 +658,7 @@
       "season": "LaLiga 26/27",
       "standings": [
         {
+          "team_id": 44,
           "position": 1,
           "team": "FC Barcelona",
           "played": 16,
@@ -657,6 +678,7 @@
           }
         },
         {
+          "team_id": 57,
           "position": 2,
           "team": "Real Madrid",
           "played": 16,
@@ -676,6 +698,7 @@
           }
         },
         {
+          "team_id": 54,
           "position": 3,
           "team": "Atlético Madrid",
           "played": 16,
@@ -695,6 +718,7 @@
           }
         },
         {
+          "team_id": 56,
           "position": 4,
           "team": "Real Betis",
           "played": 15,
@@ -714,6 +738,7 @@
           }
         },
         {
+          "team_id": 52,
           "position": 5,
           "team": "Sevilla",
           "played": 15,
@@ -733,6 +758,7 @@
           }
         },
         {
+          "team_id": 51,
           "position": 6,
           "team": "Athletic Club",
           "played": 15,
@@ -752,6 +778,7 @@
           }
         },
         {
+          "team_id": 48,
           "position": 7,
           "team": "Real Sociedad",
           "played": 16,
@@ -767,6 +794,7 @@
           "zone": null
         },
         {
+          "team_id": 41,
           "position": 8,
           "team": "Villarreal",
           "played": 15,
@@ -782,6 +810,7 @@
           "zone": null
         },
         {
+          "team_id": 45,
           "position": 9,
           "team": "Deportivo Alavés",
           "played": 15,
@@ -797,6 +826,7 @@
           "zone": null
         },
         {
+          "team_id": 1400,
           "position": 10,
           "team": "Real Racing Club",
           "played": 15,
@@ -812,6 +842,7 @@
           "zone": null
         },
         {
+          "team_id": 58,
           "position": 11,
           "team": "Osasuna",
           "played": 15,
@@ -827,6 +858,7 @@
           "zone": null
         },
         {
+          "team_id": 1260,
           "position": 12,
           "team": "Deportivo de A Coruña",
           "played": 15,
@@ -842,6 +874,7 @@
           "zone": null
         },
         {
+          "team_id": 40,
           "position": 13,
           "team": "Rayo Vallecano",
           "played": 15,
@@ -857,6 +890,7 @@
           "zone": null
         },
         {
+          "team_id": 53,
           "position": 14,
           "team": "Espanyol",
           "played": 15,
@@ -872,6 +906,7 @@
           "zone": null
         },
         {
+          "team_id": 47,
           "position": 15,
           "team": "Valencia",
           "played": 15,
@@ -887,6 +922,7 @@
           "zone": null
         },
         {
+          "team_id": 49,
           "position": 16,
           "team": "Celta Vigo",
           "played": 15,
@@ -902,6 +938,7 @@
           "zone": null
         },
         {
+          "team_id": 50,
           "position": 17,
           "team": "Getafe",
           "played": 15,
@@ -917,6 +954,7 @@
           "zone": null
         },
         {
+          "team_id": 46,
           "position": 18,
           "team": "Levante UD",
           "played": 15,
@@ -936,6 +974,7 @@
           }
         },
         {
+          "team_id": 55,
           "position": 19,
           "team": "Elche",
           "played": 15,
@@ -955,6 +994,7 @@
           }
         },
         {
+          "team_id": 1259,
           "position": 20,
           "team": "Málaga CF",
           "played": 15,
@@ -1014,6 +1054,7 @@
       "season": "Serie A 26/27",
       "standings": [
         {
+          "team_id": 70,
           "position": 1,
           "team": "Lazio",
           "played": 14,
@@ -1033,6 +1074,7 @@
           }
         },
         {
+          "team_id": 65,
           "position": 2,
           "team": "AS Roma",
           "played": 14,
@@ -1052,6 +1094,7 @@
           }
         },
         {
+          "team_id": 77,
           "position": 3,
           "team": "Inter",
           "played": 14,
@@ -1071,6 +1114,7 @@
           }
         },
         {
+          "team_id": 63,
           "position": 4,
           "team": "AC Milan",
           "played": 14,
@@ -1090,6 +1134,7 @@
           }
         },
         {
+          "team_id": 69,
           "position": 5,
           "team": "Como",
           "played": 14,
@@ -1109,6 +1154,7 @@
           }
         },
         {
+          "team_id": 1277,
           "position": 6,
           "team": "Frosinone",
           "played": 14,
@@ -1128,6 +1174,7 @@
           }
         },
         {
+          "team_id": 73,
           "position": 7,
           "team": "Juventus",
           "played": 14,
@@ -1143,6 +1190,7 @@
           "zone": null
         },
         {
+          "team_id": 66,
           "position": 8,
           "team": "Bologna",
           "played": 14,
@@ -1158,6 +1206,7 @@
           "zone": null
         },
         {
+          "team_id": 62,
           "position": 9,
           "team": "SSC Napoli",
           "played": 14,
@@ -1173,6 +1222,7 @@
           "zone": null
         },
         {
+          "team_id": 71,
           "position": 10,
           "team": "Atalanta",
           "played": 14,
@@ -1188,6 +1238,7 @@
           "zone": null
         },
         {
+          "team_id": 59,
           "position": 11,
           "team": "Genoa",
           "played": 14,
@@ -1203,6 +1254,7 @@
           "zone": null
         },
         {
+          "team_id": 67,
           "position": 12,
           "team": "Cagliari",
           "played": 14,
@@ -1218,6 +1270,7 @@
           "zone": null
         },
         {
+          "team_id": 78,
           "position": 13,
           "team": "Torino",
           "played": 14,
@@ -1233,6 +1286,7 @@
           "zone": null
         },
         {
+          "team_id": 1286,
           "position": 14,
           "team": "Monza",
           "played": 14,
@@ -1248,6 +1302,7 @@
           "zone": null
         },
         {
+          "team_id": 60,
           "position": 15,
           "team": "Lecce",
           "played": 14,
@@ -1263,6 +1318,7 @@
           "zone": null
         },
         {
+          "team_id": 68,
           "position": 16,
           "team": "Fiorentina",
           "played": 14,
@@ -1278,6 +1334,7 @@
           "zone": null
         },
         {
+          "team_id": 1285,
           "position": 17,
           "team": "Venezia",
           "played": 14,
@@ -1293,6 +1350,7 @@
           "zone": null
         },
         {
+          "team_id": 61,
           "position": 18,
           "team": "Sassuolo",
           "played": 14,
@@ -1312,6 +1370,7 @@
           }
         },
         {
+          "team_id": 75,
           "position": 19,
           "team": "Udinese",
           "played": 14,
@@ -1331,6 +1390,7 @@
           }
         },
         {
+          "team_id": 74,
           "position": 20,
           "team": "Parma",
           "played": 14,
@@ -1390,6 +1450,7 @@
       "season": "Bundesliga 26/27",
       "standings": [
         {
+          "team_id": 92,
           "position": 1,
           "team": "Borussia Dortmund",
           "played": 12,
@@ -1409,6 +1470,7 @@
           }
         },
         {
+          "team_id": 79,
           "position": 2,
           "team": "FC Bayern München",
           "played": 12,
@@ -1428,6 +1490,7 @@
           }
         },
         {
+          "team_id": 85,
           "position": 3,
           "team": "Bayer 04 Leverkusen",
           "played": 12,
@@ -1447,6 +1510,7 @@
           }
         },
         {
+          "team_id": 89,
           "position": 4,
           "team": "SC Freiburg",
           "played": 12,
@@ -1466,6 +1530,7 @@
           }
         },
         {
+          "team_id": 80,
           "position": 5,
           "team": "RB Leipzig",
           "played": 12,
@@ -1485,6 +1550,7 @@
           }
         },
         {
+          "team_id": 88,
           "position": 6,
           "team": "SV Werder Bremen",
           "played": 12,
@@ -1504,6 +1570,7 @@
           }
         },
         {
+          "team_id": 87,
           "position": 7,
           "team": "Eintracht Frankfurt",
           "played": 12,
@@ -1519,6 +1586,7 @@
           "zone": null
         },
         {
+          "team_id": 90,
           "position": 8,
           "team": "FC Augsburg",
           "played": 12,
@@ -1534,6 +1602,7 @@
           "zone": null
         },
         {
+          "team_id": 93,
           "position": 9,
           "team": "1. FSV Mainz 05",
           "played": 12,
@@ -1549,6 +1618,7 @@
           "zone": null
         },
         {
+          "team_id": 1833,
           "position": 10,
           "team": "SV 07 Elversberg",
           "played": 12,
@@ -1564,6 +1634,7 @@
           "zone": null
         },
         {
+          "team_id": 96,
           "position": 11,
           "team": "Hamburger SV",
           "played": 12,
@@ -1575,10 +1646,11 @@
           "gd": -13,
           "points": 16,
           "form": "WDLWL",
-          "live": false,
+          "live": true,
           "zone": null
         },
         {
+          "team_id": 84,
           "position": 12,
           "team": "VfB Stuttgart",
           "played": 12,
@@ -1594,6 +1666,7 @@
           "zone": null
         },
         {
+          "team_id": 94,
           "position": 13,
           "team": "1. FC Köln",
           "played": 12,
@@ -1609,6 +1682,7 @@
           "zone": null
         },
         {
+          "team_id": 1293,
           "position": 14,
           "team": "SC Paderborn 07",
           "played": 12,
@@ -1624,6 +1698,7 @@
           "zone": null
         },
         {
+          "team_id": 86,
           "position": 15,
           "team": "TSG Hoffenheim",
           "played": 12,
@@ -1639,6 +1714,7 @@
           "zone": null
         },
         {
+          "team_id": 1290,
           "position": 16,
           "team": "FC Schalke 04",
           "played": 12,
@@ -1650,7 +1726,7 @@
           "gd": -14,
           "points": 7,
           "form": "LLDLL",
-          "live": false,
+          "live": true,
           "zone": {
             "key": "relq",
             "label": "Relegation Playoffs",
@@ -1658,6 +1734,7 @@
           }
         },
         {
+          "team_id": 83,
           "position": 17,
           "team": "1. FC Union Berlin",
           "played": 12,
@@ -1677,6 +1754,7 @@
           }
         },
         {
+          "team_id": 95,
           "position": 18,
           "team": "Borussia M'gladbach",
           "played": 12,
@@ -1743,6 +1821,7 @@
       "season": "Ligue 1 26/27",
       "standings": [
         {
+          "team_id": 114,
           "position": 1,
           "team": "Paris Saint-Germain",
           "played": 13,
@@ -1762,6 +1841,7 @@
           }
         },
         {
+          "team_id": 108,
           "position": 2,
           "team": "Paris FC",
           "played": 13,
@@ -1781,6 +1861,7 @@
           }
         },
         {
+          "team_id": 98,
           "position": 3,
           "team": "Olympique de Marseille",
           "played": 13,
@@ -1800,6 +1881,7 @@
           }
         },
         {
+          "team_id": 100,
           "position": 4,
           "team": "Olympique Lyonnais",
           "played": 13,
@@ -1819,6 +1901,7 @@
           }
         },
         {
+          "team_id": 101,
           "position": 5,
           "team": "AS Monaco",
           "played": 13,
@@ -1838,6 +1921,7 @@
           }
         },
         {
+          "team_id": 106,
           "position": 6,
           "team": "LOSC Lille",
           "played": 13,
@@ -1857,6 +1941,7 @@
           }
         },
         {
+          "team_id": 105,
           "position": 7,
           "team": "Stade Brestois",
           "played": 13,
@@ -1872,6 +1957,7 @@
           "zone": null
         },
         {
+          "team_id": 103,
           "position": 8,
           "team": "OGC Nice",
           "played": 13,
@@ -1887,6 +1973,7 @@
           "zone": null
         },
         {
+          "team_id": 97,
           "position": 9,
           "team": "Stade Rennais",
           "played": 13,
@@ -1902,6 +1989,7 @@
           "zone": null
         },
         {
+          "team_id": 110,
           "position": 10,
           "team": "Lorient",
           "played": 13,
@@ -1917,6 +2005,7 @@
           "zone": null
         },
         {
+          "team_id": 99,
           "position": 11,
           "team": "RC Lens",
           "played": 13,
@@ -1932,6 +2021,7 @@
           "zone": null
         },
         {
+          "team_id": 104,
           "position": 12,
           "team": "Toulouse",
           "played": 13,
@@ -1947,6 +2037,7 @@
           "zone": null
         },
         {
+          "team_id": 1619,
           "position": 13,
           "team": "Le Mans",
           "played": 13,
@@ -1962,6 +2053,7 @@
           "zone": null
         },
         {
+          "team_id": 112,
           "position": 14,
           "team": "RC Strasbourg",
           "played": 13,
@@ -1977,6 +2069,7 @@
           "zone": null
         },
         {
+          "team_id": 109,
           "position": 15,
           "team": "AJ Auxerre",
           "played": 13,
@@ -1992,6 +2085,7 @@
           "zone": null
         },
         {
+          "team_id": 1303,
           "position": 16,
           "team": "Troyes",
           "played": 13,
@@ -2011,6 +2105,7 @@
           }
         },
         {
+          "team_id": 107,
           "position": 17,
           "team": "Angers",
           "played": 13,
@@ -2030,6 +2125,7 @@
           }
         },
         {
+          "team_id": 102,
           "position": 18,
           "team": "Le Havre",
           "played": 13,
@@ -2092,6 +2188,747 @@
           "type": "relegation",
           "from": 17,
           "to": 18
+        }
+      ]
+    }
+  ],
+  "teams": [
+    {
+      "id": "92",
+      "name": "Borussia Dortmund",
+      "league": "Bundesliga",
+      "league_id": 5,
+      "season": "Bundesliga 26/27",
+      "position": 1,
+      "points": 27,
+      "played": 12,
+      "form": {
+        "matches": 5,
+        "won": 3,
+        "drawn": 1,
+        "lost": 1,
+        "goals_for": 7,
+        "goals_against": 5,
+        "points_per_match": 2.0,
+        "sequence": "WLWWD"
+      },
+      "fixtures": [
+        {
+          "id": 213778,
+          "date": "2026-12-12T14:30:00+00:00",
+          "home": "Borussia Dortmund",
+          "away": "FC Augsburg",
+          "status": "notstarted"
+        }
+      ]
+    },
+    {
+      "id": "79",
+      "name": "FC Bayern München",
+      "league": "Bundesliga",
+      "league_id": 5,
+      "season": "Bundesliga 26/27",
+      "position": 2,
+      "points": 26,
+      "played": 12,
+      "form": {
+        "matches": 5,
+        "won": 2,
+        "drawn": 3,
+        "lost": 0,
+        "goals_for": 6,
+        "goals_against": 4,
+        "points_per_match": 1.8,
+        "sequence": "WDDWD"
+      },
+      "fixtures": [
+        {
+          "id": 213783,
+          "date": "2026-12-13T16:30:00+00:00",
+          "home": "TSG Hoffenheim",
+          "away": "FC Bayern München",
+          "status": "notstarted"
+        },
+        {
+          "id": 213789,
+          "date": "2026-12-18T19:30:00+00:00",
+          "home": "FC Bayern München",
+          "away": "SV Werder Bremen",
+          "status": "notstarted"
+        }
+      ]
+    },
+    {
+      "id": "85",
+      "name": "Bayer 04 Leverkusen",
+      "league": "Bundesliga",
+      "league_id": 5,
+      "season": "Bundesliga 26/27",
+      "position": 3,
+      "points": 25,
+      "played": 12,
+      "form": {
+        "matches": 5,
+        "won": 4,
+        "drawn": 0,
+        "lost": 1,
+        "goals_for": 13,
+        "goals_against": 7,
+        "points_per_match": 2.4,
+        "sequence": "WWWWL"
+      },
+      "fixtures": [
+        {
+          "id": 213782,
+          "date": "2026-12-13T18:30:00+00:00",
+          "home": "SV Werder Bremen",
+          "away": "Bayer 04 Leverkusen",
+          "status": "notstarted"
+        }
+      ]
+    },
+    {
+      "id": "89",
+      "name": "SC Freiburg",
+      "league": "Bundesliga",
+      "league_id": 5,
+      "season": "Bundesliga 26/27",
+      "position": 4,
+      "points": 24,
+      "played": 12,
+      "form": {
+        "matches": 5,
+        "won": 3,
+        "drawn": 2,
+        "lost": 0,
+        "goals_for": 8,
+        "goals_against": 4,
+        "points_per_match": 2.2,
+        "sequence": "DDWWW"
+      },
+      "fixtures": [
+        {
+          "id": 213777,
+          "date": "2026-12-13T14:30:00+00:00",
+          "home": "1. FSV Mainz 05",
+          "away": "SC Freiburg",
+          "status": "notstarted"
+        }
+      ]
+    },
+    {
+      "id": "80",
+      "name": "RB Leipzig",
+      "league": "Bundesliga",
+      "league_id": 5,
+      "season": "Bundesliga 26/27",
+      "position": 5,
+      "points": 22,
+      "played": 12,
+      "form": {
+        "matches": 5,
+        "won": 3,
+        "drawn": 1,
+        "lost": 1,
+        "goals_for": 15,
+        "goals_against": 8,
+        "points_per_match": 2.0,
+        "sequence": "LDWWW"
+      },
+      "fixtures": [
+        {
+          "id": 213776,
+          "date": "2026-12-12T14:30:00+00:00",
+          "home": "1. FC Köln",
+          "away": "RB Leipzig",
+          "status": "notstarted"
+        }
+      ]
+    },
+    {
+      "id": "44",
+      "name": "FC Barcelona",
+      "league": "La Liga",
+      "league_id": 3,
+      "season": "LaLiga 26/27",
+      "position": 1,
+      "points": 45,
+      "played": 16,
+      "form": {
+        "matches": 5,
+        "won": 5,
+        "drawn": 0,
+        "lost": 0,
+        "goals_for": 16,
+        "goals_against": 6,
+        "points_per_match": 3.0,
+        "sequence": "WWWWW"
+      },
+      "fixtures": [
+        {
+          "id": 215675,
+          "date": "2026-12-12T17:30:00+00:00",
+          "home": "Málaga CF",
+          "away": "FC Barcelona",
+          "status": "notstarted"
+        }
+      ]
+    },
+    {
+      "id": "57",
+      "name": "Real Madrid",
+      "league": "La Liga",
+      "league_id": 3,
+      "season": "LaLiga 26/27",
+      "position": 2,
+      "points": 37,
+      "played": 16,
+      "form": {
+        "matches": 5,
+        "won": 3,
+        "drawn": 1,
+        "lost": 1,
+        "goals_for": 11,
+        "goals_against": 4,
+        "points_per_match": 2.0,
+        "sequence": "DWLWW"
+      },
+      "fixtures": [
+        {
+          "id": 215677,
+          "date": "2026-12-13T20:00:00+00:00",
+          "home": "Real Madrid",
+          "away": "Osasuna",
+          "status": "notstarted"
+        }
+      ]
+    },
+    {
+      "id": "54",
+      "name": "Atlético Madrid",
+      "league": "La Liga",
+      "league_id": 3,
+      "season": "LaLiga 26/27",
+      "position": 3,
+      "points": 34,
+      "played": 16,
+      "form": {
+        "matches": 5,
+        "won": 2,
+        "drawn": 0,
+        "lost": 3,
+        "goals_for": 13,
+        "goals_against": 12,
+        "points_per_match": 1.2,
+        "sequence": "LLWWL"
+      },
+      "fixtures": [
+        {
+          "id": 215670,
+          "date": "2026-12-13T13:00:00+00:00",
+          "home": "Atlético Madrid",
+          "away": "Valencia",
+          "status": "notstarted"
+        }
+      ]
+    },
+    {
+      "id": "56",
+      "name": "Real Betis",
+      "league": "La Liga",
+      "league_id": 3,
+      "season": "LaLiga 26/27",
+      "position": 4,
+      "points": 30,
+      "played": 15,
+      "form": {
+        "matches": 5,
+        "won": 3,
+        "drawn": 1,
+        "lost": 1,
+        "goals_for": 11,
+        "goals_against": 8,
+        "points_per_match": 2.0,
+        "sequence": "WLDWW"
+      },
+      "fixtures": [
+        {
+          "id": 215676,
+          "date": "2026-12-12T20:00:00+00:00",
+          "home": "Real Betis",
+          "away": "Real Racing Club",
+          "status": "notstarted"
+        }
+      ]
+    },
+    {
+      "id": "52",
+      "name": "Sevilla",
+      "league": "La Liga",
+      "league_id": 3,
+      "season": "LaLiga 26/27",
+      "position": 5,
+      "points": 25,
+      "played": 15,
+      "form": {
+        "matches": 5,
+        "won": 2,
+        "drawn": 2,
+        "lost": 1,
+        "goals_for": 12,
+        "goals_against": 7,
+        "points_per_match": 1.6,
+        "sequence": "WWDDL"
+      },
+      "fixtures": [
+        {
+          "id": 215672,
+          "date": "2026-12-11T20:00:00+00:00",
+          "home": "Elche",
+          "away": "Sevilla",
+          "status": "notstarted"
+        }
+      ]
+    },
+    {
+      "id": "114",
+      "name": "Paris Saint-Germain",
+      "league": "Ligue 1",
+      "league_id": 6,
+      "season": "Ligue 1 26/27",
+      "position": 1,
+      "points": 32,
+      "played": 13,
+      "form": {
+        "matches": 5,
+        "won": 5,
+        "drawn": 0,
+        "lost": 0,
+        "goals_for": 13,
+        "goals_against": 3,
+        "points_per_match": 3.0,
+        "sequence": "WWWWW"
+      },
+      "fixtures": [
+        {
+          "id": 210560,
+          "date": "2026-12-12T16:15:00+00:00",
+          "home": "Paris Saint-Germain",
+          "away": "Paris FC",
+          "status": "notstarted"
+        }
+      ]
+    },
+    {
+      "id": "108",
+      "name": "Paris FC",
+      "league": "Ligue 1",
+      "league_id": 6,
+      "season": "Ligue 1 26/27",
+      "position": 2,
+      "points": 24,
+      "played": 13,
+      "form": {
+        "matches": 5,
+        "won": 3,
+        "drawn": 1,
+        "lost": 1,
+        "goals_for": 8,
+        "goals_against": 2,
+        "points_per_match": 2.0,
+        "sequence": "DLWWW"
+      },
+      "fixtures": [
+        {
+          "id": 210560,
+          "date": "2026-12-12T16:15:00+00:00",
+          "home": "Paris Saint-Germain",
+          "away": "Paris FC",
+          "status": "notstarted"
+        }
+      ]
+    },
+    {
+      "id": "98",
+      "name": "Olympique de Marseille",
+      "league": "Ligue 1",
+      "league_id": 6,
+      "season": "Ligue 1 26/27",
+      "position": 3,
+      "points": 24,
+      "played": 13,
+      "form": {
+        "matches": 5,
+        "won": 4,
+        "drawn": 0,
+        "lost": 1,
+        "goals_for": 9,
+        "goals_against": 4,
+        "points_per_match": 2.4,
+        "sequence": "WWLWW"
+      },
+      "fixtures": [
+        {
+          "id": 210559,
+          "date": "2026-12-13T19:45:00+00:00",
+          "home": "Olympique Lyonnais",
+          "away": "Olympique de Marseille",
+          "status": "notstarted"
+        }
+      ]
+    },
+    {
+      "id": "100",
+      "name": "Olympique Lyonnais",
+      "league": "Ligue 1",
+      "league_id": 6,
+      "season": "Ligue 1 26/27",
+      "position": 4,
+      "points": 23,
+      "played": 13,
+      "form": {
+        "matches": 5,
+        "won": 3,
+        "drawn": 0,
+        "lost": 2,
+        "goals_for": 6,
+        "goals_against": 6,
+        "points_per_match": 1.8,
+        "sequence": "WLWLW"
+      },
+      "fixtures": [
+        {
+          "id": 210559,
+          "date": "2026-12-13T19:45:00+00:00",
+          "home": "Olympique Lyonnais",
+          "away": "Olympique de Marseille",
+          "status": "notstarted"
+        }
+      ]
+    },
+    {
+      "id": "101",
+      "name": "AS Monaco",
+      "league": "Ligue 1",
+      "league_id": 6,
+      "season": "Ligue 1 26/27",
+      "position": 5,
+      "points": 23,
+      "played": 13,
+      "form": {
+        "matches": 5,
+        "won": 2,
+        "drawn": 2,
+        "lost": 1,
+        "goals_for": 8,
+        "goals_against": 7,
+        "points_per_match": 1.6,
+        "sequence": "WWDDL"
+      },
+      "fixtures": [
+        {
+          "id": 210562,
+          "date": "2026-12-13T16:15:00+00:00",
+          "home": "Stade Rennais",
+          "away": "AS Monaco",
+          "status": "notstarted"
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "name": "Arsenal",
+      "league": "Premier League",
+      "league_id": 1,
+      "season": "Premier League 26/27",
+      "position": 1,
+      "points": 31,
+      "played": 14,
+      "form": {
+        "matches": 5,
+        "won": 1,
+        "drawn": 4,
+        "lost": 0,
+        "goals_for": 7,
+        "goals_against": 6,
+        "points_per_match": 1.4,
+        "sequence": "DDDDW"
+      },
+      "fixtures": [
+        {
+          "id": 209675,
+          "date": "2026-12-13T14:00:00+00:00",
+          "home": "Arsenal",
+          "away": "Bournemouth",
+          "status": "notstarted"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Manchester City",
+      "league": "Premier League",
+      "league_id": 1,
+      "season": "Premier League 26/27",
+      "position": 2,
+      "points": 27,
+      "played": 14,
+      "form": {
+        "matches": 5,
+        "won": 1,
+        "drawn": 3,
+        "lost": 1,
+        "goals_for": 7,
+        "goals_against": 7,
+        "points_per_match": 1.2,
+        "sequence": "DWDDL"
+      },
+      "fixtures": [
+        {
+          "id": 209683,
+          "date": "2026-12-12T17:30:00+00:00",
+          "home": "Manchester City",
+          "away": "Chelsea",
+          "status": "notstarted"
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "Liverpool FC",
+      "league": "Premier League",
+      "league_id": 1,
+      "season": "Premier League 26/27",
+      "position": 3,
+      "points": 25,
+      "played": 14,
+      "form": {
+        "matches": 5,
+        "won": 3,
+        "drawn": 1,
+        "lost": 1,
+        "goals_for": 10,
+        "goals_against": 6,
+        "points_per_match": 2.0,
+        "sequence": "LWDWW"
+      },
+      "fixtures": [
+        {
+          "id": 209682,
+          "date": "2026-12-12T15:00:00+00:00",
+          "home": "Liverpool FC",
+          "away": "Leeds United",
+          "status": "notstarted"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Brighton & Hove Albion",
+      "league": "Premier League",
+      "league_id": 1,
+      "season": "Premier League 26/27",
+      "position": 4,
+      "points": 24,
+      "played": 14,
+      "form": {
+        "matches": 5,
+        "won": 1,
+        "drawn": 2,
+        "lost": 2,
+        "goals_for": 2,
+        "goals_against": 3,
+        "points_per_match": 1.0,
+        "sequence": "DDLLW"
+      },
+      "fixtures": [
+        {
+          "id": 209676,
+          "date": "2026-12-13T14:00:00+00:00",
+          "home": "Brighton & Hove Albion",
+          "away": "Everton",
+          "status": "notstarted"
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "name": "Leeds United",
+      "league": "Premier League",
+      "league_id": 1,
+      "season": "Premier League 26/27",
+      "position": 5,
+      "points": 23,
+      "played": 14,
+      "form": {
+        "matches": 5,
+        "won": 4,
+        "drawn": 0,
+        "lost": 1,
+        "goals_for": 10,
+        "goals_against": 4,
+        "points_per_match": 2.4,
+        "sequence": "WLWWW"
+      },
+      "fixtures": [
+        {
+          "id": 209682,
+          "date": "2026-12-12T15:00:00+00:00",
+          "home": "Liverpool FC",
+          "away": "Leeds United",
+          "status": "notstarted"
+        }
+      ]
+    },
+    {
+      "id": "70",
+      "name": "Lazio",
+      "league": "Serie A",
+      "league_id": 4,
+      "season": "Serie A 26/27",
+      "position": 1,
+      "points": 36,
+      "played": 14,
+      "form": {
+        "matches": 5,
+        "won": 3,
+        "drawn": 2,
+        "lost": 0,
+        "goals_for": 10,
+        "goals_against": 5,
+        "points_per_match": 2.2,
+        "sequence": "DWWDW"
+      },
+      "fixtures": [
+        {
+          "id": 210202,
+          "date": "2026-12-13T11:30:00+00:00",
+          "home": "Lazio",
+          "away": "AS Roma",
+          "status": "notstarted"
+        },
+        {
+          "id": 210211,
+          "date": "2026-12-18T17:30:00+00:00",
+          "home": "Frosinone",
+          "away": "Lazio",
+          "status": "notstarted"
+        }
+      ]
+    },
+    {
+      "id": "65",
+      "name": "AS Roma",
+      "league": "Serie A",
+      "league_id": 4,
+      "season": "Serie A 26/27",
+      "position": 2,
+      "points": 33,
+      "played": 14,
+      "form": {
+        "matches": 5,
+        "won": 4,
+        "drawn": 0,
+        "lost": 1,
+        "goals_for": 17,
+        "goals_against": 4,
+        "points_per_match": 2.4,
+        "sequence": "LWWWW"
+      },
+      "fixtures": [
+        {
+          "id": 210202,
+          "date": "2026-12-13T11:30:00+00:00",
+          "home": "Lazio",
+          "away": "AS Roma",
+          "status": "notstarted"
+        }
+      ]
+    },
+    {
+      "id": "77",
+      "name": "Inter",
+      "league": "Serie A",
+      "league_id": 4,
+      "season": "Serie A 26/27",
+      "position": 3,
+      "points": 33,
+      "played": 14,
+      "form": {
+        "matches": 5,
+        "won": 2,
+        "drawn": 2,
+        "lost": 1,
+        "goals_for": 15,
+        "goals_against": 11,
+        "points_per_match": 1.6,
+        "sequence": "DWDWL"
+      },
+      "fixtures": [
+        {
+          "id": 210200,
+          "date": "2026-12-13T14:00:00+00:00",
+          "home": "Inter",
+          "away": "Torino",
+          "status": "notstarted"
+        }
+      ]
+    },
+    {
+      "id": "63",
+      "name": "AC Milan",
+      "league": "Serie A",
+      "league_id": 4,
+      "season": "Serie A 26/27",
+      "position": 4,
+      "points": 33,
+      "played": 14,
+      "form": {
+        "matches": 5,
+        "won": 5,
+        "drawn": 0,
+        "lost": 0,
+        "goals_for": 12,
+        "goals_against": 3,
+        "points_per_match": 3.0,
+        "sequence": "WWWWW"
+      },
+      "fixtures": [
+        {
+          "id": 210205,
+          "date": "2026-12-13T19:45:00+00:00",
+          "home": "SSC Napoli",
+          "away": "AC Milan",
+          "status": "notstarted"
+        }
+      ]
+    },
+    {
+      "id": "69",
+      "name": "Como",
+      "league": "Serie A",
+      "league_id": 4,
+      "season": "Serie A 26/27",
+      "position": 5,
+      "points": 29,
+      "played": 14,
+      "form": {
+        "matches": 5,
+        "won": 3,
+        "drawn": 0,
+        "lost": 2,
+        "goals_for": 6,
+        "goals_against": 4,
+        "points_per_match": 1.8,
+        "sequence": "LWWLW"
+      },
+      "fixtures": [
+        {
+          "id": 210199,
+          "date": "2026-12-12T19:45:00+00:00",
+          "home": "Como",
+          "away": "Bologna",
+          "status": "notstarted"
         }
       ]
     }
@@ -2542,6 +3379,22 @@
       "period": "2nd_half",
       "moments": [
         {
+          "id": "1acb44af1a8200c2",
+          "minute": 79,
+          "type": "substitution",
+          "team": "away",
+          "player": "D. Eddaoudi",
+          "text": "Substitution, Moghreb Atlético Tetuán: M. A. Amraoui comes on for D. Eddaoudi."
+        },
+        {
+          "id": "e84ea2595c7e6b97",
+          "minute": 76,
+          "type": "substitution",
+          "team": "home",
+          "player": "H. Founti",
+          "text": "Substitution, Kawkab Athletic Club Marrakech: M. E. Kayssoumi comes on for H. Founti."
+        },
+        {
           "id": "8bd8d16277a93dd5",
           "minute": 69,
           "type": "substitution",
@@ -2604,22 +3457,6 @@
           "team": "",
           "player": "",
           "text": "Half-time. Kawkab Athletic Club Marrakech 0-0 Moghreb Atlético Tetuán."
-        },
-        {
-          "id": "b4361ee7ca411489",
-          "minute": 9,
-          "type": "substitution",
-          "team": "away",
-          "player": "W. Erbati",
-          "text": "Substitution, Moghreb Atlético Tetuán: A. Zerri comes on for W. Erbati."
-        },
-        {
-          "id": "275ba4d537711c8f",
-          "minute": 1,
-          "type": "period_start",
-          "team": "",
-          "player": "",
-          "text": "Kick-off: Kawkab Athletic Club Marrakech vs Moghreb Atlético Tetuán."
         }
       ]
     },
@@ -2628,11 +3465,27 @@
       "league": "Liga 3",
       "home": "CD Mafra",
       "away": "Lusitano Ginásio Clube",
-      "home_score": 2,
+      "home_score": 3,
       "away_score": 0,
       "status": "inprogress",
       "period": "2nd_half",
       "moments": [
+        {
+          "id": "37a3f289969d438a",
+          "minute": 81,
+          "type": "yellow_card",
+          "team": "away",
+          "player": "Unknown",
+          "text": "Yellow card for Unknown (Lusitano Ginásio Clube)."
+        },
+        {
+          "id": "f84459765e10f265",
+          "minute": 78,
+          "type": "goal",
+          "team": "home",
+          "player": "R. Matos",
+          "text": "Goal! CD Mafra 3-0 Lusitano Ginásio Clube. R. Matos (CD Mafra) scores."
+        },
         {
           "id": "792b430c41054214",
           "minute": 66,
@@ -2696,22 +3549,6 @@
           "team": "home",
           "player": "M. Baixinho",
           "text": "Goal! CD Mafra 1-0 Lusitano Ginásio Clube. Own goal by M. Baixinho."
-        },
-        {
-          "id": "8f22f83fcdb42d35",
-          "minute": 45,
-          "type": "period_end",
-          "team": "",
-          "player": "",
-          "text": "Half-time. CD Mafra 1-0 Lusitano Ginásio Clube."
-        },
-        {
-          "id": "f151b30ced730e61",
-          "minute": 15,
-          "type": "substitution",
-          "team": "home",
-          "player": "L. Gabriel",
-          "text": "Substitution, CD Mafra: R. Matos comes on for L. Gabriel."
         }
       ]
     },
@@ -2726,6 +3563,30 @@
       "period": "2nd_half",
       "moments": [
         {
+          "id": "b353c4840b5fefdd",
+          "minute": 77,
+          "type": "substitution",
+          "team": "away",
+          "player": "A. Fica",
+          "text": "Substitution, CFR 1907 Cluj: B. Omrani comes on for A. Fica."
+        },
+        {
+          "id": "b1f954e9b8a8c940",
+          "minute": 77,
+          "type": "substitution",
+          "team": "home",
+          "player": "M. Drammeh",
+          "text": "Substitution, FC Universitatea Cluj: P. Pinho comes on for M. Drammeh."
+        },
+        {
+          "id": "c7d52aa77bbb31d1",
+          "minute": 75,
+          "type": "shot_blocked",
+          "team": "away",
+          "player": "A. Fica",
+          "text": "Attempt blocked. A. Fica (CFR 1907 Cluj), right-footed shot. xG 0.03."
+        },
+        {
           "id": "84e28b5964580f67",
           "minute": 71,
           "type": "substitution",
@@ -2734,7 +3595,7 @@
           "text": "Substitution, CFR 1907 Cluj: A. Păun comes on for E. Omić."
         },
         {
-          "id": "51f859a2e649aac6",
+          "id": "b753b36784d0ca91",
           "minute": 71,
           "type": "shot_blocked",
           "team": "away",
@@ -2742,7 +3603,7 @@
           "text": "Attempt blocked. A. Fica (CFR 1907 Cluj), right-footed shot from a corner. xG 0.02."
         },
         {
-          "id": "82bf4f3f26b411fe",
+          "id": "0dc02b3c8157b460",
           "minute": 70,
           "type": "shot_saved",
           "team": "away",
@@ -2750,7 +3611,7 @@
           "text": "Attempt saved. E. Omić (CFR 1907 Cluj), right-footed shot. xG 0.03."
         },
         {
-          "id": "7e4ab5b6f6502442",
+          "id": "31f1162e2726c280",
           "minute": 70,
           "type": "shot_blocked",
           "team": "away",
@@ -2774,36 +3635,12 @@
           "text": "Goal! FC Universitatea Cluj 2-0 CFR 1907 Cluj. D. Codrea (FC Universitatea Cluj) scores."
         },
         {
-          "id": "15defdfafdebc156",
+          "id": "a1db99ba849419cb",
           "minute": 66,
           "type": "shot_saved",
           "team": "home",
           "player": "M. Drammeh",
           "text": "Attempt saved. M. Drammeh (FC Universitatea Cluj), right-footed shot from a throw-in. xG 0.06."
-        },
-        {
-          "id": "cbc20340804033a1",
-          "minute": 66,
-          "type": "corner",
-          "team": "home",
-          "player": "",
-          "text": "Corner, FC Universitatea Cluj."
-        },
-        {
-          "id": "04e6e7756947f751",
-          "minute": 65,
-          "type": "substitution",
-          "team": "home",
-          "player": "J. Stanojev",
-          "text": "Substitution, FC Universitatea Cluj: D. Codrea comes on for J. Stanojev."
-        },
-        {
-          "id": "e41182451cf876fa",
-          "minute": 62,
-          "type": "yellow_card",
-          "team": "away",
-          "player": "B. Omrani",
-          "text": "Yellow card for B. Omrani (CFR 1907 Cluj) for argument."
         }
       ]
     },
@@ -2818,7 +3655,23 @@
       "period": "2nd_half",
       "moments": [
         {
-          "id": "9c413788011938c5",
+          "id": "e0911b6b908ed8ca",
+          "minute": 50,
+          "type": "shot_missed",
+          "team": "home",
+          "player": "M. Maak",
+          "text": "Attempt missed. M. Maak (SC Austria Lustenau), header from a corner. xG 0.10."
+        },
+        {
+          "id": "9602ff4fa3cdacbf",
+          "minute": 49,
+          "type": "corner",
+          "team": "home",
+          "player": "",
+          "text": "Corner, SC Austria Lustenau."
+        },
+        {
+          "id": "00b9b8b28d18c6ff",
           "minute": 47,
           "type": "shot_missed",
           "team": "away",
@@ -2880,206 +3733,6 @@
           "team": "away",
           "player": "O. Lukić",
           "text": "Goal! SC Austria Lustenau 0-3 TSV Hartberg. O. Lukić (TSV Hartberg) scores, assisted by B. Markuš."
-        },
-        {
-          "id": "878a6b96f6c5b680",
-          "minute": 41,
-          "type": "shot_saved",
-          "team": "away",
-          "player": "N. Feldhofer",
-          "text": "Attempt saved. N. Feldhofer (TSV Hartberg), right-footed shot. xG 0.08."
-        },
-        {
-          "id": "2b95d39043f1a070",
-          "minute": 37,
-          "type": "shot_missed",
-          "team": "home",
-          "player": "D. Soares",
-          "text": "Attempt missed. D. Soares (SC Austria Lustenau), header from a set piece. xG 0.20."
-        }
-      ]
-    },
-    {
-      "id": 580603,
-      "league": "Ligue 2",
-      "home": "Stade Lavallois",
-      "away": "USL Dunkerque",
-      "home_score": 2,
-      "away_score": 0,
-      "status": "inprogress",
-      "period": "1st_half",
-      "moments": [
-        {
-          "id": "0dceb748d3e6797b",
-          "minute": 35,
-          "type": "shot_saved",
-          "team": "away",
-          "player": "J. Morel",
-          "text": "Attempt saved. J. Morel (USL Dunkerque), right-footed shot on the counter. xG 0.12."
-        },
-        {
-          "id": "2ae65f450096ed30",
-          "minute": 33,
-          "type": "corner",
-          "team": "home",
-          "player": "",
-          "text": "Corner, Stade Lavallois."
-        },
-        {
-          "id": "b91c320b7b8006bb",
-          "minute": 32,
-          "type": "shot_blocked",
-          "team": "home",
-          "player": "E. Clavreul",
-          "text": "Attempt blocked. E. Clavreul (Stade Lavallois), right-footed shot on the counter. xG 0.07."
-        },
-        {
-          "id": "83af70cf9c069acb",
-          "minute": 31,
-          "type": "corner",
-          "team": "away",
-          "player": "",
-          "text": "Corner, USL Dunkerque."
-        },
-        {
-          "id": "e1244b8cd38f0b1a",
-          "minute": 30,
-          "type": "yellow_card",
-          "team": "home",
-          "player": "A. Beaudouin",
-          "text": "Yellow card for A. Beaudouin (Stade Lavallois) for foul."
-        },
-        {
-          "id": "73b20358eae8ce8a",
-          "minute": 28,
-          "type": "shot_saved",
-          "team": "away",
-          "player": "S. Keita",
-          "text": "Attempt saved. S. Keita (USL Dunkerque), right-footed shot. xG 0.03."
-        },
-        {
-          "id": "5c2da3be13de755a",
-          "minute": 26,
-          "type": "shot_blocked",
-          "team": "home",
-          "player": "C. Mandouki",
-          "text": "Attempt blocked. C. Mandouki (Stade Lavallois), right-footed shot. xG 0.04."
-        },
-        {
-          "id": "3a50bee5ea159f7a",
-          "minute": 26,
-          "type": "shot_blocked",
-          "team": "away",
-          "player": "K. Ayari",
-          "text": "Attempt blocked. K. Ayari (USL Dunkerque), left-footed shot. xG 0.02."
-        },
-        {
-          "id": "b9c1f9b3c7be372b",
-          "minute": 25,
-          "type": "shot_saved",
-          "team": "away",
-          "player": "A. Nade",
-          "text": "Attempt saved. A. Nade (USL Dunkerque), right-footed shot. xG 0.10."
-        },
-        {
-          "id": "29d5d1bc8ec8eef7",
-          "minute": 25,
-          "type": "corner",
-          "team": "away",
-          "player": "",
-          "text": "Corner, USL Dunkerque."
-        }
-      ]
-    },
-    {
-      "id": 580604,
-      "league": "Ligue 2",
-      "home": "US Boulogne Côte-d'Opale",
-      "away": "Rodez AF",
-      "home_score": 2,
-      "away_score": 1,
-      "status": "inprogress",
-      "period": "1st_half",
-      "moments": [
-        {
-          "id": "340726c5c011b148",
-          "minute": 36,
-          "type": "offside",
-          "team": "away",
-          "player": "",
-          "text": "Offside, Rodez AF."
-        },
-        {
-          "id": "800cd471fc33c278",
-          "minute": 32,
-          "type": "goal",
-          "team": "away",
-          "player": "M. Touho",
-          "text": "Goal! US Boulogne Côte-d'Opale 2-1 Rodez AF. M. Touho (Rodez AF) scores, assisted by R. Lipinski."
-        },
-        {
-          "id": "84353196318d3e88",
-          "minute": 32,
-          "type": "shot_blocked",
-          "team": "away",
-          "player": "M. Saka",
-          "text": "Attempt blocked. M. Saka (Rodez AF), left-footed shot from a corner. xG 0.06."
-        },
-        {
-          "id": "5e06a9f156e8e36e",
-          "minute": 31,
-          "type": "corner",
-          "team": "away",
-          "player": "",
-          "text": "Corner, Rodez AF."
-        },
-        {
-          "id": "3da780da8912e311",
-          "minute": 28,
-          "type": "goal",
-          "team": "home",
-          "player": "T. Epailly",
-          "text": "Goal! US Boulogne Côte-d'Opale 2-0 Rodez AF. T. Epailly (US Boulogne Côte-d'Opale) scores, assisted by A. Hbouch."
-        },
-        {
-          "id": "2edafaa0e645bfdc",
-          "minute": 27,
-          "type": "shot_missed",
-          "team": "away",
-          "player": "N. Nsingi",
-          "text": "Attempt missed. N. Nsingi (Rodez AF), right-footed shot. xG 0.37."
-        },
-        {
-          "id": "ed8c8203e42b3a18",
-          "minute": 25,
-          "type": "yellow_card",
-          "team": "away",
-          "player": "L. Laurent",
-          "text": "Yellow card for L. Laurent (Rodez AF) for foul."
-        },
-        {
-          "id": "88d807d0242c4e90",
-          "minute": 19,
-          "type": "shot_saved",
-          "team": "home",
-          "player": "T. Epailly",
-          "text": "Attempt saved. T. Epailly (US Boulogne Côte-d'Opale), left-footed shot. xG 0.06."
-        },
-        {
-          "id": "1cec90b444184afd",
-          "minute": 17,
-          "type": "corner",
-          "team": "home",
-          "player": "",
-          "text": "Corner, US Boulogne Côte-d'Opale."
-        },
-        {
-          "id": "415e76952ac603b4",
-          "minute": 17,
-          "type": "shot_saved",
-          "team": "home",
-          "player": "T. Brusco",
-          "text": "Attempt saved. T. Brusco (US Boulogne Côte-d'Opale), right-footed shot from a set piece. xG 0.04."
         }
       ]
     },
@@ -3088,13 +3741,37 @@
       "league": "Eerste Divisie",
       "home": "Almere City FC",
       "away": "VVV-Venlo",
-      "home_score": 1,
+      "home_score": 2,
       "away_score": 1,
       "status": "inprogress",
       "period": "1st_half",
       "moments": [
         {
-          "id": "608d8b82c66002db",
+          "id": "c3ad654537ee67aa",
+          "minute": 38,
+          "type": "goal",
+          "team": "home",
+          "player": "F. Druijf",
+          "text": "Goal! Almere City FC 2-1 VVV-Venlo. F. Druijf (Almere City FC) scores, assisted by M. Hoedemakers."
+        },
+        {
+          "id": "b0fa166f8d33b336",
+          "minute": 37,
+          "type": "shot_saved",
+          "team": "away",
+          "player": "L. G. Schmidt",
+          "text": "Attempt saved. L. G. Schmidt (VVV-Venlo), header from a set piece. xG 0.04."
+        },
+        {
+          "id": "29ff279f5a365f57",
+          "minute": 37,
+          "type": "offside",
+          "team": "home",
+          "player": "",
+          "text": "Offside, Almere City FC."
+        },
+        {
+          "id": "de26d8c97681e738",
           "minute": 33,
           "type": "shot_blocked",
           "team": "away",
@@ -3118,7 +3795,7 @@
           "text": "Corner, VVV-Venlo."
         },
         {
-          "id": "113f573c8e014cbc",
+          "id": "2edafaa0e645bfdc",
           "minute": 27,
           "type": "shot_missed",
           "team": "away",
@@ -3142,120 +3819,288 @@
           "text": "Corner, Almere City FC."
         },
         {
-          "id": "ec5e8cf1c7157dc3",
+          "id": "1fdeed00e9492238",
           "minute": 16,
           "type": "shot_missed",
           "team": "away",
           "player": "T. Schenkhuizen",
           "text": "Attempt missed. T. Schenkhuizen (VVV-Venlo), left-footed shot. xG 0.05."
-        },
-        {
-          "id": "c63e4dfb7004f2d9",
-          "minute": 15,
-          "type": "shot_blocked",
-          "team": "away",
-          "player": "I. M'Hand",
-          "text": "Attempt blocked. I. M'Hand (VVV-Venlo), left-footed shot. xG 0.05."
-        },
-        {
-          "id": "01216a6e0b82197d",
-          "minute": 14,
-          "type": "offside",
-          "team": "away",
-          "player": "",
-          "text": "Offside, VVV-Venlo."
-        },
-        {
-          "id": "0360d102d8686a0d",
-          "minute": 11,
-          "type": "goal",
-          "team": "away",
-          "player": "E. Zuliani",
-          "text": "Goal! Almere City FC 0-1 VVV-Venlo. E. Zuliani (VVV-Venlo) scores."
         }
       ]
     },
     {
-      "id": 649550,
+      "id": 649553,
       "league": "Eerste Divisie",
-      "home": "De Graafschap",
-      "away": "FC Dordrecht",
+      "home": "Jong AZ Alkmaar",
+      "away": "NAC Breda",
       "home_score": 0,
       "away_score": 0,
       "status": "inprogress",
       "period": "1st_half",
       "moments": [
         {
-          "id": "6c7fc7f1a0fd0a6a",
+          "id": "5392903c26f1aefb",
+          "minute": 34,
+          "type": "corner",
+          "team": "away",
+          "player": "",
+          "text": "Corner, NAC Breda."
+        },
+        {
+          "id": "96a450207fc53f88",
+          "minute": 34,
+          "type": "shot_missed",
+          "team": "away",
+          "player": "K. Sowah",
+          "text": "Attempt missed. K. Sowah (NAC Breda), left-footed shot from a corner. xG 0.04."
+        },
+        {
+          "id": "20ea4ac691c16e0e",
           "minute": 34,
           "type": "shot_saved",
-          "team": "home",
-          "player": "M. Diemers",
-          "text": "Attempt saved. M. Diemers (De Graafschap), right-footed shot. xG 0.08."
+          "team": "away",
+          "player": "M. Nassoh",
+          "text": "Attempt saved. M. Nassoh (NAC Breda), right-footed shot. xG 0.01."
         },
         {
-          "id": "142288a3715e9af5",
-          "minute": 29,
+          "id": "9335072d8db84bea",
+          "minute": 32,
+          "type": "shot_missed",
+          "team": "away",
+          "player": "C. Brym",
+          "text": "Attempt missed. C. Brym (NAC Breda), right-footed shot. xG 0.01."
+        },
+        {
+          "id": "c81767e72db9e97b",
+          "minute": 32,
           "type": "shot_missed",
           "team": "home",
-          "player": "D. Warmerdam",
-          "text": "Attempt missed. D. Warmerdam (De Graafschap), header from a set piece. xG 0.04."
+          "player": "J. Oerip",
+          "text": "Attempt missed. J. Oerip (Jong AZ Alkmaar), right-footed shot. xG 0.07."
         },
         {
-          "id": "063db2b8db69a2cf",
-          "minute": 20,
-          "type": "shot_blocked",
-          "team": "away",
-          "player": "D. Sits",
-          "text": "Attempt blocked. D. Sits (FC Dordrecht), right-footed shot on the counter. xG 0.03."
+          "id": "2b01e6fed111a583",
+          "minute": 29,
+          "type": "shot_saved",
+          "team": "home",
+          "player": "J. Oerip",
+          "text": "Attempt saved. J. Oerip (Jong AZ Alkmaar), right-footed shot. xG 0.02."
         },
         {
-          "id": "eddb4b009628878d",
-          "minute": 17,
+          "id": "39554c1b07610e84",
+          "minute": 28,
           "type": "corner",
-          "team": "home",
+          "team": "away",
           "player": "",
-          "text": "Corner, De Graafschap."
+          "text": "Corner, NAC Breda."
         },
         {
-          "id": "82e8f32f907aaf0a",
-          "minute": 17,
-          "type": "shot_blocked",
-          "team": "home",
-          "player": "J. Wieckhoff",
-          "text": "Attempt blocked. J. Wieckhoff (De Graafschap), right-footed shot from a corner. xG 0.03."
+          "id": "4cc394adc4fe711b",
+          "minute": 23,
+          "type": "offside",
+          "team": "away",
+          "player": "",
+          "text": "Offside, NAC Breda."
         },
         {
-          "id": "f880ef57423ec29b",
-          "minute": 14,
+          "id": "4e21c61b9645447e",
+          "minute": 23,
           "type": "offside",
           "team": "home",
           "player": "",
-          "text": "Offside, De Graafschap."
+          "text": "Offside, Jong AZ Alkmaar."
         },
         {
-          "id": "bb4806f77ded83b6",
-          "minute": 9,
+          "id": "2148f4d1abae9a91",
+          "minute": 21,
+          "type": "shot_saved",
+          "team": "home",
+          "player": "R. Robbemond",
+          "text": "Attempt saved. R. Robbemond (Jong AZ Alkmaar), right-footed shot on the counter. xG 0.06."
+        }
+      ]
+    },
+    {
+      "id": 649554,
+      "league": "Eerste Divisie",
+      "home": "Jong Ajax",
+      "away": "MVV Maastricht",
+      "home_score": 2,
+      "away_score": 0,
+      "status": "inprogress",
+      "period": "1st_half",
+      "moments": [
+        {
+          "id": "6a8c9555c63675c9",
+          "minute": 39,
+          "type": "goal",
+          "team": "home",
+          "player": "L. Acheampong",
+          "text": "Goal! Jong Ajax 2-0 MVV Maastricht. L. Acheampong (Jong Ajax) scores."
+        },
+        {
+          "id": "475e71777ac127c6",
+          "minute": 38,
+          "type": "shot_saved",
+          "team": "home",
+          "player": "T. Peters",
+          "text": "Attempt saved. T. Peters (Jong Ajax), right-footed shot. xG 0.07."
+        },
+        {
+          "id": "ad2cc0b9000eada7",
+          "minute": 34,
+          "type": "yellow_card",
+          "team": "away",
+          "player": "N. e. Hamdaoui",
+          "text": "Yellow card for N. e. Hamdaoui (MVV Maastricht) for foul."
+        },
+        {
+          "id": "09d68d0a8233e77c",
+          "minute": 32,
+          "type": "corner",
+          "team": "away",
+          "player": "",
+          "text": "Corner, MVV Maastricht."
+        },
+        {
+          "id": "8e6229db3a8c633a",
+          "minute": 31,
+          "type": "corner",
+          "team": "away",
+          "player": "",
+          "text": "Corner, MVV Maastricht."
+        },
+        {
+          "id": "99a297c250340e0f",
+          "minute": 31,
+          "type": "shot_blocked",
+          "team": "away",
+          "player": "E. Sierra",
+          "text": "Attempt blocked. E. Sierra (MVV Maastricht), right-footed shot from a corner. xG 0.01."
+        },
+        {
+          "id": "61b72483963035d8",
+          "minute": 29,
+          "type": "goal",
+          "team": "home",
+          "player": "M. Muzungu",
+          "text": "Goal! Jong Ajax 1-0 MVV Maastricht. M. Muzungu (Jong Ajax) scores, assisted by J. Monserrate."
+        },
+        {
+          "id": "9b308341a17f3d4d",
+          "minute": 28,
+          "type": "corner",
+          "team": "home",
+          "player": "",
+          "text": "Corner, Jong Ajax."
+        },
+        {
+          "id": "f5cb6fc6bd5bf526",
+          "minute": 28,
+          "type": "shot_blocked",
+          "team": "home",
+          "player": "P. Nash",
+          "text": "Attempt blocked. P. Nash (Jong Ajax), left-footed shot from a corner. xG 0.02."
+        },
+        {
+          "id": "c036cdbbe55e39b6",
+          "minute": 27,
+          "type": "shot_saved",
+          "team": "home",
+          "player": "T. Peters",
+          "text": "Attempt saved. T. Peters (Jong Ajax), right-footed shot. xG 0.07."
+        }
+      ]
+    },
+    {
+      "id": 649555,
+      "league": "Eerste Divisie",
+      "home": "Jong FC Utrecht",
+      "away": "RKC Waalwijk",
+      "home_score": 0,
+      "away_score": 1,
+      "status": "inprogress",
+      "period": "1st_half",
+      "moments": [
+        {
+          "id": "ebf8be5264172d2a",
+          "minute": 40,
+          "type": "corner",
+          "team": "home",
+          "player": "",
+          "text": "Corner, Jong FC Utrecht."
+        },
+        {
+          "id": "d32ca5f5c7199bd4",
+          "minute": 39,
+          "type": "shot_blocked",
+          "team": "home",
+          "player": "M. Ghaddari",
+          "text": "Attempt blocked. M. Ghaddari (Jong FC Utrecht), right-footed shot. xG 0.03."
+        },
+        {
+          "id": "b0c2e9db2a3326c1",
+          "minute": 38,
+          "type": "yellow_card",
+          "team": "home",
+          "player": "T. Reinders",
+          "text": "Yellow card for T. Reinders (Jong FC Utrecht) for foul."
+        },
+        {
+          "id": "72f704524a6fccd9",
+          "minute": 38,
           "type": "shot_missed",
           "team": "away",
-          "player": "S. Henderikx",
-          "text": "Attempt missed. S. Henderikx (FC Dordrecht), header from a set piece. xG 0.01."
+          "player": "T. v. d. Loo",
+          "text": "Attempt missed. T. v. d. Loo (RKC Waalwijk), right-footed shot. xG 0.05."
         },
         {
-          "id": "5432fcdc67c3985f",
-          "minute": 5,
-          "type": "shot_post",
+          "id": "fa5fcc9a775222c4",
+          "minute": 36,
+          "type": "shot_saved",
           "team": "home",
-          "player": "J. Kania",
-          "text": "Off the woodwork! J. Kania (De Graafschap), right-footed shot. xG 0.04."
+          "player": "M. Ghaddari",
+          "text": "Attempt saved. M. Ghaddari (Jong FC Utrecht), right-footed shot. xG 0.10."
         },
         {
-          "id": "275ba4d537711c8f",
-          "minute": 1,
-          "type": "period_start",
-          "team": "",
-          "player": "",
-          "text": "Kick-off: De Graafschap vs FC Dordrecht."
+          "id": "3b47c0346ca01552",
+          "minute": 33,
+          "type": "yellow_card",
+          "team": "away",
+          "player": "J. Nap",
+          "text": "Yellow card for J. Nap (RKC Waalwijk) for foul."
+        },
+        {
+          "id": "af3c8bcd4382e7c6",
+          "minute": 30,
+          "type": "goal",
+          "team": "away",
+          "player": "Y. v. d. Veen",
+          "text": "Goal! Jong FC Utrecht 0-1 RKC Waalwijk. Y. v. d. Veen (RKC Waalwijk) scores, assisted by R. Kuijpers."
+        },
+        {
+          "id": "ee3bec2bc31f83ef",
+          "minute": 25,
+          "type": "shot_blocked",
+          "team": "home",
+          "player": "Y. Sbai",
+          "text": "Attempt blocked. Y. Sbai (Jong FC Utrecht), right-footed shot from a set piece. xG 0.01."
+        },
+        {
+          "id": "c20ceb932a8660ba",
+          "minute": 22,
+          "type": "shot_missed",
+          "team": "away",
+          "player": "R. Kuijpers",
+          "text": "Attempt missed. R. Kuijpers (RKC Waalwijk), right-footed shot. xG 0.07."
+        },
+        {
+          "id": "df17d8e20c55543b",
+          "minute": 21,
+          "type": "shot_saved",
+          "team": "home",
+          "player": "E. Owen",
+          "text": "Attempt saved. E. Owen (Jong FC Utrecht), left-footed shot. xG 0.34."
         }
       ]
     }
@@ -3264,10 +4109,11 @@
     "headlines": 20,
     "players": 12,
     "leagues": 5,
+    "teams": 25,
     "videos": 20,
     "tweets": 20,
     "transfers": 30,
     "pulse_matches": 8,
-    "pulse_moments": 79
+    "pulse_moments": 80
   }
 }
