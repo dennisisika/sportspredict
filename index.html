@@ -148,6 +148,16 @@
     .match-status::before { content:""; width:6px; height:6px; flex:0 0 6px; border-radius:50%; background:var(--green); box-shadow:0 0 0 3px rgba(53,208,127,.12); }
     .match-card.is-finished .match-status::before { background:var(--muted); box-shadow:none; }
     .match-time { color:var(--muted); font-weight:700; white-space:nowrap; }
+    /* Keep Match Events on the same compact line as the live status and minute. */
+    .match-meta > .live-commentary { display:block; flex:0 0 auto; margin:0 0 0 auto; padding:0; border:0; }
+    .match-meta > .live-commentary summary { min-height:18px; gap:4px; font-size:.56rem; white-space:nowrap; }
+    .match-meta > .live-commentary .live-commentary-count { font-size:.55rem; }
+    .match-meta > .live-commentary .live-commentary-body { position:absolute; top:calc(100% + 7px); right:0; z-index:5; width:min(300px,80vw); max-height:220px; overflow:auto; padding:8px; border:1px solid var(--line); border-radius:8px; background:#0d1b2b; box-shadow:0 10px 24px rgba(0,0,0,.35); }
+    @media(max-width:520px) {
+      .match-meta { gap:5px; }
+      .match-meta > .live-commentary summary { font-size:.53rem; }
+      .match-meta > .live-commentary .live-commentary-count { font-size:.52rem; }
+    }
     .live-commentary { margin-top:4px; padding-top:3px; border-top:1px solid rgba(145,164,184,.14); }
     .live-commentary summary { display:flex; align-items:center; gap:6px; min-height:19px; color:var(--muted); font-size:.60rem; font-weight:800; cursor:pointer; list-style:none; }
     .live-commentary summary::-webkit-details-marker { display:none; }
@@ -883,7 +893,7 @@
             timelineBody.appendChild(unavailable);
           }
           timeline.appendChild(timelineBody);
-          card.appendChild(timeline);
+          meta.appendChild(timeline);
           groupMatches.appendChild(card);
         });
 
