@@ -1680,7 +1680,10 @@
 
     document.getElementById("today-refresh").addEventListener("click",loadTodaysGames);
 
+    let liveScoresRefreshing = false;
     async function refreshLiveScores() {
+      if (document.visibilityState === "hidden" || liveScoresRefreshing) return;
+      liveScoresRefreshing = true;
       refreshButton.disabled = true;
       refreshNote.textContent = "Checking latest live scores…";
       try {
@@ -1725,6 +1728,7 @@
         refreshNote.textContent = "Using shared cache; database refresh issue: " + error.message;
       } finally {
         refreshButton.disabled = false;
+        liveScoresRefreshing = false;
       }
     }
 
@@ -1920,8 +1924,12 @@
     }
 
 
+    // Refresh LiveScores every five minutes while the page is visible.
     refreshLiveScores();
-    window.setInterval(refreshLiveScores, 30000);
+    window.setInterval(refreshLiveScores, 5 * 60 * 1000);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") refreshLiveScores();
+    });
     loadTodaysGames();
     window.setInterval(loadTodaysGames, 300000);
   </script>
