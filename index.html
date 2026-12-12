@@ -185,9 +185,9 @@
     .team-away { text-align:right; }
     .score { white-space:nowrap; font-size:.92rem; font-weight:800; font-variant-numeric:tabular-nums; color:#ef4444; }
     .score.has-scored { animation:score-pop .9s cubic-bezier(.2,.8,.2,1); transform-origin:center; }
-    .goal-alert { display:flex; align-items:center; gap:7px; margin-top:5px; padding:5px 8px; border:1px solid rgba(53,208,127,.5); border-radius:7px; background:linear-gradient(100deg,rgba(53,208,127,.2),rgba(53,208,127,.06)); color:#8ff0b8; font-size:.69rem; font-weight:900; letter-spacing:.06em; animation:goal-in .35s ease-out both; }
+    .goal-alert { display:flex; align-items:center; gap:7px; margin-top:5px; padding:5px 8px; border:1px solid rgba(239,68,68,.58); border-radius:7px; background:linear-gradient(100deg,rgba(239,68,68,.24),rgba(239,68,68,.07)); color:#ff9a9a; font-size:.69rem; font-weight:900; letter-spacing:.06em; animation:goal-in .35s ease-out both; }
     .goal-alert::before { content:"⚽"; font-size:1rem; }
-    @keyframes score-pop { 0% { transform:scale(1); color:var(--text); } 35% { transform:scale(1.42); color:#8ff0b8; text-shadow:0 0 18px rgba(53,208,127,.65); } 100% { transform:scale(1); color:#ef4444; } }
+    @keyframes score-pop { 0% { transform:scale(1); color:var(--text); } 35% { transform:scale(1.42); color:#ff6b6b; text-shadow:0 0 18px rgba(239,68,68,.7); } 100% { transform:scale(1); color:#ef4444; } }
     @keyframes goal-in { from { opacity:0; transform:translateY(-5px); } to { opacity:1; transform:translateY(0); } }
     @media (prefers-reduced-motion:reduce) { .score.has-scored,.goal-alert { animation:none; } }
     .match-card.is-finished .score,.match-card.is-finished .match-status { color:var(--muted); }
