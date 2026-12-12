@@ -1908,10 +1908,18 @@
     const adClose = document.getElementById("ad-modal-close");
     function closeAdModal(){adModal.hidden=true;document.body.classList.remove("ad-modal-open");}
     function showAdModal(){adModal.hidden=false;document.body.classList.add("ad-modal-open");adClose.focus();}
+    const adLastShownKey = "sportspredict_ad_last_shown";
+    const adLastShown = Number(localStorage.getItem(adLastShownKey) || 0);
+    const adFrequencyMs = 24 * 60 * 60 * 1000;
     adClose.addEventListener("click",closeAdModal);
     adModal.addEventListener("click",event=>{if(event.target===adModal)closeAdModal();});
     document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!adModal.hidden)closeAdModal();});
-    window.setTimeout(showAdModal,700);
+    if (!adLastShown || Date.now() - adLastShown >= adFrequencyMs) {
+      window.setTimeout(() => {
+        showAdModal();
+        localStorage.setItem(adLastShownKey,String(Date.now()));
+      },700);
+    }
 
 
     refreshLiveScores();
