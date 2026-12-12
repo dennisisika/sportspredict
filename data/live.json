@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-12T06:35:59.037414+00:00",
+  "fetched_at": "2026-12-12T06:42:09.019019+00:00",
   "source": "events/live (status-verified)",
   "diagnostics": {
     "primary_count": 4,
@@ -13,30 +13,6 @@
   "provider_data": {
     "events": [
       {
-        "id": 656672,
-        "league_id": 50,
-        "league_name": "K League 1",
-        "home_team_id": 1957,
-        "home_team": "Gwangju FC",
-        "away_team_id": 5138,
-        "away_team": "Seoul E-Land FC",
-        "event_date": "2026-12-12T05:00:00Z",
-        "status": "inprogress",
-        "period": "2nd_half",
-        "current_minute": 76,
-        "period_started_at": "2026-12-12T06:03:23Z",
-        "home_score": 0,
-        "away_score": 1,
-        "penalty_shootout": null,
-        "extra_time_score": null,
-        "home_score_ht": 0,
-        "away_score_ht": 0,
-        "live_websocket": true,
-        "websocket_plus": false,
-        "realtime_odds": true,
-        "last_updated": "2026-12-12T06:35:08Z"
-      },
-      {
         "id": 212365,
         "league_id": 49,
         "league_name": "J1 League",
@@ -47,7 +23,7 @@
         "event_date": "2026-12-12T05:00:00Z",
         "status": "inprogress",
         "period": "2nd_half",
-        "current_minute": 73,
+        "current_minute": 79,
         "period_started_at": "2026-12-12T06:06:19Z",
         "home_score": 1,
         "away_score": 2,
@@ -58,7 +34,7 @@
         "live_websocket": true,
         "websocket_plus": true,
         "realtime_odds": true,
-        "last_updated": "2026-12-12T06:35:08Z"
+        "last_updated": "2026-12-12T06:41:09Z"
       },
       {
         "id": 212371,
@@ -71,7 +47,7 @@
         "event_date": "2026-12-12T05:00:00Z",
         "status": "inprogress",
         "period": "2nd_half",
-        "current_minute": 74,
+        "current_minute": 80,
         "period_started_at": "2026-12-12T06:05:48Z",
         "home_score": 3,
         "away_score": 2,
@@ -82,7 +58,31 @@
         "live_websocket": true,
         "websocket_plus": true,
         "realtime_odds": true,
-        "last_updated": "2026-12-12T06:35:08Z"
+        "last_updated": "2026-12-12T06:41:09Z"
+      },
+      {
+        "id": 656672,
+        "league_id": 50,
+        "league_name": "K League 1",
+        "home_team_id": 1957,
+        "home_team": "Gwangju FC",
+        "away_team_id": 5138,
+        "away_team": "Seoul E-Land FC",
+        "event_date": "2026-12-12T05:00:00Z",
+        "status": "inprogress",
+        "period": "2nd_half",
+        "current_minute": 82,
+        "period_started_at": "2026-12-12T06:03:23Z",
+        "home_score": 0,
+        "away_score": 1,
+        "penalty_shootout": null,
+        "extra_time_score": null,
+        "home_score_ht": 0,
+        "away_score_ht": 0,
+        "live_websocket": true,
+        "websocket_plus": false,
+        "realtime_odds": true,
+        "last_updated": "2026-12-12T06:41:09Z"
       },
       {
         "id": 607442,
@@ -95,18 +95,18 @@
         "event_date": "2026-12-12T06:00:00Z",
         "status": "inprogress",
         "period": "1st_half",
-        "current_minute": 34,
+        "current_minute": 41,
         "period_started_at": "2026-12-12T06:00:09Z",
         "home_score": 0,
-        "away_score": 0,
+        "away_score": 1,
         "penalty_shootout": null,
         "extra_time_score": null,
         "home_score_ht": 0,
-        "away_score_ht": 0,
+        "away_score_ht": 1,
         "live_websocket": true,
         "websocket_plus": true,
         "realtime_odds": true,
-        "last_updated": "2026-12-12T06:35:08Z"
+        "last_updated": "2026-12-12T06:41:09Z"
       }
     ]
   }
