@@ -193,10 +193,13 @@
     .match-card.is-finished .score,.match-card.is-finished .match-status { color:var(--muted); }
     .live-commentary{display:grid;gap:6px;margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
     .live-commentary-title{color:var(--muted);font-size:.59rem;font-weight:850;letter-spacing:.14em}
-    .live-event{display:grid;grid-template-columns:38px minmax(0,1fr);gap:8px;align-items:start;padding:4px 6px;border-radius:6px;background:rgba(255,255,255,.025)}
+    .live-event{display:grid;grid-template-columns:34px 20px minmax(0,1fr);gap:7px;align-items:start;padding:5px 6px;border-radius:6px;background:rgba(255,255,255,.025)}
     .live-event.is-important{background:rgba(53,208,127,.08)}
     .live-event-minute{color:var(--green);font-size:.68rem;font-weight:850;font-variant-numeric:tabular-nums}
-    .live-event-detail{color:var(--text);font-size:.7rem;line-height:1.4}
+    .live-event-icon{width:18px;text-align:center;font-size:.88rem;line-height:1.1}
+    .live-event-copy{display:grid;gap:2px;min-width:0}
+    .live-event-detail{color:var(--text);font-size:.7rem;line-height:1.35}
+    .live-event-meta{color:var(--muted);font-size:.61rem;line-height:1.25}
     .live-commentary-empty{margin:0;color:var(--muted);font-size:.68rem}
     .match-card.is-finished .live-event-minute{color:var(--muted)}
     .live-footnote { margin:14px 2px 0; color:var(--muted); font-size:.72rem; line-height:1.5; }
@@ -701,26 +704,51 @@
         status: typeof statusValue === "string" ? statusValue.toUpperCase() : "LIVE",
         minute: minuteValue === undefined ? "" : String(minuteValue).includes("′") ? String(minuteValue) : String(minuteValue) + "′",
         commentary: (() => {
-          const source = pick(event, ["commentary","events","incidents","timeline"]);
+          const source = pick(event, ["commentary","events","incidents","timeline","match_events"]);
           if (!Array.isArray(source)) return [];
           return source.map(line => {
-            const player = line.player && typeof line.player === "object"
-              ? line.player.name || line.player.player_name || ""
-              : line.player || line.player_name || "";
-            const teamValue = line.team || line.team_name || line.side || "";
-            const type = String(line.type || line.event_type || line.detail || line.kind || "").replace(/_/g," ");
-            const minute = line.minute ?? line.time ?? line.elapsed ?? line.elapsed_minute ?? "";
-            const text = line.text || line.description || line.comments ||
-              [type, player, teamValue].filter(Boolean).join(" · ");
+            const playerValue = pick(line, ["player","player_name","scorer","name"]);
+            const player = playerValue && typeof playerValue === "object"
+              ? pick(playerValue, ["name","display_name","full_name"]) || ""
+              : playerValue || "";
+            const assistValue = pick(line, ["assist","assist1","assisted_by","assist_player"]);
+            const assist = assistValue && typeof assistValue === "object"
+              ? pick(assistValue, ["name","display_name"]) || ""
+              : assistValue || "";
+            const teamValue = pick(line, ["team","team_name","side","participant"]);
+            const teamNameValue = teamValue && typeof teamValue === "object"
+              ? pick(teamValue, ["name","display_name"]) || ""
+              : teamValue || "";
+            const rawType = String(pick(line, ["type","event_type","detail","kind","incident_type","code"]) || "").toLowerCase().replace(/[_-]+/g," ");
+            const rawText = String(pick(line, ["text","description","comments","comment","event"]) || "");
+            const combined = (rawType + " " + rawText).toLowerCase();
+            let category = "other";
+            if (/own goal/.test(combined)) category = "own-goal";
+            else if (/penalty|pen\b/.test(combined)) category = "penalty";
+            else if (/goal|scored/.test(combined)) category = "goal";
+            else if (/red card|second yellow|sent off/.test(combined)) category = "red-card";
+            else if (/yellow card|caution/.test(combined)) category = "yellow-card";
+            else if (/substitut|replacement/.test(combined)) category = "substitution";
+            else if (/var|video assistant/.test(combined)) category = "var";
+            else if (/half time|halftime|full time|fulltime|kick.?off/.test(combined)) category = "phase";
+            const minuteValue = pick(line, ["minute","time","elapsed","elapsed_minute","match_minute"]);
+            const minute = minuteValue && typeof minuteValue === "object"
+              ? pick(minuteValue, ["elapsed","minute","current"]) || ""
+              : minuteValue || "";
+            const added = pick(line, ["added_time","extra_minute","injury_time"]) || "";
+            const teamText = String(teamNameValue).toLowerCase();
+            const team = teamText === "home" || teamText.includes("home team") ? "home" :
+              teamText === "away" || teamText.includes("away team") ? "away" :
+              teamText && teamText === String(home && typeof home === "object" ? teamName(home) : home).toLowerCase() ? "home" :
+              teamText && teamText === String(away && typeof away === "object" ? teamName(away) : away).toLowerCase() ? "away" : "";
+            const text = rawText || [rawType, player, assist ? "Assist: " + assist : "", teamNameValue].filter(Boolean).join(" · ");
             return {
-              minute: minute && typeof minute === "object" ? (minute.elapsed ?? minute.minute ?? "") : minute,
-              added_time: line.added_time ?? line.extra_minute ?? "",
-              type,
+              minute, added_time: added, type: rawType, category,
               player: player ? {name:String(player)} : null,
-              team: String(teamValue).toLowerCase().includes("home") ? "home" :
-                    String(teamValue).toLowerCase().includes("away") ? "away" : "",
+              assist: assist ? String(assist) : "",
+              team, team_name: String(teamNameValue || ""),
               text: text || "Match update",
-              important: Boolean(line.important || /goal|red card|penalty/i.test(type + " " + text))
+              important: Boolean(line.important || ["goal","own-goal","penalty","red-card","var"].includes(category))
             };
           });
         })()
@@ -902,14 +930,38 @@
               const minute = document.createElement("span");
               minute.className = "live-event-minute";
               const added = line.added_time ? "+" + line.added_time : "";
-              minute.textContent = line.minute === undefined || line.minute === null ? "•" : String(line.minute) + added + "′";
+              minute.textContent = line.minute === undefined || line.minute === null || line.minute === ""
+                ? "•" : String(line.minute).replace(/[′']/g,"") + added + "′";
+              const category = line.category || "other";
+              const eventIcons = {
+                goal:"⚽", "own-goal":"🥅", "yellow-card":"🟨", "red-card":"🟥",
+                substitution:"🔄", penalty:"⚽", var:"📺", phase:"⏱️", other:"•"
+              };
+              const icon = document.createElement("span");
+              icon.className = "live-event-icon";
+              icon.setAttribute("aria-hidden","true");
+              icon.textContent = eventIcons[category] || "•";
+              const copy = document.createElement("span");
+              copy.className = "live-event-copy";
               const detail = document.createElement("span");
               detail.className = "live-event-detail";
-              const type = String(line.type || "").replace(/_/g," ");
+              const side = line.team === "home" ? match.home : line.team === "away" ? match.away : (line.team_name || "");
               const player = line.player && line.player.name ? line.player.name : "";
-              const side = line.team === "home" ? match.home : line.team === "away" ? match.away : "";
-              detail.textContent = line.text || [type,player,side].filter(Boolean).join(" · ") || "Match update";
-              item.append(minute,detail);
+              const label = {
+                goal:"Goal", "own-goal":"Own goal", "yellow-card":"Yellow card",
+                "red-card":"Red card", substitution:"Substitution", penalty:"Penalty",
+                var:"VAR decision", phase:"Match update", other:"Match update"
+              }[category] || "Match update";
+              detail.textContent = [label,player].filter(Boolean).join(" · ") || line.text || label;
+              copy.appendChild(detail);
+              const metaText = [side, line.assist ? "Assist: " + line.assist : ""].filter(Boolean).join(" · ");
+              if (metaText || (line.text && line.text !== detail.textContent)) {
+                const metaLine = document.createElement("span");
+                metaLine.className = "live-event-meta";
+                metaLine.textContent = metaText || line.text;
+                copy.appendChild(metaLine);
+              }
+              item.append(minute,icon,copy);
               timelineBody.appendChild(item);
             });
           } else {
