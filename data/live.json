@@ -1,9 +1,9 @@
 {
-  "fetched_at": "2026-12-12T06:52:57.460864+00:00",
+  "fetched_at": "2026-12-12T07:01:09.663675+00:00",
   "source": "events/live (status-verified)",
   "diagnostics": {
-    "primary_count": 4,
-    "primary_verified_live_count": 4,
+    "primary_count": 5,
+    "primary_verified_live_count": 2,
     "fallback_count": 200,
     "fallback_verified_live_count": 0,
     "fallback_statuses": {
@@ -12,54 +12,6 @@
   },
   "provider_data": {
     "events": [
-      {
-        "id": 212365,
-        "league_id": 49,
-        "league_name": "J1 League",
-        "home_team_id": 1938,
-        "home_team": "Cerezo Osaka",
-        "away_team_id": 1929,
-        "away_team": "Machida Zelvia",
-        "event_date": "2026-12-12T05:00:00Z",
-        "status": "inprogress",
-        "period": "2nd_half",
-        "current_minute": 90,
-        "period_started_at": "2026-12-12T06:06:19Z",
-        "home_score": 1,
-        "away_score": 2,
-        "penalty_shootout": null,
-        "extra_time_score": null,
-        "home_score_ht": 1,
-        "away_score_ht": 0,
-        "live_websocket": true,
-        "websocket_plus": true,
-        "realtime_odds": true,
-        "last_updated": "2026-12-12T06:52:10Z"
-      },
-      {
-        "id": 212371,
-        "league_id": 49,
-        "league_name": "J1 League",
-        "home_team_id": 1943,
-        "home_team": "Shimizu S-Pulse",
-        "away_team_id": 1931,
-        "away_team": "Vissel Kobe",
-        "event_date": "2026-12-12T05:00:00Z",
-        "status": "inprogress",
-        "period": "2nd_half",
-        "current_minute": 91,
-        "period_started_at": "2026-12-12T06:05:48Z",
-        "home_score": 3,
-        "away_score": 2,
-        "penalty_shootout": null,
-        "extra_time_score": null,
-        "home_score_ht": 0,
-        "away_score_ht": 2,
-        "live_websocket": true,
-        "websocket_plus": true,
-        "realtime_odds": true,
-        "last_updated": "2026-12-12T06:52:10Z"
-      },
       {
         "id": 656672,
         "league_id": 50,
@@ -70,9 +22,9 @@
         "away_team": "Seoul E-Land FC",
         "event_date": "2026-12-12T05:00:00Z",
         "status": "inprogress",
-        "period": "2nd_half",
-        "current_minute": 93,
-        "period_started_at": "2026-12-12T06:03:23Z",
+        "period": "extra_time",
+        "current_minute": 90,
+        "period_started_at": "2026-12-12T06:59:41Z",
         "home_score": 1,
         "away_score": 1,
         "penalty_shootout": null,
@@ -82,7 +34,7 @@
         "live_websocket": true,
         "websocket_plus": false,
         "realtime_odds": true,
-        "last_updated": "2026-12-12T06:52:10Z"
+        "last_updated": "2026-12-12T07:00:13Z"
       },
       {
         "id": 607442,
@@ -106,7 +58,7 @@
         "live_websocket": true,
         "websocket_plus": true,
         "realtime_odds": true,
-        "last_updated": "2026-12-12T06:52:10Z"
+        "last_updated": "2026-12-12T07:00:13Z"
       }
     ]
   }
