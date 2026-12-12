@@ -981,6 +981,14 @@
       });
     }
 
+    // Close Match Events popovers when the user clicks elsewhere, and keep only one open at a time.
+    document.addEventListener("click", event => {
+      const clickedTimeline = event.target.closest(".live-commentary");
+      document.querySelectorAll(".live-commentary[open]").forEach(timeline => {
+        if (timeline !== clickedTimeline) timeline.open = false;
+      });
+    });
+
     function updateLeagueOptions() {
       const selected = leagueFilter.value;
       const leagues = [...new Set(cachedMatches.map(match => match.league))].sort();
