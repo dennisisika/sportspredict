@@ -1,9 +1,9 @@
 {
-  "fetched_at": "2026-12-12T07:01:09.663675+00:00",
+  "fetched_at": "2026-12-12T07:12:13.979051+00:00",
   "source": "events/live (status-verified)",
   "diagnostics": {
-    "primary_count": 5,
-    "primary_verified_live_count": 2,
+    "primary_count": 3,
+    "primary_verified_live_count": 3,
     "fallback_count": 200,
     "fallback_verified_live_count": 0,
     "fallback_statuses": {
@@ -23,9 +23,9 @@
         "event_date": "2026-12-12T05:00:00Z",
         "status": "inprogress",
         "period": "extra_time",
-        "current_minute": 90,
+        "current_minute": 101,
         "period_started_at": "2026-12-12T06:59:41Z",
-        "home_score": 1,
+        "home_score": 2,
         "away_score": 1,
         "penalty_shootout": null,
         "extra_time_score": null,
@@ -34,7 +34,7 @@
         "live_websocket": true,
         "websocket_plus": false,
         "realtime_odds": true,
-        "last_updated": "2026-12-12T07:00:13Z"
+        "last_updated": "2026-12-12T07:11:07Z"
       },
       {
         "id": 607442,
@@ -46,9 +46,9 @@
         "away_team": "Brisbane Roar",
         "event_date": "2026-12-12T06:00:00Z",
         "status": "inprogress",
-        "period": "halftime",
-        "current_minute": 45,
-        "period_started_at": "2026-12-12T06:00:09Z",
+        "period": "2nd_half",
+        "current_minute": 54,
+        "period_started_at": "2026-12-12T07:01:39Z",
         "home_score": 0,
         "away_score": 1,
         "penalty_shootout": null,
@@ -58,7 +58,31 @@
         "live_websocket": true,
         "websocket_plus": true,
         "realtime_odds": true,
-        "last_updated": "2026-12-12T07:00:13Z"
+        "last_updated": "2026-12-12T07:11:07Z"
+      },
+      {
+        "id": 212367,
+        "league_id": 49,
+        "league_name": "J1 League",
+        "home_team_id": 1939,
+        "home_team": "Gamba Osaka",
+        "away_team_id": 1946,
+        "away_team": "Tokyo Verdy",
+        "event_date": "2026-12-12T07:00:00Z",
+        "status": "inprogress",
+        "period": "1st_half",
+        "current_minute": 7,
+        "period_started_at": "2026-12-12T07:03:23Z",
+        "home_score": 0,
+        "away_score": 0,
+        "penalty_shootout": null,
+        "extra_time_score": null,
+        "home_score_ht": 0,
+        "away_score_ht": 0,
+        "live_websocket": true,
+        "websocket_plus": true,
+        "realtime_odds": true,
+        "last_updated": "2026-12-12T07:11:07Z"
       }
     ]
   }
