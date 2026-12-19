@@ -1,6 +1,62 @@
 {
-  "fetched_at": "2026-12-19T18:45:35.746242+00:00",
+  "fetched_at": "2026-12-19T21:45:49.326240+00:00",
   "headlines": [
+    {
+      "title": "Gakpo nets twice as Liverpool beat Spurs to keep pressure on top two",
+      "url": "https://www.bbc.co.uk/sport/football/videos/cx8dvllr906vo?at_medium=RSS&at_campaign=rss",
+      "summary": "Cody Gakpo's double gives Liverpool a 2-1 win over Tottenham in a tightly contested fixture, to move third in the Premier League.",
+      "published_at": "Sat, 19 Dec 2026 20:17:15 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Haaland scores twice as Man City beat Hull to keep pressure on Arsenal",
+      "url": "https://www.bbc.co.uk/sport/football/videos/ck868ee7wx5no?at_medium=RSS&at_campaign=rss",
+      "summary": "Erling Haaland scores either side of half-time to give Manchester City just their second win in the Premier League in two months, with a 2-1 victory over Hull City at the Etihad to move to within three points of champions Arsenal at the top of the table.",
+      "published_at": "Sat, 19 Dec 2026 20:00:18 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Barnes scores twice as Newcastle come back to thrash Brentford",
+      "url": "https://www.bbc.co.uk/sport/football/videos/cw7v2vjddpv5o?at_medium=RSS&at_campaign=rss",
+      "summary": "Harvey Barnes scores twice as Newcastle United come from behind to beat 10-man Brentford 4-1 at the Gtech Community Stadium in the Premier League.",
+      "published_at": "Sat, 19 Dec 2026 20:00:34 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Calvert-Lewin at the double as Leeds see off 10-man Fulham",
+      "url": "https://www.bbc.co.uk/sport/football/videos/cmq5v990lle9o?at_medium=RSS&at_campaign=rss",
+      "summary": "Dominic Calvert-Lewin scores twice as Leeds United beat 10-man Fulham 3-0 at Elland Road, to move up to fifth in the Premier League table.",
+      "published_at": "Sat, 19 Dec 2026 20:00:31 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Coventry earn late point to extend Bournemouth's winless run",
+      "url": "https://www.bbc.co.uk/sport/football/videos/cmy8611vnp78o?at_medium=RSS&at_campaign=rss",
+      "summary": "Substitute Tatsuhiro Sakamoto's 89th-minute equaliser earns Coventry City a 1-1 away draw at Bournemouth, as Marco Rose's side go six games without a win in all competitions.",
+      "published_at": "Sat, 19 Dec 2026 20:00:40 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Gakpo stars while Solanke flops - player ratings for Liverpool v Spurs",
+      "url": "https://www.bbc.co.uk/sport/football/articles/crkgvg1k3qdyo?at_medium=RSS&at_campaign=rss",
+      "summary": "How Liverpool and Tottenham's players rated in their Premier League match at Anfield.",
+      "published_at": "Sat, 19 Dec 2026 19:24:58 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Donnarumma slips up again to leave questions over Man City keeper",
+      "url": "https://www.bbc.co.uk/sport/football/articles/ckq6e6jmd102o?at_medium=RSS&at_campaign=rss",
+      "summary": "Gianluigi Donnarumma's latest howler for Manchester City was met with sheer disbelief at Etihad Stadium on Saturday.",
+      "published_at": "Sat, 19 Dec 2026 18:46:10 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "McClaren takes interim charge of Rotherham after Bruce sacking",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cqx2vzknk8p8o?at_medium=RSS&at_campaign=rss",
+      "summary": "League Two strugglers Rotherham United sack boss Alex Bruce after less than five months in charge and replace him with head of football Steve McClaren.",
+      "published_at": "Sat, 19 Dec 2026 20:35:02 GMT",
+      "source": "BBC Sport"
+    },
     {
       "title": "Jaissle's improving Newcastle are Premier League's best away team",
       "url": "https://www.bbc.co.uk/sport/football/articles/cwx2e23g8zvxo?at_medium=RSS&at_campaign=rss",
@@ -9,24 +65,31 @@
       "source": "BBC Sport"
     },
     {
-      "title": "Fernandez v Cherki - Man City's revolving door at number 10",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cmgrevlzevzwo?at_medium=RSS&at_campaign=rss",
-      "summary": "BBC Sport analyses the evolution of Manchester City’s midfield, focusing on the differing profiles of Enzo Fernandez and Rayan Cherki.",
-      "published_at": "Sat, 19 Dec 2026 07:39:44 GMT",
+      "title": "'Best referees in the galaxy' - Arbeloa fumes after loss",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cvde1epdw0jzo?at_medium=RSS&at_campaign=rss",
+      "summary": "Fulham boss Alvaro Arbeloa sarcastically states he has to say the Premier League has \"the best referees in the galaxy\" after several decisions in the 3-0 defeat by Leeds.",
+      "published_at": "Sat, 19 Dec 2026 19:06:55 GMT",
       "source": "BBC Sport"
     },
     {
-      "title": "Door 'even more closed' on Endrick exit - Mourinho",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c9vg2g8ejk0no?at_medium=RSS&at_campaign=rss",
-      "summary": "Real Madrid manager Jose Mourinho says Endrick's chances of leaving the club have only got worse after the striker's public request to depart.",
-      "published_at": "Sat, 19 Dec 2026 11:42:40 GMT",
+      "title": "Watkins attracting Premier League interest - Sunday's gossip",
+      "url": "https://www.bbc.co.uk/sport/football/articles/ck3wgw7pg9p0o?at_medium=RSS&at_campaign=rss",
+      "summary": "Ollie Watkins might be handed a route back to the Premier League, Manchester United are assessing left-back options, Dominik Szoboszlai is considering his Liverpool future, plus more.",
+      "published_at": "Sat, 19 Dec 2026 20:47:37 GMT",
       "source": "BBC Sport"
     },
     {
-      "title": "Do Celtic face goalkeeping conundrum for critical spell?",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cm2d96wnp87zo?at_medium=RSS&at_campaign=rss",
-      "summary": "With a potentially season-defining period approaching, BBC Scotland examines the uncertainty surrounding Celtic's goalkeeping situation.",
-      "published_at": "Sat, 19 Dec 2026 09:40:07 GMT",
+      "title": "Clement celebrates Norwich win on call with team",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cm9d7d30304no?at_medium=RSS&at_campaign=rss",
+      "summary": "Norwich City players celebrate win against Wolves with video call with manager Phillippe Clement, who was watching from home.",
+      "published_at": "Sat, 19 Dec 2026 19:24:12 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "The Rangers 'revelation' who trains in his local park",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c6n90rnxlqr4o?at_medium=RSS&at_campaign=rss",
+      "summary": "Kim Min-Su's influence on Rangers is beginning to tell and the youngster is making his presence felt around Glasgow, too.",
+      "published_at": "Sat, 19 Dec 2026 18:49:48 GMT",
       "source": "BBC Sport"
     },
     {
@@ -44,6 +107,20 @@
       "source": "BBC Sport"
     },
     {
+      "title": "Spurs denied 'clear penalty' in Liverpool defeat - De Zerbi",
+      "url": "https://www.bbc.co.uk/sport/football/videos/cvn0d07gz05jo?at_medium=RSS&at_campaign=rss",
+      "summary": "Tottenham manager Roberto De Zerbi questions VAR's decision not to award his side a penalty for Bradley Barcola's challenge on Destiny Udogie following their 2-1 Premier League defeat at Liverpool.",
+      "published_at": "Sat, 19 Dec 2026 20:41:48 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Liverpool deserved win in 'high-level' game - Iraola",
+      "url": "https://www.bbc.co.uk/sport/football/videos/c60mdmy8lv92o?at_medium=RSS&at_campaign=rss",
+      "summary": "Andoni Iraola reacts to his Liverpool side's 2-1 win over Tottenham in an \"open and entertaining\" contest at Anfield.",
+      "published_at": "Sat, 19 Dec 2026 20:29:47 GMT",
+      "source": "BBC Sport"
+    },
+    {
       "title": "Man City 'deserved' to win against 'complicated' Hull - Maresca",
       "url": "https://www.bbc.co.uk/sport/football/videos/cqvg2gekk9v7o?at_medium=RSS&at_campaign=rss",
       "summary": "Manchester City manager Enzo Maresca believes his side \"deserved\" their 2-1 Premier League win against Hull City, but admits the visitors caused his team problems at the Etihad Stadium.",
@@ -51,94 +128,17 @@
       "source": "BBC Sport"
     },
     {
-      "title": "Diaz and Upamecano earn Bayern win over Werder Bremen",
-      "url": "https://www.bbc.co.uk/sport/football/videos/cr4gngwy0l24o?at_medium=RSS&at_campaign=rss",
-      "summary": "Watch highlights as Bayern Munich end 2026 with a comfortable home win over Werder Bremen in the Bundesliga.",
-      "published_at": "Fri, 18 Dec 2026 21:46:09 GMT",
+      "title": "Fernandez v Cherki - Man City's revolving door at number 10",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cmgrevlzevzwo?at_medium=RSS&at_campaign=rss",
+      "summary": "BBC Sport analyses the evolution of Manchester City’s midfield, focusing on the differing profiles of Enzo Fernandez and Rayan Cherki.",
+      "published_at": "Sat, 19 Dec 2026 07:39:44 GMT",
       "source": "BBC Sport"
     },
     {
-      "title": "'Irritated and angry' -  Frank's notes reveal player welfare worries",
-      "url": "https://www.bbc.co.uk/sport/football/videos/cmlydy6k1512o?at_medium=RSS&at_campaign=rss",
-      "summary": "Crystal Palace manager Thomas Frank says he got \"irritated and angry\" when seeing his side's fixture schedule after they reached the semi-finals of the EFL Cup, bringing notes to highlight the issue of player welfare.",
-      "published_at": "Fri, 18 Dec 2026 16:35:49 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Sutton's predictions v Mr Blobby & The Wild Things",
-      "url": "https://www.bbc.co.uk/sport/football/articles/ck9870ey46d1o?at_medium=RSS&at_campaign=rss",
-      "summary": "BBC Sport football expert Chris Sutton takes on Mr Blobby and rock band The Wild Things, plus the BBC readers and AI, with his predictions for this weekend's Premier League fixtures.",
-      "published_at": "Thu, 17 Dec 2026 17:35:39 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "The people in football with a mission to save lives",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cmwy8qeqpyjdo?at_medium=RSS&at_campaign=rss",
-      "summary": "This season all 20 teams are taking part in the Premier League's Together Against Suicide campaign.",
-      "published_at": "Sat, 19 Dec 2026 06:18:18 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Rangers 'deeply concerned' over Rommens penalty denial",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c6y808vm2r2zo?at_medium=RSS&at_campaign=rss",
-      "summary": "Rangers say they are \"deeply concerned\" with the process that led to no penalty being awarded for a challenge on Tuur Rommens in Sunday's Premier Sports Cup final victory over Hibernian.",
-      "published_at": "Sat, 19 Dec 2026 10:29:06 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Why the Scottish Premiership is Europe's most entertaining league",
-      "url": "https://www.bbc.co.uk/sport/football/articles/crvg26n3p871o?at_medium=RSS&at_campaign=rss",
-      "summary": "BBC Scotland crunches the numbers and looks across the Scottish Premiership to underline just how wild things have been so far this campaign.",
-      "published_at": "Fri, 18 Dec 2026 10:04:51 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Muller and Gauld help Vancouver win first MLS Cup",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cmx272925q9do?at_medium=RSS&at_campaign=rss",
-      "summary": "Former Germany forward Thomas Muller helps Vancouver Whitecaps claim their first MLS Cup with a 1-0 win against New England Revolution.",
-      "published_at": "Sat, 19 Dec 2026 10:38:08 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Why Arsenal spent £850k to make Cushing head coach",
-      "url": "https://www.bbc.co.uk/sport/articles/crpdwgxw92d2o?at_medium=RSS&at_campaign=rss",
-      "summary": "Arsenal Women appoint Nick Cushing as their new head coach after buying out his contract at Denver Summit for £850,000.",
-      "published_at": "Fri, 18 Dec 2026 17:00:07 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Who am I? Plus today's other quizzes",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cm9q88v15x15o?at_medium=RSS&at_campaign=rss",
-      "summary": "Test your ball knowledge against today's Who Am I?, Five in Five and Brainteaser.",
-      "published_at": "Sat, 19 Dec 2026 06:30:52 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Vrancken's Hearts keep believing to secure landmark win",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cw1mdd3m1mj8o?at_medium=RSS&at_campaign=rss",
-      "summary": "Wouter Vrancken lavishes praise on his Hearts players for their belief as they secure a Conference League play-off tie in February.",
-      "published_at": "Thu, 17 Dec 2026 23:14:55 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Chiesa seeking Liverpool exit - Saturday's gossip",
-      "url": "https://www.bbc.co.uk/sport/football/articles/ck3wgwpjpypjo?at_medium=RSS&at_campaign=rss",
-      "summary": "Federico Chiesa wants Serie A return, Real Madrid hope to complete JJ Gabriel signing, and Bruno Fernandes is wanted by European trio.",
-      "published_at": "Fri, 18 Dec 2026 20:53:24 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Chelsea ease past OH Leuven to reach Champions League quarter-finals",
-      "url": "https://www.bbc.co.uk/sport/football/videos/crn800443g1yo?at_medium=RSS&at_campaign=rss",
-      "summary": "Goals from teenagers Nelly Las and Lola Brown help Chelsea beat Belgian champions OH Leuven 4-0 to secure their place in the quarter-finals of the Women's Champions League.",
-      "published_at": "Thu, 17 Dec 2026 09:49:31 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Russo scores hat-trick as Arsenal thrash Inter",
-      "url": "https://www.bbc.co.uk/sport/articles/ck7822nvnxq8o?at_medium=RSS&at_campaign=rss",
-      "summary": "Alessia Russo scores a hat-trick as Arsenal thrash Inter Milan in Italy - but they still have to settle for a place in the Women's Champions League knockout play-offs.",
-      "published_at": "Thu, 17 Dec 2026 11:53:02 GMT",
+      "title": "Do Celtic face goalkeeping conundrum for critical spell?",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cm2d96wnp87zo?at_medium=RSS&at_campaign=rss",
+      "summary": "With a potentially season-defining period approaching, BBC Scotland examines the uncertainty surrounding Celtic's goalkeeping situation.",
+      "published_at": "Sat, 19 Dec 2026 09:40:07 GMT",
       "source": "BBC Sport"
     }
   ],
@@ -313,8 +313,28 @@
           }
         },
         {
-          "team_id": 5,
+          "team_id": 1,
           "position": 3,
+          "team": "Liverpool FC",
+          "played": 16,
+          "won": 8,
+          "drawn": 5,
+          "lost": 3,
+          "gf": 23,
+          "ga": 16,
+          "gd": 7,
+          "points": 29,
+          "form": "DLWDW",
+          "live": false,
+          "zone": {
+            "key": "cl",
+            "label": "Champions League",
+            "type": "qualification"
+          }
+        },
+        {
+          "team_id": 5,
+          "position": 4,
           "team": "Brighton & Hove Albion",
           "played": 15,
           "won": 8,
@@ -334,7 +354,7 @@
         },
         {
           "team_id": 19,
-          "position": 4,
+          "position": 5,
           "team": "Leeds United",
           "played": 16,
           "won": 7,
@@ -346,26 +366,6 @@
           "points": 27,
           "form": "DWLWW",
           "live": false,
-          "zone": {
-            "key": "cl",
-            "label": "Champions League",
-            "type": "qualification"
-          }
-        },
-        {
-          "team_id": 1,
-          "position": 5,
-          "team": "Liverpool FC",
-          "played": 15,
-          "won": 7,
-          "drawn": 5,
-          "lost": 3,
-          "gf": 21,
-          "ga": 15,
-          "gd": 6,
-          "points": 26,
-          "form": "DLWDW",
-          "live": true,
           "zone": {
             "key": "el",
             "label": "Europa League",
@@ -472,16 +472,16 @@
           "team_id": 9,
           "position": 12,
           "team": "Tottenham Hotspur",
-          "played": 15,
+          "played": 16,
           "won": 5,
           "drawn": 5,
-          "lost": 5,
-          "gf": 16,
-          "ga": 15,
-          "gd": 1,
+          "lost": 6,
+          "gf": 17,
+          "ga": 17,
+          "gd": 0,
           "points": 20,
           "form": "LDDWW",
-          "live": true,
+          "live": false,
           "zone": null
         },
         {
@@ -670,7 +670,7 @@
           "gd": 50,
           "points": 48,
           "form": "WWWWW",
-          "live": false,
+          "live": true,
           "zone": {
             "key": "cl",
             "label": "Champions League",
@@ -758,8 +758,28 @@
           }
         },
         {
-          "team_id": 48,
+          "team_id": 41,
           "position": 6,
+          "team": "Villarreal",
+          "played": 17,
+          "won": 8,
+          "drawn": 3,
+          "lost": 6,
+          "gf": 29,
+          "ga": 21,
+          "gd": 8,
+          "points": 27,
+          "form": "WWWLW",
+          "live": false,
+          "zone": {
+            "key": "uecl",
+            "label": "Conference League Qualification",
+            "type": "qualification"
+          }
+        },
+        {
+          "team_id": 48,
+          "position": 7,
           "team": "Real Sociedad",
           "played": 17,
           "won": 8,
@@ -770,16 +790,12 @@
           "gd": -6,
           "points": 25,
           "form": "WLLLL",
-          "live": false,
-          "zone": {
-            "key": "uecl",
-            "label": "Conference League Qualification",
-            "type": "qualification"
-          }
+          "live": true,
+          "zone": null
         },
         {
           "team_id": 51,
-          "position": 7,
+          "position": 8,
           "team": "Athletic Club",
           "played": 16,
           "won": 6,
@@ -791,22 +807,6 @@
           "points": 24,
           "form": "DWDWL",
           "live": false,
-          "zone": null
-        },
-        {
-          "team_id": 41,
-          "position": 8,
-          "team": "Villarreal",
-          "played": 16,
-          "won": 7,
-          "drawn": 3,
-          "lost": 6,
-          "gf": 26,
-          "ga": 20,
-          "gd": 6,
-          "points": 24,
-          "form": "WWWLW",
-          "live": true,
           "zone": null
         },
         {
@@ -877,16 +877,16 @@
           "team_id": 58,
           "position": 13,
           "team": "Osasuna",
-          "played": 16,
+          "played": 17,
           "won": 5,
           "drawn": 4,
-          "lost": 7,
-          "gf": 16,
-          "ga": 29,
-          "gd": -13,
+          "lost": 8,
+          "gf": 17,
+          "ga": 32,
+          "gd": -15,
           "points": 19,
           "form": "LWDWD",
-          "live": true,
+          "live": false,
           "zone": null
         },
         {
@@ -1097,16 +1097,16 @@
           "team_id": 63,
           "position": 3,
           "team": "AC Milan",
-          "played": 15,
+          "played": 16,
           "won": 10,
-          "drawn": 4,
+          "drawn": 5,
           "lost": 1,
-          "gf": 31,
-          "ga": 15,
+          "gf": 32,
+          "ga": 16,
           "gd": 16,
-          "points": 34,
+          "points": 35,
           "form": "DWWWW",
-          "live": true,
+          "live": false,
           "zone": {
             "key": "cl",
             "label": "Champions League",
@@ -1117,13 +1117,13 @@
           "team_id": 65,
           "position": 4,
           "team": "AS Roma",
-          "played": 15,
+          "played": 16,
           "won": 10,
           "drawn": 3,
-          "lost": 2,
+          "lost": 3,
           "gf": 41,
-          "ga": 14,
-          "gd": 27,
+          "ga": 17,
+          "gd": 24,
           "points": 33,
           "form": "LLWWW",
           "live": false,
@@ -1137,16 +1137,16 @@
           "team_id": 69,
           "position": 5,
           "team": "Como",
-          "played": 15,
+          "played": 16,
           "won": 10,
-          "drawn": 2,
+          "drawn": 3,
           "lost": 3,
-          "gf": 25,
-          "ga": 13,
+          "gf": 26,
+          "ga": 14,
           "gd": 12,
-          "points": 32,
+          "points": 33,
           "form": "WLWWL",
-          "live": true,
+          "live": false,
           "zone": {
             "key": "el",
             "label": "Europa League",
@@ -1154,8 +1154,28 @@
           }
         },
         {
-          "team_id": 1277,
+          "team_id": 73,
           "position": 6,
+          "team": "Juventus",
+          "played": 16,
+          "won": 8,
+          "drawn": 3,
+          "lost": 5,
+          "gf": 27,
+          "ga": 17,
+          "gd": 10,
+          "points": 27,
+          "form": "LWLWD",
+          "live": false,
+          "zone": {
+            "key": "uecl",
+            "label": "Conference League Qualification",
+            "type": "qualification"
+          }
+        },
+        {
+          "team_id": 1277,
+          "position": 7,
           "team": "Frosinone",
           "played": 16,
           "won": 8,
@@ -1166,26 +1186,6 @@
           "gd": 5,
           "points": 27,
           "form": "LWDWL",
-          "live": false,
-          "zone": {
-            "key": "uecl",
-            "label": "Conference League Qualification",
-            "type": "qualification"
-          }
-        },
-        {
-          "team_id": 73,
-          "position": 7,
-          "team": "Juventus",
-          "played": 15,
-          "won": 7,
-          "drawn": 3,
-          "lost": 5,
-          "gf": 24,
-          "ga": 17,
-          "gd": 7,
-          "points": 24,
-          "form": "LWLWD",
           "live": false,
           "zone": null
         },
@@ -1473,16 +1473,16 @@
           "team_id": 92,
           "position": 2,
           "team": "Borussia Dortmund",
-          "played": 13,
+          "played": 14,
           "won": 9,
           "drawn": 3,
-          "lost": 1,
+          "lost": 2,
           "gf": 23,
-          "ga": 11,
-          "gd": 12,
+          "ga": 13,
+          "gd": 10,
           "points": 30,
           "form": "WWLWW",
-          "live": true,
+          "live": false,
           "zone": {
             "key": "cl",
             "label": "Champions League",
@@ -1533,16 +1533,16 @@
           "team_id": 80,
           "position": 5,
           "team": "RB Leipzig",
-          "played": 13,
-          "won": 7,
+          "played": 14,
+          "won": 8,
           "drawn": 1,
           "lost": 5,
-          "gf": 36,
+          "gf": 38,
           "ga": 23,
-          "gd": 13,
-          "points": 22,
+          "gd": 15,
+          "points": 25,
           "form": "LLDWW",
-          "live": true,
+          "live": false,
           "zone": {
             "key": "el",
             "label": "Europa League",
@@ -2222,26 +2222,18 @@
       "season": "Bundesliga 26/27",
       "position": 2,
       "points": 30,
-      "played": 13,
+      "played": 14,
       "form": {
         "matches": 5,
-        "won": 4,
+        "won": 3,
         "drawn": 0,
-        "lost": 1,
-        "goals_for": 9,
-        "goals_against": 5,
-        "points_per_match": 2.4,
-        "sequence": "WWLWW"
+        "lost": 2,
+        "goals_for": 7,
+        "goals_against": 6,
+        "points_per_match": 1.8,
+        "sequence": "LWWLW"
       },
-      "fixtures": [
-        {
-          "id": 213791,
-          "date": "2026-12-19T17:30:00+00:00",
-          "home": "RB Leipzig",
-          "away": "Borussia Dortmund",
-          "status": "2nd_half"
-        }
-      ]
+      "fixtures": []
     },
     {
       "id": "79",
@@ -2300,27 +2292,19 @@
       "league_id": 5,
       "season": "Bundesliga 26/27",
       "position": 5,
-      "points": 22,
-      "played": 13,
+      "points": 25,
+      "played": 14,
       "form": {
         "matches": 5,
         "won": 2,
         "drawn": 1,
         "lost": 2,
-        "goals_for": 14,
-        "goals_against": 12,
+        "goals_for": 11,
+        "goals_against": 10,
         "points_per_match": 1.4,
-        "sequence": "LLDWW"
+        "sequence": "WLLDW"
       },
-      "fixtures": [
-        {
-          "id": 213791,
-          "date": "2026-12-19T17:30:00+00:00",
-          "home": "RB Leipzig",
-          "away": "Borussia Dortmund",
-          "status": "2nd_half"
-        }
-      ]
+      "fixtures": []
     },
     {
       "id": "44",
@@ -2347,7 +2331,7 @@
           "date": "2026-12-19T20:00:00+00:00",
           "home": "FC Barcelona",
           "away": "Real Sociedad",
-          "status": "notstarted"
+          "status": "2nd_half"
         }
       ]
     },
@@ -2612,7 +2596,44 @@
         "points_per_match": 1.8,
         "sequence": "WDDWD"
       },
-      "fixtures": []
+      "fixtures": [
+        {
+          "id": 209703,
+          "date": "2026-12-26T20:00:00+00:00",
+          "home": "Newcastle United",
+          "away": "Manchester City",
+          "status": "notstarted"
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "Liverpool FC",
+      "league": "Premier League",
+      "league_id": 1,
+      "season": "Premier League 26/27",
+      "position": 3,
+      "points": 29,
+      "played": 16,
+      "form": {
+        "matches": 5,
+        "won": 2,
+        "drawn": 2,
+        "lost": 1,
+        "goals_for": 5,
+        "goals_against": 6,
+        "points_per_match": 1.6,
+        "sequence": "WDLWD"
+      },
+      "fixtures": [
+        {
+          "id": 209700,
+          "date": "2026-12-26T17:30:00+00:00",
+          "home": "Hull City",
+          "away": "Liverpool FC",
+          "status": "notstarted"
+        }
+      ]
     },
     {
       "id": "5",
@@ -2620,7 +2641,7 @@
       "league": "Premier League",
       "league_id": 1,
       "season": "Premier League 26/27",
-      "position": 3,
+      "position": 4,
       "points": 27,
       "played": 15,
       "form": {
@@ -2656,7 +2677,7 @@
       "league": "Premier League",
       "league_id": 1,
       "season": "Premier League 26/27",
-      "position": 4,
+      "position": 5,
       "points": 27,
       "played": 16,
       "form": {
@@ -2675,42 +2696,6 @@
           "date": "2026-12-26T12:30:00+00:00",
           "home": "Aston Villa",
           "away": "Leeds United",
-          "status": "notstarted"
-        }
-      ]
-    },
-    {
-      "id": "1",
-      "name": "Liverpool FC",
-      "league": "Premier League",
-      "league_id": 1,
-      "season": "Premier League 26/27",
-      "position": 5,
-      "points": 26,
-      "played": 15,
-      "form": {
-        "matches": 5,
-        "won": 2,
-        "drawn": 2,
-        "lost": 1,
-        "goals_for": 7,
-        "goals_against": 5,
-        "points_per_match": 1.6,
-        "sequence": "DLWDW"
-      },
-      "fixtures": [
-        {
-          "id": 209691,
-          "date": "2026-12-19T17:30:00+00:00",
-          "home": "Liverpool FC",
-          "away": "Tottenham Hotspur",
-          "status": "2nd_half"
-        },
-        {
-          "id": 209700,
-          "date": "2026-12-26T17:30:00+00:00",
-          "home": "Hull City",
-          "away": "Liverpool FC",
           "status": "notstarted"
         }
       ]
@@ -2764,27 +2749,19 @@
       "league_id": 4,
       "season": "Serie A 26/27",
       "position": 3,
-      "points": 34,
-      "played": 15,
+      "points": 35,
+      "played": 16,
       "form": {
         "matches": 5,
-        "won": 4,
-        "drawn": 1,
+        "won": 3,
+        "drawn": 2,
         "lost": 0,
-        "goals_for": 10,
+        "goals_for": 9,
         "goals_against": 3,
-        "points_per_match": 2.6,
-        "sequence": "DWWWW"
+        "points_per_match": 2.2,
+        "sequence": "DDWWW"
       },
-      "fixtures": [
-        {
-          "id": 210207,
-          "date": "2026-12-19T17:00:00+00:00",
-          "home": "AC Milan",
-          "away": "Como",
-          "status": "2nd_half"
-        }
-      ]
+      "fixtures": []
     },
     {
       "id": "65",
@@ -2794,16 +2771,16 @@
       "season": "Serie A 26/27",
       "position": 4,
       "points": 33,
-      "played": 15,
+      "played": 16,
       "form": {
         "matches": 5,
-        "won": 3,
+        "won": 2,
         "drawn": 0,
-        "lost": 2,
-        "goals_for": 13,
-        "goals_against": 4,
-        "points_per_match": 1.8,
-        "sequence": "LLWWW"
+        "lost": 3,
+        "goals_for": 10,
+        "goals_against": 7,
+        "points_per_match": 1.2,
+        "sequence": "LLLWW"
       },
       "fixtures": [
         {
@@ -2811,7 +2788,7 @@
           "date": "2026-12-19T19:45:00+00:00",
           "home": "AS Roma",
           "away": "Juventus",
-          "status": "notstarted"
+          "status": "finished"
         }
       ]
     },
@@ -2822,209 +2799,201 @@
       "league_id": 4,
       "season": "Serie A 26/27",
       "position": 5,
-      "points": 32,
-      "played": 15,
+      "points": 33,
+      "played": 16,
       "form": {
         "matches": 5,
         "won": 3,
-        "drawn": 0,
-        "lost": 2,
-        "goals_for": 7,
-        "goals_against": 5,
-        "points_per_match": 1.8,
-        "sequence": "WLWWL"
+        "drawn": 1,
+        "lost": 1,
+        "goals_for": 8,
+        "goals_against": 4,
+        "points_per_match": 2.0,
+        "sequence": "DWLWW"
       },
-      "fixtures": [
-        {
-          "id": 210207,
-          "date": "2026-12-19T17:00:00+00:00",
-          "home": "AC Milan",
-          "away": "Como",
-          "status": "2nd_half"
-        }
-      ]
+      "fixtures": []
     }
   ],
   "videos": [
     {
-      "id": 1036454,
+      "id": 1036573,
       "type": "video",
-      "url": "https://www.youtube.com/watch?v=UiNq2VMk5G0",
-      "title": "York 4 - 1 Crawley — Full Highlights",
+      "url": "https://www.youtube.com/watch?v=aIHoVF6DfVk",
+      "title": "Campobasso 1 - 0 Reggiana — Full Highlights",
       "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/UiNq2VMk5G0/maxresdefault.jpg",
-      "published_at": "2026-12-19T18:30:36Z"
+      "thumbnail": "https://i.ytimg.com/vi/aIHoVF6DfVk/maxresdefault.jpg",
+      "published_at": "2026-12-19T21:19:01Z"
     },
     {
-      "id": 1036458,
+      "id": 1036571,
       "type": "video",
-      "url": "https://www.youtube.com/watch?v=SIRqmK000yI",
-      "title": "Marco 09 2 - 0 São João Ver — Full Highlights",
+      "url": "https://www.youtube.com/watch?v=ERXBAl9LjK0",
+      "title": "Casertana 3 - 1 Crotone — Full Highlights",
       "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/SIRqmK000yI/maxresdefault.jpg",
-      "published_at": "2026-12-19T18:29:41Z"
+      "thumbnail": "https://i.ytimg.com/vi/ERXBAl9LjK0/maxresdefault.jpg",
+      "published_at": "2026-12-19T21:17:39Z"
     },
     {
-      "id": 1036456,
+      "id": 1036561,
       "type": "video",
-      "url": "https://www.youtube.com/watch?v=WQnRVqtnbII",
-      "title": "Middlesbrough 1 - 0 Portsmouth — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/WQnRVqtnbII/maxresdefault.jpg",
-      "published_at": "2026-12-19T18:27:42Z"
+      "url": "https://www.youtube.com/watch?v=Y-hK2ssczkM",
+      "title": "Arouca 0 - 1 Casa Pia",
+      "text": "4' Jérémy Livolant, Penalty",
+      "thumbnail": "https://i.ytimg.com/vi/Y-hK2ssczkM/hqdefault.jpg",
+      "published_at": "2026-12-19T21:10:29Z"
     },
     {
-      "id": 1036461,
+      "id": 1036603,
       "type": "video",
-      "url": "https://www.youtube.com/watch?v=B63op9n66bQ",
-      "title": "Lusitano 1 - 0 Louletano — Full Highlights",
+      "url": "https://www.youtube.com/watch?v=_aeu4d83GJY",
+      "title": "Argual 0 - 1 Real Madrid",
       "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/B63op9n66bQ/maxresdefault.jpg",
-      "published_at": "2026-12-19T18:27:24Z"
+      "thumbnail": "https://i.ytimg.com/vi/_aeu4d83GJY/hqdefault.jpg",
+      "published_at": "2026-12-19T21:09:14Z"
     },
     {
-      "id": 1036453,
+      "id": 1036568,
       "type": "video",
-      "url": "https://www.youtube.com/watch?v=GAqKRrHeqWM",
-      "title": "Ittihad Tanger 1 - 0 Union Touarga — Full Highlights",
+      "url": "https://www.youtube.com/watch?v=nKIHjHZCsqY",
+      "title": "Vado 1 - 1 Pineto",
       "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/GAqKRrHeqWM/maxresdefault.jpg",
-      "published_at": "2026-12-19T18:26:58Z"
+      "thumbnail": "https://i.ytimg.com/vi/nKIHjHZCsqY/maxresdefault.jpg",
+      "published_at": "2026-12-19T21:07:19Z"
     },
     {
-      "id": 1036460,
+      "id": 1036572,
       "type": "video",
-      "url": "https://www.youtube.com/watch?v=J6IQ9MUaoO4",
-      "title": "Southampton 3 - 2 Blackburn — Full Highlights",
+      "url": "https://www.youtube.com/watch?v=T0pqCMj8RQg",
+      "title": "Livorno 1 - 0 Gubbio — Full Highlights",
       "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/J6IQ9MUaoO4/maxresdefault.jpg",
-      "published_at": "2026-12-19T18:25:47Z"
+      "thumbnail": "https://i.ytimg.com/vi/T0pqCMj8RQg/maxresdefault.jpg",
+      "published_at": "2026-12-19T21:06:15Z"
     },
     {
-      "id": 1036459,
+      "id": 1036520,
       "type": "video",
-      "url": "https://www.youtube.com/watch?v=jTqLHPNxWFo",
-      "title": "Caldas 2 - 2 União Santarém — Full Highlights",
+      "url": "https://www.youtube.com/watch?v=5a2jl6rdXkc",
+      "title": "Pescara 1 - 1 Latina — Full Highlights",
       "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/jTqLHPNxWFo/maxresdefault.jpg",
-      "published_at": "2026-12-19T18:21:12Z"
+      "thumbnail": "https://i.ytimg.com/vi/5a2jl6rdXkc/maxresdefault.jpg",
+      "published_at": "2026-12-19T20:58:14Z"
     },
     {
-      "id": 1036457,
+      "id": 1036519,
       "type": "video",
-      "url": "https://www.youtube.com/watch?v=3icifD9DoVU",
-      "title": "Walsall 1 - 2 Shrewsbury — Full Highlights",
+      "url": "https://www.youtube.com/watch?v=uZxiz738B4g",
+      "title": "Nantes 2 - 0 Saint Malo — Full Highlights",
       "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/3icifD9DoVU/maxresdefault.jpg",
-      "published_at": "2026-12-19T18:19:37Z"
+      "thumbnail": "https://i.ytimg.com/vi/uZxiz738B4g/maxresdefault.jpg",
+      "published_at": "2026-12-19T20:57:03Z"
     },
     {
-      "id": 1036455,
+      "id": 1036488,
       "type": "video",
-      "url": "https://www.youtube.com/watch?v=V2C6wde_rXg",
-      "title": "Trofense 1 - 1 Vitória B — Full Highlights",
+      "url": "https://www.novasports.gr/web-tv/sport/podosfairo/event/super-league-1/video/15299544/kifisia-atromitos-2-1-highlights-2/",
+      "title": "Kifisia 2 - 1 Atromitos",
       "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/V2C6wde_rXg/maxresdefault.jpg",
-      "published_at": "2026-12-19T18:19:19Z"
+      "thumbnail": "https://www.novasports.gr/wp-content/uploads/2026/12/kifisia-atromitos.jpg",
+      "published_at": "2026-12-19T20:53:50Z"
     },
     {
-      "id": 1036447,
+      "id": 1036579,
       "type": "video",
-      "url": "https://www.youtube.com/watch?v=lobjVsSd5no",
-      "title": "Newport 0 - 0 Oldham — Full Highlights",
+      "url": "https://www.youtube.com/watch?v=OPQzam6fSw8",
+      "title": "Real Zaragoza 5 - 0 Hércules",
       "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/lobjVsSd5no/maxresdefault.jpg",
-      "published_at": "2026-12-19T18:16:33Z"
+      "thumbnail": "https://i.ytimg.com/vi/OPQzam6fSw8/maxresdefault.jpg",
+      "published_at": "2026-12-19T20:35:18Z"
     },
     {
-      "id": 1036452,
+      "id": 1036479,
       "type": "video",
-      "url": "https://www.youtube.com/watch?v=BNjaYjKyBMw",
-      "title": "Belenenses 2 - 1 Vitória Sernache — Full Highlights",
+      "url": "https://www.youtube.com/watch?v=X5KD5VV0wxU",
+      "title": "Club Africain 0 - 1 MC Alger — Full Highlights",
       "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/BNjaYjKyBMw/maxresdefault.jpg",
-      "published_at": "2026-12-19T18:15:43Z"
+      "thumbnail": "https://i.ytimg.com/vi/X5KD5VV0wxU/maxresdefault.jpg",
+      "published_at": "2026-12-19T20:33:42Z"
     },
     {
-      "id": 1036449,
+      "id": 1036480,
       "type": "video",
-      "url": "https://www.youtube.com/watch?v=g4s1xC8EW6A",
-      "title": "Swindon 1 - 1 Tranmere — Full Highlights",
+      "url": "https://www.youtube.com/watch?v=Tl1Cd0633UE",
+      "title": "Accrington 3 - 1 Chesterfield — Full Highlights",
       "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/g4s1xC8EW6A/maxresdefault.jpg",
-      "published_at": "2026-12-19T18:13:48Z"
+      "thumbnail": "https://i.ytimg.com/vi/Tl1Cd0633UE/maxresdefault.jpg",
+      "published_at": "2026-12-19T20:30:36Z"
     },
     {
-      "id": 1036448,
+      "id": 1036482,
       "type": "video",
-      "url": "https://www.youtube.com/watch?v=g2G_eKHQgGg",
-      "title": "Norwich 3 - 1 Wolves — Full Highlights",
+      "url": "https://www.youtube.com/watch?v=tqsmNde8gZ0",
+      "title": "Woking 4 - 2 Eastleigh — Full Highlights",
       "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/g2G_eKHQgGg/maxresdefault.jpg",
-      "published_at": "2026-12-19T18:12:41Z"
+      "thumbnail": "https://i.ytimg.com/vi/tqsmNde8gZ0/maxresdefault.jpg",
+      "published_at": "2026-12-19T20:28:58Z"
     },
     {
-      "id": 1036445,
+      "id": 1036478,
       "type": "video",
-      "url": "https://www.youtube.com/watch?v=KbyMvUs7F-k",
-      "title": "Galatasaray 1 - 1 Alanyaspor — Full Highlights",
+      "url": "https://www.youtube.com/watch?v=xWudj4I5HO0",
+      "title": "Alverca 0 - 1 Gil Vicente — Full Highlights",
       "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/KbyMvUs7F-k/maxresdefault.jpg",
-      "published_at": "2026-12-19T18:12:33Z"
+      "thumbnail": "https://i.ytimg.com/vi/xWudj4I5HO0/hqdefault.jpg",
+      "published_at": "2026-12-19T20:23:28Z"
     },
     {
-      "id": 1036446,
+      "id": 1036481,
       "type": "video",
-      "url": "https://www.youtube.com/watch?v=meRNVEi2a4A",
-      "title": "Blackpool 0 - 1 Burton — Full Highlights",
+      "url": "https://www.youtube.com/watch?v=uzxR9n7yYYs",
+      "title": "Boston 1 - 3 Yeovil — Full Highlights",
       "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/meRNVEi2a4A/maxresdefault.jpg",
-      "published_at": "2026-12-19T18:10:20Z"
+      "thumbnail": "https://i.ytimg.com/vi/uzxR9n7yYYs/maxresdefault.jpg",
+      "published_at": "2026-12-19T20:23:14Z"
     },
     {
-      "id": 1036451,
+      "id": 1036569,
       "type": "video",
-      "url": "https://www.youtube.com/watch?v=FB9y3aEuY1I",
-      "title": "Rochdale 1 - 0 Bristol Rovers — Full Highlights",
+      "url": "https://www.youtube.com/watch?v=gVFn06w9q7M",
+      "title": "Újpest 1 - 1 Ferencváros",
       "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/FB9y3aEuY1I/maxresdefault.jpg",
-      "published_at": "2026-12-19T18:05:58Z"
+      "thumbnail": "https://i.ytimg.com/vi/gVFn06w9q7M/maxresdefault.jpg",
+      "published_at": "2026-12-19T20:20:30Z"
     },
     {
-      "id": 1036450,
+      "id": 1036477,
       "type": "video",
-      "url": "https://www.youtube.com/watch?v=L9ncAhiiR1g",
-      "title": "Wigan 1 - 1 Peterborough Utd — Full Highlights",
+      "url": "https://www.youtube.com/watch?v=TeNbKxgh5xs",
+      "title": "Empoli 2 - 0 Sampdoria — Full Highlights",
       "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/L9ncAhiiR1g/maxresdefault.jpg",
-      "published_at": "2026-12-19T18:05:15Z"
+      "thumbnail": "https://i.ytimg.com/vi/TeNbKxgh5xs/maxresdefault.jpg",
+      "published_at": "2026-12-19T20:15:22Z"
     },
     {
-      "id": 1036437,
+      "id": 1036513,
       "type": "video",
-      "url": "https://www.youtube.com/watch?v=4du476H6ePs",
-      "title": "Wimbledon 0 - 1 Oxford Utd — Full Highlights",
+      "url": "https://www.novasports.gr/web-tv/sport/podosfairo/event/super-league-1/highlights/video/15299371/asteras-aktor-paok-1-2-highlights/",
+      "title": "Asteras 1 - 2 PAOK",
       "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/4du476H6ePs/maxresdefault.jpg",
-      "published_at": "2026-12-19T18:03:48Z"
+      "thumbnail": "https://www.novasports.gr/wp-content/uploads/2026/12/Poster-9JCm3O2UKTPzj4KgQEF4A-123-426271914-1.jpg",
+      "published_at": "2026-12-19T20:08:15Z"
     },
     {
-      "id": 1036439,
+      "id": 1036489,
       "type": "video",
-      "url": "https://www.youtube.com/watch?v=rQBmaoewfrk",
-      "title": "Grimsby 1 - 1 Barnet — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/rQBmaoewfrk/maxresdefault.jpg",
-      "published_at": "2026-12-19T18:02:34Z"
+      "url": "https://www.novasports.gr/web-tv/sport/podosfairo/event/super-league-1/live-goals/video/15299407/kifisia-atromitos-2-1-kallitexnis-sagkal-kanei-tin-anatropi-me-spoudaio-teleioma-video/",
+      "title": "Kifisia 2 - 1 Atromitos",
+      "text": "85' Ángelo Sagal",
+      "thumbnail": "https://www.novasports.gr/wp-content/uploads/2026/12/teaser-2026-12-19t220034-729.jpg",
+      "published_at": "2026-12-19T20:06:30Z"
     },
     {
-      "id": 1036442,
+      "id": 1036560,
       "type": "video",
-      "url": "https://www.youtube.com/watch?v=cLdmAVZdJ5U",
-      "title": "Juve Stabia 1 - 2 Mantova — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/cLdmAVZdJ5U/maxresdefault.jpg",
-      "published_at": "2026-12-19T18:02:25Z"
+      "url": "https://vsports.pt/vsports/vod/golo-gil-vicente-a-lausen-90-2-alverca-0-1-gil-vicente-135411",
+      "title": "Alverca 0 - 1 Gil Vicente",
+      "text": "90'+2 Andreas Lausen",
+      "thumbnail": "https://vsports-images.ams3.cdn.digitaloceanspaces.com/images/thumbnails/video/vsports/liga/2627/135411_1797710590_16_9_sponsor_1_1080p.jpeg",
+      "published_at": "2026-12-19T20:05:21Z"
     }
   ],
   "tweets": [
@@ -3281,482 +3250,498 @@
   ],
   "pulse": [
     {
-      "id": 656607,
+      "id": 656596,
       "league": "Coupe de France",
-      "home": "Racing Club de France",
-      "away": "Le Havre",
-      "home_score": 1,
-      "away_score": 1,
+      "home": "Saint-Pierre Milizac",
+      "away": "Paris Saint-Germain",
+      "home_score": 0,
+      "away_score": 5,
       "status": "inprogress",
       "period": "2nd_half",
       "moments": [
         {
-          "id": "109de4167926b3ae",
-          "minute": 83,
-          "type": "corner",
-          "team": "home",
-          "player": "",
-          "text": "Corner, Racing Club de France."
-        },
-        {
-          "id": "2609ac15f56e7e35",
-          "minute": 83,
-          "type": "substitution",
+          "id": "0d38f61a7d4e4e25",
+          "minute": 86,
+          "type": "shot_saved",
           "team": "away",
-          "player": "I. Bouneb",
-          "text": "Substitution, Le Havre: R. Fofana comes on for I. Bouneb."
+          "player": "F. Torres",
+          "text": "Attempt saved. F. Torres (Paris Saint-Germain), right-footed shot. xG 0.23."
         },
         {
-          "id": "60d0a846f91ea4d0",
-          "minute": 83,
-          "type": "shot_blocked",
-          "team": "home",
-          "player": "E. Wumba",
-          "text": "Attempt blocked. E. Wumba (Racing Club de France), right-footed shot from a corner. xG 0.04."
+          "id": "2a5a679ede11f6f7",
+          "minute": 86,
+          "type": "goal",
+          "team": "away",
+          "player": "Y. Idder",
+          "text": "Goal! Saint-Pierre Milizac 0-5 Paris Saint-Germain. Y. Idder (Paris Saint-Germain) scores."
         },
         {
-          "id": "59a810c39d256634",
-          "minute": 82,
-          "type": "corner",
+          "id": "2f390503db830777",
+          "minute": 85,
+          "type": "offside",
           "team": "home",
           "player": "",
-          "text": "Corner, Racing Club de France."
+          "text": "Offside, Saint-Pierre Milizac."
         },
         {
-          "id": "a3e46150da0e419e",
+          "id": "38bf7c3b8d58e8ee",
+          "minute": 84,
+          "type": "corner",
+          "team": "away",
+          "player": "",
+          "text": "Corner, Paris Saint-Germain."
+        },
+        {
+          "id": "18ec05874b7ddd32",
+          "minute": 84,
+          "type": "shot_saved",
+          "team": "away",
+          "player": "M. Godts",
+          "text": "Attempt saved. M. Godts (Paris Saint-Germain), right-footed shot. xG 0.08."
+        },
+        {
+          "id": "4e83b9a6e44ef303",
           "minute": 82,
-          "type": "shot_blocked",
-          "team": "home",
-          "player": "F. C. Talla",
-          "text": "Attempt blocked. F. C. Talla (Racing Club de France), right-footed shot from a corner. xG 0.16."
+          "type": "goal",
+          "team": "away",
+          "player": "F. Torres",
+          "text": "Goal! Saint-Pierre Milizac 0-4 Paris Saint-Germain. F. Torres (Paris Saint-Germain) scores, assisted by S. Mayulu."
         },
         {
-          "id": "bc4e2f5aeacdc21d",
-          "minute": 80,
-          "type": "substitution",
-          "team": "home",
-          "player": "D. Mayaya",
-          "text": "Substitution, Racing Club de France: E. Wumba comes on for D. Mayaya."
-        },
-        {
-          "id": "f60a3cdd084876b5",
-          "minute": 80,
-          "type": "substitution",
-          "team": "home",
-          "player": "Y. Somme",
-          "text": "Substitution, Racing Club de France: H. Gasso comes on for Y. Somme."
-        },
-        {
-          "id": "b0798dcc10c064f3",
+          "id": "ed9f1e91e4077316",
           "minute": 78,
-          "type": "shot_missed",
+          "type": "substitution",
           "team": "away",
-          "player": "L. Moussier",
-          "text": "Attempt missed. L. Moussier (Le Havre), right-footed shot from a throw-in. xG 0.04."
+          "player": "Q. Ndjantou",
+          "text": "Substitution, Paris Saint-Germain: Y. Idder comes on for Q. Ndjantou."
         },
         {
-          "id": "bd24affe8ad69216",
-          "minute": 77,
-          "type": "shot_missed",
+          "id": "e9c688e4ac442c1d",
+          "minute": 78,
+          "type": "substitution",
           "team": "away",
-          "player": "J. Maja",
-          "text": "Attempt missed. J. Maja (Le Havre), header. xG 0.17."
+          "player": "I. Zabarnyi",
+          "text": "Substitution, Paris Saint-Germain: A. Koukaba comes on for I. Zabarnyi."
         },
         {
-          "id": "1c886f45caa76ac1",
+          "id": "de0d2c2405fc2f43",
           "minute": 76,
-          "type": "shot_missed",
+          "type": "corner",
           "team": "away",
-          "player": "J. Maja",
-          "text": "Attempt missed. J. Maja (Le Havre), header. xG 0.12."
+          "player": "",
+          "text": "Corner, Paris Saint-Germain."
+        },
+        {
+          "id": "497aa0b949956fbe",
+          "minute": 76,
+          "type": "shot_saved",
+          "team": "away",
+          "player": "M. Godts",
+          "text": "Attempt saved. M. Godts (Paris Saint-Germain), right-footed shot. xG 0.05."
         }
       ]
     },
     {
-      "id": 210207,
-      "league": "Serie A",
-      "home": "AC Milan",
-      "away": "Como",
-      "home_score": 1,
-      "away_score": 1,
+      "id": 656094,
+      "league": "Premiere Ligue",
+      "home": "OL Lyonnes",
+      "away": "FC Fleury 91",
+      "home_score": 4,
+      "away_score": 0,
       "status": "inprogress",
       "period": "2nd_half",
       "moments": [
         {
-          "id": "a652e306fda8dc9c",
-          "minute": 78,
+          "id": "e465e7d2bb86766e",
+          "minute": 80,
           "type": "corner",
           "team": "home",
           "player": "",
-          "text": "Corner, AC Milan."
+          "text": "Corner, OL Lyonnes."
         },
         {
-          "id": "19e586f3e57d3786",
-          "minute": 78,
-          "type": "substitution",
-          "team": "away",
-          "player": "A. Diao",
-          "text": "Substitution, Como: I. Smolčić comes on for A. Diao."
-        },
-        {
-          "id": "13891d0ea9005892",
-          "minute": 78,
+          "id": "640e5650e7c4888d",
+          "minute": 80,
           "type": "shot_blocked",
           "team": "home",
-          "player": "C. Pulišić",
-          "text": "Attempt blocked. C. Pulišić (AC Milan), right-footed shot. xG 0.21."
+          "player": "G. Waksman",
+          "text": "Attempt blocked. G. Waksman (OL Lyonnes), right-footed shot. xG 0.12."
         },
         {
-          "id": "a93f16d2c81dcf97",
+          "id": "aff664715571d902",
           "minute": 76,
-          "type": "shot_blocked",
+          "type": "substitution",
           "team": "home",
-          "player": "C. Pulišić",
-          "text": "Attempt blocked. C. Pulišić (AC Milan), right-footed shot. xG 0.02."
+          "player": "M. Dumornay",
+          "text": "Substitution, OL Lyonnes: J. Brand comes on for M. Dumornay."
         },
         {
-          "id": "3033d6c85c1f617e",
-          "minute": 73,
-          "type": "shot_blocked",
-          "team": "away",
-          "player": "A. Douvikas",
-          "text": "Attempt blocked. A. Douvikas (Como), right-footed shot. xG 0.04."
-        },
-        {
-          "id": "5701c3fe1eeee699",
-          "minute": 71,
+          "id": "e7047e22a3f7051a",
+          "minute": 76,
           "type": "shot_missed",
-          "team": "home",
-          "player": "G. Ramos",
-          "text": "Attempt missed. G. Ramos (AC Milan), right-footed shot. xG 0.44."
+          "team": "away",
+          "player": "S. Chossenotte",
+          "text": "Attempt missed. S. Chossenotte (FC Fleury 91), left-footed shot. xG 0.03."
         },
         {
-          "id": "462fab9885756ae2",
+          "id": "7a2890cfb98ee82f",
           "minute": 71,
           "type": "shot_saved",
           "team": "home",
-          "player": "Y. Musah",
-          "text": "Attempt saved. Y. Musah (AC Milan), right-footed shot. xG 0.03."
+          "player": "M. Dumornay",
+          "text": "Attempt saved. M. Dumornay (OL Lyonnes), right-footed shot. xG 0.09."
         },
         {
-          "id": "a3c29d18cbbb6705",
-          "minute": 68,
-          "type": "shot_blocked",
-          "team": "home",
-          "player": "G. Ramos",
-          "text": "Attempt blocked. G. Ramos (AC Milan), left-footed shot from a corner. xG 0.13."
+          "id": "1a47eef98ef180c4",
+          "minute": 70,
+          "type": "substitution",
+          "team": "away",
+          "player": "L. Batcheba",
+          "text": "Substitution, FC Fleury 91: C. Blanc comes on for L. Batcheba."
         },
         {
-          "id": "b6dfc7b915aa6595",
-          "minute": 68,
-          "type": "shot_blocked",
+          "id": "e5653f3378acb541",
+          "minute": 65,
+          "type": "substitution",
           "team": "home",
-          "player": "G. Ramos",
-          "text": "Attempt blocked. G. Ramos (AC Milan), header from a corner. xG 0.06."
+          "player": "J. Swierot",
+          "text": "Substitution, OL Lyonnes: M. Fathallah comes on for J. Swierot."
         },
         {
-          "id": "c8b73094019a07c2",
-          "minute": 68,
-          "type": "corner",
+          "id": "9dbe86b6f8b1f715",
+          "minute": 63,
+          "type": "shot_missed",
+          "team": "away",
+          "player": "E. Laurent",
+          "text": "Attempt missed. E. Laurent (FC Fleury 91), right-footed shot. xG 0.50."
+        },
+        {
+          "id": "8d5d83d629713154",
+          "minute": 63,
+          "type": "shot_saved",
+          "team": "away",
+          "player": "L. Batcheba",
+          "text": "Attempt saved. L. Batcheba (FC Fleury 91), right-footed shot. xG 0.12."
+        },
+        {
+          "id": "afc6568a1e5fa60a",
+          "minute": 60,
+          "type": "substitution",
           "team": "home",
-          "player": "",
-          "text": "Corner, AC Milan."
+          "player": "S. Bacha",
+          "text": "Substitution, OL Lyonnes: E. Junttila-Nelhage comes on for S. Bacha."
         }
       ]
     },
     {
-      "id": 214679,
-      "league": "Superliga",
-      "home": "FC Botoșani",
-      "away": "FCSB",
+      "id": 210944,
+      "league": "Eredivisie",
+      "home": "FC Utrecht",
+      "away": "SC Heerenveen",
       "home_score": 0,
       "away_score": 0,
       "status": "inprogress",
       "period": "2nd_half",
       "moments": [
         {
-          "id": "ed70c6d621a6075b",
+          "id": "dcb91f59eb749540",
+          "minute": 82,
+          "type": "substitution",
+          "team": "away",
+          "player": "D. Vente",
+          "text": "Substitution, SC Heerenveen: R. Uldriķis comes on for D. Vente."
+        },
+        {
+          "id": "84fe76a06fcf637f",
+          "minute": 81,
+          "type": "substitution",
+          "team": "away",
+          "player": "S. Kersten",
+          "text": "Substitution, SC Heerenveen: H. Petrov comes on for S. Kersten."
+        },
+        {
+          "id": "63b4c7766f8869cc",
+          "minute": 80,
+          "type": "substitution",
+          "team": "home",
+          "player": "D. v. d. Berg",
+          "text": "Substitution, FC Utrecht: K. Paredes comes on for D. v. d. Berg."
+        },
+        {
+          "id": "c66732d6589efed4",
+          "minute": 76,
+          "type": "shot_saved",
+          "team": "away",
+          "player": "M. Linday",
+          "text": "Attempt saved. M. Linday (SC Heerenveen), right-footed shot. xG 0.02."
+        },
+        {
+          "id": "60b78a15bf8c587e",
+          "minute": 76,
+          "type": "shot_saved",
+          "team": "home",
+          "player": "A. Stepanov",
+          "text": "Attempt saved. A. Stepanov (FC Utrecht), right-footed shot. xG 0.02."
+        },
+        {
+          "id": "d71a1de2b4dfef00",
+          "minute": 74,
+          "type": "shot_missed",
+          "team": "home",
+          "player": "A. Stepanov",
+          "text": "Attempt missed. A. Stepanov (FC Utrecht), left-footed shot from a throw-in. xG 0.04."
+        },
+        {
+          "id": "c24efd97f82e3d7a",
+          "minute": 70,
+          "type": "substitution",
+          "team": "home",
+          "player": "J. Overeem",
+          "text": "Substitution, FC Utrecht: A. Engwanda comes on for J. Overeem."
+        },
+        {
+          "id": "9dd269c4db7ad498",
+          "minute": 68,
+          "type": "shot_missed",
+          "team": "away",
+          "player": "S. Kersten",
+          "text": "Attempt missed. S. Kersten (SC Heerenveen), right-footed shot. xG 0.02."
+        },
+        {
+          "id": "4bc3740ebd41c79f",
+          "minute": 67,
+          "type": "shot_blocked",
+          "team": "away",
+          "player": "M. Linday",
+          "text": "Attempt blocked. M. Linday (SC Heerenveen), left-footed shot. xG 0.16."
+        },
+        {
+          "id": "cd14443df4a474f9",
+          "minute": 67,
+          "type": "shot_blocked",
+          "team": "away",
+          "player": "M. Linday",
+          "text": "Attempt blocked. M. Linday (SC Heerenveen), left-footed shot. xG 0.05."
+        }
+      ]
+    },
+    {
+      "id": 214966,
+      "league": "Segunda División",
+      "home": "Almería",
+      "away": "Real Valladolid",
+      "home_score": 1,
+      "away_score": 3,
+      "status": "inprogress",
+      "period": "2nd_half",
+      "moments": [
+        {
+          "id": "0aa787ad81887ed9",
+          "minute": 82,
+          "type": "corner",
+          "team": "home",
+          "player": "",
+          "text": "Corner, Almería."
+        },
+        {
+          "id": "f0351de01f86d3e1",
+          "minute": 79,
+          "type": "substitution",
+          "team": "away",
+          "player": "T. Ojeda",
+          "text": "Substitution, Real Valladolid: A. Balboa comes on for T. Ojeda."
+        },
+        {
+          "id": "d6cb8aa048f3553f",
+          "minute": 79,
+          "type": "substitution",
+          "team": "away",
+          "player": "A. Arnu",
+          "text": "Substitution, Real Valladolid: V. Barberá comes on for A. Arnu."
+        },
+        {
+          "id": "07ee334fd73399e5",
+          "minute": 78,
+          "type": "penalty_goal",
+          "team": "home",
+          "player": "S. Arribas",
+          "text": "Goal! Almería 1-3 Real Valladolid. S. Arribas (Almería) converts the penalty."
+        },
+        {
+          "id": "a93f16d2c81dcf97",
+          "minute": 76,
+          "type": "shot_blocked",
+          "team": "home",
+          "player": "B. Cipenga",
+          "text": "Attempt blocked. B. Cipenga (Almería), right-footed shot from a corner. xG 0.02."
+        },
+        {
+          "id": "e8c3511c73bb9f6c",
           "minute": 75,
           "type": "corner",
           "team": "home",
           "player": "",
-          "text": "Corner, FC Botoșani."
+          "text": "Corner, Almería."
         },
         {
-          "id": "93a2df0c590a862a",
+          "id": "11e3eae6e9955e0e",
           "minute": 74,
-          "type": "corner",
-          "team": "away",
-          "player": "",
-          "text": "Corner, FCSB."
-        },
-        {
-          "id": "7281eb73ee083f3a",
-          "minute": 74,
-          "type": "shot_blocked",
-          "team": "away",
-          "player": "A. Duarte",
-          "text": "Attempt blocked. A. Duarte (FCSB), left-footed shot from a corner. xG 0.07."
-        },
-        {
-          "id": "7314ce8b30fcf7d8",
-          "minute": 72,
-          "type": "shot_missed",
-          "team": "home",
-          "player": "S. Mailat",
-          "text": "Attempt missed. S. Mailat (FC Botoșani), right-footed shot. xG 0.03."
-        },
-        {
-          "id": "06cde67e2107563c",
-          "minute": 71,
-          "type": "substitution",
-          "team": "home",
-          "player": "E. Papa",
-          "text": "Substitution, FC Botoșani: C. Petro comes on for E. Papa."
-        },
-        {
-          "id": "6317e507f98226fb",
-          "minute": 71,
-          "type": "shot_missed",
-          "team": "away",
-          "player": "D. Drăguş",
-          "text": "Attempt missed. D. Drăguş (FCSB), left-footed shot. xG 0.06."
-        },
-        {
-          "id": "7429ba6299f04916",
-          "minute": 70,
-          "type": "substitution",
-          "team": "home",
-          "player": "Z. Mitrov",
-          "text": "Substitution, FC Botoșani: B. Bayeye comes on for Z. Mitrov."
-        },
-        {
-          "id": "8f97a9cb9511a218",
-          "minute": 66,
-          "type": "offside",
-          "team": "home",
-          "player": "",
-          "text": "Offside, FC Botoșani."
-        },
-        {
-          "id": "a8f08fd604a168d0",
-          "minute": 65,
-          "type": "corner",
-          "team": "home",
-          "player": "",
-          "text": "Corner, FC Botoșani."
-        },
-        {
-          "id": "6cdba025750d4739",
-          "minute": 64,
-          "type": "shot_blocked",
-          "team": "home",
-          "player": "S. Mailat",
-          "text": "Attempt blocked. S. Mailat (FC Botoșani), right-footed shot. xG 0.03."
-        }
-      ]
-    },
-    {
-      "id": 215890,
-      "league": "Super League",
-      "home": "Grasshopper Club Zürich",
-      "away": "FC Luzern",
-      "home_score": 3,
-      "away_score": 2,
-      "status": "inprogress",
-      "period": "2nd_half",
-      "moments": [
-        {
-          "id": "21f804020d21c79b",
-          "minute": 84,
-          "type": "goal",
-          "team": "home",
-          "player": "B. Pllana",
-          "text": "Goal! Grasshopper Club Zürich 3-2 FC Luzern. B. Pllana (Grasshopper Club Zürich) scores."
-        },
-        {
-          "id": "60d0a846f91ea4d0",
-          "minute": 83,
-          "type": "shot_blocked",
-          "team": "home",
-          "player": "S. Krasniqi",
-          "text": "Attempt blocked. S. Krasniqi (Grasshopper Club Zürich), left-footed shot. xG 0.04."
-        },
-        {
-          "id": "a7a21aad9c7c1b8f",
-          "minute": 83,
-          "type": "corner",
-          "team": "home",
-          "player": "",
-          "text": "Corner, Grasshopper Club Zürich."
-        },
-        {
-          "id": "13bc37aba9df8313",
-          "minute": 82,
-          "type": "shot_missed",
-          "team": "away",
-          "player": "D. Mikołajewski",
-          "text": "Attempt missed. D. Mikołajewski (FC Luzern), header from a corner. xG 0.14."
-        },
-        {
-          "id": "b0818a28ee6a3260",
-          "minute": 81,
-          "type": "corner",
-          "team": "away",
-          "player": "",
-          "text": "Corner, FC Luzern."
-        },
-        {
-          "id": "21eab506e483f5f0",
-          "minute": 80,
-          "type": "shot_missed",
-          "team": "home",
-          "player": "D. Sahin",
-          "text": "Attempt missed. D. Sahin (Grasshopper Club Zürich), left-footed shot. xG 0.04."
-        },
-        {
-          "id": "b67d8667948a8a02",
-          "minute": 78,
-          "type": "substitution",
-          "team": "away",
-          "player": "O. Kabwit",
-          "text": "Substitution, FC Luzern: A. Oehlers comes on for O. Kabwit."
-        },
-        {
-          "id": "309f6d1a7ed88826",
-          "minute": 78,
-          "type": "goal",
-          "team": "home",
-          "player": "B. Pllana",
-          "text": "Goal! Grasshopper Club Zürich 2-2 FC Luzern. B. Pllana (Grasshopper Club Zürich) scores, assisted by S. Krasniqi."
-        },
-        {
-          "id": "d41544239b9ae43d",
-          "minute": 74,
-          "type": "corner",
-          "team": "away",
-          "player": "",
-          "text": "Corner, FC Luzern."
-        },
-        {
-          "id": "f6e91f00153211c8",
-          "minute": 74,
-          "type": "shot_missed",
-          "team": "away",
-          "player": "R. Dantas",
-          "text": "Attempt missed. R. Dantas (FC Luzern), right-footed shot from a corner. xG 0.01."
-        }
-      ]
-    },
-    {
-      "id": 602378,
-      "league": "Super League",
-      "home": "FC Lausanne-Sport",
-      "away": "FC St. Gallen 1879",
-      "home_score": 2,
-      "away_score": 2,
-      "status": "inprogress",
-      "period": "2nd_half",
-      "moments": [
-        {
-          "id": "370f7c36062be472",
-          "minute": 84,
-          "type": "offside",
-          "team": "home",
-          "player": "",
-          "text": "Offside, FC Lausanne-Sport."
-        },
-        {
-          "id": "00c9a4c8b11aa914",
-          "minute": 82,
           "type": "yellow_card",
+          "team": "away",
+          "player": "I. Alejo",
+          "text": "Yellow card for I. Alejo (Real Valladolid) for foul."
+        },
+        {
+          "id": "dc91d549733a4475",
+          "minute": 73,
+          "type": "substitution",
+          "team": "away",
+          "player": "V. Fernández",
+          "text": "Substitution, Real Valladolid: L. Chacón comes on for V. Fernández."
+        },
+        {
+          "id": "dcd6389b3541c49e",
+          "minute": 72,
+          "type": "shot_post",
           "team": "home",
-          "player": "E. Molebe",
-          "text": "Yellow card for E. Molebe (FC Lausanne-Sport) for foul."
+          "player": "M. d. l. Fuente",
+          "text": "Off the woodwork! M. d. l. Fuente (Almería), right-footed shot. xG 0.14."
         },
         {
-          "id": "de13defb51107db1",
-          "minute": 81,
-          "type": "substitution",
-          "team": "away",
-          "player": "L. Görtler",
-          "text": "Substitution, FC St. Gallen 1879: B. Fazliji comes on for L. Görtler."
-        },
-        {
-          "id": "0a43b9b77e8ad731",
-          "minute": 80,
-          "type": "substitution",
-          "team": "away",
-          "player": "C. Boukhalfa",
-          "text": "Substitution, FC St. Gallen 1879: N. Scherrer comes on for C. Boukhalfa."
-        },
-        {
-          "id": "176e5669a679fc02",
-          "minute": 80,
-          "type": "substitution",
-          "team": "away",
-          "player": "H. Vandermersch",
-          "text": "Substitution, FC St. Gallen 1879: E. Owusu comes on for H. Vandermersch."
-        },
-        {
-          "id": "1c5ca8340e813f8d",
-          "minute": 79,
+          "id": "c312d2d835d46b10",
+          "minute": 72,
           "type": "corner",
           "team": "home",
           "player": "",
-          "text": "Corner, FC Lausanne-Sport."
-        },
-        {
-          "id": "32e977e0190751a6",
-          "minute": 79,
-          "type": "shot_saved",
-          "team": "home",
-          "player": "N. Cozza",
-          "text": "Attempt saved. N. Cozza (FC Lausanne-Sport), header from a set piece. xG 0.36."
-        },
-        {
-          "id": "f90127100e50f7a7",
-          "minute": 77,
-          "type": "shot_blocked",
-          "team": "away",
-          "player": "A. Balde",
-          "text": "Attempt blocked. A. Balde (FC St. Gallen 1879), left-footed shot. xG 0.06."
-        },
-        {
-          "id": "8369120b165ce002",
-          "minute": 73,
-          "type": "shot_missed",
-          "team": "away",
-          "player": "L. Daschner",
-          "text": "Attempt missed. L. Daschner (FC St. Gallen 1879), right-footed shot. xG 0.02."
-        },
-        {
-          "id": "c34eb2ac533bfde6",
-          "minute": 71,
-          "type": "substitution",
-          "team": "home",
-          "player": "S. Kone",
-          "text": "Substitution, FC Lausanne-Sport: F. Mollet comes on for S. Kone."
+          "text": "Corner, Almería."
         }
       ]
     },
     {
-      "id": 604663,
-      "league": "Nigeria Premier Football League",
-      "home": "Ikorodu City",
-      "away": "Nasarawa United",
-      "home_score": 1,
+      "id": 215684,
+      "league": "La Liga",
+      "home": "FC Barcelona",
+      "away": "Real Sociedad",
+      "home_score": 3,
       "away_score": 0,
       "status": "inprogress",
       "period": "2nd_half",
       "moments": [
         {
-          "id": "d7b34816bc7056f6",
-          "minute": 69,
-          "type": "goal",
+          "id": "c66732d6589efed4",
+          "minute": 76,
+          "type": "shot_saved",
+          "team": "away",
+          "player": "L. Sučić",
+          "text": "Attempt saved. L. Sučić (Real Sociedad), left-footed shot. xG 0.02."
+        },
+        {
+          "id": "950247be2f9dd49b",
+          "minute": 76,
+          "type": "corner",
+          "team": "away",
+          "player": "",
+          "text": "Corner, Real Sociedad."
+        },
+        {
+          "id": "ac38fc8695a1b71a",
+          "minute": 74,
+          "type": "corner",
           "team": "home",
-          "player": "I. Junior",
-          "text": "Goal! Ikorodu City 1-0 Nasarawa United. I. Junior (Ikorodu City) scores."
+          "player": "",
+          "text": "Corner, FC Barcelona."
+        },
+        {
+          "id": "b07191b8b5404228",
+          "minute": 74,
+          "type": "shot_blocked",
+          "team": "home",
+          "player": "X. Espart",
+          "text": "Attempt blocked. X. Espart (FC Barcelona), right-footed shot from a corner. xG 0.00."
+        },
+        {
+          "id": "3bd4468d61e7a5d4",
+          "minute": 74,
+          "type": "shot_blocked",
+          "team": "home",
+          "player": "J. Cancelo",
+          "text": "Attempt blocked. J. Cancelo (FC Barcelona), right-footed shot. xG 0.03."
+        },
+        {
+          "id": "04166d468c1b6d83",
+          "minute": 72,
+          "type": "offside",
+          "team": "away",
+          "player": "",
+          "text": "Offside, Real Sociedad."
+        },
+        {
+          "id": "3fbe372993884214",
+          "minute": 72,
+          "type": "substitution",
+          "team": "away",
+          "player": "B. Turrientes",
+          "text": "Substitution, Real Sociedad: A. Zakharyan comes on for B. Turrientes."
+        },
+        {
+          "id": "77760b281e9dd20e",
+          "minute": 72,
+          "type": "substitution",
+          "team": "home",
+          "player": "D. Olmo",
+          "text": "Substitution, FC Barcelona: Pedri comes on for D. Olmo."
+        },
+        {
+          "id": "41114a038df29e72",
+          "minute": 72,
+          "type": "substitution",
+          "team": "home",
+          "player": "Raphinha",
+          "text": "Substitution, FC Barcelona: X. Espart comes on for Raphinha."
+        },
+        {
+          "id": "8f39df24c993e84d",
+          "minute": 69,
+          "type": "shot_missed",
+          "team": "home",
+          "player": "Raphinha",
+          "text": "Attempt missed. Raphinha (FC Barcelona), right-footed shot on the counter. xG 0.24."
+        }
+      ]
+    },
+    {
+      "id": 215603,
+      "league": "Liga Portugal Betclic",
+      "home": "FC Arouca",
+      "away": "Casa Pia",
+      "home_score": 1,
+      "away_score": 1,
+      "status": "inprogress",
+      "period": "2nd_half",
+      "moments": [
+        {
+          "id": "c015f7b433a9e8b5",
+          "minute": 50,
+          "type": "offside",
+          "team": "away",
+          "player": "",
+          "text": "Offside, Casa Pia."
+        },
+        {
+          "id": "42bfc3663584a273",
+          "minute": 48,
+          "type": "corner",
+          "team": "home",
+          "player": "",
+          "text": "Corner, FC Arouca."
+        },
+        {
+          "id": "8c40de5b6d634106",
+          "minute": 47,
+          "type": "offside",
+          "team": "away",
+          "player": "",
+          "text": "Offside, Casa Pia."
         },
         {
           "id": "f4fc89adb0ae903e",
@@ -3767,212 +3752,52 @@
           "text": "The second half is under way."
         },
         {
-          "id": "aa4dbfca40e98072",
+          "id": "f87e3f6e6be14920",
           "minute": 46,
-          "type": "substitution",
-          "team": "home",
-          "player": "T. Adebayo",
-          "text": "Substitution, Ikorodu City: F. Salami comes on for T. Adebayo."
-        },
-        {
-          "id": "8f22f83fcdb42d35",
-          "minute": 45,
-          "type": "period_end",
-          "team": "",
-          "player": "",
-          "text": "Half-time. Ikorodu City 0-0 Nasarawa United."
-        },
-        {
-          "id": "275ba4d537711c8f",
-          "minute": 1,
-          "type": "period_start",
-          "team": "",
-          "player": "",
-          "text": "Kick-off: Ikorodu City vs Nasarawa United."
-        }
-      ]
-    },
-    {
-      "id": 656092,
-      "league": "Premiere Ligue",
-      "home": "Le Havre AC",
-      "away": "FC Toulouse",
-      "home_score": 0,
-      "away_score": 0,
-      "status": "inprogress",
-      "period": "2nd_half",
-      "moments": [
-        {
-          "id": "63864f5e327539cb",
-          "minute": 80,
-          "type": "substitution",
-          "team": "home",
-          "player": "J. Nassi",
-          "text": "Substitution, Le Havre AC: I. Adjabi comes on for J. Nassi."
-        },
-        {
-          "id": "9bdb033b7ba6c9b0",
-          "minute": 80,
-          "type": "substitution",
-          "team": "home",
-          "player": "Z. Stiévenart",
-          "text": "Substitution, Le Havre AC: M. Mendy comes on for Z. Stiévenart."
-        },
-        {
-          "id": "ca15959120e12e1d",
-          "minute": 72,
-          "type": "shot_missed",
-          "team": "home",
-          "player": "J. Coquet",
-          "text": "Attempt missed. J. Coquet (Le Havre AC), left-footed shot from a set piece. xG 0.03."
-        },
-        {
-          "id": "1fb2ffbd04553e9e",
-          "minute": 71,
-          "type": "yellow_card",
-          "team": "away",
-          "player": "A. Conesa",
-          "text": "Yellow card for A. Conesa (FC Toulouse) for foul."
-        },
-        {
-          "id": "b5eeae9c8bfb1a0e",
-          "minute": 69,
-          "type": "substitution",
-          "team": "home",
-          "player": "T. Seika",
-          "text": "Substitution, Le Havre AC: N. Traoré comes on for T. Seika."
-        },
-        {
-          "id": "e12f88f04c38c6fd",
-          "minute": 68,
-          "type": "yellow_card",
-          "team": "home",
-          "player": "T. Seika",
-          "text": "Yellow card for T. Seika (Le Havre AC) for foul."
-        },
-        {
-          "id": "5522839f3294916c",
-          "minute": 64,
-          "type": "shot_saved",
-          "team": "away",
-          "player": "L. Gay",
-          "text": "Attempt saved. L. Gay (FC Toulouse), right-footed shot. xG 0.11."
-        },
-        {
-          "id": "fa79426044f88166",
-          "minute": 64,
           "type": "corner",
           "team": "away",
           "player": "",
-          "text": "Corner, FC Toulouse."
+          "text": "Corner, Casa Pia."
         },
         {
-          "id": "a9dee95b326704fc",
-          "minute": 63,
-          "type": "substitution",
-          "team": "home",
-          "player": "M. Boucly",
-          "text": "Substitution, Le Havre AC: K. Johnson comes on for M. Boucly."
-        },
-        {
-          "id": "ea65952865bae3cb",
-          "minute": 63,
-          "type": "substitution",
-          "team": "home",
-          "player": "S. Champagnac",
-          "text": "Substitution, Le Havre AC: T. Gallais comes on for S. Champagnac."
-        }
-      ]
-    },
-    {
-      "id": 656093,
-      "league": "Premiere Ligue",
-      "home": "Nantes",
-      "away": "Saint Malo",
-      "home_score": 1,
-      "away_score": 0,
-      "status": "inprogress",
-      "period": "2nd_half",
-      "moments": [
-        {
-          "id": "872a343a7de636fe",
-          "minute": 83,
-          "type": "substitution",
-          "team": "away",
-          "player": "T. Job",
-          "text": "Substitution, Saint Malo: M. Rucker comes on for T. Job."
-        },
-        {
-          "id": "f08ab5584945ced3",
-          "minute": 83,
-          "type": "substitution",
-          "team": "away",
-          "player": "C. Lelarge",
-          "text": "Substitution, Saint Malo: F. Saint-Cricq comes on for C. Lelarge."
-        },
-        {
-          "id": "6c69e43a36e5d872",
-          "minute": 82,
-          "type": "substitution",
-          "team": "away",
-          "player": "T. Eninger",
-          "text": "Substitution, Saint Malo: M. Diop comes on for T. Eninger."
-        },
-        {
-          "id": "8794941683426005",
-          "minute": 82,
-          "type": "shot_saved",
-          "team": "home",
-          "player": "M. Roth",
-          "text": "Attempt saved. M. Roth (Nantes), right-footed shot. xG 0.04."
-        },
-        {
-          "id": "fe5ab634f959c964",
-          "minute": 79,
+          "id": "b96ec1b522baf5fa",
+          "minute": 46,
           "type": "shot_missed",
-          "team": "home",
-          "player": "N. Potier",
-          "text": "Attempt missed. N. Potier (Nantes), right-footed shot. xG 0.04."
-        },
-        {
-          "id": "dccf1ee15f050654",
-          "minute": 78,
-          "type": "offside",
-          "team": "home",
-          "player": "",
-          "text": "Offside, Nantes."
-        },
-        {
-          "id": "23143e3e38fbf869",
-          "minute": 76,
-          "type": "substitution",
-          "team": "home",
-          "player": "I. Saoud",
-          "text": "Substitution, Nantes: N. Potier comes on for I. Saoud."
-        },
-        {
-          "id": "b4c485159d83f9e3",
-          "minute": 74,
-          "type": "offside",
-          "team": "home",
-          "player": "",
-          "text": "Offside, Nantes."
-        },
-        {
-          "id": "a89490518edb217a",
-          "minute": 71,
-          "type": "yellow_card",
-          "team": "home",
-          "player": "M. Vairon",
-          "text": "Yellow card for M. Vairon (Nantes) for foul."
-        },
-        {
-          "id": "e231cfa106691e7a",
-          "minute": 71,
-          "type": "yellow_card",
           "team": "away",
-          "player": "C. Boisneau",
-          "text": "Yellow card for C. Boisneau (Saint Malo) for argument."
+          "player": "J. Rêgo",
+          "text": "Attempt missed. J. Rêgo (Casa Pia), left-footed shot from a corner. xG 0.15."
+        },
+        {
+          "id": "ffddcfd30f870d8a",
+          "minute": 45,
+          "type": "added_time",
+          "team": "",
+          "player": "",
+          "text": "5 minutes of added time."
+        },
+        {
+          "id": "d6bfe3d04d44fa8d",
+          "minute": 45,
+          "type": "corner",
+          "team": "home",
+          "player": "",
+          "text": "Corner, FC Arouca."
+        },
+        {
+          "id": "0c35c36c934689b4",
+          "minute": 45,
+          "type": "shot_blocked",
+          "team": "home",
+          "player": "I. Barbero",
+          "text": "Attempt blocked. I. Barbero (FC Arouca), right-footed shot. xG 0.03."
+        },
+        {
+          "id": "2c365e2b916ab1fc",
+          "minute": 45,
+          "type": "corner",
+          "team": "home",
+          "player": "",
+          "text": "Corner, FC Arouca."
         }
       ]
     }
@@ -3982,10 +3807,10 @@
     "players": 12,
     "leagues": 5,
     "teams": 25,
-    "videos": 30,
+    "videos": 21,
     "tweets": 20,
     "transfers": 30,
-    "pulse_matches": 8,
-    "pulse_moments": 75
+    "pulse_matches": 6,
+    "pulse_moments": 60
   }
 }
