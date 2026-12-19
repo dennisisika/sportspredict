@@ -28,6 +28,8 @@ jobs:
           import os
           import urllib.parse
           import urllib.request
+          import urllib.error
+          import time
           from datetime import datetime, timezone
           from pathlib import Path
 
@@ -35,6 +37,7 @@ jobs:
           markets = ["1x2", "over_under_25", "btts", "double_chance",
                      "draw_no_bet", "asian_handicap", "total_corners"]
           odds = {}
+          market_errors = []
 
           def rows_from(payload):
               if isinstance(payload, list):
@@ -61,8 +64,35 @@ jobs:
                       "Authorization": "Token " + token,
                       "Accept": "application/json"
                   })
-                  with urllib.request.urlopen(request, timeout=25) as response:
-                      payload = json.loads(response.read().decode("utf-8"))
+                  payload = None
+                  for attempt in range(4):
+                      try:
+                          with urllib.request.urlopen(request, timeout=25) as response:
+                              payload = json.loads(response.read().decode("utf-8"))
+                          break
+                      except urllib.error.HTTPError as exc:
+                          retryable = exc.code == 429 or 500 <= exc.code <= 599
+                          if not retryable or attempt == 3:
+                              message = f"{market}: API HTTP {exc.code} after {attempt + 1} attempt(s)"
+                              print("::warning::" + message)
+                              market_errors.append(message)
+                              url = None
+                              break
+                          delay = 2 ** (attempt + 1)
+                          print(f"{market}: API HTTP {exc.code}; retrying in {delay}s (attempt {attempt + 1}/4)")
+                          time.sleep(delay)
+                      except urllib.error.URLError as exc:
+                          if attempt == 3:
+                              message = f"{market}: network error after 4 attempts: {exc}"
+                              print("::warning::" + message)
+                              market_errors.append(message)
+                              url = None
+                              break
+                          delay = 2 ** (attempt + 1)
+                          print(f"{market}: network error; retrying in {delay}s (attempt {attempt + 1}/4)")
+                          time.sleep(delay)
+                  if payload is None:
+                      break
                   rows = rows_from(payload)
                   for row in rows:
                       if not isinstance(row, dict) or row.get("event_id") is None:
@@ -101,13 +131,16 @@ jobs:
                   previous = json.loads(output_path.read_text(encoding="utf-8"))
               except Exception:
                   previous = {}
-          if previous.get("odds") == odds:
+          if not odds:
+              raise RuntimeError("No odds were retrieved from any market; refusing to publish an empty cache.")
+          if previous.get("odds") == odds and previous.get("market_errors", []) == market_errors:
               print(f"No price changes; retaining existing cache for {len(odds)} fixtures.")
               raise SystemExit(0)
           output = {
               "source": "Bzzoiro Football API v2 consensus odds",
               "fetched_at": datetime.now(timezone.utc).isoformat(),
               "markets": markets,
+              "market_errors": market_errors,
               "odds": odds
           }
           Path("data").mkdir(exist_ok=True)
