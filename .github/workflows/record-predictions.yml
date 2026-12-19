@@ -75,15 +75,16 @@ jobs:
               print("No upcoming fixtures in the 10-day capture window.")
               raise SystemExit(0)
 
+          team_ids = sorted({str(x[k]) for x in upcoming for k in ("home_team_id", "away_team_id")})
+          league_ids = sorted({str(x["league_id"]) for x in upcoming if x.get("league_id") is not None})
+          team_filter = ",".join(team_ids)
           history = get_rows("fixtures", {
               "select": "home_team_id,away_team_id,home_score,away_score,kickoff,status",
               "kickoff": "lt." + iso(now),
+              "or": "(home_team_id.in.(" + team_filter + "),away_team_id.in.(" + team_filter + "))",
               "order": "kickoff.desc",
               "limit": "1000"
           }, max_pages=10)
-
-          team_ids = sorted({str(x[k]) for x in upcoming for k in ("home_team_id", "away_team_id")})
-          league_ids = sorted({str(x["league_id"]) for x in upcoming if x.get("league_id") is not None})
           standings = []
           if team_ids and league_ids:
               standings = get_rows("standings", {
