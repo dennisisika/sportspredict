@@ -1,0 +1,120 @@
+name: Refresh football odds
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: refresh-football-odds
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Fetch consensus odds
+        env:
+          BSD_API_TOKEN: ${{ secrets.BSD_API_TOKEN }}
+        run: |
+          if [ -z "$BSD_API_TOKEN" ]; then
+            echo "::error::Repository secret BSD_API_TOKEN is not configured."
+            exit 1
+          fi
+          python - <<'PY'
+          import json
+          import os
+          import urllib.parse
+          import urllib.request
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          token = os.environ["BSD_API_TOKEN"]
+          markets = ["1x2", "over_under_25", "btts", "double_chance",
+                     "draw_no_bet", "asian_handicap", "total_corners"]
+          odds = {}
+
+          def rows_from(payload):
+              if isinstance(payload, list):
+                  return payload
+              if isinstance(payload, dict):
+                  for key in ("results", "odds", "data"):
+                      value = payload.get(key)
+                      if isinstance(value, list):
+                          return value
+              return []
+
+          for market in markets:
+              query = urllib.parse.urlencode({
+                  "market": market,
+                  "bookmaker_slug": "consensus",
+                  "limit": 200,
+                  "cursor": ""
+              })
+              url = "https://sports.bzzoiro.com/api/v2/odds/?" + query
+              page_count = 0
+              market_count = 0
+              while url:
+                  request = urllib.request.Request(url, headers={
+                      "Authorization": "Token " + token,
+                      "Accept": "application/json"
+                  })
+                  with urllib.request.urlopen(request, timeout=25) as response:
+                      payload = json.loads(response.read().decode("utf-8"))
+                  rows = rows_from(payload)
+                  for row in rows:
+                      if not isinstance(row, dict) or row.get("event_id") is None:
+                          continue
+                      event_id = str(row["event_id"])
+                      market_name = str(row.get("market") or market).lower()
+                      outcome = str(row.get("outcome") or "")
+                      price = row.get("decimal_odds")
+                      if price is None:
+                          continue
+                      event = odds.setdefault(event_id, {})
+                      if market_name in ("1x2", "over_under_25", "btts",
+                                         "double_chance", "draw_no_bet"):
+                          event.setdefault(market_name, {})[outcome] = {
+                              "price": price,
+                              "bookmaker_count": row.get("bookmaker_count")
+                          }
+                      else:
+                          line = str(row.get("line") if row.get("line") is not None else "main")
+                          event.setdefault(market_name, {}).setdefault(line, {})[outcome] = {
+                              "price": price,
+                              "bookmaker_count": row.get("bookmaker_count")
+                          }
+                      market_count += 1
+                  page_count += 1
+                  next_url = payload.get("next") if isinstance(payload, dict) else None
+                  url = next_url
+                  if page_count > 100:
+                      raise RuntimeError("Pagination safety limit reached for " + market)
+              print(f"{market}: stored {market_count} consensus price rows across {page_count} pages")
+
+          output = {
+              "source": "Bzzoiro Football API v2 consensus odds",
+              "fetched_at": datetime.now(timezone.utc).isoformat(),
+              "markets": markets,
+              "odds": odds
+          }
+          Path("data").mkdir(exist_ok=True)
+          Path("data/odds.json").write_text(
+              json.dumps(output, ensure_ascii=False, separators=(",", ":")) + "\n",
+              encoding="utf-8"
+          )
+          print(f"Saved consensus odds for {len(odds)} fixtures.")
+          PY
+      - name: Publish odds cache
+        run: |
+          if git diff --quiet -- data/odds.json; then
+            echo "Odds cache unchanged; no commit is needed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/odds.json
+          git commit -m "Refresh cached football consensus odds"
+          git push
