@@ -1,0 +1,175 @@
+name: Record pre-match predictions
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: record-pre-match-predictions
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Capture forecasts before kick-off
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          python - <<'PY'
+          import json, math, os, urllib.parse, urllib.request
+          from datetime import datetime, timedelta, timezone
+
+          base = os.environ["SUPABASE_URL"].rstrip("/")
+          key = os.environ["SUPABASE_SECRET_KEY"]
+          now = datetime.now(timezone.utc)
+          horizon = now + timedelta(days=10)
+          headers = {
+              "apikey": key,
+              "Authorization": "Bearer " + key,
+              "Accept": "application/json"
+          }
+
+          def get_rows(table, params, max_pages=10):
+              rows = []
+              for page in range(max_pages):
+                  start = page * 1000
+                  req = urllib.request.Request(
+                      base + "/rest/v1/" + table + "?" + urllib.parse.urlencode(params),
+                      headers={**headers, "Range": f"{start}-{start+999}"}
+                  )
+                  with urllib.request.urlopen(req, timeout=25) as response:
+                      batch = json.loads(response.read().decode("utf-8"))
+                  if not isinstance(batch, list):
+                      raise RuntimeError("Unexpected Supabase response for " + table)
+                  rows.extend(batch)
+                  if len(batch) < 1000:
+                      break
+              return rows
+
+          def iso(dt):
+              return dt.isoformat().replace("+00:00", "Z")
+
+          upcoming = get_rows("fixtures", {
+              "select": "provider_id,home_team_id,away_team_id,league_id,kickoff,status",
+              "kickoff": "gte." + iso(now),
+              "order": "kickoff.asc",
+              "limit": "1000"
+          }, max_pages=3)
+          upcoming = [
+              f for f in upcoming
+              if f.get("provider_id") is not None
+              and f.get("home_team_id") is not None
+              and f.get("away_team_id") is not None
+              and f.get("kickoff")
+              and now < datetime.fromisoformat(f["kickoff"].replace("Z", "+00:00")) <= horizon
+          ]
+
+          if not upcoming:
+              print("No upcoming fixtures in the 10-day capture window.")
+              raise SystemExit(0)
+
+          history = get_rows("fixtures", {
+              "select": "home_team_id,away_team_id,home_score,away_score,kickoff,status",
+              "kickoff": "lt." + iso(now),
+              "order": "kickoff.desc",
+              "limit": "1000"
+          }, max_pages=10)
+
+          team_ids = sorted({str(x[k]) for x in upcoming for k in ("home_team_id", "away_team_id")})
+          league_ids = sorted({str(x["league_id"]) for x in upcoming if x.get("league_id") is not None})
+          standings = []
+          if team_ids and league_ids:
+              standings = get_rows("standings", {
+                  "select": "team_id,league_id,position",
+                  "team_id": "in.(" + ",".join(team_ids) + ")",
+                  "league_id": "in.(" + ",".join(league_ids) + ")",
+                  "limit": "1000"
+              }, max_pages=2)
+
+          def is_finished(row):
+              s = str(row.get("status") or "").upper().replace(" ", "_").replace("-", "_")
+              return any(token in s for token in ("FT", "FINISHED", "COMPLETED", "FULL_TIME"))
+
+          form = {}
+          for row in history:
+              if not is_finished(row) or row.get("home_score") is None or row.get("away_score") is None:
+                  continue
+              for team in (str(row.get("home_team_id")), str(row.get("away_team_id"))):
+                  form.setdefault(team, [])
+                  if len(form[team]) < 5:
+                      form[team].append(row)
+
+          table = {(str(x.get("team_id")), str(x.get("league_id"))): x for x in standings}
+
+          def avg(rows, team_id, against=False):
+              vals = []
+              for match in rows[:5]:
+                  is_home = str(match.get("home_team_id")) == str(team_id)
+                  value = (match.get("away_score") if is_home else match.get("home_score")) if against else (match.get("home_score") if is_home else match.get("away_score"))
+                  try:
+                      vals.append(float(value))
+                  except (TypeError, ValueError):
+                      pass
+              return sum(vals) / len(vals) if vals else None
+
+          def js_round(value):
+              return math.floor(value + 0.5)
+
+          snapshots = []
+          for fixture in upcoming:
+              home, away = str(fixture["home_team_id"]), str(fixture["away_team_id"])
+              h, a = form.get(home, []), form.get(away, [])
+              hg, ag = avg(h, home), avg(a, away)
+              ha, aa = avg(h, home, True), avg(a, away, True)
+              home_goals = 1.4 if hg is None else (hg + (aa if aa is not None else 1.3)) / 2 + 0.15
+              away_goals = 1.1 if ag is None else (ag + (ha if ha is not None else 1.3)) / 2
+              hs = table.get((home, str(fixture.get("league_id"))))
+              ats = table.get((away, str(fixture.get("league_id"))))
+              try:
+                  if hs and ats and float(hs.get("position")) < float(ats.get("position")):
+                      home_goals += 0.15
+                  if hs and ats and float(ats.get("position")) < float(hs.get("position")):
+                      away_goals += 0.15
+              except (TypeError, ValueError):
+                  pass
+              kickoff = datetime.fromisoformat(fixture["kickoff"].replace("Z", "+00:00"))
+              if kickoff <= now:
+                  continue
+              snapshots.append({
+                  "fixture_provider_id": str(fixture["provider_id"]),
+                  "home_team_id": home,
+                  "away_team_id": away,
+                  "league_id": str(fixture["league_id"]) if fixture.get("league_id") is not None else None,
+                  "kickoff": fixture["kickoff"],
+                  "predicted_home_score": max(0, min(4, js_round(home_goals))),
+                  "predicted_away_score": max(0, min(4, js_round(away_goals))),
+                  "model_version": "tp-form-v1",
+                  "captured_at": iso(now)
+              })
+
+          if not snapshots:
+              print("No valid pre-kickoff forecasts to record.")
+              raise SystemExit(0)
+
+          # Ignore duplicates: the first saved forecast is immutable and remains the pre-match record.
+          query = urllib.parse.urlencode({"on_conflict": "fixture_provider_id"})
+          req = urllib.request.Request(
+              base + "/rest/v1/prediction_snapshots?" + query,
+              data=json.dumps(snapshots).encode("utf-8"),
+              headers={
+                  **headers,
+                  "Content-Type": "application/json",
+                  "Prefer": "resolution=ignore-duplicates,return=minimal"
+              },
+              method="POST"
+          )
+          with urllib.request.urlopen(req, timeout=30) as response:
+              print(f"Forecast capture completed: attempted {len(snapshots)} snapshots (HTTP {response.status}).")
+          PY
