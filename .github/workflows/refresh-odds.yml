@@ -45,26 +45,26 @@ jobs:
               except Exception:
                   previous = {}
 
-          # One combined cursor sweep is much cheaper than one full walk per market.
-          # Incremental sweeps only fetch lines changed since the last complete sweep.
-          sweep_started_at = datetime.now(timezone.utc).isoformat()
-          params = {
-              "bookmaker_slug": "consensus",
-              "limit": 200,
-              "cursor": ""
-          }
-          if previous.get("complete") and previous.get("sweep_started_at"):
-              params["updated_after"] = previous["sweep_started_at"]
-              print("Running incremental odds refresh since " + previous["sweep_started_at"])
-          else:
-              print("Running initial/full odds refresh.")
-
-          url = "https://sports.bzzoiro.com/api/v2/odds/?" + urllib.parse.urlencode(params)
           odds = previous.get("odds", {}) if isinstance(previous.get("odds"), dict) else {}
-          market_errors = []
-          page_count = 0
-          row_count = 0
-          complete = True
+          errors = []
+          sweep_started_at = previous.get("sweep_started_at") if previous.get("next_url") else None
+
+          if previous.get("next_url"):
+              url = previous["next_url"]
+              print("Resuming odds feed from saved cursor.")
+          else:
+              sweep_started_at = datetime.now(timezone.utc).isoformat()
+              params = {
+                  "bookmaker_slug": "consensus",
+                  "limit": 200,
+                  "cursor": ""
+              }
+              if previous.get("complete") and previous.get("sweep_started_at"):
+                  params["updated_after"] = previous["sweep_started_at"]
+                  print("Starting incremental odds refresh since " + previous["sweep_started_at"])
+              else:
+                  print("Starting initial odds feed sweep (last 48 hours).")
+              url = "https://sports.bzzoiro.com/api/v2/odds/?" + urllib.parse.urlencode(params)
 
           def rows_from(payload):
               if isinstance(payload, list):
@@ -76,44 +76,45 @@ jobs:
                           return value
               return []
 
-          while url:
-              request = urllib.request.Request(url, headers={
+          page_count = 0
+          row_count = 0
+          max_pages_this_run = 8
+          next_url = url
+          while next_url and page_count < max_pages_this_run:
+              request = urllib.request.Request(next_url, headers={
                   "Authorization": "Token " + token,
                   "Accept": "application/json"
               })
               payload = None
               for attempt in range(3):
                   try:
-                      with urllib.request.urlopen(request, timeout=35) as response:
+                      with urllib.request.urlopen(request, timeout=20) as response:
                           payload = json.loads(response.read().decode("utf-8"))
                       break
                   except urllib.error.HTTPError as exc:
                       retryable = exc.code == 429 or 500 <= exc.code <= 599
                       if not retryable or attempt == 2:
-                          message = f"API HTTP {exc.code} after {attempt + 1} attempt(s)"
+                          message = f"API HTTP {exc.code}; page will be retried on the next run."
                           print("::warning::" + message)
-                          market_errors.append(message)
-                          complete = False
+                          errors.append(message)
                           break
                       delay = 2 ** (attempt + 1)
                       print(f"API HTTP {exc.code}; retrying in {delay}s (attempt {attempt + 1}/3)")
                       time.sleep(delay)
-                  except urllib.error.URLError as exc:
+                  except (urllib.error.URLError, TimeoutError) as exc:
                       if attempt == 2:
-                          message = f"Network error after 3 attempts: {exc}"
+                          message = f"Network/timeout error; page will be retried on the next run: {exc}"
                           print("::warning::" + message)
-                          market_errors.append(message)
-                          complete = False
+                          errors.append(message)
                           break
                       delay = 2 ** (attempt + 1)
-                      print(f"Network error; retrying in {delay}s (attempt {attempt + 1}/3)")
+                      print(f"Network/timeout error; retrying in {delay}s (attempt {attempt + 1}/3)")
                       time.sleep(delay)
 
               if payload is None:
                   break
 
-              rows = rows_from(payload)
-              for row in rows:
+              for row in rows_from(payload):
                   if not isinstance(row, dict) or row.get("event_id") is None:
                       continue
                   event_id = str(row["event_id"])
@@ -122,7 +123,6 @@ jobs:
                   price = row.get("decimal_odds")
                   if not market_name or not outcome or price is None:
                       continue
-
                   event = odds.setdefault(event_id, {})
                   if market_name in ("1x2", "over_under_05", "over_under_15",
                                      "over_under_25", "over_under_35", "btts",
@@ -141,29 +141,29 @@ jobs:
 
               page_count += 1
               next_url = payload.get("next") if isinstance(payload, dict) else None
-              url = next_url
-              if page_count > 100:
-                  raise RuntimeError("Pagination safety limit reached; refusing to mark odds sweep complete.")
+              print(f"Processed page {page_count}/{max_pages_this_run}; {row_count} odds rows collected.")
 
-          print(f"Fetched {row_count} changed consensus rows across {page_count} pages.")
+          complete = not bool(next_url) and not errors
           if not odds:
-              raise RuntimeError("No odds were retrieved and no previous cache exists; refusing to publish an empty cache.")
+              raise RuntimeError("No odds retrieved and no existing cache is available.")
 
           output = {
               "source": "Bzzoiro Football API v2 consensus odds",
               "fetched_at": datetime.now(timezone.utc).isoformat(),
               "sweep_started_at": sweep_started_at if complete else previous.get("sweep_started_at"),
               "complete": complete,
+              "next_url": next_url,
               "markets": markets,
-              "market_errors": market_errors,
+              "market_errors": errors,
               "odds": odds
           }
           Path("data").mkdir(exist_ok=True)
           output_path.write_text(
-              json.dumps(output, ensure_ascii=False, separators=(",", ":")) + "\n",
+              json.dumps(output, ensure_ascii=False, separators=(",", ":")) + "\\n",
               encoding="utf-8"
           )
-          print(f"Saved odds for {len(odds)} fixtures. Complete sweep: {complete}.")
+          print(f"Saved odds for {len(odds)} fixtures; {row_count} new rows this run.")
+          print("Feed sweep complete." if complete else "Feed progress saved; next scheduled run will resume.")
           PY
       - name: Publish odds cache
         run: |
