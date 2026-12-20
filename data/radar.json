@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-20T00:11:06.843579+00:00",
+  "fetched_at": "2026-12-20T05:19:57.127470+00:00",
   "headlines": [
     {
       "title": "Gakpo nets twice as Liverpool beat Spurs to keep pressure on top two",
@@ -304,7 +304,7 @@
           "ga": 21,
           "gd": 11,
           "points": 31,
-          "form": "DDWDD",
+          "form": "WDDWD",
           "live": false,
           "zone": {
             "key": "cl",
@@ -324,7 +324,7 @@
           "ga": 16,
           "gd": 7,
           "points": 29,
-          "form": "DLWDW",
+          "form": "WDLWD",
           "live": false,
           "zone": {
             "key": "cl",
@@ -364,7 +364,7 @@
           "ga": 12,
           "gd": 10,
           "points": 27,
-          "form": "DWLWW",
+          "form": "WDWLW",
           "live": false,
           "zone": {
             "key": "el",
@@ -384,7 +384,7 @@
           "ga": 17,
           "gd": 12,
           "points": 25,
-          "form": "WDDWW",
+          "form": "LWDDW",
           "live": false,
           "zone": null
         },
@@ -400,7 +400,7 @@
           "ga": 21,
           "gd": 4,
           "points": 25,
-          "form": "WLWWD",
+          "form": "WWLWW",
           "live": false,
           "zone": null
         },
@@ -416,7 +416,7 @@
           "ga": 16,
           "gd": 6,
           "points": 24,
-          "form": "WWDWW",
+          "form": "LWWDW",
           "live": false,
           "zone": null
         },
@@ -448,7 +448,7 @@
           "ga": 22,
           "gd": 0,
           "points": 23,
-          "form": "LLDWW",
+          "form": "DLLDW",
           "live": false,
           "zone": null
         },
@@ -480,7 +480,7 @@
           "ga": 17,
           "gd": 0,
           "points": 20,
-          "form": "LDDWW",
+          "form": "LLDDW",
           "live": false,
           "zone": null
         },
@@ -512,7 +512,7 @@
           "ga": 34,
           "gd": -17,
           "points": 16,
-          "form": "LLWLW",
+          "form": "DLLWL",
           "live": false,
           "zone": null
         },
@@ -544,7 +544,7 @@
           "ga": 23,
           "gd": -8,
           "points": 13,
-          "form": "LDDLD",
+          "form": "LLDDL",
           "live": false,
           "zone": null
         },
@@ -749,7 +749,7 @@
           "ga": 23,
           "gd": 9,
           "points": 29,
-          "form": "DWWDD",
+          "form": "WDWWD",
           "live": false,
           "zone": {
             "key": "el",
@@ -769,7 +769,7 @@
           "ga": 21,
           "gd": 8,
           "points": 27,
-          "form": "WWWLW",
+          "form": "WWWWL",
           "live": false,
           "zone": {
             "key": "uecl",
@@ -789,7 +789,7 @@
           "ga": 37,
           "gd": -9,
           "points": 25,
-          "form": "WLLLL",
+          "form": "LWLLL",
           "live": false,
           "zone": null
         },
@@ -821,7 +821,7 @@
           "ga": 17,
           "gd": 2,
           "points": 21,
-          "form": "DDDWD",
+          "form": "WDDDW",
           "live": false,
           "zone": null
         },
@@ -853,7 +853,7 @@
           "ga": 40,
           "gd": -15,
           "points": 21,
-          "form": "DLWWW",
+          "form": "LDLWW",
           "live": false,
           "zone": null
         },
@@ -885,7 +885,7 @@
           "ga": 32,
           "gd": -15,
           "points": 19,
-          "form": "LWDWD",
+          "form": "LLWDW",
           "live": false,
           "zone": null
         },
@@ -917,7 +917,7 @@
           "ga": 25,
           "gd": -10,
           "points": 17,
-          "form": "DWDWL",
+          "form": "LDWDW",
           "live": false,
           "zone": null
         },
@@ -1105,7 +1105,7 @@
           "ga": 16,
           "gd": 16,
           "points": 35,
-          "form": "DWWWW",
+          "form": "DDWWW",
           "live": false,
           "zone": {
             "key": "cl",
@@ -1125,7 +1125,7 @@
           "ga": 17,
           "gd": 24,
           "points": 33,
-          "form": "LLWWW",
+          "form": "LLLWW",
           "live": false,
           "zone": {
             "key": "cl",
@@ -1145,7 +1145,7 @@
           "ga": 14,
           "gd": 12,
           "points": 33,
-          "form": "WLWWL",
+          "form": "DWLWW",
           "live": false,
           "zone": {
             "key": "el",
@@ -1165,7 +1165,7 @@
           "ga": 17,
           "gd": 10,
           "points": 27,
-          "form": "LWLWD",
+          "form": "WLWLW",
           "live": false,
           "zone": {
             "key": "uecl",
@@ -1313,7 +1313,7 @@
           "ga": 34,
           "gd": -12,
           "points": 15,
-          "form": "WLDLL",
+          "form": "WWLDL",
           "live": false,
           "zone": null
         },
@@ -1381,7 +1381,7 @@
           "ga": 30,
           "gd": -18,
           "points": 11,
-          "form": "WLLLL",
+          "form": "LWLLL",
           "live": false,
           "zone": {
             "key": "rel",
@@ -1481,7 +1481,7 @@
           "ga": 13,
           "gd": 10,
           "points": 30,
-          "form": "WWLWW",
+          "form": "LWWLW",
           "live": false,
           "zone": {
             "key": "cl",
@@ -1541,7 +1541,7 @@
           "ga": 23,
           "gd": 15,
           "points": 25,
-          "form": "LLDWW",
+          "form": "WLLDW",
           "live": false,
           "zone": {
             "key": "el",
@@ -1561,7 +1561,7 @@
           "ga": 27,
           "gd": 7,
           "points": 21,
-          "form": "LWWWL",
+          "form": "WLWWW",
           "live": false,
           "zone": {
             "key": "uecl",
@@ -1581,7 +1581,7 @@
           "ga": 28,
           "gd": -1,
           "points": 20,
-          "form": "WWLLL",
+          "form": "DWWLL",
           "live": false,
           "zone": null
         },
@@ -1597,7 +1597,7 @@
           "ga": 29,
           "gd": -6,
           "points": 20,
-          "form": "DWDWD",
+          "form": "LDWDW",
           "live": false,
           "zone": null
         },
@@ -1629,7 +1629,7 @@
           "ga": 20,
           "gd": 2,
           "points": 17,
-          "form": "WLWDL",
+          "form": "DWLWD",
           "live": false,
           "zone": null
         },
@@ -1661,7 +1661,7 @@
           "ga": 30,
           "gd": -3,
           "points": 17,
-          "form": "LWWLL",
+          "form": "DLWWL",
           "live": false,
           "zone": null
         },
@@ -1677,7 +1677,7 @@
           "ga": 29,
           "gd": -15,
           "points": 17,
-          "form": "LWDLW",
+          "form": "DLWDL",
           "live": false,
           "zone": null
         },
@@ -1709,7 +1709,7 @@
           "ga": 24,
           "gd": -5,
           "points": 13,
-          "form": "LLWLD",
+          "form": "LLLWL",
           "live": false,
           "zone": null
         },
@@ -2800,6 +2800,69 @@
   ],
   "videos": [
     {
+      "id": 1036646,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=sSx8py8DTIk",
+      "title": "Once Caldas 1 (4) - (3) 0 América",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/sSx8py8DTIk/hqdefault.jpg",
+      "published_at": "2026-12-20T02:07:57Z"
+    },
+    {
+      "id": 1036647,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=ecALjZQBL40",
+      "title": "Once Caldas 1 - 0 América",
+      "text": "45'+2 Dayro Moreno",
+      "thumbnail": "https://i.ytimg.com/vi/ecALjZQBL40/hqdefault.jpg",
+      "published_at": "2026-12-20T01:22:04Z"
+    },
+    {
+      "id": 1036648,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=abF6DM9_kB4",
+      "title": "Once Caldas 1 (4) - (3) 0 América",
+      "text": "Penalty Shootout",
+      "thumbnail": "https://i.ytimg.com/vi/abF6DM9_kB4/hqdefault.jpg",
+      "published_at": "2026-12-20T01:21:33Z"
+    },
+    {
+      "id": 1036661,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=Adn1sAIO_cU",
+      "title": "River Plate 4 - 0 Belgrano",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/Adn1sAIO_cU/hqdefault.jpg",
+      "published_at": "2026-12-20T00:51:54Z"
+    },
+    {
+      "id": 1036640,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=GJ9IHpBkpQM",
+      "title": "Once Caldas 1 - 0 América — 45'+2 Dayro Moreno",
+      "text": "45'+2 Dayro Moreno",
+      "thumbnail": "https://i.ytimg.com/vi/GJ9IHpBkpQM/hqdefault.jpg",
+      "published_at": "2026-12-20T00:26:20Z"
+    },
+    {
+      "id": 1036639,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=StLDvfu02SU",
+      "title": "Port Vale 3 - 1 Rotherham — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/StLDvfu02SU/maxresdefault.jpg",
+      "published_at": "2026-12-20T00:05:22Z"
+    },
+    {
+      "id": 1036638,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=snIjYnMDBfg",
+      "title": "Stockport County 2 - 0 MK Dons — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/snIjYnMDBfg/maxresdefault.jpg",
+      "published_at": "2026-12-20T00:05:01Z"
+    },
+    {
       "id": 1036628,
       "type": "video",
       "url": "https://www.youtube.com/watch?v=6gSXCK6V0vw",
@@ -2836,12 +2899,39 @@
       "published_at": "2026-12-20T00:02:17Z"
     },
     {
+      "id": 1036636,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=OfbwiC32kFw",
+      "title": "Barnsley 3 - 4 Huddersfield — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/OfbwiC32kFw/maxresdefault.jpg",
+      "published_at": "2026-12-20T00:01:17Z"
+    },
+    {
+      "id": 1036637,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=TCklPBhuOXQ",
+      "title": "Swansea 1 - 1 Preston — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/TCklPBhuOXQ/maxresdefault.jpg",
+      "published_at": "2026-12-20T00:01:02Z"
+    },
+    {
       "id": 1036629,
       "type": "video",
       "url": "https://www.youtube.com/watch?v=6Re2oA3Gc_A",
       "title": "Plymouth 2 - 2 Mansfield — Full Highlights",
       "text": "Full Highlights",
       "thumbnail": "https://i.ytimg.com/vi/6Re2oA3Gc_A/maxresdefault.jpg",
+      "published_at": "2026-12-20T00:00:56Z"
+    },
+    {
+      "id": 1036683,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=DeiY38TeBXo",
+      "title": "Plymouth 2 - 2 Mansfield",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/DeiY38TeBXo/maxresdefault.jpg",
       "published_at": "2026-12-20T00:00:56Z"
     },
     {
@@ -2863,6 +2953,15 @@
       "published_at": "2026-12-20T00:00:32Z"
     },
     {
+      "id": 1036650,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=x4TpVu3nK1w",
+      "title": "AS FAR 1 - 0 Azam FC",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/x4TpVu3nK1w/maxresdefault.jpg",
+      "published_at": "2026-12-19T23:35:48Z"
+    },
+    {
       "id": 1036635,
       "type": "video",
       "url": "https://www.youtube.com/watch?v=zvR4Is0KYc4",
@@ -2870,114 +2969,6 @@
       "text": "Full Highlights",
       "thumbnail": "https://i.ytimg.com/vi/zvR4Is0KYc4/maxresdefault.jpg",
       "published_at": "2026-12-19T23:24:05Z"
-    },
-    {
-      "id": 1036627,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=Q__Z3o5vUkA",
-      "title": "Strasbourg 0 - 1 PSG — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/Q__Z3o5vUkA/maxresdefault.jpg",
-      "published_at": "2026-12-19T23:11:58Z"
-    },
-    {
-      "id": 1036624,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=bWQEDEMIIQQ&pp=ygUdRm9yZXN0IEdyZWVuIDEgLSAxIFNjdW50aG9ycGU%3D",
-      "title": "Forest Green 1 - 1 Scunthorpe — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/bWQEDEMIIQQ/hqdefault.jpg",
-      "published_at": "2026-12-19T23:10:32Z"
-    },
-    {
-      "id": 1036625,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=RTunp4EWj2w&pp=ygUdQWx0cmluY2hhbSAxIC0gMCBCb3JlaGFtIFdvb2Q%3D",
-      "title": "Altrincham 1 - 0 Boreham Wood — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/RTunp4EWj2w/hqdefault.jpg",
-      "published_at": "2026-12-19T23:10:21Z"
-    },
-    {
-      "id": 1036626,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=bvLM8VPvI7A",
-      "title": "VVV-Venlo 2 - 3 Jong FC Utrecht — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/bvLM8VPvI7A/maxresdefault.jpg",
-      "published_at": "2026-12-19T22:59:43Z"
-    },
-    {
-      "id": 1036623,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=boB2dIZ2s6s",
-      "title": "Almere 0 - 1 Vitesse — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/boB2dIZ2s6s/maxresdefault.jpg",
-      "published_at": "2026-12-19T22:59:29Z"
-    },
-    {
-      "id": 1036622,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=Lsd-Y8XjT68",
-      "title": "RC Lens 3 - 5 Paris — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/Lsd-Y8XjT68/maxresdefault.jpg",
-      "published_at": "2026-12-19T22:49:22Z"
-    },
-    {
-      "id": 1036621,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=IYXpgQ60ywQ",
-      "title": "MAS 4 - 0 Horoya — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/IYXpgQ60ywQ/maxresdefault.jpg",
-      "published_at": "2026-12-19T22:44:14Z"
-    },
-    {
-      "id": 1036620,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=gpF3ibusT6E",
-      "title": "Ascoli 0 - 2 Modena — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/gpF3ibusT6E/maxresdefault.jpg",
-      "published_at": "2026-12-19T22:30:46Z"
-    },
-    {
-      "id": 1036618,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=Ra8aiwdMw6A",
-      "title": "Roma 0 - 3 Juventus — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/Ra8aiwdMw6A/maxresdefault.jpg",
-      "published_at": "2026-12-19T22:24:55Z"
-    },
-    {
-      "id": 1036619,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=FIefvghC7Nc",
-      "title": "RS Berkane 1 - 0 Simba — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/FIefvghC7Nc/maxresdefault.jpg",
-      "published_at": "2026-12-19T22:24:38Z"
-    },
-    {
-      "id": 1036617,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=aQiPpOpWptg",
-      "title": "Almería 1 - 3 Valladolid — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/aQiPpOpWptg/maxresdefault.jpg",
-      "published_at": "2026-12-19T22:20:50Z"
-    },
-    {
-      "id": 1036614,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=MMyE6B6dzEY",
-      "title": "Worthing 1 - 0 Gateshead — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/MMyE6B6dzEY/maxresdefault.jpg",
-      "published_at": "2026-12-19T22:15:11Z"
     }
   ],
   "tweets": [
@@ -3232,85 +3223,16 @@
       "date": "2026-12-18"
     }
   ],
-  "pulse": [
-    {
-      "id": 657149,
-      "league": "Copa Colombia",
-      "home": "Once Caldas",
-      "away": "América de Cali",
-      "home_score": 1,
-      "away_score": 0,
-      "status": "inprogress",
-      "period": "2nd_half",
-      "moments": [
-        {
-          "id": "f4fc89adb0ae903e",
-          "minute": 46,
-          "type": "period_start",
-          "team": "",
-          "player": "",
-          "text": "The second half is under way."
-        },
-        {
-          "id": "ba037d0f77d6d38b",
-          "minute": 46,
-          "type": "substitution",
-          "team": "away",
-          "player": "Yani Quintero",
-          "text": "Substitution, América de Cali: J. Murillo comes on for Yani Quintero."
-        },
-        {
-          "id": "ffddcfd30f870d8a",
-          "minute": 45,
-          "type": "added_time",
-          "team": "",
-          "player": "",
-          "text": "2 minutes of added time."
-        },
-        {
-          "id": "e7f748354c127a31",
-          "minute": 45,
-          "type": "goal",
-          "team": "home",
-          "player": "D. Moreno",
-          "text": "Goal! Once Caldas 1-0 América de Cali. D. Moreno (Once Caldas) scores, assisted by J. Patiño."
-        },
-        {
-          "id": "8f22f83fcdb42d35",
-          "minute": 45,
-          "type": "period_end",
-          "team": "",
-          "player": "",
-          "text": "Half-time. Once Caldas 1-0 América de Cali."
-        },
-        {
-          "id": "0ad11072212632b9",
-          "minute": 13,
-          "type": "substitution",
-          "team": "home",
-          "player": "J. Quiñónes",
-          "text": "Substitution, Once Caldas: M. Zuleta comes on for J. Quiñónes."
-        },
-        {
-          "id": "275ba4d537711c8f",
-          "minute": 1,
-          "type": "period_start",
-          "team": "",
-          "player": "",
-          "text": "Kick-off: Once Caldas vs América de Cali."
-        }
-      ]
-    }
-  ],
+  "pulse": [],
   "counts": {
     "headlines": 20,
     "players": 12,
     "leagues": 5,
     "teams": 25,
-    "videos": 29,
+    "videos": 19,
     "tweets": 20,
     "transfers": 30,
-    "pulse_matches": 1,
-    "pulse_moments": 7
+    "pulse_matches": 0,
+    "pulse_moments": 0
   }
 }
