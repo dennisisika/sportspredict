@@ -1137,7 +1137,10 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
 
     function isFinishedMatch(match) {
       const status = String(match.status || "").toUpperCase().replace(/[^A-Z]/g,"");
-      return ["FT","FINISHED","FULLTIME","AET","AFTEREXTRATIME","PEN","PENALTIES","ENDED","COMPLETE","COMPLETED"].includes(status);
+      return status.startsWith("FT") || status.includes("FINISHED") ||
+        status.includes("FULLTIME") || status.includes("AFTEREXTRATIME") ||
+        status.includes("PENALT") || status.includes("ENDED") ||
+        status.includes("COMPLETE");
     }
 
     function isLiveMatch(match) {
