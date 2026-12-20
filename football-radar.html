@@ -95,8 +95,23 @@ nav{display:flex;flex-wrap:wrap;gap:20px;margin-top:16px}nav a{color:#d7e0eb;tex
     .radar-league .league-group-title { margin:12px 0 4px; color:var(--green); font-size:.72rem; }
     .radar-league .league-live { color:var(--green); font-size:.58rem; margin-left:4px; }
 
+
+/* TEAM PREDICT · VIBRANT COLOUR SYSTEM */
+:root{--page:#080d20;--panel:#111a35;--panel-soft:#192447;--line:#33436d;--text:#f5f7ff;--muted:#aab6d3;--green:#b7f34a;--accent:#35d9ff;--violet:#a78bfa;--coral:#ff718e;--gold:#ffc857}
+html[data-theme="dark"]{color-scheme:dark;--page:#080d20;--panel:#111a35;--panel-soft:#192447;--line:#33436d;--text:#f5f7ff;--muted:#aab6d3;--green:#b7f34a;--accent:#35d9ff;--violet:#a78bfa;--coral:#ff718e;--gold:#ffc857}
+html[data-theme="light"]{color-scheme:light;--page:#f4f7ff;--panel:#fff;--panel-soft:#eaf0ff;--line:#cbd5f3;--text:#18213e;--muted:#596783;--green:#5a9f00;--accent:#087fa8;--violet:#7652cf;--coral:#d83d68;--gold:#a96b00}
+body{background:radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--violet) 18%,transparent),transparent 32%),radial-gradient(ellipse at 92% 4%,color-mix(in srgb,var(--accent) 15%,transparent),transparent 30%),var(--page);color:var(--text)}
+.site-header{border-color:var(--line)}nav a[aria-current="page"]{background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 24%,var(--panel)),color-mix(in srgb,var(--violet) 20%,var(--panel)));border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));color:var(--text)}
+.panel,.radar-card,.radar-match,.radar-league{background:var(--panel);border-color:var(--line);color:var(--text)}
+.radar-tabs{border-color:var(--line)}.radar-tab[aria-selected="true"]{background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 20%,var(--panel)),color-mix(in srgb,var(--violet) 18%,var(--panel)));border-color:var(--accent);color:var(--text)}
+.radar-live-tag,.radar-match-status,.radar-moment-minute,.radar-league .league-zone,.radar-league .league-group-title{color:var(--accent)}
+.radar-card-body,.radar-moment,.team-fixture{background:var(--panel-soft);border-color:var(--line);color:var(--text)}
+.radar-card p,.radar-moment-copy,.team-fixture time,.radar-league-head p{color:var(--muted)}
+.theme-toggle{margin-left:auto;min-height:35px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel-soft);color:var(--text);font-weight:800}
+html[data-theme="light"] body{background:radial-gradient(ellipse at 8% 0%,#d9d0ff 0,transparent 34%),radial-gradient(ellipse at 92% 4%,#c8f4ff 0,transparent 32%),var(--page)}
+html[data-theme="light"] .panel,html[data-theme="light"] .radar-card,html[data-theme="light"] .radar-match,html[data-theme="light"] .radar-league{box-shadow:0 10px 28px rgba(37,53,100,.07)}
 </style></head><body>
-<header class="site-header"><h1 class="brand">Sports<span>Predict</span></h1><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="match-intelligence.html">All Predictions</a><a href="index.html#today-games">Match Day</a><a href="football-radar.html" aria-current="page">Football Radar</a></nav></header>
+<header class="site-header"><h1 class="brand">Sports<span>Predict</span></h1><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="match-intelligence.html">All Predictions</a><a href="index.html#today-games">Match Day</a><a href="football-radar.html" aria-current="page">Football Radar</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">☀ Light mode</button></nav></header>
 <main class="page-wrap"><section class="page-intro"><p class="eyebrow">The football world, in one place</p><h2>Football Radar</h2><p>Highlights, club updates, confirmed player movements and live match developments. No fixture list—just the latest football stories.</p></section>
       <section class="panel radar-panel" id="football-radar" aria-label="Football Radar">
         <div class="radar-top">
@@ -252,4 +267,4 @@ nav{display:flex;flex-wrap:wrap;gap:20px;margin-top:16px}nav a{color:#d7e0eb;tex
   window.setInterval(refreshRadar, 60 * 1000);
 })();
 </script>
-</body></html>
+<script>(()=>{const root=document.documentElement,toggle=document.getElementById('theme-toggle'),saved=localStorage.getItem('sportspredict-theme');const apply=t=>{root.dataset.theme=t;toggle.textContent=t==='light'?'☾ Dark mode':'☀ Light mode';toggle.setAttribute('aria-label',t==='light'?'Switch to dark mode':'Switch to light mode')};apply(saved==='light'?'light':'dark');toggle.addEventListener('click',()=>{const next=root.dataset.theme==='light'?'dark':'light';localStorage.setItem('sportspredict-theme',next);apply(next)})})();</script></body></html>
