@@ -992,7 +992,19 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
             if (!leagueGroups.has(name)) leagueGroups.set(name,[]);
             leagueGroups.get(name).push(match);
           });
-          [...leagueGroups.entries()].sort((a,b)=>a[0].localeCompare(b[0])).forEach(([leagueName,leagueMatches]) => {
+          const kickoffValue = match => {
+            const value = new Date(match.kickoff || 0).getTime();
+            return Number.isFinite(value) ? value : Number.MAX_SAFE_INTEGER;
+          };
+          [...leagueGroups.entries()].sort((a,b) => {
+            if (section.key === "upcoming") {
+              const firstA = Math.min(...a[1].map(kickoffValue));
+              const firstB = Math.min(...b[1].map(kickoffValue));
+              return firstA - firstB;
+            }
+            return a[0].localeCompare(b[0]);
+          }).forEach(([leagueName,leagueMatches]) => {
+            if (section.key === "upcoming") leagueMatches.sort((a,b)=>kickoffValue(a)-kickoffValue(b));
             const group = document.createElement("div");
             group.className = "match-group";
             const heading = document.createElement("h5");
