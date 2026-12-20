@@ -1092,7 +1092,8 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
               }
               groupMatches.appendChild(card);
             });
-            group.append(heading,groupMatches);
+            if (leagueName) group.append(heading,groupMatches);
+            else group.appendChild(groupMatches);
             wrap.appendChild(group);
           });
         }
