@@ -793,7 +793,18 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
 
 
 
-@media(max-width:900px){.match-league-label{display:none!important}}
+
+/* League label beside kickoff time on desktop and mobile */
+.match-meta .match-league-label{
+  display:inline-block;min-width:0;max-width:58%;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:var(--muted);font-size:.62rem;font-weight:650;line-height:1.2;
+  padding-left:7px;border-left:1px solid var(--line);
+}
+@media(max-width:900px){
+  .match-meta .match-league-label{font-size:.58rem;max-width:52%;padding-left:5px}
+}
+
 </style>
 </head>
 <body>
