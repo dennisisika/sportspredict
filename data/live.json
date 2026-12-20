@@ -1,8 +1,8 @@
 {
-  "fetched_at": "2026-12-20T10:01:15.038118+00:00",
+  "fetched_at": "2026-12-20T10:06:12.524025+00:00",
   "source": "no verified live events",
   "diagnostics": {
-    "primary_count": 1,
+    "primary_count": 0,
     "primary_verified_live_count": 0,
     "fallback_count": 200,
     "fallback_verified_live_count": 0,
