@@ -1840,6 +1840,8 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
           match.kickoff = row.kickoff;
           match.home_team_id = row.home_team_id || match.home_team_id;
           match.away_team_id = row.away_team_id || match.away_team_id;
+          match.home_team = homeTeam;
+          match.away_team = awayTeam;
           match.league = league.name || match.league;
           match.league_country = league.country || "";
           return match;
