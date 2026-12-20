@@ -167,7 +167,7 @@ jobs:
           PY
       - name: Publish odds cache
         run: |
-          if git diff --quiet -- data/odds.json; then
+          if [ -z "$(git status --porcelain -- data/odds.json)" ]; then
             echo "Odds cache unchanged; no commit is needed."
             exit 0
           fi
