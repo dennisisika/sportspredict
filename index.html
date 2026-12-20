@@ -651,6 +651,10 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
 .scoreboard-upcoming .upcoming-time-list .match-meta{margin:0}
 @media(max-width:700px){.scoreboard-upcoming .upcoming-time-list .match-card{grid-template-columns:1fr;gap:5px}}
 
+/* Upcoming fixtures show teams without a VS marker */
+.scoreboard-upcoming .upcoming-fixture-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.scoreboard-upcoming .upcoming-fixture-row .team-away{justify-content:flex-end;text-align:right}
+
 </style>
 </head>
 <body>
@@ -1032,7 +1036,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
                 meta.appendChild(minute);
               }
               const row = document.createElement("div");
-              row.className = "match-row";
+              row.className = "match-row" + (section.key === "upcoming" ? " upcoming-fixture-row" : "");
               const makeTeam = (name,teamId,side) => {
                 const node = document.createElement("div");
                 node.className = (side === "home" ? "team-home" : "team-away") + " live-team";
@@ -1048,8 +1052,9 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
               const away = makeTeam(match.away,match.away_team_id,"away");
               const score = document.createElement("span");
               score.className = "score" + (newlyScored.has(liveMatchKey(match)) ? " has-scored" : "");
-              score.textContent = section.key === "upcoming" ? "VS" : match.score;
-              row.append(home,score,away);
+              score.textContent = match.score;
+              if (section.key === "upcoming") row.append(home,away);
+              else row.append(home,score,away);
               card.append(meta,row);
               const alert = activeGoalAlerts.get(liveMatchKey(match));
               if (alert && section.key === "live") {
