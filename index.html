@@ -656,6 +656,27 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
 .scoreboard-upcoming .upcoming-fixture-row .score{color:var(--muted);font-weight:800}
 .scoreboard-upcoming .upcoming-fixture-row .team-away{justify-content:flex-end;text-align:right}
 
+
+    /* Desktop homepage: keep the live scoreboard visible in a right sidebar.
+       Mobile retains the existing floating Live Scores launcher and drawer. */
+    @media(min-width:901px){
+      .content-grid{grid-template-columns:minmax(0,2fr) minmax(300px,.86fr);align-items:start}
+      .content-grid>.live-chat-overlay{grid-column:2;grid-row:1 / span 4;position:sticky;top:16px;align-self:start;min-height:0;width:100%}
+      .content-grid>.live-chat-overlay>.live-drawer{
+        position:relative!important;inset:auto!important;width:100%!important;height:calc(100vh - 32px)!important;
+        max-height:calc(100vh - 32px)!important;margin:0!important;padding:16px!important;
+        display:flex!important;transform:none!important;opacity:1!important;visibility:visible!important;
+        pointer-events:auto!important;border:1px solid var(--line)!important;border-radius:16px!important;
+        background:var(--panel)!important;box-shadow:0 12px 32px rgba(0,0,0,.18)!important;
+        backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+      }
+      .content-grid>.live-chat-overlay>.live-drawer.is-closed{visibility:visible!important}
+      .content-grid>.live-chat-overlay>.live-drawer .live-heading{position:relative}
+      .content-grid>.live-chat-overlay>.live-drawer .match-list{min-height:0;overflow-y:auto}
+      .content-grid>.live-chat-overlay>.live-drawer #live-close,
+      .content-grid>.live-chat-overlay>.live-drawer #live-expand{display:none!important}
+      .content-grid>.live-chat-overlay>.live-launcher{display:none!important}
+    }
 </style>
 </head>
 <body>
