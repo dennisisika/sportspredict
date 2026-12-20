@@ -609,6 +609,14 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
 .site-footer{gap:12px;padding:clamp(16px,2vw,24px) 0}
 @media(max-width:760px){.motd-panel{grid-template-columns:1fr}.motd-projection{width:100%}.page-intro{margin-bottom:16px}}
 @media(max-width:480px){.motd-match{gap:7px}.motd-team{font-size:.78rem}.motd-crest{width:27px;height:27px}.panel{padding:12px}.section-heading{align-items:flex-start}}
+/* Clear separation between match and fixture cards */
+.today-games-list{display:flex;flex-direction:column;gap:16px}
+.today-league-group{margin:0 0 12px}
+.today-league-group:last-child{margin-bottom:0}
+.match-list{display:flex;flex-direction:column;gap:12px}
+.match-list>*{margin:0}
+.radar-card{margin:0 0 12px}
+.radar-card:last-child{margin-bottom:0}
 </style>
 </head>
 <body>
