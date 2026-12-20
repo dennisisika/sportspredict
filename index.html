@@ -832,7 +832,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
   .live-chat-overlay>.live-drawer.is-open,
   .live-chat-overlay>.live-drawer.is-maximised{transform:translateY(0)!important}
   .live-chat-overlay>.live-drawer .match-list{flex:1;min-height:0;overflow-y:auto!important}
-  .live-chat-overlay>.live-drawer #live-close{display:inline-flex!important}
+  .live-chat-overlay>.live-drawer #live-close{display:none!important}
   .live-chat-overlay>.live-drawer #live-expand{
     display:inline-flex!important;align-items:center;justify-content:center;
     min-height:40px;min-width:92px;padding:8px 13px!important;
@@ -2111,8 +2111,8 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
       livePanel.setAttribute("aria-hidden",String(!open));
       liveLauncher.setAttribute("aria-expanded",String(open));
       liveLauncher.hidden = open;
-      if (open && focus) liveClose.focus();
-      else if (!open) { livePanel.classList.remove("is-maximised"); liveExpand.textContent="Maximise"; liveExpand.setAttribute("aria-pressed","false"); if (document.activeElement===liveClose) liveLauncher.focus(); }
+      if (open && focus) liveExpand.focus();
+      else if (!open) { livePanel.classList.remove("is-maximised"); liveExpand.textContent="Maximise"; liveExpand.setAttribute("aria-pressed","false"); if (document.activeElement===liveExpand || document.activeElement===liveClose) liveLauncher.focus(); }
     }
     chatLauncher.addEventListener("click",() => setChatOpen(true));
     chatToggle.addEventListener("click",() => setChatOpen(false));
