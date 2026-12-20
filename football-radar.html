@@ -159,6 +159,12 @@ html[data-theme="light"] .panel,html[data-theme="light"] .radar-card,html[data-t
 .team-fixture{min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 @media(max-width:600px){.radar-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.radar-feed{grid-template-columns:1fr}.radar-player-photo{height:clamp(130px,42vw,190px)}}
 @media(max-width:440px){.radar-tab{justify-content:flex-start}.radar-top{align-items:flex-start}.radar-match-head{align-items:flex-start}}
+/* Clear separation between radar match cards */
+.radar-feed{display:grid;gap:14px;align-items:stretch}
+.radar-card{margin:0;min-width:0}
+.team-fixtures{display:grid;gap:10px}
+.team-fixture{margin:0}
+@media(max-width:600px){.radar-feed{gap:12px}.team-fixtures{gap:9px}}
 </style></head><body>
 <header class="site-header"><h1 class="brand">Sports<span>Predict</span></h1><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="match-intelligence.html">All Predictions</a><a href="index.html#today-games">Match Day</a><a href="football-radar.html" aria-current="page">Football Radar</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">☀ Light mode</button></nav></header>
 <main class="page-wrap"><section class="page-intro"><p class="eyebrow">The football world, in one place</p><h2>Football Radar</h2><p>Highlights, club updates, confirmed player movements and live match developments. No fixture list—just the latest football stories.</p></section>
