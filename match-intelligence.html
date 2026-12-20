@@ -268,10 +268,26 @@ async function load(){
   const standingsTask=get('standings?'+new URLSearchParams({select:'team_id,league_id,position,played,wins,draws,losses,goals_for,goals_against,points,updated_at',team_id:inFilter(tids),order:'updated_at.desc',limit:'1000'}))
    .then(rows=>{if(requestId===loadSequence)standingMap=new Map(rows.map(x=>[String(x.team_id)+':'+String(x.league_id),x]))})
    .catch(error=>console.warn('League standings unavailable:',error.message));
-  const teamOr=tids.flatMap(id=>['home_team_id.eq.'+id,'away_team_id.eq.'+id]).join(',');
-  const historyTask=get('fixtures?'+new URLSearchParams({select:'id,home_team_id,away_team_id,home_score,away_score,kickoff,status',or:'('+teamOr+')',kickoff:'lt.'+start,order:'kickoff.desc',limit:'2500'}))
-   .then(hist=>{if(requestId!==loadSequence)return;historyMap=new Map();hist.forEach(f=>{if(!/FT|FINISHED|COMPLETED/i.test(String(f.status))||f.home_score==null||f.away_score==null)return;for(const id of [String(f.home_team_id),String(f.away_team_id)]){if(!historyMap.has(id))historyMap.set(id,[]);if(historyMap.get(id).length<5)historyMap.get(id).push(f)}})})
-   .catch(error=>console.warn('Recent match history unavailable:',error.message));
+  // Fetch recent history in small team batches to avoid oversized request URLs.
+  const historyTask=(async()=>{
+   const batches=[];for(let i=0;i<tids.length;i+=20)batches.push(tids.slice(i,i+20));
+   const results=await Promise.all(batches.map(batch=>{
+    const teamOr=batch.flatMap(id=>['home_team_id.eq.'+id,'away_team_id.eq.'+id]).join(',');
+    return get('fixtures?'+new URLSearchParams({select:'id,home_team_id,away_team_id,home_score,away_score,kickoff,status',or:'('+teamOr+')',kickoff:'lt.'+start,order:'kickoff.desc',limit:'500'}));
+   }));
+   if(requestId!==loadSequence)return;
+   const unique=new Map();results.flat().forEach(f=>{
+    if(!/FT|FINISHED|COMPLETED/i.test(String(f.status))||f.home_score==null||f.away_score==null)return;
+    unique.set(String(f.id),f);
+   });
+   const ordered=[...unique.values()].sort((a,b)=>new Date(b.kickoff||0)-new Date(a.kickoff||0));
+   historyMap=new Map();
+   ordered.forEach(f=>[String(f.home_team_id),String(f.away_team_id)].forEach(id=>{
+    if(!tids.includes(id))return;
+    if(!historyMap.has(id))historyMap.set(id,[]);
+    if(historyMap.get(id).length<5)historyMap.get(id).push(f);
+   }));
+  })().catch(error=>console.warn('Recent match history unavailable:',error.message));
   await Promise.allSettled([standingsTask,historyTask,forecastTask,oddsTask]);
   if(requestId!==loadSequence)return;
   render();
