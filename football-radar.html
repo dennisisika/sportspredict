@@ -134,6 +134,31 @@ html[data-theme="light"] .panel,html[data-theme="light"] .radar-card,html[data-t
 .radar-league{padding:clamp(10px,1.2vw,15px)}
 @media(max-width:760px){.page-wrap{padding:18px 12px 34px}.radar-panel{padding:12px}.radar-feed{grid-template-columns:repeat(2,minmax(0,1fr))}.radar-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.radar-top{align-items:center}.radar-match{padding:10px}}
 @media(max-width:440px){.page-wrap{padding:14px 9px 28px}.radar-feed{grid-template-columns:1fr}.radar-tabs{gap:5px;padding:6px}.radar-tab{font-size:.7rem;min-height:42px;padding:6px}.radar-tab .tab-icon{flex-basis:26px;width:26px;height:26px}.radar-top{flex-wrap:wrap}.radar-match-score{font-size:.85rem;gap:6px}}
+/* Visual hierarchy refinement */
+.page-intro{max-width:760px;margin:0 auto clamp(18px,2.2vw,28px)}
+.page-intro h1{font-size:clamp(1.55rem,2.4vw,2.2rem);line-height:1.12;letter-spacing:-.035em}
+.page-intro p{max-width:68ch;font-size:clamp(.86rem,1vw,.98rem);line-height:1.5}
+.radar-panel{min-width:0;overflow:hidden}
+.radar-top{gap:10px}
+.radar-top h2{font-size:clamp(1rem,1.25vw,1.2rem)}
+.radar-tabs{align-items:stretch}
+.radar-tab{min-width:0;justify-content:flex-start;line-height:1.2}
+.tab-label{min-width:0;overflow-wrap:anywhere}
+.radar-feed{align-items:stretch}
+.radar-card{min-width:0;overflow:hidden}
+.radar-card-body{min-width:0}
+.radar-match-head{gap:8px;align-items:center}
+.radar-match-league{min-width:0;font-size:.72rem}
+.radar-match-score{font-size:clamp(.85rem,1vw,1rem)}
+.radar-headline{font-size:clamp(.88rem,1vw,1rem);line-height:1.35}
+.radar-meta{font-size:.72rem;line-height:1.35}
+.radar-player-photo{width:100%;object-fit:cover}
+.radar-player-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.radar-league-head{gap:8px;align-items:center}
+.team-intel-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.team-fixture{min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+@media(max-width:600px){.radar-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.radar-feed{grid-template-columns:1fr}.radar-player-photo{height:clamp(130px,42vw,190px)}}
+@media(max-width:440px){.radar-tab{justify-content:flex-start}.radar-top{align-items:flex-start}.radar-match-head{align-items:flex-start}}
 </style></head><body>
 <header class="site-header"><h1 class="brand">Sports<span>Predict</span></h1><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="match-intelligence.html">All Predictions</a><a href="index.html#today-games">Match Day</a><a href="football-radar.html" aria-current="page">Football Radar</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">☀ Light mode</button></nav></header>
 <main class="page-wrap"><section class="page-intro"><p class="eyebrow">The football world, in one place</p><h2>Football Radar</h2><p>Highlights, club updates, confirmed player movements and live match developments. No fixture list—just the latest football stories.</p></section>
