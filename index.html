@@ -833,6 +833,16 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
   .live-chat-overlay>.live-drawer.is-maximised{transform:translateY(0)!important}
   .live-chat-overlay>.live-drawer .match-list{flex:1;min-height:0;overflow-y:auto!important}
   .live-chat-overlay>.live-drawer #live-close{display:inline-flex!important}
+  .live-chat-overlay>.live-drawer #live-expand{
+    display:inline-flex!important;align-items:center;justify-content:center;
+    min-height:40px;min-width:92px;padding:8px 13px!important;
+    border:1px solid var(--line)!important;border-radius:10px!important;
+    background:var(--surface-2,var(--panel))!important;color:var(--text)!important;
+    font-size:.78rem!important;font-weight:750!important;letter-spacing:.01em;
+  }
+  .live-chat-overlay>.live-drawer #live-expand::before{content:"↙";font-size:1rem;margin-right:6px}
+  .live-chat-overlay>.live-drawer #live-expand{font-size:0!important}
+  .live-chat-overlay>.live-drawer #live-expand::after{content:"Minimise";font-size:.78rem}
   .live-launcher{
     position:fixed!important;z-index:1200!important;
     left:12px!important;right:auto!important;bottom:max(14px,env(safe-area-inset-bottom))!important;
@@ -2115,6 +2125,10 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
     liveLauncher.addEventListener("click",() => setLiveOpen(true));
     liveClose.addEventListener("click",() => setLiveOpen(false));
     liveExpand.addEventListener("click",() => {
+      if (window.matchMedia("(pointer:coarse), (max-width:900px)").matches) {
+        setLiveOpen(false);
+        return;
+      }
       const maximised = livePanel.classList.toggle("is-maximised");
       liveExpand.textContent = maximised ? "Restore" : "Maximise";
       liveExpand.setAttribute("aria-pressed",String(maximised));
