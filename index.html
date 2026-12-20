@@ -677,6 +677,30 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
       .content-grid>.live-chat-overlay>.live-drawer #live-expand{display:none!important}
       .content-grid>.live-chat-overlay>.live-launcher{display:none!important}
     }
+
+    /* Desktop live-score sidebar: scale typography, crests and match rows to its column */
+    @media(min-width:901px){
+      .content-grid>.live-chat-overlay>.live-drawer{font-size:12px;gap:9px;padding:12px!important;overflow:hidden}
+      .content-grid>.live-chat-overlay>.live-drawer .live-heading{gap:8px;padding-bottom:9px}
+      .content-grid>.live-chat-overlay>.live-drawer .live-title h3{font-size:1rem;line-height:1.15}
+      .content-grid>.live-chat-overlay>.live-drawer .live-drawer-subtitle{font-size:.65rem;margin:4px 0 0 16px}
+      .content-grid>.live-chat-overlay>.live-drawer .live-tools{display:flex;gap:6px;align-items:center}
+      .content-grid>.live-chat-overlay>.live-drawer .live-tools select,
+      .content-grid>.live-chat-overlay>.live-drawer .live-tools button{min-height:34px;padding:6px 9px;font-size:.7rem}
+      .content-grid>.live-chat-overlay>.live-drawer .match-list{gap:6px;padding-right:2px}
+      .content-grid>.live-chat-overlay>.live-drawer .match-group{gap:3px}
+      .content-grid>.live-chat-overlay>.live-drawer .match-group-heading{font-size:.58rem;padding:5px 7px;letter-spacing:.03em}
+      .content-grid>.live-chat-overlay>.live-drawer .match-card{padding:6px 7px;border-radius:7px}
+      .content-grid>.live-chat-overlay>.live-drawer .match-meta{font-size:.58rem;gap:5px;margin-bottom:4px}
+      .content-grid>.live-chat-overlay>.live-drawer .match-row{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:5px;font-size:.68rem;line-height:1.2}
+      .content-grid>.live-chat-overlay>.live-drawer .live-team{gap:4px}
+      .content-grid>.live-chat-overlay>.live-drawer .live-team img{width:17px;height:17px;flex-basis:17px}
+      .content-grid>.live-chat-overlay>.live-drawer .live-team-name{font-size:.66rem;line-height:1.15}
+      .content-grid>.live-chat-overlay>.live-drawer .match-row .score{font-size:.72rem;white-space:nowrap}
+      .content-grid>.live-chat-overlay>.live-drawer .live-commentary-body{font-size:.65rem;gap:3px}
+      .content-grid>.live-chat-overlay>.live-drawer .refresh-note{font-size:.56rem;line-height:1.3}
+    }
+
 </style>
 </head>
 <body>
