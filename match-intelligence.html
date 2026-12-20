@@ -277,7 +277,7 @@ async function load(){
    }));
    if(requestId!==loadSequence)return;
    const unique=new Map();results.flat().forEach(f=>{
-    if(!/FT|FINISHED|COMPLETED/i.test(String(f.status))||f.home_score==null||f.away_score==null)return;
+    const status=String(f.status||'').trim().toUpperCase().replace(/[_-]+/g,' ');const completed=/\bFT\b|FULL\s*TIME|FINISH|COMPLET|\bENDED\b|AFTER\s*EXTRA|AFTER\s*PENALT|\bAWARDED\b/.test(status);if(!completed||f.home_score==null||f.away_score==null)return;
     unique.set(String(f.id),f);
    });
    const ordered=[...unique.values()].sort((a,b)=>new Date(b.kickoff||0)-new Date(a.kickoff||0));
