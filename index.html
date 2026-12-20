@@ -739,6 +739,16 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
   }
 }
 
+
+/* Show competition beside kickoff time in the upcoming scoreboard list */
+@media(min-width:901px){
+  .content-grid>.live-chat-overlay>.live-drawer .match-league-label{
+    min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    color:var(--muted);font-size:.62rem;font-weight:650;line-height:1.2;
+    padding-left:7px;border-left:1px solid var(--line);
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1113,6 +1123,12 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
               status.className = "match-status";
               status.textContent = section.key === "live" ? displayMatchStatus(match.status,match.minute) : section.key === "finished" ? "FULL TIME" : formatKickoff(match.kickoff);
               meta.appendChild(status);
+              if (section.key === "upcoming" && match.league) {
+                const league = document.createElement("span");
+                league.className = "match-league-label";
+                league.textContent = match.league;
+                meta.appendChild(league);
+              }
               if (section.key === "live" && match.minute) {
                 const minute = document.createElement("span");
                 minute.className = "match-time";
