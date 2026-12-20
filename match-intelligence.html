@@ -255,6 +255,11 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
 @media(max-width:600px){.fixture-prediction{grid-template-columns:1fr 1fr}.form-columns{grid-template-columns:1fr}.insight-hero{align-items:flex-start}.score-orbit{min-width:68px}.recent-result{grid-template-columns:36px minmax(0,1fr) auto 18px}}
 @media(min-width:1100px){.matches{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.fixture-prediction>div{padding:7px}.fixture-odds{gap:4px}.fixture-odds>*{padding:6px 4px}.foot{font-size:.7rem}.insight-hero h2{font-size:1.05rem}}
+/* Clear separation between prediction fixtures */
+.matches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:10px}
+.match{margin:0;min-width:0}
+@media(max-width:760px){.matches{grid-template-columns:1fr;gap:12px;padding:8px}}
+@media(max-width:480px){.matches{gap:10px;padding:7px}.match{padding:10px}}
 </style></head><body>
 <header class="site-header"><div class="wrap head"><a class="brand" href="index.html">Team<span>Predict</span></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a class="active" href="match-intelligence.html">All Predictions</a><a href="football-radar.html">Football Radar</a><a href="fpl-assistant.html">FPL Intelligence</a></nav><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode"><span class="theme-symbol" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span></button></div></header>
 <main class="wrap"><section class="hero"><p class="eyebrow">Match intelligence</p><h1>All Predictions</h1><p class="sub">Every available fixture, grouped by competition, with transparent match insights and score projections.</p></section>
