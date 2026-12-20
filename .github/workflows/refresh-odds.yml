@@ -160,7 +160,7 @@ jobs:
           }
           Path("data").mkdir(exist_ok=True)
           output_path.write_text(
-              json.dumps(output, ensure_ascii=False, separators=(",", ":")) + "\\n",
+              json.dumps(output, ensure_ascii=False, separators=(",", ":")) + "\n",
               encoding="utf-8"
           )
           print(f"Saved odds for {len(odds)} fixtures. Complete sweep: {complete}.")
