@@ -150,7 +150,7 @@ jobs:
           output = {
               "source": "Bzzoiro Football API v2 consensus odds",
               "fetched_at": datetime.now(timezone.utc).isoformat(),
-              "sweep_started_at": sweep_started_at if complete else previous.get("sweep_started_at"),
+              "sweep_started_at": sweep_started_at,
               "complete": complete,
               "next_url": next_url,
               "markets": markets,
