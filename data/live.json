@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-20T08:58:31.469364+00:00",
+  "fetched_at": "2026-12-20T08:59:59.462864+00:00",
   "source": "events/live (status-verified)",
   "diagnostics": {
     "primary_count": 1,
@@ -34,7 +34,7 @@
         "live_websocket": true,
         "websocket_plus": true,
         "realtime_odds": true,
-        "last_updated": "2026-12-20T08:58:06Z"
+        "last_updated": "2026-12-20T08:59:06Z"
       }
     ]
   }
