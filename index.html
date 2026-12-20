@@ -652,7 +652,8 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
 @media(max-width:700px){.scoreboard-upcoming .upcoming-time-list .match-card{grid-template-columns:1fr;gap:5px}}
 
 /* Upcoming fixtures show teams without a VS marker */
-.scoreboard-upcoming .upcoming-fixture-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.scoreboard-upcoming .upcoming-fixture-row{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.scoreboard-upcoming .upcoming-fixture-row .score{color:var(--muted);font-weight:800}
 .scoreboard-upcoming .upcoming-fixture-row .team-away{justify-content:flex-end;text-align:right}
 
 </style>
@@ -1052,9 +1053,8 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
               const away = makeTeam(match.away,match.away_team_id,"away");
               const score = document.createElement("span");
               score.className = "score" + (newlyScored.has(liveMatchKey(match)) ? " has-scored" : "");
-              score.textContent = match.score;
-              if (section.key === "upcoming") row.append(home,away);
-              else row.append(home,score,away);
+              score.textContent = section.key === "upcoming" ? "VS" : match.score;
+              row.append(home,score,away);
               card.append(meta,row);
               const alert = activeGoalAlerts.get(liveMatchKey(match));
               if (alert && section.key === "live") {
