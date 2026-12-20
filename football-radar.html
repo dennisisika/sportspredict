@@ -110,6 +110,15 @@ body{background:radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--violet)
 .theme-toggle{margin-left:auto;min-height:35px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel-soft);color:var(--text);font-weight:800}
 html[data-theme="light"] body{background:radial-gradient(ellipse at 8% 0%,#d9d0ff 0,transparent 34%),radial-gradient(ellipse at 92% 4%,#c8f4ff 0,transparent 32%),var(--page)}
 html[data-theme="light"] .panel,html[data-theme="light"] .radar-card,html[data-theme="light"] .radar-match,html[data-theme="light"] .radar-league{box-shadow:0 10px 28px rgba(37,53,100,.07)}
+
+/* TeamPredict site-wide outline refinement */
+:where(.panel,.today-panel,.today-league-group,.today-fixture,.match-card,.fixture-card,.league-section,.league-card,.radar-card,.radar-match,.radar-league,.analysis-block,.today-analysis,.chat-panel,.chat-feed,.odds-market,.fixture-odds,.team-fixture,.radar-tabs,.radar-moment){border-color:color-mix(in srgb,var(--line) 78%,var(--accent, #35d9ff) 22%)}
+:where(.panel,.today-panel,.today-league-group,.today-fixture,.match-card,.fixture-card,.league-section,.league-card,.radar-card,.radar-match,.radar-league,.analysis-block,.today-analysis,.chat-panel,.odds-market,.fixture-odds,.team-fixture){outline:1px solid color-mix(in srgb,var(--line) 42%,transparent);outline-offset:-1px}
+:where(button,select,input,textarea,.theme-toggle,.radar-tab,.today-analysis-toggle){border:1px solid color-mix(in srgb,var(--line) 72%,var(--accent, #35d9ff) 28%)}
+:where(button,select,input,textarea,.theme-toggle,.radar-tab,.today-analysis-toggle):hover{border-color:var(--accent,var(--green,#35d07f));box-shadow:0 0 0 2px color-mix(in srgb,var(--accent,var(--green,#35d07f)) 13%,transparent)}
+:where(a,button,select,input,textarea,[tabindex]):focus-visible{outline:2px solid var(--accent,var(--green,#35d07f));outline-offset:3px}
+:where(.match-card,.today-fixture,.league-card,.radar-card,.team-fixture){transition:border-color .18s ease,box-shadow .18s ease}
+:where(.match-card,.today-fixture,.league-card,.radar-card,.team-fixture):hover{border-color:color-mix(in srgb,var(--accent,var(--green,#35d07f)) 58%,var(--line));box-shadow:0 5px 18px rgba(0,0,0,.12)}
 </style></head><body>
 <header class="site-header"><h1 class="brand">Sports<span>Predict</span></h1><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="match-intelligence.html">All Predictions</a><a href="index.html#today-games">Match Day</a><a href="football-radar.html" aria-current="page">Football Radar</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">☀ Light mode</button></nav></header>
 <main class="page-wrap"><section class="page-intro"><p class="eyebrow">The football world, in one place</p><h2>Football Radar</h2><p>Highlights, club updates, confirmed player movements and live match developments. No fixture list—just the latest football stories.</p></section>
