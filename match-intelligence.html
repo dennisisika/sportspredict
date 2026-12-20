@@ -260,6 +260,26 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
 .match{margin:0;min-width:0}
 @media(max-width:760px){.matches{grid-template-columns:1fr;gap:12px;padding:8px}}
 @media(max-width:480px){.matches{gap:10px;padding:7px}.match{padding:10px}}
+/* Mobile-first fixture proportions: avoid squeezed two-column cards */
+@media(max-width:900px){
+  .league .matches,.matches{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;padding:9px!important}
+  .match{width:100%;min-width:0;padding:11px!important;gap:9px}
+  .teams{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;gap:8px!important}
+  .team{min-width:0;gap:6px;font-size:clamp(.76rem,2.1vw,.9rem);line-height:1.2}
+  .team img,.team-crest-fallback{width:24px!important;height:24px!important;flex:0 0 24px!important}
+  .team span{min-width:0;overflow-wrap:anywhere}
+  .fixture-prediction{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .fixture-odds{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+}
+@media(max-width:480px){
+  .league .matches,.matches{gap:10px!important;padding:7px!important}
+  .match{padding:9px!important}
+  .team{font-size:.74rem}
+  .team img,.team-crest-fallback{width:21px!important;height:21px!important;flex-basis:21px!important}
+  .teams{gap:5px!important}
+  .fixture-prediction>div{padding:7px 6px}
+  .fixture-odds>*{padding:6px 3px}
+}
 </style></head><body>
 <header class="site-header"><div class="wrap head"><a class="brand" href="index.html">Team<span>Predict</span></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a class="active" href="match-intelligence.html">All Predictions</a><a href="football-radar.html">Football Radar</a><a href="fpl-assistant.html">FPL Intelligence</a></nav><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode"><span class="theme-symbol" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span></button></div></header>
 <main class="wrap"><section class="hero"><p class="eyebrow">Match intelligence</p><h1>All Predictions</h1><p class="sub">Every available fixture, grouped by competition, with transparent match insights and score projections.</p></section>
