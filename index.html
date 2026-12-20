@@ -584,6 +584,31 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
 .feature{min-height:clamp(160px,18vw,210px)}
 @media(max-width:980px){.content-grid{grid-template-columns:minmax(0,1fr)}.live-chat-overlay{grid-column:auto;grid-row:auto;min-height:460px}.dashboard-panel{max-height:620px}}
 @media(max-width:620px){.page-wrap{padding:16px 12px 32px}.site-header{padding:14px 14px 12px}.content-grid,.lower-grid{grid-template-columns:minmax(0,1fr);gap:12px}.panel{padding:13px;border-radius:12px}.live-chat-overlay{min-height:400px}.chat-panel{left:8px;right:8px;bottom:8px}.feature{min-height:150px}}
+/* Visual hierarchy refinement */
+.page-intro{max-width:760px;margin:0 auto clamp(18px,2.2vw,28px)}
+.page-intro h1{font-size:clamp(1.55rem,2.4vw,2.25rem);line-height:1.12;letter-spacing:-.035em}
+.page-intro p{font-size:clamp(.88rem,1vw,1rem);line-height:1.55;max-width:68ch}
+.content-grid{align-items:start}
+.panel{min-width:0;overflow:hidden}
+.section-heading{gap:8px;margin-bottom:clamp(10px,1.3vw,16px)}
+.section-heading h2,.popular-heading{font-size:clamp(1rem,1.25vw,1.2rem);line-height:1.2}
+.motd-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(12px,2vw,24px)}
+.motd-copy{min-width:0}
+.motd-match{gap:clamp(8px,1.2vw,14px);min-width:0}
+.motd-team{min-width:0;gap:7px;font-size:clamp(.8rem,1vw,.96rem)}
+.motd-crest{width:clamp(28px,3vw,38px);height:clamp(28px,3vw,38px);object-fit:contain}
+.motd-projection{padding:clamp(9px,1.2vw,14px);min-width:112px}
+.popular-grid,.popular-grid>*{min-width:0}
+.popular-grid{gap:clamp(9px,1.2vw,14px)}
+.popular-panel,.today-panel,.dashboard-panel{min-width:0}
+.today-games-list,.match-list{gap:8px}
+.live-heading,.chat-heading{gap:8px}
+.live-title,.chat-heading h2{font-size:clamp(.95rem,1.1vw,1.08rem)}
+.live-drawer,.chat-panel{min-width:0}
+.lower-grid{align-items:start}
+.site-footer{gap:12px;padding:clamp(16px,2vw,24px) 0}
+@media(max-width:760px){.motd-panel{grid-template-columns:1fr}.motd-projection{width:100%}.page-intro{margin-bottom:16px}}
+@media(max-width:480px){.motd-match{gap:7px}.motd-team{font-size:.78rem}.motd-crest{width:27px;height:27px}.panel{padding:12px}.section-heading{align-items:flex-start}}
 </style>
 </head>
 <body>
