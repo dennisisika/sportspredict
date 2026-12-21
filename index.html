@@ -1400,10 +1400,6 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
   <main class="page-wrap" id="home">
     <section class="page-intro"><div class="intro-copy"><p class="eyebrow">THE FOOTBALL HUB</p><h2>Every match. More insight.</h2><p>Follow live scores, explore match analysis and keep up with the fixtures that matter — all in one place.</p><div class="intro-actions"><a class="intro-action intro-action-primary" href="#today-insights">Explore today’s insights</a><a class="intro-action" href="match-intelligence.html">View predictions</a></div><div class="intro-highlights"><span>● Live scores</span><span>◆ Match insights</span><span>◷ Football intelligence</span></div></div><div class="intro-side-note"><span class="intro-ball">⚽</span><strong>Stay close to the game.</strong><small>Scores, stats and analysis updated throughout matchday.</small></div></section>
     <section class="panel popular-fixtures-panel" id="popular-fixtures" aria-label="Today's popular fixtures">
-      <div class="section-heading popular-fixtures-heading">
-        <div><p class="eyebrow">MATCHDAY WATCH</p><h3>Today’s Featured Fixtures</h3><span class="muted">Live action, upcoming kick-offs and market odds · All times EAT</span></div>
-        <div class="popular-fixtures-controls"><span class="popular-fixtures-live"><i></i> MATCHDAY WATCH</span><button type="button" class="popular-fixtures-direction" id="popular-fixtures-left" aria-label="Move fixtures from right to left" title="Move left">←</button><button type="button" class="popular-fixtures-direction" id="popular-fixtures-right" aria-label="Move fixtures from left to right" title="Move right">→</button></div>
-      </div>
       <div class="popular-fixtures-window" tabindex="0" aria-label="Popular fixtures moving from left to right">
         <div class="popular-fixtures-track" id="popular-fixtures-track"><div class="popular-fixtures-empty">Loading today's popular fixtures…</div></div>
       </div>
@@ -2363,16 +2359,6 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
       });
     }
 
-    function setupPopularFixturesControls() {
-      const track=document.getElementById("popular-fixtures-track");
-      const left=document.getElementById("popular-fixtures-left");
-      const right=document.getElementById("popular-fixtures-right");
-      if(!track||!left||!right||track.dataset.controlsReady)return;
-      track.dataset.controlsReady="true";
-      left.addEventListener("click",()=>{track.style.animationDirection="reverse";track.style.animationPlayState="running";});
-      right.addEventListener("click",()=>{track.style.animationDirection="normal";track.style.animationPlayState="running";});
-    }
-
     async function renderPopularFixtures(fixtures,teamMap,leagueMap) {
       const track=document.getElementById("popular-fixtures-track");
       if(!track)return;
@@ -2471,7 +2457,6 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
       } catch (error) { console.warn("Recent-form prediction data unavailable:",error.message); }
       const providerPredictions = await loadProviderPredictions();
       renderGoalsExpress(fixtures,teamMap,leagueMap,standingMap,formMap);
-      setupPopularFixturesControls();
       renderPopularFixtures(fixtures,teamMap,leagueMap);
       await renderPopularAccumulator(fixtures,teamMap,leagueMap);
       if (!list || !count) return;
