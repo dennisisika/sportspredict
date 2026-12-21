@@ -1,8 +1,8 @@
 {
-  "fetched_at": "2026-12-21T18:36:31.660632+00:00",
+  "fetched_at": "2026-12-21T18:46:42.741776+00:00",
   "source": "events/live (status-verified)",
   "diagnostics": {
-    "primary_count": 6,
+    "primary_count": 7,
     "primary_verified_live_count": 6,
     "fallback_count": 200,
     "fallback_verified_live_count": 0,
@@ -12,30 +12,6 @@
   },
   "provider_data": {
     "events": [
-      {
-        "id": 216090,
-        "league_id": 11,
-        "league_name": "Trendyol Super Lig",
-        "home_team_id": 197,
-        "home_team": "Trabzonspor",
-        "away_team_id": 198,
-        "away_team": "Kocaelispor",
-        "event_date": "2026-12-21T17:00:00Z",
-        "status": "inprogress",
-        "period": "2nd_half",
-        "current_minute": 78,
-        "period_started_at": "2026-12-21T18:02:18Z",
-        "home_score": 0,
-        "away_score": 0,
-        "penalty_shootout": null,
-        "extra_time_score": null,
-        "home_score_ht": 0,
-        "away_score_ht": 0,
-        "live_websocket": true,
-        "websocket_plus": true,
-        "realtime_odds": true,
-        "last_updated": "2026-12-21T18:36:10Z"
-      },
       {
         "id": 606254,
         "league_id": 17,
@@ -47,7 +23,7 @@
         "event_date": "2026-12-21T17:00:00Z",
         "status": "inprogress",
         "period": "2nd_half",
-        "current_minute": 73,
+        "current_minute": 83,
         "period_started_at": "2026-12-21T18:07:39Z",
         "home_score": 2,
         "away_score": 3,
@@ -58,31 +34,7 @@
         "live_websocket": true,
         "websocket_plus": true,
         "realtime_odds": true,
-        "last_updated": "2026-12-21T18:36:10Z"
-      },
-      {
-        "id": 643295,
-        "league_id": 107,
-        "league_name": "Trendyol 1. Lig",
-        "home_team_id": 3522,
-        "home_team": "Manisa FK",
-        "away_team_id": 3460,
-        "away_team": "Sarıyer",
-        "event_date": "2026-12-21T17:00:00Z",
-        "status": "inprogress",
-        "period": "2nd_half",
-        "current_minute": 76,
-        "period_started_at": "2026-12-21T18:04:20Z",
-        "home_score": 4,
-        "away_score": 1,
-        "penalty_shootout": null,
-        "extra_time_score": null,
-        "home_score_ht": 3,
-        "away_score_ht": 0,
-        "live_websocket": true,
-        "websocket_plus": true,
-        "realtime_odds": true,
-        "last_updated": "2026-12-21T18:36:10Z"
+        "last_updated": "2026-12-21T18:46:10Z"
       },
       {
         "id": 655933,
@@ -95,9 +47,9 @@
         "event_date": "2026-12-21T17:00:00Z",
         "status": "inprogress",
         "period": "2nd_half",
-        "current_minute": 78,
+        "current_minute": 88,
         "period_started_at": "2026-12-21T18:02:25Z",
-        "home_score": 3,
+        "home_score": 4,
         "away_score": 1,
         "penalty_shootout": null,
         "extra_time_score": null,
@@ -106,7 +58,7 @@
         "live_websocket": true,
         "websocket_plus": true,
         "realtime_odds": true,
-        "last_updated": "2026-12-21T18:36:10Z"
+        "last_updated": "2026-12-21T18:46:11Z"
       },
       {
         "id": 657415,
@@ -119,7 +71,7 @@
         "event_date": "2026-12-21T17:00:00Z",
         "status": "inprogress",
         "period": "2nd_half",
-        "current_minute": 73,
+        "current_minute": 83,
         "period_started_at": "2026-12-21T18:07:17Z",
         "home_score": 1,
         "away_score": 0,
@@ -130,7 +82,55 @@
         "live_websocket": true,
         "websocket_plus": true,
         "realtime_odds": true,
-        "last_updated": "2026-12-21T18:36:10Z"
+        "last_updated": "2026-12-21T18:46:11Z"
+      },
+      {
+        "id": 216090,
+        "league_id": 11,
+        "league_name": "Trendyol Super Lig",
+        "home_team_id": 197,
+        "home_team": "Trabzonspor",
+        "away_team_id": 198,
+        "away_team": "Kocaelispor",
+        "event_date": "2026-12-21T17:00:00Z",
+        "status": "inprogress",
+        "period": "2nd_half",
+        "current_minute": 88,
+        "period_started_at": "2026-12-21T18:02:18Z",
+        "home_score": 0,
+        "away_score": 0,
+        "penalty_shootout": null,
+        "extra_time_score": null,
+        "home_score_ht": 0,
+        "away_score_ht": 0,
+        "live_websocket": true,
+        "websocket_plus": true,
+        "realtime_odds": true,
+        "last_updated": "2026-12-21T18:46:10Z"
+      },
+      {
+        "id": 643295,
+        "league_id": 107,
+        "league_name": "Trendyol 1. Lig",
+        "home_team_id": 3522,
+        "home_team": "Manisa FK",
+        "away_team_id": 3460,
+        "away_team": "Sarıyer",
+        "event_date": "2026-12-21T17:00:00Z",
+        "status": "inprogress",
+        "period": "2nd_half",
+        "current_minute": 86,
+        "period_started_at": "2026-12-21T18:04:20Z",
+        "home_score": 6,
+        "away_score": 2,
+        "penalty_shootout": null,
+        "extra_time_score": null,
+        "home_score_ht": 3,
+        "away_score_ht": 0,
+        "live_websocket": true,
+        "websocket_plus": true,
+        "realtime_odds": true,
+        "last_updated": "2026-12-21T18:46:10Z"
       },
       {
         "id": 214685,
@@ -143,7 +143,7 @@
         "event_date": "2026-12-21T18:00:00Z",
         "status": "inprogress",
         "period": "1st_half",
-        "current_minute": 33,
+        "current_minute": 43,
         "period_started_at": "2026-12-21T18:02:34Z",
         "home_score": 0,
         "away_score": 0,
@@ -154,7 +154,7 @@
         "live_websocket": true,
         "websocket_plus": true,
         "realtime_odds": true,
-        "last_updated": "2026-12-21T18:36:10Z"
+        "last_updated": "2026-12-21T18:46:10Z"
       }
     ]
   }
