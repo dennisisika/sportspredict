@@ -390,6 +390,22 @@
     .popular-heading h3{font-size:1.2rem}
     .popular-subtitle{margin:4px 0 0;color:var(--muted);font-size:.75rem}
     .popular-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+    .content-grid>.today-insights-panel{grid-column:1/-1;min-width:0;margin-top:14px;padding:22px;background:linear-gradient(155deg,rgba(17,39,60,.98),var(--panel) 62%);border-color:rgba(86,126,158,.3)}
+    .today-insights-panel>.section-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+    .today-insights-panel .section-heading h3{font-size:1.35rem;letter-spacing:-.035em}
+    .today-insights-panel .section-heading>div{display:grid;gap:5px}
+    .insights-count{color:var(--muted);font-size:.68rem;white-space:nowrap}
+    .today-insights-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+    .today-insights-grid .popular-card{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:16px;background:linear-gradient(145deg,rgba(12,31,48,.92),rgba(6,20,34,.96))}
+    .today-insights-grid .popular-card-top{font-size:.68rem}
+    .today-insights-grid .popular-teams{gap:10px;min-height:90px}
+    .today-insights-grid .popular-team img{width:42px;height:42px;object-fit:contain}
+    .today-insights-grid .popular-team span{font-size:.76rem;line-height:1.3;overflow-wrap:anywhere}
+    .today-insights-grid .popular-card-bottom{margin-top:14px}
+    .insights-view-all{color:var(--accent);font-size:.75rem;font-weight:800;text-decoration:none;white-space:nowrap}
+    html[data-theme="light"] .content-grid>.today-insights-panel{background:linear-gradient(155deg,#fff,#f4f8fb 70%)}
+    @media(max-width:900px){.today-insights-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:640px){.content-grid>.today-insights-panel{padding:15px;margin-top:10px}.today-insights-panel>.section-heading{align-items:flex-start;flex-wrap:wrap}.today-insights-grid{grid-template-columns:1fr}.today-insights-grid .popular-card{padding:14px}.today-insights-grid .popular-teams{min-height:76px}.today-insights-grid .popular-team img{width:38px;height:38px}.insights-count{white-space:normal}}
     .popular-card{position:relative;min-width:0;padding:13px;border:1px solid rgba(111,145,173,.24);border-radius:12px;background:rgba(5,17,29,.62);transition:transform .18s,border-color .18s}
     .popular-card:hover{transform:translateY(-2px);border-color:rgba(53,208,127,.5)}
     .popular-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;color:var(--muted);font-size:.65rem}
