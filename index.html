@@ -1108,16 +1108,16 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
     <section class="page-intro"><p class="eyebrow">Football centre</p><h2>Follow the game.</h2><p>Live match information, results and team statistics in one place.</p></section>
     <div class="content-grid">
       <section class="panel feature motd-panel motw-panel" id="match-of-the-day" aria-label="Match of the week">
-        <div class="motd-copy"><p class="eyebrow">Weekly betting spotlight</p><h3>Match of the Week</h3><p id="motd-competition">Finding a fixture with a any available odds 1X2 selection…</p><span class="motd-note">Selected from upcoming fixtures using verified 1X2 market odds.</span></div>
+        <div class="motd-copy"><p class="eyebrow">Weekly betting spotlight</p><h3>Match of the Week</h3><p id="motd-competition">Loading featured fixture…</p></div>
         <div class="motd-match motw-match" id="motd-match" aria-live="polite">
           <div class="motd-team"><span class="motd-crest" id="motd-home-logo">⚽</span><strong id="motd-home">Home team</strong></div>
-          <div class="motw-centre"><span class="motd-projection-label">1X2 MARKET ODDS</span><div class="motw-odds" id="motw-odds"><div><small>1 · HOME</small><strong>—</strong></div><div><small>X · DRAW</small><strong>—</strong></div><div><small>2 · AWAY</small><strong>—</strong></div></div><span class="motd-kickoff" id="motd-kickoff">Kick-off TBC</span><span class="motd-insights" id="motd-insights">Loading verified market odds…</span><button class="motw-bet-button" id="motw-bet-button" type="button">BET ON THIS MATCH</button><span class="motw-bet-status" id="motw-bet-status" role="status" aria-live="polite"></span><button class="motw-join-button" id="motw-join-button" type="button" disabled title="Betgr8 link will be added when provided">JOIN BETGR8</button></div>
+          <div class="motw-centre"><span class="motd-projection-label">1X2 MARKET ODDS</span><div class="motw-odds" id="motw-odds"><div><small>1 · HOME</small><strong>—</strong></div><div><small>X · DRAW</small><strong>—</strong></div><div><small>2 · AWAY</small><strong>—</strong></div></div><span class="motd-kickoff" id="motd-kickoff">Kick-off TBC</span><span class="motd-insights" id="motd-insights" aria-hidden="true"></span><button class="motw-bet-button" id="motw-bet-button" type="button">BET ON THIS MATCH</button><span class="motw-bet-status" id="motw-bet-status" role="status" aria-live="polite"></span><button class="motw-join-button" id="motw-join-button" type="button" disabled title="Betgr8 link will be added when provided">JOIN BETGR8</button></div>
           <div class="motd-team"><span class="motd-crest" id="motd-away-logo">⚽</span><strong id="motd-away">Away team</strong></div>
         </div>
       </section>
 
       <section class="panel btts-accumulator-panel" id="popular-accumulator" aria-label="BTTS accumulator">
-        <div class="section-heading btts-acc-heading"><div><p class="eyebrow">Today's multiple</p><h3>BTTS Accumulator</h3><p class="btts-acc-subtitle">2–5 upcoming fixtures · BTTS Yes odds</p></div><span class="btts-acc-badge">⚽ 2–5 PICKS</span></div>
+        <div class="section-heading btts-acc-heading"><div><p class="eyebrow">Today's multiple</p><h3>BTTS Accumulator</h3><p class="btts-acc-subtitle">2–5 upcoming fixtures</p></div><span class="btts-acc-badge">⚽ 2–5 PICKS</span></div>
         <div class="popular-accumulator">
           <div class="popular-accumulator-picks"><div id="popular-acc-picks"><div class="popular-acc-empty">Building an accumulator from available match markets…</div></div><p class="popular-acc-note" id="popular-acc-note">Selections and prices are taken from the latest available odds feed.</p></div>
           <div class="popular-acc-summary"><div class="popular-acc-kickoff" id="popular-acc-kickoff">Today's accumulator</div><strong class="popular-acc-total" id="popular-acc-total">—</strong><span class="btts-acc-total-label">COMBINED ODDS</span><button class="popular-acc-bet" id="popular-acc-bet" type="button">BET ON THIS MULTIPLE</button><span class="popular-acc-status" id="popular-acc-status" role="status" aria-live="polite"></span><button class="popular-acc-join" id="popular-acc-join" type="button" disabled title="Betgr8 link will be added when provided">JOIN BETGR8</button></div>
@@ -1935,7 +1935,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
             return choices.length?{...item,selectionPrice:choices[0].price,selectionLabel:choices[0].label,selectionSide:choices[0].key}:null;
           }).filter(Boolean).slice(0,5);
         if(selected.length<2){picksEl.innerHTML='<div class="popular-acc-empty">Waiting for at least two upcoming fixtures with verified BTTS Yes or No odds.</div>';totalEl.textContent="—";noteEl.textContent=selected.length+" of 2 minimum eligible fixtures currently available.";return;}
-        const badge=document.querySelector(".btts-acc-badge");if(badge)badge.textContent="⚽ "+selected.length+" PICKS · any available odds";
+        const badge=document.querySelector(".btts-acc-badge");if(badge)badge.textContent="⚽ "+selected.length+" PICKS";
         const combined=selected.reduce((p,x)=>p*x.selectionPrice,1);picksEl.replaceChildren();
         selected.forEach(item=>{
           const row=document.createElement("div");row.className="popular-acc-pick";
@@ -1948,7 +1948,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
         });
         totalEl.textContent=combined.toFixed(2);const earliest=selected.map(x=>new Date(x.fixture.kickoff)).sort((a,b)=>a-b)[0];
         kickoffEl.textContent="First kick-off · "+earliest.toLocaleString("en-KE",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit",timeZone:"Africa/Nairobi"})+" EAT";
-        noteEl.textContent="Each fixture uses the lower-priced verified BTTS Yes/No outcome (the market favourite). Combined odds multiply the selected prices; markets may change.";
+        noteEl.textContent="Combined odds are calculated from the displayed selections.";
         const bet=document.getElementById("popular-acc-bet");if(bet)bet.onclick=()=>{const status=document.getElementById("popular-acc-status");if(status)status.textContent="Betting partner link will be connected once the Betgr8 URL is provided.";};
       }catch(error){picksEl.innerHTML='<div class="popular-acc-empty">Accumulator odds are temporarily unavailable.</div>';totalEl.textContent="—";noteEl.textContent="Could not load verified market prices: "+error.message;}
     }
@@ -2147,7 +2147,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
           box.append(small,strong); oddsEl.appendChild(box);
         });
         kickoffEl.textContent = new Date(item.fixture.kickoff).toLocaleString("en-KE",{weekday:"long",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Africa/Nairobi"}) + " EAT";
-        insightsEl.textContent = (item.selected==="HOME"?item.home.name:item.away.name) + " selected at " + item.selectedOdd.toFixed(2) + " · qualifying range any available odds.";
+        insightsEl.textContent = "";
         const betButton=document.getElementById("motw-bet-button");
         if(betButton) betButton.onclick=()=>{const status=document.getElementById("motw-bet-status");if(status)status.textContent="Betting partner link will be connected once the Betgr8 URL is provided.";};
       } catch(error) {
