@@ -2386,7 +2386,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
           const bttsActual=Number(f.home_score)>0&&Number(f.away_score)>0;
           const predictedScore=String(p.score?.most_likely||"");
           const actualScore=Number(f.home_score)+"-"+Number(f.away_score);
-          return {f,predicted,actual,bttsPrediction,bttsActual,predictedScore,actualScore,oneX2Hit:predicted===actual,bttsHit:bttsPrediction===bttsActual,scoreHit:predictedScore===actualScore};
+          return {f,predicted,actual,bttsPrediction,bttsActual,predictedScore,actualScore,oneX2Hit:predicted?predicted===actual:null,bttsHit:bttsPrediction===null?null:bttsPrediction===bttsActual,scoreHit:predictedScore?predictedScore===actualScore:null};
         }).filter(r=>r.predicted||r.bttsPrediction!==null||r.predictedScore);
         const pct=(hits,total)=>total?Math.round(hits/total*100)+"%":"—";
         const one=records.filter(r=>r.predicted),btts=records.filter(r=>r.bttsPrediction!==null),score=records.filter(r=>r.predictedScore);
