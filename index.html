@@ -31,6 +31,9 @@
     .popular-fixtures-heading .eyebrow { margin-bottom:5px; }
     .popular-fixtures-live { display:inline-flex; align-items:center; gap:7px; color:#8ee8b0; font-size:.62rem; font-weight:850; letter-spacing:.1em; white-space:nowrap; }
     .popular-fixtures-live i { width:7px; height:7px; border-radius:50%; background:#4ce18d; box-shadow:0 0 0 4px rgba(76,225,141,.12); }
+    .popular-fixtures-controls { display:flex; align-items:center; gap:7px; }
+    .popular-fixtures-direction { width:29px; height:27px; padding:0; border:1px solid var(--line); border-radius:7px; background:rgba(12,31,48,.8); color:#dceaf5; font-size:1rem; cursor:pointer; }
+    .popular-fixtures-direction:hover,.popular-fixtures-direction:focus-visible { border-color:var(--green); color:var(--green); outline:none; }
     .popular-fixtures-window { width:100%; overflow:hidden; position:relative; mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent); }
     .popular-fixtures-window:focus-visible { outline:2px solid var(--green); outline-offset:3px; border-radius:10px; }
     .popular-fixtures-track { display:flex; align-items:stretch; gap:12px; width:max-content; animation:popular-fixtures-slide-right 58s linear infinite; will-change:transform; }
@@ -1376,7 +1379,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
     <section class="panel popular-fixtures-panel" id="popular-fixtures" aria-label="Today's popular fixtures">
       <div class="section-heading popular-fixtures-heading">
         <div><p class="eyebrow">MATCHDAY WATCH</p><h3>Today’s Featured Fixtures</h3><span class="muted">Live action, upcoming kick-offs and market odds · All times EAT</span></div>
-        <span class="popular-fixtures-live"><i></i> MATCHDAY LIVE</span>
+        <div class="popular-fixtures-controls"><span class="popular-fixtures-live"><i></i> MATCHDAY WATCH</span><button type="button" class="popular-fixtures-direction" id="popular-fixtures-left" aria-label="Move fixtures from right to left" title="Move left">←</button><button type="button" class="popular-fixtures-direction" id="popular-fixtures-right" aria-label="Move fixtures from left to right" title="Move right">→</button></div>
       </div>
       <div class="popular-fixtures-window" tabindex="0" aria-label="Popular fixtures moving from left to right">
         <div class="popular-fixtures-track" id="popular-fixtures-track"><div class="popular-fixtures-empty">Loading today's popular fixtures…</div></div>
@@ -2330,6 +2333,16 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
       });
     }
 
+    function setupPopularFixturesControls() {
+      const track=document.getElementById("popular-fixtures-track");
+      const left=document.getElementById("popular-fixtures-left");
+      const right=document.getElementById("popular-fixtures-right");
+      if(!track||!left||!right||track.dataset.controlsReady)return;
+      track.dataset.controlsReady="true";
+      left.addEventListener("click",()=>{track.style.animationDirection="reverse";track.style.animationPlayState="running";});
+      right.addEventListener("click",()=>{track.style.animationDirection="normal";track.style.animationPlayState="running";});
+    }
+
     async function renderPopularFixtures(fixtures,teamMap,leagueMap) {
       const track=document.getElementById("popular-fixtures-track");
       if(!track)return;
@@ -2427,6 +2440,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
       } catch (error) { console.warn("Recent-form prediction data unavailable:",error.message); }
       const providerPredictions = await loadProviderPredictions();
       renderGoalsExpress(fixtures,teamMap,leagueMap,standingMap,formMap);
+      setupPopularFixturesControls();
       renderPopularFixtures(fixtures,teamMap,leagueMap);
       await renderPopularAccumulator(ranked);
       if (!list || !count) return;
