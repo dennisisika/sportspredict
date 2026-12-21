@@ -2629,7 +2629,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
           box.append(small,strong); oddsEl.appendChild(box);
         });
         kickoffEl.textContent = new Date(item.fixture.kickoff).toLocaleString("en-KE",{weekday:"long",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Africa/Nairobi"}) + " EAT";
-        insightsEl.textContent = "Daily selection · qualifying 1X2 odd: "+item.selectedOdd.toFixed(2);
+        insightsEl.textContent = "";
         const betButton=document.getElementById("motw-bet-button");
         if(betButton) betButton.onclick=()=>{const status=document.getElementById("motw-bet-status");if(status)status.textContent="Betting partner link will be connected once the Betgr8 URL is provided.";};
       } catch(error) {
