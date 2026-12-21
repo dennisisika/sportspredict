@@ -1234,10 +1234,10 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
       <h1 class="brand">Sports<span>Predict</span></h1>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">☀ Light mode</button>
     </div>
-    <nav aria-label="Main navigation"><a href="#home">Home</a><a href="match-intelligence.html">All Predictions</a><a href="#today-games">Match Day</a><a href="#live-centre">Live Centre</a><a href="#community">Community</a><a href="football-radar.html">Football Radar</a><a href="#statistics">Statistics</a><a href="#news">News</a></nav>
+    <nav aria-label="Main navigation"><a href="#home">Home</a><a href="match-intelligence.html">All Predictions</a><a href="#today-insights">Today’s Insights</a><a href="#live-centre">Live Centre</a><a href="#community">Community</a><a href="football-radar.html">Football Radar</a><a href="#statistics">Statistics</a><a href="#news">News</a></nav>
   </header>
   <main class="page-wrap" id="home">
-    <section class="page-intro"><div class="intro-copy"><p class="eyebrow">THE FOOTBALL HUB</p><h2>Every match. More insight.</h2><p>Follow live scores, explore match analysis and keep up with the fixtures that matter — all in one place.</p><div class="intro-actions"><a class="intro-action intro-action-primary" href="#today-games">Explore today’s fixtures</a><a class="intro-action" href="match-intelligence.html">View predictions</a></div><div class="intro-highlights"><span>● Live scores</span><span>◆ Match insights</span><span>◷ Daily fixtures</span></div></div><div class="intro-side-note"><span class="intro-ball">⚽</span><strong>Stay close to the game.</strong><small>Scores, stats and analysis updated throughout matchday.</small></div></section>
+    <section class="page-intro"><div class="intro-copy"><p class="eyebrow">THE FOOTBALL HUB</p><h2>Every match. More insight.</h2><p>Follow live scores, explore match analysis and keep up with the fixtures that matter — all in one place.</p><div class="intro-actions"><a class="intro-action intro-action-primary" href="#today-insights">Explore today’s insights</a><a class="intro-action" href="match-intelligence.html">View predictions</a></div><div class="intro-highlights"><span>● Live scores</span><span>◆ Match insights</span><span>◷ Football intelligence</span></div></div><div class="intro-side-note"><span class="intro-ball">⚽</span><strong>Stay close to the game.</strong><small>Scores, stats and analysis updated throughout matchday.</small></div></section>
     <div class="content-grid">
       <section class="panel feature motd-panel motw-panel" id="match-of-the-day" aria-label="Match of the week">
         <div class="motd-copy"><p class="eyebrow">Weekly betting spotlight</p><h3>Match of the Week</h3><p id="motd-competition">Loading featured fixture…</p></div>
@@ -1266,13 +1266,13 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
         </div>
       </section>
 
-      <section class="panel today-panel" id="today-games" aria-label="Today's games">
+      <section class="panel today-insights-panel" id="today-insights" aria-label="Today's football insights">
         <div class="section-heading">
-          <div><p class="eyebrow">Match Day</p><h3>Today's Games</h3><span class="muted" id="today-date">Loading today's fixtures…</span></div>
-          <button id="today-refresh" type="button">Refresh</button>
+          <div><p class="eyebrow">The daily briefing</p><h3>Today's Insights</h3><span class="muted" id="today-date">Loading today's football picture…</span></div>
+          <a class="insights-view-all" href="match-intelligence.html">Explore all predictions ↗</a>
         </div>
-        <div class="today-games-list" id="today-games-list" aria-live="polite"><div class="empty-state">Loading today's fixtures…</div></div>
-        <p class="refresh-note" id="today-status" role="status">Fixtures and team statistics are loading from SportsPredict's football database.</p>
+        <div class="today-insights-grid" id="today-insights-list" aria-live="polite"><div class="empty-state">Preparing today's match insights…</div></div>
+        <p class="refresh-note" id="today-status" role="status">Insights are based on available fixtures and league standings.</p>
       </section>
       <div class="live-chat-overlay">
       <aside class="panel dashboard-panel live-panel live-drawer is-closed" id="live-centre" aria-label="Live matches" aria-hidden="true">
@@ -2292,13 +2292,12 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
     }
 
     async function loadTodaysGames() {
-      const list = document.getElementById("today-games-list");
+      const list = document.getElementById("today-insights-list");
       const status = document.getElementById("today-status");
       const dateLabel = document.getElementById("today-date");
-      const button = document.getElementById("today-refresh");
+      const button = null;
       const range = todayLocalRange();
       dateLabel.textContent = range.label + " · East Africa Time";
-      button.disabled = true;
       status.textContent = "Checking today's fixtures…";
       try {
         if (!supabasePublicConfig) {
@@ -2513,7 +2512,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
     }
 
 
-    document.getElementById("today-refresh").addEventListener("click",loadTodaysGames);
+
 
     async function refreshLiveScores() {
       refreshButton.disabled = true;
