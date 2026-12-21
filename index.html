@@ -331,18 +331,23 @@
     html[data-theme="light"] .motd-match{background:rgba(255,255,255,.68);border-color:#d3e1e9}
     @media(max-width:700px){.motd-panel{grid-template-columns:minmax(0,1fr);gap:17px;padding:21px}.motd-match{gap:8px;padding:14px}.motd-team img,.motd-crest{width:42px;height:42px}.motd-team strong{font-size:.72rem}}
     
-    .popular-accumulator{display:grid;grid-template-columns:minmax(0,2fr) minmax(210px,.95fr);margin:14px 0 18px;border:1px solid rgba(147,163,184,.35);border-radius:13px;overflow:hidden;background:#fff;color:#202733}
-    .popular-accumulator-picks{padding:16px 18px;min-width:0}.popular-accumulator-title{margin:0 0 10px;font-size:1.05rem;font-weight:900;color:#26313c}
-    .popular-acc-pick{display:grid;grid-template-columns:25px minmax(0,1fr) auto;align-items:center;gap:9px;padding:9px 2px;border-bottom:1px solid #e4e7eb}
-    .popular-acc-plus{font-size:1.6rem;line-height:1;color:#c51d4a;text-align:center}.popular-acc-match{min-width:0}
-    .popular-acc-match strong{display:block;font-size:.78rem;color:#27313c;overflow-wrap:anywhere}.popular-acc-match small{display:block;margin-top:2px;font-size:.66rem;color:#65717d}
-    .popular-acc-price{padding:6px 9px;border:1px solid #cbd2d9;border-radius:6px;background:#f4f6f8;color:#27313c;font-size:.76rem;font-weight:800}
-    .popular-acc-note{margin:9px 0 0;color:#56616d;font-size:.68rem;line-height:1.45}.popular-acc-summary{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:17px 15px;border-left:1px dotted #cbd2d9;text-align:center;background:#fff}
-    .popular-acc-kickoff{font-size:.76rem;line-height:1.4;color:#303a45}.popular-acc-total{font-size:2.25rem;line-height:1.1;font-weight:400;color:#17212b;font-variant-numeric:tabular-nums}
-    .popular-acc-bet,.popular-acc-join{width:100%;max-width:245px;min-height:39px;border:0;border-radius:8px;padding:9px 12px;font-size:.72rem;font-weight:900;cursor:pointer}
-    .popular-acc-bet{color:#27313c;background:linear-gradient(100deg,#ffdc20,#f49a00)}.popular-acc-join{color:#fff;background:linear-gradient(100deg,#269b55,#3dbb70);opacity:.72;cursor:not-allowed}
-    .popular-acc-status{min-height:13px;color:#59636d;font-size:.62rem}.popular-acc-empty{padding:14px;border:1px dashed #aeb8c2;border-radius:8px;color:#687482;font-size:.75rem}
-    @media(max-width:640px){.popular-accumulator{grid-template-columns:1fr}.popular-acc-summary{border-left:0;border-top:1px dotted #cbd2d9}}
+    .btts-accumulator-panel{grid-column:1/-1;padding:20px;background:linear-gradient(125deg,rgba(24,55,78,.96),rgba(13,27,43,.98));border:1px solid rgba(53,208,127,.28)}
+    .btts-acc-heading{margin-bottom:14px}.btts-acc-heading h3{margin:0;color:var(--text)}.btts-acc-subtitle{margin:5px 0 0;color:var(--muted);font-size:.75rem}.btts-acc-badge{padding:6px 10px;border-radius:999px;background:rgba(53,208,127,.13);color:#73e3a5;font-size:.62rem;font-weight:900;letter-spacing:.08em}
+    .popular-accumulator{display:grid;grid-template-columns:minmax(0,2fr) minmax(210px,.95fr);border:1px solid rgba(111,145,173,.3);border-radius:13px;overflow:hidden;background:rgba(5,17,29,.55);color:var(--text)}
+    .popular-accumulator-picks{padding:16px 18px;min-width:0}.popular-acc-pick{display:grid;grid-template-columns:22px 36px 36px minmax(0,1fr) auto;align-items:center;gap:9px;padding:11px 2px;border-bottom:1px solid rgba(111,145,173,.2)}
+    .popular-acc-plus{font-size:1.45rem;line-height:1;color:var(--green);text-align:center}.popular-acc-logo{width:34px;height:34px;object-fit:contain}.popular-acc-logo-fallback{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(111,145,173,.15);font-size:1rem}
+    .popular-acc-match{min-width:0}.popular-acc-match strong{display:block;font-size:.78rem;color:var(--text);overflow-wrap:anywhere}.popular-acc-match small{display:block;margin-top:3px;font-size:.66rem;color:var(--muted)}
+    .popular-acc-price{padding:6px 9px;border:1px solid rgba(53,208,127,.28);border-radius:7px;background:rgba(53,208,127,.1);color:var(--green);font-size:.76rem;font-weight:850;font-variant-numeric:tabular-nums}
+    .popular-acc-note{margin:10px 0 0;color:var(--muted);font-size:.68rem;line-height:1.5}.popular-acc-summary{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:17px 15px;border-left:1px solid rgba(111,145,173,.22);background:rgba(5,17,29,.35);text-align:center}
+    .popular-acc-kickoff{font-size:.76rem;line-height:1.4;color:var(--muted)}.popular-acc-total{font-size:2.35rem;line-height:1.1;font-weight:850;color:var(--green);font-variant-numeric:tabular-nums}.btts-acc-total-label{font-size:.56rem;letter-spacing:.14em;color:var(--muted);font-weight:900}
+    .popular-acc-bet,.popular-acc-join{width:100%;max-width:245px;min-height:40px;border:0;border-radius:8px;padding:9px 12px;font-size:.72rem;font-weight:900;cursor:pointer}
+    .popular-acc-bet{color:#142235;background:linear-gradient(100deg,#ffd52e,#f39a00)}.popular-acc-join{color:#fff;background:linear-gradient(100deg,#269b55,#3dbb70);opacity:.72;cursor:not-allowed}
+    .popular-acc-status{min-height:13px;color:var(--muted);font-size:.62rem}.popular-acc-empty{padding:14px;border:1px dashed rgba(111,145,173,.35);border-radius:8px;color:var(--muted);font-size:.75rem}
+    html[data-theme="light"] .btts-accumulator-panel{background:linear-gradient(125deg,#e6f5ec,#fff);border-color:#c8e8d5}
+    html[data-theme="light"] .popular-accumulator{background:rgba(255,255,255,.75);border-color:#d8e7de;color:#172b3c}
+    html[data-theme="light"] .popular-acc-match strong{color:#26313c}html[data-theme="light"] .popular-acc-summary{background:rgba(235,246,239,.7);border-color:#d8e7de}
+    html[data-theme="light"] .popular-acc-total{color:#087d4b}
+    @media(max-width:640px){.btts-accumulator-panel{padding:15px}.popular-accumulator{grid-template-columns:1fr}.popular-acc-summary{border-left:0;border-top:1px solid rgba(111,145,173,.22)}.popular-acc-pick{grid-template-columns:18px 30px 30px minmax(0,1fr) auto;gap:6px}.popular-acc-logo,.popular-acc-logo-fallback{width:28px;height:28px}.popular-acc-match strong{font-size:.72rem}}
     /* Popular Games spotlight */
     .popular-panel{grid-column:1/-1;padding:20px;background:linear-gradient(125deg,rgba(24,55,78,.96),rgba(13,27,43,.98));border-color:rgba(53,208,127,.28)}
     .popular-panel,.dummy-ad-panel{min-height:360px}
@@ -965,19 +970,12 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
         </div>
       </section>
 
-      <section class="panel popular-panel" id="popular-games" aria-label="Popular games">
-        <div class="section-heading">
-          <div>
-            <div class="popular-heading"><span aria-hidden="true">🔥</span><div><p class="eyebrow">Featured fixtures</p><h3>Popular Games</h3></div></div>
-            <p class="popular-subtitle">A daily spotlight on major competitions, well-followed clubs and matches in progress.</p>
-          </div>
-          <span class="muted" id="popular-count">Updating…</span>
+      <section class="panel btts-accumulator-panel" id="popular-accumulator" aria-label="BTTS accumulator">
+        <div class="section-heading btts-acc-heading"><div><p class="eyebrow">Today's multiple</p><h3>BTTS Accumulator</h3><p class="btts-acc-subtitle">Selected upcoming fixtures · Both Teams To Score</p></div><span class="btts-acc-badge">⚽ 3 PICKS</span></div>
+        <div class="popular-accumulator">
+          <div class="popular-accumulator-picks"><div id="popular-acc-picks"><div class="popular-acc-empty">Building an accumulator from available match markets…</div></div><p class="popular-acc-note" id="popular-acc-note">Selections and prices are taken from the latest available odds feed.</p></div>
+          <div class="popular-acc-summary"><div class="popular-acc-kickoff" id="popular-acc-kickoff">Today's accumulator</div><strong class="popular-acc-total" id="popular-acc-total">—</strong><span class="btts-acc-total-label">COMBINED ODDS</span><button class="popular-acc-bet" id="popular-acc-bet" type="button">BET ON THIS MULTIPLE</button><span class="popular-acc-status" id="popular-acc-status" role="status" aria-live="polite"></span><button class="popular-acc-join" id="popular-acc-join" type="button" disabled title="Betgr8 link will be added when provided">JOIN BETGR8</button></div>
         </div>
-        <div class="popular-grid" id="popular-games-list" aria-live="polite"><div class="empty-state">Finding today's featured fixtures…</div></div>
-        <section class="popular-accumulator" id="popular-accumulator" aria-label="Popular games accumulator">
-          <div class="popular-accumulator-picks"><h4 class="popular-accumulator-title">Popular Games BTTS Accumulator</h4><div id="popular-acc-picks"><div class="popular-acc-empty">Building an accumulator from available match markets…</div></div><p class="popular-acc-note" id="popular-acc-note">Selections and prices are taken from the latest available odds feed.</p></div>
-          <div class="popular-acc-summary"><div class="popular-acc-kickoff" id="popular-acc-kickoff">Today's accumulator</div><strong class="popular-acc-total" id="popular-acc-total">—</strong><button class="popular-acc-bet" id="popular-acc-bet" type="button">BET ON THIS MULTIPLE</button><span class="popular-acc-status" id="popular-acc-status" role="status" aria-live="polite"></span><button class="popular-acc-join" id="popular-acc-join" type="button" disabled title="Betgr8 link will be added when provided">JOIN BETGR8</button></div>
-        </section>
       </section>
 
       <section class="panel dummy-ad-panel" id="ad-space-popular" aria-label="Advertisement space">
@@ -1785,7 +1783,16 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
           .map(item=>{const price=Number(oddsMap[String(item.fixture.provider_id)]?.btts?.yes?.price);return Number.isFinite(price)&&price>1.01&&price<10?{...item,selectionPrice:price}:null;}).filter(Boolean).slice(0,3);
         if(selected.length<2){picksEl.innerHTML='<div class="popular-acc-empty">Not enough upcoming fixtures have verified BTTS odds right now. The accumulator will appear when at least two eligible markets are available.</div>';totalEl.textContent="—";noteEl.textContent="No odds have been estimated or filled in.";return;}
         const combined=selected.reduce((p,x)=>p*x.selectionPrice,1);picksEl.replaceChildren();
-        selected.forEach(item=>{const row=document.createElement("div");row.className="popular-acc-pick";const plus=document.createElement("span");plus.className="popular-acc-plus";plus.textContent="+";const match=document.createElement("div");match.className="popular-acc-match";const names=document.createElement("strong");names.textContent=(item.home.name||"Home")+" v "+(item.away.name||"Away");const selection=document.createElement("small");selection.textContent="Both Teams To Score — Yes";match.append(names,selection);const price=document.createElement("strong");price.className="popular-acc-price";price.textContent=item.selectionPrice.toFixed(2);row.append(plus,match,price);picksEl.appendChild(row);});
+        selected.forEach(item=>{
+          const row=document.createElement("div");row.className="popular-acc-pick";
+          const plus=document.createElement("span");plus.className="popular-acc-plus";plus.textContent="+";
+          const makeLogo=team=>{const url=team.logo_url||(team.provider_id?"https://sports.bzzoiro.com/img/team/"+encodeURIComponent(String(team.provider_id))+"/?bg=transparent":"");if(url){const img=document.createElement("img");img.className="popular-acc-logo";img.src=url;img.alt=(team.name||"Team")+" logo";img.loading="lazy";img.referrerPolicy="no-referrer";img.onerror=()=>{const fallback=document.createElement("span");fallback.className="popular-acc-logo-fallback";fallback.textContent="⚽";img.replaceWith(fallback);};return img;}const fallback=document.createElement("span");fallback.className="popular-acc-logo-fallback";fallback.textContent="⚽";return fallback;};
+          const homeLogo=makeLogo(item.home),awayLogo=makeLogo(item.away),match=document.createElement("div");match.className="popular-acc-match";
+          const names=document.createElement("strong");names.textContent=(item.home.name||"Home")+" v "+(item.away.name||"Away");
+          const selection=document.createElement("small");selection.textContent="Both Teams To Score — Yes";match.append(names,selection);
+          const price=document.createElement("strong");price.className="popular-acc-price";price.textContent=item.selectionPrice.toFixed(2);
+          row.append(plus,homeLogo,awayLogo,match,price);picksEl.appendChild(row);
+        });
         totalEl.textContent=combined.toFixed(2);const earliest=selected.map(x=>new Date(x.fixture.kickoff)).sort((a,b)=>a-b)[0];
         kickoffEl.textContent="First kick-off · "+earliest.toLocaleString("en-KE",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit",timeZone:"Africa/Nairobi"})+" EAT";
         noteEl.textContent="Combined odds multiply the displayed BTTS Yes prices. Markets and prices may change.";
@@ -1796,7 +1803,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
     async function renderPopularGames(fixtures, teamMap, leagueMap, standingMap) {
       const list = document.getElementById("popular-games-list");
       const count = document.getElementById("popular-count");
-      if (!list || !count) return;
+      // Popular Games cards are removed; continue to build the BTTS accumulator.
       const majorLeagues = ["premier league","uefa champions league","champions league","la liga","serie a","bundesliga","ligue 1"," europa league","uefa europa league","world cup","fifa world cup","afc champions league"];
       const notableClubs = ["real madrid","barcelona","manchester city","manchester united","liverpool","arsenal","chelsea","tottenham","bayern munich","borussia dortmund","paris saint-germain","psg","juventus","inter","internazionale","ac milan","napoli","atletico madrid","ajax","benfica","porto","sporting cp"];
       const normal = value => String(value || "").toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
@@ -1829,6 +1836,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
       } catch (error) { console.warn("Recent-form prediction data unavailable:",error.message); }
       const providerPredictions = await loadProviderPredictions();
       await renderPopularAccumulator(ranked);
+      if (!list || !count) return;
       const matchOfDay = ranked.find(item => !item.isLive) || ranked[0] || null;
       renderMatchOfTheDay(matchOfDay,standingMap,formMap,providerPredictions);
       list.replaceChildren();
