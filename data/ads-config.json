@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "notice": "Central SportsPredict advertising configuration. Add only approved campaign creatives and destinations. Use absolute HTTPS URLs for external images and destinations.",
+  "placements": {
+    "homepageBanner": {
+      "enabled": false,
+      "label": "SPONSORED",
+      "headline": "",
+      "description": "",
+      "image": "",
+      "imageAlt": "",
+      "destination": ""
+    },
+    "popup": {
+      "enabled": false,
+      "label": "SPONSORED",
+      "headline": "",
+      "description": "",
+      "image": "",
+      "imageAlt": "",
+      "destination": "",
+      "delaySeconds": 6,
+      "frequency": "once-per-session"
+    },
+    "matchOfWeek": {
+      "enabled": false,
+      "sponsorName": "",
+      "logo": "",
+      "destination": ""
+    },
+    "accumulator": {
+      "enabled": false,
+      "sponsorName": "",
+      "logo": "",
+      "destination": ""
+    }
+  }
+}
