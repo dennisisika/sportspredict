@@ -1019,6 +1019,77 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
     html[data-theme="light"] .motw-odds strong{color:#087d4b}
     @media(max-width:620px){.motw-match{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:6px;padding:12px 8px}.motw-odds{gap:3px}.motw-odds>div{padding:7px 2px}.motw-odds small{font-size:.48rem}.motw-odds strong{font-size:1rem}.motw-bet-button,.motw-join-button{font-size:.68rem;padding:9px 5px}.motw-centre{gap:7px}}
     @media(max-width:390px){.motw-match{grid-template-columns:1fr}.motw-centre{order:3}.motw-match>.motd-team:last-child{order:2}}
+
+    /* Final Match of the Week layout refinement: balanced teams, clear odds and consistent mobile sizing. */
+    .motw-panel{
+      grid-template-columns:minmax(0,1fr)!important;
+      justify-items:stretch!important;
+      gap:16px!important;
+      padding:clamp(18px,2.4vw,28px)!important;
+      text-align:center!important;
+    }
+    .motw-panel .motd-copy{justify-items:center;gap:5px}
+    .motw-panel .motd-copy .eyebrow{margin:0}
+    .motw-panel .motd-copy h3{margin:0;line-height:1.12}
+    .motw-panel .motd-copy p:not(.eyebrow){margin:0;line-height:1.4}
+    .motw-panel .motd-match{
+      width:100%!important;
+      max-width:980px;
+      margin:0 auto;
+      grid-template-columns:minmax(0,1fr) minmax(220px,1.2fr) minmax(0,1fr)!important;
+      gap:clamp(10px,2vw,22px)!important;
+      padding:clamp(16px,2vw,24px)!important;
+      align-items:center;
+    }
+    .motw-panel .motd-team{min-width:0;gap:10px}
+    .motw-panel .motd-team img,.motw-panel .motd-crest{
+      width:clamp(46px,5vw,64px);
+      height:clamp(46px,5vw,64px);
+      object-fit:contain;
+    }
+    .motw-panel .motd-team strong{
+      max-width:100%;
+      font-size:clamp(.78rem,1.1vw,.98rem);
+      line-height:1.3;
+      overflow-wrap:anywhere;
+      word-break:normal;
+    }
+    .motw-centre{gap:10px}
+    .motw-odds{max-width:390px;margin:0 auto;gap:7px}
+    .motw-odds>div{padding:10px 7px}
+    .motw-odds small{font-size:clamp(.52rem,.7vw,.64rem)}
+    .motw-odds strong{font-size:clamp(1rem,1.5vw,1.25rem)}
+    .motw-bet-button,.motw-join-button{min-height:43px}
+    .motw-bet-status{min-height:0}
+    @media(max-width:700px){
+      .motw-panel{padding:17px 13px!important;gap:13px!important}
+      .motw-panel .motw-match{
+        grid-template-columns:minmax(0,.82fr) minmax(0,1.45fr) minmax(0,.82fr)!important;
+        gap:7px!important;padding:14px 8px!important;
+      }
+      .motw-panel .motd-team{gap:7px}
+      .motw-panel .motd-team img,.motw-panel .motd-crest{width:40px;height:40px}
+      .motw-panel .motd-team strong{font-size:.7rem;line-height:1.25}
+      .motw-centre{gap:8px}
+      .motw-odds{gap:4px}
+      .motw-odds>div{padding:8px 3px}
+      .motw-odds small{font-size:.48rem;letter-spacing:0}
+      .motw-odds strong{font-size:1rem}
+      .motw-bet-button,.motw-join-button{font-size:.7rem;padding:9px 6px;min-height:39px}
+      .motw-centre .motd-insights{font-size:.62rem;line-height:1.35}
+    }
+    @media(max-width:390px){
+      .motw-panel .motw-match{
+        grid-template-columns:minmax(0,.78fr) minmax(0,1.5fr) minmax(0,.78fr)!important;
+        gap:4px!important;padding:12px 5px!important;
+      }
+      .motw-panel .motd-team img,.motw-panel .motd-crest{width:34px;height:34px}
+      .motw-panel .motd-team strong{font-size:.64rem}
+      .motw-odds{gap:3px}
+      .motw-odds>div{padding:7px 2px}
+      .motw-odds small{font-size:.43rem}
+      .motw-odds strong{font-size:.9rem}
+    }
   </style>
 </head>
 <body>
