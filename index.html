@@ -109,6 +109,24 @@
 
 
 
+    .goals-express-panel { position:relative; overflow:hidden; background:linear-gradient(125deg,rgba(13,37,52,.98),rgba(13,27,43,.98) 65%); }
+    .goals-express-panel::before { content:""; position:absolute; top:0; left:0; width:100%; height:3px; background:linear-gradient(90deg,#35d07f,#42c9df,transparent); }
+    .goals-express-heading { margin-bottom:13px; }
+    .goals-express-badge { flex:0 0 auto; padding:5px 9px; border:1px solid rgba(53,208,127,.28); border-radius:999px; background:rgba(53,208,127,.08); color:#7de6a8; font-size:.62rem; font-weight:900; letter-spacing:.06em; }
+    .goals-express-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+    .goals-express-card { min-width:0; padding:12px; border:1px solid #254158; border-radius:11px; background:linear-gradient(145deg,#10283a,#0a1928); }
+    .goals-express-league { display:block; overflow:hidden; color:#8ea9bc; font-size:.62rem; text-overflow:ellipsis; white-space:nowrap; }
+    .goals-express-fixture { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:6px; margin:10px 0; font-size:.72rem; font-weight:800; }
+    .goals-express-fixture span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .goals-express-fixture span:last-child { text-align:right; }
+    .goals-express-score { color:#b8f078; font-size:.86rem; white-space:nowrap; }
+    .goals-express-markets { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; }
+    .goals-express-market { padding:7px 4px; border:1px solid #29465b; border-radius:7px; background:rgba(6,18,29,.55); text-align:center; }
+    .goals-express-market strong,.goals-express-market small { display:block; }
+    .goals-express-market strong { color:#a9ed79; font-size:.67rem; }
+    .goals-express-market small { margin-top:3px; color:#8ea3b5; font-size:.55rem; }
+    .goals-express-note { margin:11px 0 0; color:var(--muted); font-size:.65rem; line-height:1.45; }
+    @media(max-width:650px) { .goals-express-grid { grid-template-columns:minmax(0,1fr); } .goals-express-card { padding:11px; } .goals-express-fixture { font-size:.78rem; } }
     .community-chat { margin:0; padding:0; border:0; }
     .chat-heading { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; }
     .chat-heading h3 { margin:0; font-size:1rem; }
@@ -1310,6 +1328,15 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
         </div>
       </section>
 
+      <section class="panel goals-express-panel" id="goals-express" aria-label="Goals Express">
+        <div class="section-heading goals-express-heading">
+          <div><p class="eyebrow">Goals Express</p><h3>Where the goals could come from</h3><span class="muted">Goal outlooks generated from the same fixture and team data used in today's predictions.</span></div>
+          <span class="goals-express-badge">⚽ GOAL WATCH</span>
+        </div>
+        <div class="goals-express-grid" id="goals-express-list" aria-live="polite"><div class="empty-state">Scanning today's fixtures for goal trends…</div></div>
+        <p class="goals-express-note" id="goals-express-note">Model estimates are indicative, not guarantees. Always check team news and available markets.</p>
+      </section>
+
       <section class="panel today-insights-panel" id="today-insights" aria-label="Today's football insights">
         <div class="section-heading">
           <div><p class="eyebrow">The daily briefing</p><h3>Today's Insights</h3><span class="muted" id="today-date">Loading today's football picture…</span></div>
@@ -2148,6 +2175,46 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
       }catch(error){picksEl.innerHTML='<div class="popular-acc-empty">Accumulator odds are temporarily unavailable.</div>';totalEl.textContent="—";noteEl.textContent="Could not load verified market prices: "+error.message;}
     }
 
+    function renderGoalsExpress(fixtures,teamMap,leagueMap,standingMap,formMap) {
+      const container=document.getElementById("goals-express-list");
+      if(!container)return;
+      const upcoming=fixtures.filter(f=>{
+        const status=String(f.status||"").toUpperCase();
+        return !/FT|FINISHED|AET|PENALTIES|ENDED|COMPLETE|CANCEL|POSTPONED|ABANDONED/.test(status);
+      }).map(f=>{
+        const home=teamMap.get(String(f.home_team_id))||{},away=teamMap.get(String(f.away_team_id))||{},league=leagueMap.get(String(f.league_id))||{};
+        const projection=calculateProjectedScore(f,standingMap,formMap);
+        const homeGoals=Number(projection.home),awayGoals=Number(projection.away),total=homeGoals+awayGoals;
+        return {f,home,away,league,homeGoals,awayGoals,total,btts:homeGoals>=1&&awayGoals>=1};
+      }).filter(x=>Number.isFinite(x.total)&&x.total>0)
+        .sort((a,b)=>b.total-a.total||new Date(a.f.kickoff||0)-new Date(b.f.kickoff||0)).slice(0,3);
+      container.replaceChildren();
+      if(!upcoming.length){
+        const empty=document.createElement("div");empty.className="empty-state";
+        empty.textContent="Not enough current team data to identify goal-watch fixtures. Check back after the next data refresh.";
+        container.appendChild(empty);return;
+      }
+      upcoming.forEach(item=>{
+        const card=document.createElement("article");card.className="goals-express-card";
+        const league=document.createElement("span");league.className="goals-express-league";
+        league.textContent=(item.league.name||"Football")+(item.league.country?" · "+item.league.country:"");
+        const fixture=document.createElement("div");fixture.className="goals-express-fixture";
+        const home=document.createElement("span");home.textContent=item.home.name||"Home";
+        const score=document.createElement("strong");score.className="goals-express-score";score.textContent=item.homeGoals.toFixed(1)+"–"+item.awayGoals.toFixed(1);
+        score.title="Projected goals for each team, rounded to one decimal place.";
+        const away=document.createElement("span");away.textContent=item.away.name||"Away";
+        fixture.append(home,score,away);
+        const markets=document.createElement("div");markets.className="goals-express-markets";
+        [["OVER 1.5",item.total>=2?"Lean":"Cautious"],["OVER 2.5",item.total>=2.7?"Lean":"Cautious"],["BTTS",item.btts?"Lean":"Cautious"]].forEach(([label,signal])=>{
+          const cell=document.createElement("div");cell.className="goals-express-market";
+          const strong=document.createElement("strong");strong.textContent=label;
+          const small=document.createElement("small");small.textContent=signal;
+          cell.append(strong,small);markets.appendChild(cell);
+        });
+        card.append(league,fixture,markets);container.appendChild(card);
+      });
+    }
+
     async function renderPopularGames(fixtures, teamMap, leagueMap, standingMap) {
       const list = document.getElementById("today-insights-list");
       const count = document.getElementById("today-insights-count");
@@ -2183,6 +2250,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
         formMap = await loadRecentFormForTeams(predictionTeamIds,new Date(firstKickoff).toISOString());
       } catch (error) { console.warn("Recent-form prediction data unavailable:",error.message); }
       const providerPredictions = await loadProviderPredictions();
+      renderGoalsExpress(fixtures,teamMap,leagueMap,standingMap,formMap);
       await renderPopularAccumulator(ranked);
       if (!list || !count) return;
       const matchOfDay = ranked.find(item => !item.isLive) || ranked[0] || null;
