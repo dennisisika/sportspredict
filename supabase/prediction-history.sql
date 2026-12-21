@@ -12,3 +12,5 @@ drop policy if exists "Public can read archived predictions" on public.predictio
 create policy "Public can read archived predictions"
   on public.prediction_history for select to anon, authenticated using (true);
 -- Inserts/updates are performed by the GitHub Actions service-role workflow.
+
+grant select on public.prediction_history to anon, authenticated;
