@@ -331,6 +331,18 @@
     html[data-theme="light"] .motd-match{background:rgba(255,255,255,.68);border-color:#d3e1e9}
     @media(max-width:700px){.motd-panel{grid-template-columns:minmax(0,1fr);gap:17px;padding:21px}.motd-match{gap:8px;padding:14px}.motd-team img,.motd-crest{width:42px;height:42px}.motd-team strong{font-size:.72rem}}
     
+    .popular-accumulator{display:grid;grid-template-columns:minmax(0,2fr) minmax(210px,.95fr);margin:14px 0 18px;border:1px solid rgba(147,163,184,.35);border-radius:13px;overflow:hidden;background:#fff;color:#202733}
+    .popular-accumulator-picks{padding:16px 18px;min-width:0}.popular-accumulator-title{margin:0 0 10px;font-size:1.05rem;font-weight:900;color:#26313c}
+    .popular-acc-pick{display:grid;grid-template-columns:25px minmax(0,1fr) auto;align-items:center;gap:9px;padding:9px 2px;border-bottom:1px solid #e4e7eb}
+    .popular-acc-plus{font-size:1.6rem;line-height:1;color:#c51d4a;text-align:center}.popular-acc-match{min-width:0}
+    .popular-acc-match strong{display:block;font-size:.78rem;color:#27313c;overflow-wrap:anywhere}.popular-acc-match small{display:block;margin-top:2px;font-size:.66rem;color:#65717d}
+    .popular-acc-price{padding:6px 9px;border:1px solid #cbd2d9;border-radius:6px;background:#f4f6f8;color:#27313c;font-size:.76rem;font-weight:800}
+    .popular-acc-note{margin:9px 0 0;color:#56616d;font-size:.68rem;line-height:1.45}.popular-acc-summary{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:17px 15px;border-left:1px dotted #cbd2d9;text-align:center;background:#fff}
+    .popular-acc-kickoff{font-size:.76rem;line-height:1.4;color:#303a45}.popular-acc-total{font-size:2.25rem;line-height:1.1;font-weight:400;color:#17212b;font-variant-numeric:tabular-nums}
+    .popular-acc-bet,.popular-acc-join{width:100%;max-width:245px;min-height:39px;border:0;border-radius:8px;padding:9px 12px;font-size:.72rem;font-weight:900;cursor:pointer}
+    .popular-acc-bet{color:#27313c;background:linear-gradient(100deg,#ffdc20,#f49a00)}.popular-acc-join{color:#fff;background:linear-gradient(100deg,#269b55,#3dbb70);opacity:.72;cursor:not-allowed}
+    .popular-acc-status{min-height:13px;color:#59636d;font-size:.62rem}.popular-acc-empty{padding:14px;border:1px dashed #aeb8c2;border-radius:8px;color:#687482;font-size:.75rem}
+    @media(max-width:640px){.popular-accumulator{grid-template-columns:1fr}.popular-acc-summary{border-left:0;border-top:1px dotted #cbd2d9}}
     /* Popular Games spotlight */
     .popular-panel{grid-column:1/-1;padding:20px;background:linear-gradient(125deg,rgba(24,55,78,.96),rgba(13,27,43,.98));border-color:rgba(53,208,127,.28)}
     .popular-panel,.dummy-ad-panel{min-height:360px}
@@ -962,6 +974,10 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
           <span class="muted" id="popular-count">Updating…</span>
         </div>
         <div class="popular-grid" id="popular-games-list" aria-live="polite"><div class="empty-state">Finding today's featured fixtures…</div></div>
+        <section class="popular-accumulator" id="popular-accumulator" aria-label="Popular games accumulator">
+          <div class="popular-accumulator-picks"><h4 class="popular-accumulator-title">Popular Games BTTS Accumulator</h4><div id="popular-acc-picks"><div class="popular-acc-empty">Building an accumulator from available match markets…</div></div><p class="popular-acc-note" id="popular-acc-note">Selections and prices are taken from the latest available odds feed.</p></div>
+          <div class="popular-acc-summary"><div class="popular-acc-kickoff" id="popular-acc-kickoff">Today's accumulator</div><strong class="popular-acc-total" id="popular-acc-total">—</strong><button class="popular-acc-bet" id="popular-acc-bet" type="button">BET ON THIS MULTIPLE</button><span class="popular-acc-status" id="popular-acc-status" role="status" aria-live="polite"></span><button class="popular-acc-join" id="popular-acc-join" type="button" disabled title="Betgr8 link will be added when provided">JOIN BETGR8</button></div>
+        </section>
       </section>
 
       <section class="panel dummy-ad-panel" id="ad-space-popular" aria-label="Advertisement space">
@@ -1759,6 +1775,24 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
       }
     }
 
+    async function renderPopularAccumulator(ranked) {
+      const picksEl=document.getElementById("popular-acc-picks"),totalEl=document.getElementById("popular-acc-total"),kickoffEl=document.getElementById("popular-acc-kickoff"),noteEl=document.getElementById("popular-acc-note");
+      if(!picksEl||!totalEl)return;
+      try{
+        const response=await fetch("data/odds.json?cache="+Date.now(),{cache:"no-store"});if(!response.ok)throw new Error("Odds feed HTTP "+response.status);
+        const oddsMap=(await response.json()).odds||{};
+        const selected=ranked.filter(item=>!item.isLive&&!item.isFinished&&item.fixture.provider_id&&item.fixture.kickoff&&new Date(item.fixture.kickoff)>new Date())
+          .map(item=>{const price=Number(oddsMap[String(item.fixture.provider_id)]?.btts?.yes?.price);return Number.isFinite(price)&&price>1.01&&price<10?{...item,selectionPrice:price}:null;}).filter(Boolean).slice(0,3);
+        if(selected.length<2){picksEl.innerHTML='<div class="popular-acc-empty">Not enough upcoming fixtures have verified BTTS odds right now. The accumulator will appear when at least two eligible markets are available.</div>';totalEl.textContent="—";noteEl.textContent="No odds have been estimated or filled in.";return;}
+        const combined=selected.reduce((p,x)=>p*x.selectionPrice,1);picksEl.replaceChildren();
+        selected.forEach(item=>{const row=document.createElement("div");row.className="popular-acc-pick";const plus=document.createElement("span");plus.className="popular-acc-plus";plus.textContent="+";const match=document.createElement("div");match.className="popular-acc-match";const names=document.createElement("strong");names.textContent=(item.home.name||"Home")+" v "+(item.away.name||"Away");const selection=document.createElement("small");selection.textContent="Both Teams To Score — Yes";match.append(names,selection);const price=document.createElement("strong");price.className="popular-acc-price";price.textContent=item.selectionPrice.toFixed(2);row.append(plus,match,price);picksEl.appendChild(row);});
+        totalEl.textContent=combined.toFixed(2);const earliest=selected.map(x=>new Date(x.fixture.kickoff)).sort((a,b)=>a-b)[0];
+        kickoffEl.textContent="First kick-off · "+earliest.toLocaleString("en-KE",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit",timeZone:"Africa/Nairobi"})+" EAT";
+        noteEl.textContent="Combined odds multiply the displayed BTTS Yes prices. Markets and prices may change.";
+        const bet=document.getElementById("popular-acc-bet");if(bet)bet.onclick=()=>{const status=document.getElementById("popular-acc-status");if(status)status.textContent="Betting partner link will be connected once the Betgr8 URL is provided.";};
+      }catch(error){picksEl.innerHTML='<div class="popular-acc-empty">Accumulator odds are temporarily unavailable.</div>';totalEl.textContent="—";noteEl.textContent="Could not load verified market prices: "+error.message;}
+    }
+
     async function renderPopularGames(fixtures, teamMap, leagueMap, standingMap) {
       const list = document.getElementById("popular-games-list");
       const count = document.getElementById("popular-count");
@@ -1794,6 +1828,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
         formMap = await loadRecentFormForTeams(predictionTeamIds,new Date(firstKickoff).toISOString());
       } catch (error) { console.warn("Recent-form prediction data unavailable:",error.message); }
       const providerPredictions = await loadProviderPredictions();
+      await renderPopularAccumulator(ranked);
       const matchOfDay = ranked.find(item => !item.isLive) || ranked[0] || null;
       renderMatchOfTheDay(matchOfDay,standingMap,formMap,providerPredictions);
       list.replaceChildren();
