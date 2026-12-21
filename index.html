@@ -1198,6 +1198,14 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
     .ad-modal-close{position:static;flex:0 0 38px;width:38px;height:38px;min-height:38px;border:1px solid rgba(255,255,255,.4);border-radius:10px;font-size:24px}
     .ad-modal-caption{margin:10px 3px 2px;color:#a8bfd1;font-size:.72rem;line-height:1.45;text-align:center}
 
+    .partner-button-stack{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;margin:14px auto 4px}
+    .partner-button-stack .partner-placeholder-button{display:flex;align-items:center;justify-content:center;width:min(100%,280px);max-width:280px;min-height:46px;padding:11px 14px;border-radius:9px;font-size:.75rem;font-weight:900;line-height:1.2;text-align:center;white-space:normal;opacity:.82;cursor:not-allowed}
+    .partner-button-stack .motw-bet-button{background:linear-gradient(100deg,#ffd52e,#f39a00);color:#18212b}
+    .partner-button-stack .motw-join-button{background:linear-gradient(100deg,#269b55,#3dbb70);color:#fff}
+    .partner-button-stack .popular-acc-bet{background:linear-gradient(100deg,#ffd52e,#f39a00);color:#18212b}
+    .partner-button-stack .popular-acc-join{background:linear-gradient(100deg,#269b55,#3dbb70);color:#fff}
+    .accumulator-partner-buttons{margin:12px auto}
+    @media(max-width:620px){.partner-button-stack{gap:10px}.partner-button-stack .partner-placeholder-button{width:min(100%,280px);min-height:46px;font-size:.72rem}}
     .homepage-ad-image{display:block;max-width:min(100%,720px);max-height:240px;margin:10px auto 0;border-radius:10px;object-fit:contain}
     .homepage-ad-link{color:inherit;text-decoration:none}
     .homepage-ad-link:hover{text-decoration:underline;text-decoration-color:#80e6a9}
@@ -1235,7 +1243,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
         <div class="motd-copy"><p class="eyebrow">Weekly betting spotlight</p><h3>Match of the Week</h3><p id="motd-competition">Loading featured fixture…</p></div>
         <div class="motd-match motw-match" id="motd-match" aria-live="polite">
           <div class="motd-team"><span class="motd-crest" id="motd-home-logo">⚽</span><strong id="motd-home">Home team</strong></div>
-          <div class="motw-centre"><span class="motd-projection-label">1X2 MARKET ODDS</span><div class="motw-odds" id="motw-odds"><div><small>1 · HOME</small><strong>—</strong></div><div><small>X · DRAW</small><strong>—</strong></div><div><small>2 · AWAY</small><strong>—</strong></div></div><span class="motd-kickoff" id="motd-kickoff">Kick-off TBC</span><span class="motd-insights" id="motd-insights" aria-hidden="true"></span><p class="partner-availability-note" id="motw-sponsor-slot">Partner placement reserved · subject to required advertising approvals.</p></div>
+          <div class="motw-centre"><span class="motd-projection-label">1X2 MARKET ODDS</span><div class="motw-odds" id="motw-odds"><div><small>1 · HOME</small><strong>—</strong></div><div><small>X · DRAW</small><strong>—</strong></div><div><small>2 · AWAY</small><strong>—</strong></div></div><span class="motd-kickoff" id="motd-kickoff">Kick-off TBC</span><span class="motd-insights" id="motd-insights" aria-hidden="true"></span><div class="partner-button-stack" aria-label="Match and partner information"><button class="motw-bet-button partner-placeholder-button" type="button" disabled> MATCH DETAILS </button><button class="motw-join-button partner-placeholder-button" type="button" disabled> PARTNER INFORMATION </button></div><p class="partner-availability-note" id="motw-sponsor-slot">Partner placement reserved · subject to required advertising approvals.</p></div>
           <div class="motd-team"><span class="motd-crest" id="motd-away-logo">⚽</span><strong id="motd-away">Away team</strong></div>
         </div>
       </section>
@@ -1244,7 +1252,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
         <div class="section-heading btts-acc-heading"><div><p class="eyebrow">Today's multiple</p><h3>BTTS Accumulator</h3><p class="btts-acc-subtitle">2–5 upcoming fixtures</p></div><span class="btts-acc-badge">⚽ 2–5 PICKS</span></div>
         <div class="popular-accumulator">
           <div class="popular-accumulator-picks"><div id="popular-acc-picks"><div class="popular-acc-empty">Building an accumulator from available match markets…</div></div><p class="popular-acc-note" id="popular-acc-note">Selections and prices are taken from the latest available odds feed.</p></div>
-          <div class="popular-acc-summary"><div class="popular-acc-kickoff" id="popular-acc-kickoff">Today's accumulator</div><strong class="popular-acc-total" id="popular-acc-total">—</strong><span class="btts-acc-total-label">COMBINED ODDS</span><p class="partner-availability-note" id="accumulator-sponsor-slot">Partner placement reserved · subject to required advertising approvals.</p></div>
+          <div class="popular-acc-summary"><div class="popular-acc-kickoff" id="popular-acc-kickoff">Today's accumulator</div><strong class="popular-acc-total" id="popular-acc-total">—</strong><span class="btts-acc-total-label">COMBINED ODDS</span><div class="partner-button-stack accumulator-partner-buttons" aria-label="Accumulator and partner information"><button class="popular-acc-bet partner-placeholder-button" type="button" disabled> ACCUMULATOR DETAILS </button><button class="popular-acc-join partner-placeholder-button" type="button" disabled> PARTNER INFORMATION </button></div><p class="partner-availability-note" id="accumulator-sponsor-slot">Partner placement reserved · subject to required advertising approvals.</p></div>
         </div>
       </section>
 
