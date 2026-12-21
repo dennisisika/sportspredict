@@ -894,6 +894,55 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
 }
 
 
+/* Phones and touch-first webviews: use a single readable homepage column even when the browser requests desktop-site layout. */
+@media (pointer:coarse) and (hover:none){
+  .content-grid{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:14px!important;
+  }
+  .content-grid>.feature,
+  .content-grid>.btts-accumulator-panel,
+  .content-grid>.popular-panel,
+  .content-grid>.dummy-ad-panel,
+  .content-grid>.today-panel,
+  .content-grid>.live-chat-overlay{
+    grid-column:1/-1!important;
+    grid-row:auto!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+  }
+  .content-grid>.live-chat-overlay{
+    display:flex!important;
+    flex-direction:column!important;
+    position:relative!important;
+    inset:auto!important;
+  }
+  .popular-accumulator{grid-template-columns:minmax(0,1fr)!important}
+  .popular-accumulator-picks{min-width:0!important}
+  .popular-acc-pick{
+    grid-template-columns:30px 30px minmax(0,1fr) auto!important;
+    gap:8px!important;
+  }
+  .popular-acc-match{min-width:0!important}
+  .popular-acc-match strong,
+  .popular-acc-match small{
+    white-space:normal!important;
+    overflow-wrap:break-word!important;
+    word-break:normal!important;
+    hyphens:auto!important;
+  }
+  .popular-acc-summary{
+    display:flex!important;
+    border-left:0!important;
+    border-top:1px solid rgba(111,145,173,.22)!important;
+  }
+}
+@media (pointer:coarse) and (hover:none) and (max-width:420px){
+  .popular-acc-pick{grid-template-columns:26px 26px minmax(0,1fr) auto!important;gap:6px!important}
+  .popular-acc-logo,.popular-acc-logo-fallback{width:25px!important;height:25px!important;flex-basis:25px!important}
+}
 /* Desktop live scoreboard layout: keep the drawer in its own grid column so it never overlays homepage fixtures. */
 @media (min-width:901px){
   .content-grid{
