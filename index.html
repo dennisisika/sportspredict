@@ -406,6 +406,34 @@
     html[data-theme="light"] .content-grid>.today-insights-panel{background:linear-gradient(155deg,#fff,#f4f8fb 70%)}
     @media(max-width:900px){.today-insights-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:640px){.content-grid>.today-insights-panel{padding:15px;margin-top:10px}.today-insights-panel>.section-heading{align-items:flex-start;flex-wrap:wrap}.today-insights-grid{grid-template-columns:1fr}.today-insights-grid .popular-card{padding:14px}.today-insights-grid .popular-teams{min-height:76px}.today-insights-grid .popular-team img{width:38px;height:38px}.insights-count{white-space:normal}}
+    .content-grid>.accuracy-panel{grid-column:1/-1;min-width:0;padding:22px;background:linear-gradient(145deg,rgba(16,42,61,.98),rgba(10,24,39,.98));border-color:rgba(53,208,127,.24)}
+    .accuracy-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px}
+    .accuracy-heading>div{display:grid;gap:5px}
+    .accuracy-heading h3{font-size:1.3rem;letter-spacing:-.03em}
+    .accuracy-live-label{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid rgba(53,208,127,.25);border-radius:999px;color:#9ce9b8;background:rgba(53,208,127,.08);font-size:.6rem;font-weight:850;letter-spacing:.08em;white-space:nowrap}
+    .accuracy-live-label span{width:7px;height:7px;border-radius:50%;background:#35d07f;box-shadow:0 0 10px #35d07f}
+    .accuracy-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .accuracy-metric{min-width:0;padding:14px;border:1px solid rgba(111,145,173,.22);border-radius:12px;background:rgba(5,17,29,.48);display:grid;gap:5px}
+    .accuracy-metric span{color:var(--muted);font-size:.68rem;font-weight:700}
+    .accuracy-metric strong{color:var(--green);font-size:clamp(1.35rem,2.5vw,1.9rem);letter-spacing:-.04em}
+    .accuracy-metric small{color:var(--muted);font-size:.62rem}
+    .accuracy-history-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 9px;font-size:.8rem}
+    .accuracy-history-head a{color:var(--green);font-size:.7rem;font-weight:800}
+    .accuracy-history{display:grid;gap:7px}
+    .accuracy-result{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:10px 12px;border:1px solid rgba(111,145,173,.18);border-radius:10px;background:rgba(5,17,29,.35)}
+    .accuracy-result-teams{min-width:0;display:grid;gap:3px}
+    .accuracy-result-teams strong{font-size:.75rem;overflow-wrap:anywhere}
+    .accuracy-result-teams small{color:var(--muted);font-size:.62rem}
+    .accuracy-result-score{font-weight:900;font-size:1rem;white-space:nowrap}
+    .accuracy-result-status{padding:5px 8px;border-radius:7px;font-size:.6rem;font-weight:850;white-space:nowrap}
+    .accuracy-result-status.good{color:#9ce9b8;background:rgba(53,208,127,.12)}
+    .accuracy-result-status.mixed{color:#f6d48b;background:rgba(245,158,11,.12)}
+    .accuracy-result-status.miss{color:#ffabb0;background:rgba(239,68,68,.12)}
+    .accuracy-status{margin:12px 0 0;color:var(--muted);font-size:.65rem;line-height:1.5}
+    html[data-theme="light"] .content-grid>.accuracy-panel{background:linear-gradient(145deg,#fff,#f1f7f4)}
+    html[data-theme="light"] .accuracy-metric,html[data-theme="light"] .accuracy-result{background:#f7fafc;border-color:#dbe5eb}
+    @media(max-width:760px){.accuracy-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.accuracy-heading{flex-wrap:wrap}}
+    @media(max-width:460px){.content-grid>.accuracy-panel{padding:15px}.accuracy-result{grid-template-columns:minmax(0,1fr) auto;gap:8px}.accuracy-result-status{grid-column:1/-1;justify-self:start}.accuracy-history-head{align-items:flex-start;flex-wrap:wrap}}
     .popular-card{position:relative;min-width:0;padding:13px;border:1px solid rgba(111,145,173,.24);border-radius:12px;background:rgba(5,17,29,.62);transition:transform .18s,border-color .18s}
     .popular-card:hover{transform:translateY(-2px);border-color:rgba(53,208,127,.5)}
     .popular-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;color:var(--muted);font-size:.65rem}
@@ -1250,7 +1278,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
       <h1 class="brand">Sports<span>Predict</span></h1>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">☀ Light mode</button>
     </div>
-    <nav aria-label="Main navigation"><a href="#home">Home</a><a href="match-intelligence.html">All Predictions</a><a href="#today-insights">Today’s Insights</a><a href="#live-centre">Live Centre</a><a href="#community">Community</a><a href="football-radar.html">Football Radar</a><a href="#statistics">Statistics</a><a href="#news">News</a></nav>
+    <nav aria-label="Main navigation"><a href="#home">Home</a><a href="match-intelligence.html">All Predictions</a><a href="#today-insights">Today’s Insights</a><a href="#live-centre">Live Centre</a><a href="#community">Community</a><a href="football-radar.html">Football Radar</a><a href="#accuracy-tracker">Accuracy</a><a href="#news">News</a></nav>
   </header>
   <main class="page-wrap" id="home">
     <section class="page-intro"><div class="intro-copy"><p class="eyebrow">THE FOOTBALL HUB</p><h2>Every match. More insight.</h2><p>Follow live scores, explore match analysis and keep up with the fixtures that matter — all in one place.</p><div class="intro-actions"><a class="intro-action intro-action-primary" href="#today-insights">Explore today’s insights</a><a class="intro-action" href="match-intelligence.html">View predictions</a></div><div class="intro-highlights"><span>● Live scores</span><span>◆ Match insights</span><span>◷ Football intelligence</span></div></div><div class="intro-side-note"><span class="intro-ball">⚽</span><strong>Stay close to the game.</strong><small>Scores, stats and analysis updated throughout matchday.</small></div></section>
@@ -1278,7 +1306,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
           <strong class="dummy-ad-title" id="homepage-ad-title">Your brand, alongside the football action.</strong>
           <span class="dummy-ad-placeholder" id="homepage-ad-description">Partner campaign space · approved creative only</span>
           <span class="dummy-ad-footnote">Sponsored content will always be clearly identified.</span>
-          <img id="homepage-ad-image" class="homepage-ad-image" alt="" hidden>
+          <img id="homepage-ad-image" class="homepage-ad-image" src="assets/demo-matchday-ad.svg" alt="Demo SportsPredict matchday advertising creative">
         </div>
       </section>
 
@@ -1290,6 +1318,22 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
         <div class="today-insights-grid" id="today-insights-list" aria-live="polite"><div class="empty-state">Preparing today's match insights…</div></div>
         <p class="refresh-note" id="today-status" role="status">Insights are based on available fixtures and league standings.</p>
       </section>
+      <section class="panel accuracy-panel" id="accuracy-tracker" aria-label="Prediction accuracy tracker">
+        <div class="section-heading accuracy-heading">
+          <div><p class="eyebrow">Transparent performance</p><h3>Prediction Accuracy Tracker</h3><span class="muted">Our archived pre-match forecasts compared with verified final scores.</span></div>
+          <span class="accuracy-live-label"><span></span> RESULTS VERIFIED</span>
+        </div>
+        <div class="accuracy-metrics" aria-live="polite">
+          <div class="accuracy-metric"><span>1X2 accuracy</span><strong id="accuracy-1x2">—</strong><small id="accuracy-1x2-count">Awaiting records</small></div>
+          <div class="accuracy-metric"><span>BTTS accuracy</span><strong id="accuracy-btts">—</strong><small id="accuracy-btts-count">Awaiting records</small></div>
+          <div class="accuracy-metric"><span>Exact score</span><strong id="accuracy-score">—</strong><small id="accuracy-score-count">Awaiting records</small></div>
+          <div class="accuracy-metric accuracy-total"><span>Completed tracked matches</span><strong id="accuracy-total">0</strong><small>Only archived forecasts are counted</small></div>
+        </div>
+        <div class="accuracy-history-head"><strong>Recent verified results</strong><a href="match-intelligence.html">Explore match analysis ↗</a></div>
+        <div class="accuracy-history" id="accuracy-history"><div class="empty-state">Preparing the prediction record…</div></div>
+        <p class="accuracy-status" id="accuracy-status" role="status">Accuracy is calculated from archived forecasts and completed results. No historical performance is assumed.</p>
+      </section>
+
       <div class="live-chat-overlay">
       <aside class="panel dashboard-panel live-panel live-drawer is-closed" id="live-centre" aria-label="Live matches" aria-hidden="true">
         <div class="live-heading"><div><div class="live-title"><span class="live-dot" aria-hidden="true"></span><h3>Live Matches</h3></div><span class="live-drawer-subtitle">Live scores and match updates</span></div><div class="live-window-actions"><span class="demo-tag" id="data-badge">LOADING</span><button class="chat-toggle" id="live-expand" type="button" aria-label="Maximise live matches" aria-pressed="false">Maximise</button><button class="chat-toggle" id="live-close" type="button" aria-label="Close live matches">×</button></div></div>
@@ -2307,6 +2351,73 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
       }
     }
 
+    async function loadAccuracyTracker() {
+      const historyEl=document.getElementById("accuracy-history");
+      const statusEl=document.getElementById("accuracy-status");
+      if(!historyEl||!supabasePublicConfig)return;
+      const setMetric=(id,value,countId,count)=>{const el=document.getElementById(id),sub=document.getElementById(countId);if(el)el.textContent=value;if(sub)sub.textContent=count;};
+      try{
+        const headers={apikey:supabasePublicConfig.publishable_key,Authorization:"Bearer "+supabasePublicConfig.publishable_key};
+        const archiveQuery=new URLSearchParams({select:"provider_event_id,prediction,captured_at",order:"captured_at.desc",limit:"500"});
+        const archiveResponse=await fetch(supabasePublicConfig.url+"/rest/v1/prediction_history?"+archiveQuery.toString(),{headers,cache:"no-store"});
+        if(!archiveResponse.ok)throw new Error(archiveResponse.status===404||archiveResponse.status===400?"Prediction archive table is not set up yet. Run supabase/prediction-history.sql in your Supabase SQL Editor.":"Prediction archive returned HTTP "+archiveResponse.status);
+        const archive=await archiveResponse.json();
+        if(!archive.length){historyEl.innerHTML='<div class="empty-state">No archived predictions yet. The tracker will begin recording once the archive table is enabled and upcoming forecasts are captured.</div>';statusEl.textContent="Waiting for the first pre-match prediction snapshots. Historical accuracy will not be estimated.";return;}
+        const ids=[...new Set(archive.map(row=>String(row.provider_event_id)).filter(id=>/^\d+$/.test(id)))];
+        if(!ids.length)throw new Error("Archived prediction IDs are not in the expected format.");
+        const fixtureQuery=new URLSearchParams({select:"provider_id,home_team_id,away_team_id,league_id,kickoff,status,home_score,away_score",provider_id:"in.("+ids.join(",")+")",order:"kickoff.desc",limit:"1000"});
+        const fixtureResponse=await fetch(supabasePublicConfig.url+"/rest/v1/fixtures?"+fixtureQuery.toString(),{headers,cache:"no-store"});
+        if(!fixtureResponse.ok)throw new Error("Could not match archived predictions with fixture results (HTTP "+fixtureResponse.status+").");
+        const fixtures=await fixtureResponse.json();
+        const completed=fixtures.filter(f=>isCompletedFixture(f)&&f.home_score!==null&&f.away_score!==null);
+        const teamIds=[...new Set(completed.flatMap(f=>[f.home_team_id,f.away_team_id]).filter(Boolean))];
+        const inFilter=values=>"in.("+values.map(v=>String(v).replace(/[(),]/g,"")).join(",")+")";
+        const teamResponse=teamIds.length?await fetch(supabasePublicConfig.url+"/rest/v1/teams?"+new URLSearchParams({select:"id,name",id:inFilter(teamIds),limit:"500"}),{headers,cache:"no-store"}):{ok:true,json:async()=>[]};
+        if(!teamResponse.ok)throw new Error("Could not load team names for verified results.");
+        const teams=await teamResponse.json(),teamMap=new Map(teams.map(t=>[String(t.id),t.name]));
+        const archived=new Map(archive.map(row=>[String(row.provider_event_id),row.prediction||{}]));
+        const records=completed.map(f=>{
+          const p=archived.get(String(f.provider_id))||{},mr=p.match_result||{};
+          const probs=[["HOME",Number(mr.prob_home)],["DRAW",Number(mr.prob_draw)],["AWAY",Number(mr.prob_away)]].filter(x=>Number.isFinite(x[1]));
+          const predicted=probs.length?probs.sort((a,b)=>b[1]-a[1])[0][0]:null;
+          const actual=Number(f.home_score)>Number(f.away_score)?"HOME":Number(f.home_score)<Number(f.away_score)?"AWAY":"DRAW";
+          const bttsProbability=Number(p.btts?.prob_yes);
+          const bttsPrediction=Number.isFinite(bttsProbability)?bttsProbability>=50:null;
+          const bttsActual=Number(f.home_score)>0&&Number(f.away_score)>0;
+          const predictedScore=String(p.score?.most_likely||"");
+          const actualScore=Number(f.home_score)+"-"+Number(f.away_score);
+          return {f,predicted,actual,bttsPrediction,bttsActual,predictedScore,actualScore,oneX2Hit:predicted===actual,bttsHit:bttsPrediction===bttsActual,scoreHit:predictedScore===actualScore};
+        }).filter(r=>r.predicted||r.bttsPrediction!==null||r.predictedScore);
+        const pct=(hits,total)=>total?Math.round(hits/total*100)+"%":"—";
+        const one=records.filter(r=>r.predicted),btts=records.filter(r=>r.bttsPrediction!==null),score=records.filter(r=>r.predictedScore);
+        setMetric("accuracy-1x2",pct(one.filter(r=>r.oneX2Hit).length,one.length),"accuracy-1x2-count",one.length+" evaluated");
+        setMetric("accuracy-btts",pct(btts.filter(r=>r.bttsHit).length,btts.length),"accuracy-btts-count",btts.length+" evaluated");
+        setMetric("accuracy-score",pct(score.filter(r=>r.scoreHit).length,score.length),"accuracy-score-count",score.length+" evaluated");
+        const totalEl=document.getElementById("accuracy-total");if(totalEl)totalEl.textContent=String(records.length);
+        historyEl.replaceChildren();
+        records.sort((a,b)=>new Date(b.f.kickoff)-new Date(a.f.kickoff)).slice(0,8).forEach(r=>{
+          const row=document.createElement("div");row.className="accuracy-result";
+          const names=document.createElement("div");names.className="accuracy-result-teams";
+          const title=document.createElement("strong");title.textContent=(teamMap.get(String(r.f.home_team_id))||"Home")+" vs "+(teamMap.get(String(r.f.away_team_id))||"Away");
+          const detail=document.createElement("small");detail.textContent="Predicted "+(r.predicted||"—")+" · Actual "+r.actual+(r.predictedScore?" · Score forecast "+r.predictedScore:"");
+          names.append(title,detail);
+          const final=document.createElement("span");final.className="accuracy-result-score";final.textContent=r.actualScore;
+          const checks=[r.oneX2Hit,r.bttsHit,r.scoreHit].filter(x=>x!==undefined);
+          const hits=[r.oneX2Hit,r.bttsHit,r.scoreHit].filter(x=>x===true).length;
+          const badge=document.createElement("span");badge.className="accuracy-result-status "+(hits===checks.length&&checks.length?"good":hits?"mixed":"miss");badge.textContent=hits+"/"+checks.length+" checks correct";
+          row.append(names,final,badge);historyEl.appendChild(row);
+        });
+        if(!records.length){historyEl.innerHTML='<div class="empty-state">Archived forecasts are waiting for matching completed fixture results.</div>';}
+        statusEl.textContent="Based on "+records.length+" completed fixtures with archived forecasts. Each percentage uses only matches with that prediction market available.";
+      }catch(error){
+        historyEl.innerHTML='<div class="empty-state">Accuracy records are temporarily unavailable.</div>';
+        statusEl.textContent=error.message||"Could not load verified accuracy records.";
+        setMetric("accuracy-1x2","—","accuracy-1x2-count","Awaiting archive setup");
+        setMetric("accuracy-btts","—","accuracy-btts-count","Awaiting archive setup");
+        setMetric("accuracy-score","—","accuracy-score-count","Awaiting archive setup");
+      }
+    }
+
     async function loadTodaysGames() {
       const list = document.getElementById("today-insights-list");
       const status = document.getElementById("today-status");
@@ -2367,6 +2478,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
         });
         renderPopularGames(fixtures,teamMap,leagueMap,standingMap);
         status.textContent = "Daily insights selected from " + fixtures.length + " fixtures · Updated " + new Date().toLocaleTimeString("en-KE",{timeZone:"Africa/Nairobi"}) + " EAT";
+        await loadAccuracyTracker();
         return;
       } catch (error) {
         list.replaceChildren();
