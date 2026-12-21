@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-21T17:51:38.818081+00:00",
+  "fetched_at": "2026-12-21T17:53:14.216442+00:00",
   "source": "events/live (status-verified)",
   "diagnostics": {
     "primary_count": 5,
@@ -34,7 +34,7 @@
         "live_websocket": true,
         "websocket_plus": true,
         "realtime_odds": true,
-        "last_updated": "2026-12-21T17:51:08Z"
+        "last_updated": "2026-12-21T17:52:09Z"
       },
       {
         "id": 606254,
@@ -58,7 +58,7 @@
         "live_websocket": true,
         "websocket_plus": true,
         "realtime_odds": true,
-        "last_updated": "2026-12-21T17:51:08Z"
+        "last_updated": "2026-12-21T17:52:09Z"
       },
       {
         "id": 643295,
@@ -82,7 +82,7 @@
         "live_websocket": true,
         "websocket_plus": true,
         "realtime_odds": true,
-        "last_updated": "2026-12-21T17:51:08Z"
+        "last_updated": "2026-12-21T17:52:09Z"
       },
       {
         "id": 655933,
@@ -106,7 +106,7 @@
         "live_websocket": true,
         "websocket_plus": true,
         "realtime_odds": true,
-        "last_updated": "2026-12-21T17:51:08Z"
+        "last_updated": "2026-12-21T17:52:09Z"
       },
       {
         "id": 657415,
@@ -130,7 +130,7 @@
         "live_websocket": true,
         "websocket_plus": true,
         "realtime_odds": true,
-        "last_updated": "2026-12-21T17:51:08Z"
+        "last_updated": "2026-12-21T17:52:09Z"
       }
     ]
   }
