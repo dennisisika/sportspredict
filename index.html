@@ -1269,7 +1269,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
       <section class="panel today-insights-panel" id="today-insights" aria-label="Today's football insights">
         <div class="section-heading">
           <div><p class="eyebrow">The daily briefing</p><h3>Today's Insights</h3><span class="muted" id="today-date">Loading today's football picture…</span></div>
-          <a class="insights-view-all" href="match-intelligence.html">Explore all predictions ↗</a>
+          <span class="insights-count" id="today-insights-count">Selecting standout fixtures…</span><a class="insights-view-all" href="match-intelligence.html">Explore all predictions ↗</a>
         </div>
         <div class="today-insights-grid" id="today-insights-list" aria-live="polite"><div class="empty-state">Preparing today's match insights…</div></div>
         <p class="refresh-note" id="today-status" role="status">Insights are based on available fixtures and league standings.</p>
@@ -2089,8 +2089,8 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
     }
 
     async function renderPopularGames(fixtures, teamMap, leagueMap, standingMap) {
-      const list = document.getElementById("popular-games-list");
-      const count = document.getElementById("popular-count");
+      const list = document.getElementById("today-insights-list");
+      const count = document.getElementById("today-insights-count");
       // Popular Games cards are removed; continue to build the BTTS accumulator.
       const majorLeagues = ["premier league","uefa champions league","champions league","la liga","serie a","bundesliga","ligue 1"," europa league","uefa europa league","world cup","fifa world cup","afc champions league"];
       const notableClubs = ["real madrid","barcelona","manchester city","manchester united","liverpool","arsenal","chelsea","tottenham","bayern munich","borussia dortmund","paris saint-germain","psg","juventus","inter","internazionale","ac milan","napoli","atletico madrid","ajax","benfica","porto","sporting cp"];
@@ -2115,7 +2115,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
         return {fixture,league,home,away,score,isLive,isFinished};
       }).filter(item => item.score > 0 && !item.isFinished)
         .sort((a,b) => b.score-a.score || new Date(a.fixture.kickoff || 0)-new Date(b.fixture.kickoff || 0))
-        .slice(0,100);
+        .slice(0,3);
       const predictionTeamIds = ranked.flatMap(item => [item.fixture.home_team_id,item.fixture.away_team_id]);
       let formMap = new Map();
       try {
@@ -2295,7 +2295,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
       const list = document.getElementById("today-insights-list");
       const status = document.getElementById("today-status");
       const dateLabel = document.getElementById("today-date");
-      const button = null;
+      const button = {disabled:false};
       const range = todayLocalRange();
       dateLabel.textContent = range.label + " · East Africa Time";
       status.textContent = "Checking today's fixtures…";
@@ -2350,155 +2350,8 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
           if (!standingMap.has(key)) standingMap.set(key,row);
         });
         renderPopularGames(fixtures,teamMap,leagueMap,standingMap);
-        const countries = new Map();
-        fixtures.forEach(fixture => {
-          const league = leagueMap.get(String(fixture.league_id));
-          const raw = fixture.raw_data && typeof fixture.raw_data === "object" ? fixture.raw_data : {};
-          const event = normaliseEvent({
-            ...raw,
-            home_score: fixture.home_score ?? raw.home_score,
-            away_score: fixture.away_score ?? raw.away_score,
-            status: fixture.status || raw.status
-          });
-          const country = (league?.country || "").trim() || "International / country not listed";
-          const leagueName = league?.name || event.league || "Other fixtures";
-          if (!countries.has(country)) countries.set(country,new Map());
-          const leaguesInCountry = countries.get(country);
-          if (!leaguesInCountry.has(leagueName)) leaguesInCountry.set(leagueName,[]);
-          leaguesInCountry.get(leagueName).push({fixture,event,league,home:teamMap.get(String(fixture.home_team_id)) || {},away:teamMap.get(String(fixture.away_team_id)) || {}});
-        });
-        const priorityCountries = ["England","Spain","Italy","Germany","France","Portugal"];
-        const priorityLeagues = ["Premier League","La Liga","Serie A","Bundesliga","Ligue 1","Primeira Liga"];
-        const europeanCountries = new Set(["Albania","Andorra","Armenia","Austria","Azerbaijan","Belarus","Belgium","Bosnia and Herzegovina","Bulgaria","Croatia","Cyprus","Czech Republic","Czechia","Denmark","England","Estonia","Faroe Islands","Finland","France","Georgia","Germany","Gibraltar","Greece","Hungary","Iceland","Ireland","Israel","Italy","Kazakhstan","Kosovo","Latvia","Liechtenstein","Lithuania","Luxembourg","Malta","Moldova","Monaco","Montenegro","Netherlands","North Macedonia","Northern Ireland","Norway","Poland","Portugal","Romania","Russia","San Marino","Scotland","Serbia","Slovakia","Slovenia","Spain","Sweden","Switzerland","Turkey","Türkiye","Ukraine","Wales"]);
-        const countryOrder = [...countries.keys()].sort((a,b) => {
-          if (a.trim().toLowerCase() === "europe") return -1;
-          if (b.trim().toLowerCase() === "europe") return 1;
-          const ai = priorityCountries.findIndex(name => name.toLowerCase() === a.toLowerCase());
-          const bi = priorityCountries.findIndex(name => name.toLowerCase() === b.toLowerCase());
-          if (ai !== -1 || bi !== -1) return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
-          const aEurope = europeanCountries.has(a.trim());
-          const bEurope = europeanCountries.has(b.trim());
-          if (aEurope !== bEurope) return aEurope ? -1 : 1;
-          if (a === "International / country not listed") return 1;
-          if (b === "International / country not listed") return -1;
-          return a.localeCompare(b);
-        });
-        countryOrder.forEach(country => {
-          const leaguesInCountry = countries.get(country);
-          const countryGroup = document.createElement("section");
-          countryGroup.className = "today-country-group";
-          const countryHeading = document.createElement("h4");
-          countryHeading.className = "today-country-heading";
-          const countryCount = [...leaguesInCountry.values()].reduce((total,items) => total + items.length,0);
-          const countryFlagIcon = document.createElement("span");
-          countryFlagIcon.className = "today-country-flag";
-          countryFlagIcon.textContent = countryFlag(country);
-          const countryLabel = document.createElement("span");
-          countryLabel.textContent = country + " · " + countryCount + (countryCount === 1 ? " match" : " matches");
-          countryHeading.append(countryFlagIcon,countryLabel);
-          countryGroup.appendChild(countryHeading);
-          const leagueOrder = [...leaguesInCountry.keys()].sort((a,b) => {
-            const ai = priorityLeagues.findIndex(name => name.toLowerCase() === a.toLowerCase());
-            const bi = priorityLeagues.findIndex(name => name.toLowerCase() === b.toLowerCase());
-            if (ai !== -1 || bi !== -1) return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
-            return a.localeCompare(b);
-          });
-          leagueOrder.forEach(leagueName => {
-            const matches = leaguesInCountry.get(leagueName);
-            const leagueGroup = document.createElement("details");
-            leagueGroup.className = "today-league-group";
-            leagueGroup.open = true;
-            const leagueHeading = document.createElement("summary");
-            leagueHeading.className = "today-league-title";
-            const leagueLogo = safeLogo(matches[0]?.league?.logo_url || (matches[0]?.league?.provider_id ? "https://sports.bzzoiro.com/img/league/" + encodeURIComponent(String(matches[0].league.provider_id)) + "/?bg=transparent" : ""),leagueName);
-            if (leagueLogo) {
-              leagueLogo.className = "today-league-logo";
-              leagueLogo.alt = leagueName + " logo";
-              leagueHeading.appendChild(leagueLogo);
-            }
-            const leagueLabel = document.createElement("span");
-            leagueLabel.textContent = leagueName;
-            const leagueCount = document.createElement("span");
-            leagueCount.className = "today-league-count";
-            leagueCount.textContent = matches.length + (matches.length === 1 ? " match" : " matches");
-            leagueHeading.append(leagueLabel,leagueCount);
-            const cards = document.createElement("div");
-            cards.className = "today-fixtures";
-            matches.forEach(({fixture,event,home,away}) => {
-              const card = document.createElement("article");
-              card.className = "today-fixture";
-              const meta = document.createElement("div");
-              meta.className = "today-kickoff";
-              const kickoff = document.createElement("time");
-              kickoff.textContent = fixture.kickoff ? new Date(fixture.kickoff).toLocaleTimeString("en-KE",{hour:"2-digit",minute:"2-digit",timeZone:"Africa/Nairobi"}) + " EAT" : "Time TBC";
-              if (fixture.kickoff) kickoff.dateTime = fixture.kickoff;
-              const matchStatus = document.createElement("span");
-              const liveToday = isLiveMatch(event);
-              matchStatus.className = "today-status" + (liveToday ? " is-live" : "");
-              matchStatus.textContent = liveToday ? displayMatchStatus(event.status,event.minute ?? event.elapsed ?? event.match_minute) : (event.status || "SCHEDULED");
-              meta.append(kickoff,matchStatus);
-              const row = document.createElement("div");
-              row.className = "today-team-line";
-              const homeEl = document.createElement("div");
-              homeEl.className = "today-team";
-              const homeLogo = safeLogo(resolveTeamLogo(home,event,"home"),home.name);
-              if (homeLogo) homeEl.appendChild(homeLogo);
-              const homeName = document.createElement("span");
-              homeName.className = "today-team-name";
-              homeName.textContent = home.name || event.home;
-              homeEl.appendChild(homeName);
-              const vs = document.createElement("span");
-              vs.className = "today-vs";
-              const hasScore = fixture.home_score !== null && fixture.home_score !== undefined && fixture.away_score !== null && fixture.away_score !== undefined;
-              vs.textContent = hasScore ? fixture.home_score + " - " + fixture.away_score : "VS";
-              const awayEl = document.createElement("div");
-              awayEl.className = "today-team away";
-              const awayName = document.createElement("span");
-              awayName.className = "today-team-name";
-              awayName.textContent = away.name || event.away;
-              awayEl.appendChild(awayName);
-              const awayLogo = safeLogo(resolveTeamLogo(away,event,"away"),away.name);
-              if (awayLogo) awayEl.appendChild(awayLogo);
-              row.append(homeEl,vs,awayEl);
-              const homeStanding = standingMap.get(String(fixture.home_team_id) + ":" + String(fixture.league_id));
-              const awayStanding = standingMap.get(String(fixture.away_team_id) + ":" + String(fixture.league_id));
-              const stats = document.createElement("div");
-              stats.className = "today-team-stats";
-              const summary = (label,standing) => standing
-                ? label + " " + (standing.position ?? "—") + " · P " + (standing.played ?? "—") + " · GF " + (standing.goals_for ?? "—") + " · GA " + (standing.goals_against ?? "—") + " · Pts " + (standing.points ?? "—")
-                : label + " stats unavailable";
-              stats.textContent = summary("H",homeStanding) + "  |  " + summary("A",awayStanding);
-              stats.title = "H = Home team · A = Away team";
-              card.append(meta,row,stats);
-              const analysisToggle = document.createElement("button");
-              analysisToggle.type = "button";
-              analysisToggle.className = "today-analysis-toggle";
-              analysisToggle.textContent = "＋ Analyse match";
-              analysisToggle.setAttribute("aria-expanded","false");
-              const analysisPanel = document.createElement("div");
-              analysisPanel.className = "today-analysis";
-              analysisPanel.hidden = true;
-              analysisToggle.addEventListener("click",async () => {
-                const opening = analysisPanel.hidden;
-                analysisPanel.hidden = !opening;
-                analysisToggle.setAttribute("aria-expanded",String(opening));
-                analysisToggle.textContent = opening ? "− Hide analysis" : "＋ Analyse match";
-                if (opening && !analysisPanel.dataset.loaded && !analysisPanel.dataset.loading) {
-                  analysisPanel.dataset.loading = "true";
-                  await loadMatchAnalysis(fixture,home,away,standingMap,analysisPanel);
-                  analysisPanel.dataset.loaded = "true";
-                  delete analysisPanel.dataset.loading;
-                }
-              });
-              card.append(analysisToggle,analysisPanel);
-              cards.appendChild(card);
-            });
-            leagueGroup.append(leagueHeading,cards);
-            countryGroup.appendChild(leagueGroup);
-          });
-          list.appendChild(countryGroup);
-        });
-        status.textContent = fixtures.length + " fixtures across " + leagueIds.length + " competitions · Updated " + new Date().toLocaleTimeString("en-KE",{timeZone:"Africa/Nairobi"}) + " EAT";
+        status.textContent = "Daily insights selected from " + fixtures.length + " fixtures · Updated " + new Date().toLocaleTimeString("en-KE",{timeZone:"Africa/Nairobi"}) + " EAT";
+        return;
       } catch (error) {
         list.replaceChildren();
         const empty = document.createElement("div");
