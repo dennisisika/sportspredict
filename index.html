@@ -2821,6 +2821,22 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
           const slot = document.getElementById(id);
           if (slot && placement.enabled && placement.sponsorName) {
             slot.textContent = "Sponsored by " + placement.sponsorName;
+            const logoUrl = adSafeUrl(placement.logo);
+            const destination = adSafeUrl(placement.destination);
+            if (logoUrl) {
+              const logo = document.createElement("img");
+              logo.src = logoUrl; logo.alt = placement.sponsorName + " logo";
+              logo.loading = "lazy"; logo.style.cssText = "width:auto;height:20px;max-width:90px;object-fit:contain;vertical-align:middle;margin-left:8px";
+              slot.appendChild(logo);
+            }
+            if (destination) {
+              const link = document.createElement("a");
+              link.href = destination; link.target = "_blank";
+              link.rel = "sponsored nofollow noopener noreferrer";
+              link.textContent = " · Sponsor details";
+              link.style.cssText = "color:inherit;text-decoration:underline;margin-left:6px";
+              slot.appendChild(link);
+            }
             slot.classList.add("is-sponsored");
           }
         });
