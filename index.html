@@ -1197,6 +1197,12 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
     .ad-modal img{max-height:76vh}
     .ad-modal-close{position:static;flex:0 0 38px;width:38px;height:38px;min-height:38px;border:1px solid rgba(255,255,255,.4);border-radius:10px;font-size:24px}
     .ad-modal-caption{margin:10px 3px 2px;color:#a8bfd1;font-size:.72rem;line-height:1.45;text-align:center}
+
+    .homepage-ad-image{display:block;max-width:min(100%,720px);max-height:240px;margin:10px auto 0;border-radius:10px;object-fit:contain}
+    .homepage-ad-link{color:inherit;text-decoration:none}
+    .homepage-ad-link:hover{text-decoration:underline;text-decoration-color:#80e6a9}
+    .partner-availability-note.is-sponsored{border-style:solid;border-color:rgba(53,208,127,.32);color:#9ce9b8}
+
     @media(max-width:760px){
       .page-intro{grid-template-columns:minmax(0,1fr);gap:16px;padding:21px}
       .intro-side-note{grid-template-columns:auto 1fr;justify-items:start;text-align:left;padding:12px}
@@ -1212,7 +1218,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
 </head>
 <body>
   <div class="ad-modal-backdrop" id="ad-modal" role="dialog" aria-modal="true" aria-label="SportsPredict advertisement" hidden>
-    <div class="ad-modal"><div class="ad-modal-topline"><span>SPORTSPREDICT · ADVERTISING</span><button class="ad-modal-close" id="ad-modal-close" type="button" aria-label="Close advertisement">×</button></div><img src="assets/sportspredict-ad.svg" alt="Advertising opportunities on SportsPredict"><p class="ad-modal-caption">A football-focused audience. Flexible sponsored placements across desktop and mobile.</p></div>
+    <div class="ad-modal" id="ad-modal-content"><div class="ad-modal-topline"><span id="popup-ad-label">SPORTSPREDICT · ADVERTISING</span><button class="ad-modal-close" id="ad-modal-close" type="button" aria-label="Close advertisement">×</button></div><img id="popup-ad-image" src="assets/sportspredict-ad.svg" alt="Advertising opportunities on SportsPredict"><p class="ad-modal-caption" id="popup-ad-caption">A football-focused audience. Flexible sponsored placements across desktop and mobile.</p></div>
   </div>
 
   <header class="site-header">
@@ -1229,7 +1235,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
         <div class="motd-copy"><p class="eyebrow">Weekly betting spotlight</p><h3>Match of the Week</h3><p id="motd-competition">Loading featured fixture…</p></div>
         <div class="motd-match motw-match" id="motd-match" aria-live="polite">
           <div class="motd-team"><span class="motd-crest" id="motd-home-logo">⚽</span><strong id="motd-home">Home team</strong></div>
-          <div class="motw-centre"><span class="motd-projection-label">1X2 MARKET ODDS</span><div class="motw-odds" id="motw-odds"><div><small>1 · HOME</small><strong>—</strong></div><div><small>X · DRAW</small><strong>—</strong></div><div><small>2 · AWAY</small><strong>—</strong></div></div><span class="motd-kickoff" id="motd-kickoff">Kick-off TBC</span><span class="motd-insights" id="motd-insights" aria-hidden="true"></span><p class="partner-availability-note">Partner placement reserved · subject to required advertising approvals.</p></div>
+          <div class="motw-centre"><span class="motd-projection-label">1X2 MARKET ODDS</span><div class="motw-odds" id="motw-odds"><div><small>1 · HOME</small><strong>—</strong></div><div><small>X · DRAW</small><strong>—</strong></div><div><small>2 · AWAY</small><strong>—</strong></div></div><span class="motd-kickoff" id="motd-kickoff">Kick-off TBC</span><span class="motd-insights" id="motd-insights" aria-hidden="true"></span><p class="partner-availability-note" id="motw-sponsor-slot">Partner placement reserved · subject to required advertising approvals.</p></div>
           <div class="motd-team"><span class="motd-crest" id="motd-away-logo">⚽</span><strong id="motd-away">Away team</strong></div>
         </div>
       </section>
@@ -1238,16 +1244,17 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
         <div class="section-heading btts-acc-heading"><div><p class="eyebrow">Today's multiple</p><h3>BTTS Accumulator</h3><p class="btts-acc-subtitle">2–5 upcoming fixtures</p></div><span class="btts-acc-badge">⚽ 2–5 PICKS</span></div>
         <div class="popular-accumulator">
           <div class="popular-accumulator-picks"><div id="popular-acc-picks"><div class="popular-acc-empty">Building an accumulator from available match markets…</div></div><p class="popular-acc-note" id="popular-acc-note">Selections and prices are taken from the latest available odds feed.</p></div>
-          <div class="popular-acc-summary"><div class="popular-acc-kickoff" id="popular-acc-kickoff">Today's accumulator</div><strong class="popular-acc-total" id="popular-acc-total">—</strong><span class="btts-acc-total-label">COMBINED ODDS</span><p class="partner-availability-note">Partner placement reserved · subject to required advertising approvals.</p></div>
+          <div class="popular-acc-summary"><div class="popular-acc-kickoff" id="popular-acc-kickoff">Today's accumulator</div><strong class="popular-acc-total" id="popular-acc-total">—</strong><span class="btts-acc-total-label">COMBINED ODDS</span><p class="partner-availability-note" id="accumulator-sponsor-slot">Partner placement reserved · subject to required advertising approvals.</p></div>
         </div>
       </section>
 
       <section class="panel dummy-ad-panel" id="ad-space-popular" aria-label="Advertisement space">
         <div class="dummy-ad-content">
-          <span class="dummy-ad-label">SPONSORED PLACEMENT</span>
-          <strong class="dummy-ad-title">Your brand, alongside the football action.</strong>
-          <span class="dummy-ad-placeholder">Partner campaign space · approved creative only</span>
+          <span class="dummy-ad-label" id="homepage-ad-label">SPONSORED PLACEMENT</span>
+          <strong class="dummy-ad-title" id="homepage-ad-title">Your brand, alongside the football action.</strong>
+          <span class="dummy-ad-placeholder" id="homepage-ad-description">Partner campaign space · approved creative only</span>
           <span class="dummy-ad-footnote">Sponsored content will always be clearly identified.</span>
+          <img id="homepage-ad-image" class="homepage-ad-image" alt="" hidden>
         </div>
       </section>
 
@@ -2766,16 +2773,105 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
     adClose.addEventListener("click",closeAdModal);
     adModal.addEventListener("click",event=>{if(event.target===adModal)closeAdModal();});
     document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!adModal.hidden)closeAdModal();});
-    // Show the SportsPredict house advertisement once per browser session, not on every refresh.
-    const houseAdShown = sessionStorage.getItem("sportspredict-house-ad-shown") === "1";
-    if (!houseAdShown) {
-      window.setTimeout(() => {
-        if (adModal.hidden) {
-          sessionStorage.setItem("sportspredict-house-ad-shown","1");
-          showAdModal();
+    // Advertising campaigns are controlled centrally in data/ads-config.json.
+    const adSafeUrl = value => {
+      try { const url = new URL(String(value || ""), window.location.href); return url.protocol === "https:" ? url.href : ""; }
+      catch (_) { return ""; }
+    };
+    const adSetImage = (image, alt, destination, container) => {
+      const src = adSafeUrl(image);
+      if (!src || !container) return;
+      const img = document.createElement("img");
+      img.src = src; img.alt = String(alt || "Sponsored advertisement"); img.loading = "lazy";
+      img.style.maxWidth = "100%"; img.style.height = "auto"; img.style.objectFit = "contain";
+      const href = adSafeUrl(destination);
+      if (href) {
+        const link = document.createElement("a");
+        link.href = href; link.target = "_blank"; link.rel = "sponsored nofollow noopener noreferrer";
+        link.setAttribute("aria-label", img.alt); link.appendChild(img); container.appendChild(link);
+      } else container.appendChild(img);
+    };
+    async function loadAdCampaigns() {
+      try {
+        const response = await fetch("data/ads-config.json?v=1", {cache:"no-store"});
+        if (!response.ok) throw new Error("Ad configuration unavailable");
+        const config = await response.json();
+        const placements = config && config.placements ? config.placements : {};
+        const banner = placements.homepageBanner || {};
+        if (banner.enabled) {
+          const label = document.getElementById("homepage-ad-label");
+          const title = document.getElementById("homepage-ad-title");
+          const description = document.getElementById("homepage-ad-description");
+          const image = document.getElementById("homepage-ad-image");
+          if (label) label.textContent = banner.label || "SPONSORED";
+          if (title) title.textContent = banner.headline || "Sponsored partner";
+          if (description) description.textContent = banner.description || "";
+          if (image && adSafeUrl(banner.image)) {
+            image.src = adSafeUrl(banner.image); image.alt = banner.imageAlt || "Sponsored advertisement"; image.hidden = false;
+          }
+          const destination = adSafeUrl(banner.destination);
+          if (destination && title && title.parentElement) {
+            const link = document.createElement("a"); link.href = destination; link.target = "_blank";
+            link.rel = "sponsored nofollow noopener noreferrer"; link.className = "homepage-ad-link";
+            title.parentElement.insertBefore(link,title); link.appendChild(title);
+          }
         }
-      }, 5500);
+        [["matchOfWeek","motw-sponsor-slot"],["accumulator","accumulator-sponsor-slot"]].forEach(([key,id]) => {
+          const placement = placements[key] || {};
+          const slot = document.getElementById(id);
+          if (slot && placement.enabled && placement.sponsorName) {
+            slot.textContent = "Sponsored by " + placement.sponsorName;
+            slot.classList.add("is-sponsored");
+          }
+        });
+        const popup = placements.popup || {};
+        if (popup.enabled) {
+          const label = document.getElementById("popup-ad-label");
+          const caption = document.getElementById("popup-ad-caption");
+          const image = document.getElementById("popup-ad-image");
+          if (label) label.textContent = popup.label || "SPONSORED";
+          if (caption) caption.textContent = popup.description || popup.headline || "Sponsored advertisement";
+          if (image && adSafeUrl(popup.image)) {
+            image.src = adSafeUrl(popup.image); image.alt = popup.imageAlt || "Sponsored advertisement";
+            const destination = adSafeUrl(popup.destination);
+            if (destination) {
+              const link = document.createElement("a"); link.href = destination; link.target = "_blank";
+              link.rel = "sponsored nofollow noopener noreferrer"; image.parentNode.insertBefore(link,image); link.appendChild(image);
+            }
+          }
+        }
+        const delay = Math.max(1,Math.min(60,Number(popup.delaySeconds) || 6)) * 1000;
+        const frequency = popup.frequency || "once-per-session";
+        const storageKey = "sportspredict-popup-" + (popup.enabled ? "campaign" : "house");
+        const today = new Date().toISOString().slice(0,10);
+        let alreadyShown = false;
+        try {
+          alreadyShown = frequency === "once-per-day"
+            ? localStorage.getItem(storageKey) === today
+            : sessionStorage.getItem(storageKey) === "1";
+        } catch (_) {}
+        if (!alreadyShown) window.setTimeout(() => {
+          if (adModal.hidden) {
+            try {
+              if (frequency === "once-per-day") localStorage.setItem(storageKey,today);
+              else sessionStorage.setItem(storageKey,"1");
+            } catch (_) {}
+            showAdModal();
+          }
+        }, delay);
+      } catch (error) {
+        // Keep the built-in house advert available if the central campaign file cannot load.
+        window.setTimeout(() => {
+          let shown = false;
+          try { shown = sessionStorage.getItem("sportspredict-house-ad-shown") === "1"; } catch (_) {}
+          if (!shown && adModal.hidden) {
+            try { sessionStorage.setItem("sportspredict-house-ad-shown","1"); } catch (_) {}
+            showAdModal();
+          }
+        }, 5500);
+      }
     }
+    loadAdCampaigns();
 
 
     refreshLiveScores();
