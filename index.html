@@ -1281,16 +1281,33 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
       .motw-panel .motw-odds small{font-size:clamp(.52rem,2.4vw,.68rem)!important;line-height:1.2}
       .motw-panel .motw-odds strong{font-size:clamp(1rem,4.5vw,1.3rem)!important;white-space:nowrap}
       .motw-panel .motd-kickoff{font-size:.85rem;line-height:1.35}
-      .motw-panel .motw-bet-button,
-      .motw-panel .motw-join-button{
+      .motw-panel .partner-button-stack{
         grid-column:1/-1!important;
-        justify-self:center!important;
-        width:min(100%,280px)!important;
-        min-width:0;
-        min-height:46px!important;padding:11px 8px!important;
-        font-size:clamp(.68rem,2.8vw,.82rem)!important;
-        line-height:1.2!important;white-space:normal;
+        width:100%!important;
+        margin:8px auto 2px!important;
+        display:flex!important;
+        flex-direction:column!important;
+        align-items:center!important;
+        justify-content:center!important;
+        gap:8px!important;
+      }
+      .motw-panel .partner-button-stack .motw-bet-button,
+      .motw-panel .partner-button-stack .motw-join-button{
+        display:flex!important;
+        width:min(100%,190px)!important;
+        max-width:190px!important;
+        min-width:0!important;
+        min-height:39px!important;
+        padding:8px 12px!important;
+        margin:0 auto!important;
+        border-radius:8px!important;
+        font-size:.68rem!important;
+        line-height:1.2!important;
+        letter-spacing:.035em!important;
+        white-space:nowrap!important;
         text-align:center!important;
+        justify-content:center!important;
+        justify-self:center!important;
       }
     }
     @media(max-width:390px){
