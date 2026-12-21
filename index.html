@@ -1161,11 +1161,58 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
       .motw-panel .motw-odds{gap:4px!important}
       .motw-panel .motw-odds>div{padding:9px 2px!important}
     }
+
+    /* SportsPredict homepage: editorial hero, ad inventory and clear disclosures. */
+    .page-intro{
+      display:grid;grid-template-columns:minmax(0,1.5fr) minmax(190px,.65fr);
+      gap:24px;align-items:center;padding:clamp(22px,3vw,34px);
+      border:1px solid rgba(91,151,185,.25);border-radius:20px;
+      background:radial-gradient(ellipse at 85% 20%,rgba(53,208,127,.16),transparent 38%),linear-gradient(120deg,rgba(20,49,74,.94),rgba(10,24,43,.96));
+      box-shadow:0 16px 45px rgba(0,0,0,.14);
+    }
+    .intro-copy{min-width:0}.intro-copy h2{margin:3px 0 9px;font-size:clamp(1.9rem,4vw,3rem);line-height:1.05;letter-spacing:-.055em}
+    .intro-copy>p:not(.eyebrow){max-width:620px;color:#b8c9d9;line-height:1.6;margin:0}
+    .intro-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+    .intro-action{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;border:1px solid rgba(155,184,207,.28);border-radius:10px;color:var(--text);text-decoration:none;font-size:.78rem;font-weight:800;background:rgba(255,255,255,.04)}
+    .intro-action-primary{border-color:transparent;background:linear-gradient(100deg,#35d07f,#24a967);color:#071b17}
+    .intro-action:hover{border-color:var(--green);transform:translateY(-1px)}
+    .intro-highlights{display:flex;flex-wrap:wrap;gap:15px;margin-top:17px;color:#9fb5c8;font-size:.68rem;font-weight:750}
+    .intro-highlights span:first-child{color:#80e6a9}
+    .intro-side-note{display:grid;justify-items:center;gap:8px;padding:18px;border:1px solid rgba(117,165,194,.2);border-radius:15px;background:rgba(4,17,29,.28);text-align:center}
+    .intro-ball{display:grid;place-items:center;width:62px;height:62px;border-radius:20px;background:rgba(53,208,127,.12);font-size:2rem}
+    .intro-side-note strong{font-size:.95rem}.intro-side-note small{max-width:210px;color:#9fb5c8;line-height:1.45}
+    .dummy-ad-panel{min-height:178px!important;padding:22px!important;border-style:solid!important;border-color:rgba(113,150,178,.25)!important;background:radial-gradient(ellipse at 80% 20%,rgba(53,208,127,.12),transparent 42%),linear-gradient(115deg,rgba(18,42,64,.94),rgba(9,23,39,.96))!important}
+    .dummy-ad-content{max-width:760px;gap:9px!important}
+    .dummy-ad-title{color:var(--text);font-size:clamp(1rem,2vw,1.35rem);letter-spacing:-.02em}
+    .dummy-ad-placeholder{font-size:.75rem!important}
+    .dummy-ad-footnote{color:#8096aa;font-size:.64rem}
+    .partner-availability-note{grid-column:1/-1;width:100%;margin:8px auto 0;padding:10px 12px;border:1px dashed rgba(145,164,184,.3);border-radius:9px;color:var(--muted);font-size:.68rem;line-height:1.4;text-align:center}
+    .motw-panel .partner-availability-note{max-width:420px}
+    .footer-info{display:grid;gap:7px;max-width:900px}
+    .affiliate-disclosure,.responsible-note{margin:0;color:var(--muted);font-size:.68rem;line-height:1.5}
+    .responsible-note{color:#9db2c5}
+    .site-footer{align-items:flex-start}
+    .ad-modal{overflow:auto;padding:12px;border:1px solid rgba(145,174,198,.3);border-radius:18px;background:#0b1b2c}
+    .ad-modal-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 10px;color:#a8bfd1;font-size:.65rem;font-weight:900;letter-spacing:.14em}
+    .ad-modal img{max-height:76vh}
+    .ad-modal-close{position:static;flex:0 0 38px;width:38px;height:38px;min-height:38px;border:1px solid rgba(255,255,255,.4);border-radius:10px;font-size:24px}
+    .ad-modal-caption{margin:10px 3px 2px;color:#a8bfd1;font-size:.72rem;line-height:1.45;text-align:center}
+    @media(max-width:760px){
+      .page-intro{grid-template-columns:minmax(0,1fr);gap:16px;padding:21px}
+      .intro-side-note{grid-template-columns:auto 1fr;justify-items:start;text-align:left;padding:12px}
+      .intro-ball{grid-row:span 2;width:48px;height:48px;border-radius:14px;font-size:1.5rem}
+      .intro-side-note small{max-width:none}
+      .intro-actions{display:grid;grid-template-columns:1fr 1fr}
+      .intro-action{padding:0 8px;font-size:.72rem;text-align:center}
+      .dummy-ad-panel{min-height:145px!important;padding:17px!important}
+      .site-footer{gap:12px}
+    }
+    @media(max-width:390px){.intro-actions{grid-template-columns:1fr}.intro-highlights{gap:9px;font-size:.62rem}.ad-modal{padding:8px}.ad-modal img{max-height:70vh}}
   </style>
 </head>
 <body>
   <div class="ad-modal-backdrop" id="ad-modal" role="dialog" aria-modal="true" aria-label="SportsPredict advertisement" hidden>
-    <div class="ad-modal"><button class="ad-modal-close" id="ad-modal-close" type="button" aria-label="Close advertisement">×</button><img src="assets/sportspredict-ad.svg" alt="Advertise your brand on SportsPredict"></div>
+    <div class="ad-modal"><div class="ad-modal-topline"><span>SPORTSPREDICT · ADVERTISING</span><button class="ad-modal-close" id="ad-modal-close" type="button" aria-label="Close advertisement">×</button></div><img src="assets/sportspredict-ad.svg" alt="Advertising opportunities on SportsPredict"><p class="ad-modal-caption">A football-focused audience. Flexible sponsored placements across desktop and mobile.</p></div>
   </div>
 
   <header class="site-header">
@@ -1176,13 +1223,13 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
     <nav aria-label="Main navigation"><a href="#home">Home</a><a href="match-intelligence.html">All Predictions</a><a href="#today-games">Match Day</a><a href="#live-centre">Live Centre</a><a href="#community">Community</a><a href="football-radar.html">Football Radar</a><a href="#statistics">Statistics</a><a href="#news">News</a></nav>
   </header>
   <main class="page-wrap" id="home">
-    <section class="page-intro"><p class="eyebrow">Football centre</p><h2>Follow the game.</h2><p>Live match information, results and team statistics in one place.</p></section>
+    <section class="page-intro"><div class="intro-copy"><p class="eyebrow">THE FOOTBALL HUB</p><h2>Every match. More insight.</h2><p>Follow live scores, explore match analysis and keep up with the fixtures that matter — all in one place.</p><div class="intro-actions"><a class="intro-action intro-action-primary" href="#today-games">Explore today’s fixtures</a><a class="intro-action" href="match-intelligence.html">View predictions</a></div><div class="intro-highlights"><span>● Live scores</span><span>◆ Match insights</span><span>◷ Daily fixtures</span></div></div><div class="intro-side-note"><span class="intro-ball">⚽</span><strong>Stay close to the game.</strong><small>Scores, stats and analysis updated throughout matchday.</small></div></section>
     <div class="content-grid">
       <section class="panel feature motd-panel motw-panel" id="match-of-the-day" aria-label="Match of the week">
         <div class="motd-copy"><p class="eyebrow">Weekly betting spotlight</p><h3>Match of the Week</h3><p id="motd-competition">Loading featured fixture…</p></div>
         <div class="motd-match motw-match" id="motd-match" aria-live="polite">
           <div class="motd-team"><span class="motd-crest" id="motd-home-logo">⚽</span><strong id="motd-home">Home team</strong></div>
-          <div class="motw-centre"><span class="motd-projection-label">1X2 MARKET ODDS</span><div class="motw-odds" id="motw-odds"><div><small>1 · HOME</small><strong>—</strong></div><div><small>X · DRAW</small><strong>—</strong></div><div><small>2 · AWAY</small><strong>—</strong></div></div><span class="motd-kickoff" id="motd-kickoff">Kick-off TBC</span><span class="motd-insights" id="motd-insights" aria-hidden="true"></span><button class="motw-bet-button" id="motw-bet-button" type="button">BET ON THIS MATCH</button><span class="motw-bet-status" id="motw-bet-status" role="status" aria-live="polite"></span><button class="motw-join-button" id="motw-join-button" type="button" disabled title="Betgr8 link will be added when provided">JOIN BETGR8</button></div>
+          <div class="motw-centre"><span class="motd-projection-label">1X2 MARKET ODDS</span><div class="motw-odds" id="motw-odds"><div><small>1 · HOME</small><strong>—</strong></div><div><small>X · DRAW</small><strong>—</strong></div><div><small>2 · AWAY</small><strong>—</strong></div></div><span class="motd-kickoff" id="motd-kickoff">Kick-off TBC</span><span class="motd-insights" id="motd-insights" aria-hidden="true"></span><p class="partner-availability-note">Partner placement reserved · subject to required advertising approvals.</p></div>
           <div class="motd-team"><span class="motd-crest" id="motd-away-logo">⚽</span><strong id="motd-away">Away team</strong></div>
         </div>
       </section>
@@ -1191,14 +1238,16 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
         <div class="section-heading btts-acc-heading"><div><p class="eyebrow">Today's multiple</p><h3>BTTS Accumulator</h3><p class="btts-acc-subtitle">2–5 upcoming fixtures</p></div><span class="btts-acc-badge">⚽ 2–5 PICKS</span></div>
         <div class="popular-accumulator">
           <div class="popular-accumulator-picks"><div id="popular-acc-picks"><div class="popular-acc-empty">Building an accumulator from available match markets…</div></div><p class="popular-acc-note" id="popular-acc-note">Selections and prices are taken from the latest available odds feed.</p></div>
-          <div class="popular-acc-summary"><div class="popular-acc-kickoff" id="popular-acc-kickoff">Today's accumulator</div><strong class="popular-acc-total" id="popular-acc-total">—</strong><span class="btts-acc-total-label">COMBINED ODDS</span><button class="popular-acc-bet" id="popular-acc-bet" type="button">BET ON THIS MULTIPLE</button><span class="popular-acc-status" id="popular-acc-status" role="status" aria-live="polite"></span><button class="popular-acc-join" id="popular-acc-join" type="button" disabled title="Betgr8 link will be added when provided">JOIN BETGR8</button></div>
+          <div class="popular-acc-summary"><div class="popular-acc-kickoff" id="popular-acc-kickoff">Today's accumulator</div><strong class="popular-acc-total" id="popular-acc-total">—</strong><span class="btts-acc-total-label">COMBINED ODDS</span><p class="partner-availability-note">Partner placement reserved · subject to required advertising approvals.</p></div>
         </div>
       </section>
 
       <section class="panel dummy-ad-panel" id="ad-space-popular" aria-label="Advertisement space">
         <div class="dummy-ad-content">
-          <span class="dummy-ad-label">Advertisement</span>
-          <span class="dummy-ad-placeholder">Ad space reserved</span>
+          <span class="dummy-ad-label">SPONSORED PLACEMENT</span>
+          <strong class="dummy-ad-title">Your brand, alongside the football action.</strong>
+          <span class="dummy-ad-placeholder">Partner campaign space · approved creative only</span>
+          <span class="dummy-ad-footnote">Sponsored content will always be clearly identified.</span>
         </div>
       </section>
 
@@ -1243,7 +1292,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
     </div>
   </main>
   <footer class="site-footer page-wrap">
-    <p class="footer-copy">Follow SportsPredict</p>
+    <div class="footer-info"><p class="footer-copy">Follow SportsPredict</p><p class="affiliate-disclosure">Affiliate disclosure: SportsPredict may receive a commission from qualifying partner referrals. This does not determine our match analysis or predictions.</p><p class="responsible-note"><strong>18+ only.</strong> Gambling is addictive. Play responsibly. Partner gambling advertisements will be published only where required approvals and disclosures are in place.</p></div>
     <nav class="social-links" aria-label="Social media links">
       <a href="#" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.2H7.6V13h2.7v8h3.1z"/></svg></a>
       <a href="#" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2.5h9A5 5 0 0 1 21.5 7v10a5 5 0 0 1-5 4.5h-9A5 5 0 0 1 2.5 17V7a5 5 0 0 1 5-4.5zm0 2A3 3 0 0 0 4.5 7v10a3 3 0 0 0 3 2.5h9a3 3 0 0 0 3-2.5V7a3 3 0 0 0-3-2.5h-9zm4.5 2.2a5.3 5.3 0 1 1 0 10.6 5.3 5.3 0 0 1 0-10.6zm0 2a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6zm5.5-3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a>
@@ -2717,7 +2766,16 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
     adClose.addEventListener("click",closeAdModal);
     adModal.addEventListener("click",event=>{if(event.target===adModal)closeAdModal();});
     document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!adModal.hidden)closeAdModal();});
-    window.setTimeout(showAdModal,700);
+    // Show the SportsPredict house advertisement once per browser session, not on every refresh.
+    const houseAdShown = sessionStorage.getItem("sportspredict-house-ad-shown") === "1";
+    if (!houseAdShown) {
+      window.setTimeout(() => {
+        if (adModal.hidden) {
+          sessionStorage.setItem("sportspredict-house-ad-shown","1");
+          showAdModal();
+        }
+      }, 5500);
+    }
 
 
     refreshLiveScores();
