@@ -1,11 +1,18 @@
 {
-  "fetched_at": "2026-12-21T02:31:06.666881+00:00",
+  "fetched_at": "2026-12-21T09:39:51.611851+00:00",
   "headlines": [
     {
       "title": "Man Utd bottom of the table at Christmas - what does history tell us?",
       "url": "https://www.bbc.co.uk/sport/football/articles/c6jrrd7gr1d2o?at_medium=RSS&at_campaign=rss",
       "summary": "Manchester United are bottom of the Premier League at Christmas - but what does history tell us about the significance of the festive table?",
       "published_at": "Sun, 20 Dec 2026 18:53:52 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Pocognoli - from humble beginnings to Scotland job",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cm9wwjne728qo?at_medium=RSS&at_campaign=rss",
+      "summary": "Scotland head coach Sebastien Pocognoli comes across as a man who utterly believes in what he's doing, writes Tom English.",
+      "published_at": "Mon, 21 Dec 2026 09:20:06 GMT",
       "source": "BBC Sport"
     },
     {
@@ -30,10 +37,10 @@
       "source": "BBC Sport"
     },
     {
-      "title": "Guimaraes shines but off day for Mount - Arsenal v Man Utd player ratings",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c65yylxwvyl5o?at_medium=RSS&at_campaign=rss",
-      "summary": "How Arsenal and Manchester United's players rated in their Premier League match - and how you rated them.",
-      "published_at": "Sun, 20 Dec 2026 18:28:51 GMT",
+      "title": "'I felt I was representing all girls' - life as a female Premier League official",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c6kgrr711g04o?at_medium=RSS&at_campaign=rss",
+      "summary": "Natalie Aspinall opens up about family life, the challenges she faced in football and the legacy she hopes to leave.",
+      "published_at": "Mon, 21 Dec 2026 06:49:31 GMT",
       "source": "BBC Sport"
     },
     {
@@ -41,6 +48,13 @@
       "url": "https://www.bbc.co.uk/sport/football/videos/cxr5g11e830do?at_medium=RSS&at_campaign=rss",
       "summary": "Reigning champions Arsenal hold on for a 3-2 win over Manchester United to restore their six-point lead at the top of the Premier League and leave Mauricio Pochettino's side bottom at Christmas.",
       "published_at": "Sun, 20 Dec 2026 20:03:21 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Who am I? Plus today's other quizzes",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c5dj11e8xxxro?at_medium=RSS&at_campaign=rss",
+      "summary": "Test your ball knowledge with today's Who Am I?, Five in Five and Brainteaser.",
+      "published_at": "Mon, 21 Dec 2026 07:18:55 GMT",
       "source": "BBC Sport"
     },
     {
@@ -55,27 +69,6 @@
       "url": "https://www.bbc.co.uk/sport/football/articles/cm366new5y0jo?at_medium=RSS&at_campaign=rss",
       "summary": "Bayern Munich believe they can convince Rio Ngumoha to leave Liverpool, Juventus want a permanent Nick Woltemade deal, Atletico Madrid are eyeing Amad Diallo, plus more.",
       "published_at": "Sun, 20 Dec 2026 22:48:41 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Another collapse and a worrying injury - Palace rue latest costly finale",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c9m22nxnnl0eo?at_medium=RSS&at_campaign=rss",
-      "summary": "Crystal Palace suffer yet another late blow in their fight for survival, conceding a late equaliser at Sunderland and losing striker Jean-Philippe Mateta to injury.",
-      "published_at": "Sun, 20 Dec 2026 19:13:16 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "State of play as European football enters winter break",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c6800ekrn2j1o?at_medium=RSS&at_campaign=rss",
-      "summary": "As many of Europe's top leagues pause for a winter break, BBC Sport looks at the state of play across the continent.",
-      "published_at": "Sun, 20 Dec 2026 22:18:55 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Teenager Van den Berg gives Celtic glimpse of life without McGregor",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c60rrwznr0wzo?at_medium=RSS&at_campaign=rss",
-      "summary": "Celtic were without captain Callum McGregor on Sunday, but teenager Joel van der Berg made sure his absent was not noticeable.",
-      "published_at": "Sun, 20 Dec 2026 18:08:06 GMT",
       "source": "BBC Sport"
     },
     {
@@ -114,24 +107,31 @@
       "source": "BBC Sport"
     },
     {
+      "title": "State of play as European football enters winter break",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c6800ekrn2j1o?at_medium=RSS&at_campaign=rss",
+      "summary": "As many of Europe's top leagues pause for a winter break, BBC Sport looks at the state of play across the continent.",
+      "published_at": "Sun, 20 Dec 2026 22:18:55 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Guimaraes shines but off day for Mount - Arsenal v Man Utd player ratings",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c65yylxwvyl5o?at_medium=RSS&at_campaign=rss",
+      "summary": "How Arsenal and Manchester United's players rated in their Premier League match - and how you rated them.",
+      "published_at": "Sun, 20 Dec 2026 18:28:51 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Another collapse and a worrying injury - Palace rue latest costly finale",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c9m22nxnnl0eo?at_medium=RSS&at_campaign=rss",
+      "summary": "Crystal Palace suffer yet another late blow in their fight for survival, conceding a late equaliser at Sunderland and losing striker Jean-Philippe Mateta to injury.",
+      "published_at": "Sun, 20 Dec 2026 19:13:16 GMT",
+      "source": "BBC Sport"
+    },
+    {
       "title": "Moyes questions desire as Everton's season continues to drift",
       "url": "https://www.bbc.co.uk/sport/football/articles/c6399kvl4re1o?at_medium=RSS&at_campaign=rss",
       "summary": "David Moyes questions desire of Everton as they slip to defeat at Nottingham Forest to extend their winless run.",
       "published_at": "Sun, 20 Dec 2026 17:50:14 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Spurs make WSL strides as Man Utd seek forward power",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cm7003e48ed6o?at_medium=RSS&at_campaign=rss",
-      "summary": "Tottenham have taken big strides as they close in the Women's Super League's top three - and Manchester United are determined to match them, despite defeat when they met on Sunday.",
-      "published_at": "Sun, 20 Dec 2026 18:12:52 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "'Disappointing and embarrassing' - what now for Bristol City?",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cwzr5r0zngn6o?at_medium=RSS&at_campaign=rss",
-      "summary": "Defeat to Cardiff City has sent managerless Bristol City into the Championship bottom three for the first time since March 2017 with uncertainty on the pitch and in the dugout plus significant disquiet in the stands.",
-      "published_at": "Sun, 20 Dec 2026 14:34:02 GMT",
       "source": "BBC Sport"
     },
     {
@@ -2769,6 +2769,114 @@
   ],
   "videos": [
     {
+      "id": 1039358,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=LmAmb0dk8_0",
+      "title": "Excelsior 1 - 3 AZ",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/LmAmb0dk8_0/maxresdefault.jpg",
+      "published_at": "2026-12-21T08:51:13Z"
+    },
+    {
+      "id": 1039361,
+      "type": "video",
+      "url": "https://x.com/aleaguemen/status/2134931170693681205",
+      "title": "Macarthur 2 - 1 Central Coast",
+      "text": "25' Jonathan Aspropotamitis",
+      "thumbnail": "",
+      "published_at": "2026-12-21T08:41:38Z"
+    },
+    {
+      "id": 1039362,
+      "type": "video",
+      "url": "https://x.com/aleaguemen/status/2134929461778989300",
+      "title": "Macarthur 1 - 1 Central Coast",
+      "text": "20' Kai Kennedy",
+      "thumbnail": "",
+      "published_at": "2026-12-21T08:33:38Z"
+    },
+    {
+      "id": 1039364,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=zoF1dJEr2X0",
+      "title": "Swedru All Blacks 1 - 0 Dreams",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/zoF1dJEr2X0/maxresdefault.jpg",
+      "published_at": "2026-12-21T08:09:38Z"
+    },
+    {
+      "id": 1039354,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=Ja7hf4xCka0",
+      "title": "Barau 1 - 1 Katsina Utd — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/Ja7hf4xCka0/maxresdefault.jpg",
+      "published_at": "2026-12-21T07:31:19Z"
+    },
+    {
+      "id": 1039355,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=QpNWVsu5b14",
+      "title": "PSV 1 - 0 PEC Zwolle — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/QpNWVsu5b14/hqdefault.jpg",
+      "published_at": "2026-12-21T07:26:40Z"
+    },
+    {
+      "id": 1039356,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=3CvPL8sxMZ8",
+      "title": "Al-Nassr - Al-Kholood",
+      "text": "All Goals ",
+      "thumbnail": "https://i.ytimg.com/vi/3CvPL8sxMZ8/hqdefault.jpg",
+      "published_at": "2026-12-21T07:23:39Z"
+    },
+    {
+      "id": 1039363,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=xXnedSH0xzE",
+      "title": "Sunderland 2 - 2 Crystal Palace",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/xXnedSH0xzE/hqdefault.jpg",
+      "published_at": "2026-12-21T07:03:53Z"
+    },
+    {
+      "id": 1039360,
+      "type": "video",
+      "url": "https://sfl.ch/match-center/2hym1t6z42cpe336f87lklhxw",
+      "title": "Servette 1 - 2 Young Boys",
+      "text": "Full Highlights",
+      "thumbnail": "https://origins-sportlab-payload-s3.origins-digital.com/sfl/images/RZ_BSL_Logo_Landscape_RGB.png",
+      "published_at": "2026-12-21T05:21:56Z"
+    },
+    {
+      "id": 1039366,
+      "type": "video",
+      "url": "https://sfl.ch/match-center/2ibrxxi0qm9cntavpy2eek6xg",
+      "title": "Thun 0 - 1 Sion",
+      "text": "Full Highlights",
+      "thumbnail": "https://origins-sportlab-payload-s3.origins-digital.com/sfl/images/RZ_BSL_Logo_Landscape_RGB.png",
+      "published_at": "2026-12-21T05:21:37Z"
+    },
+    {
+      "id": 1039365,
+      "type": "video",
+      "url": "https://sfl.ch/match-center/2iov2h79t3dvqrc9ybev3u2ac",
+      "title": "Vaduz 2 - 2 Lugano",
+      "text": "Full Highlights",
+      "thumbnail": "https://origins-sportlab-payload-s3.origins-digital.com/sfl/images/RZ_BSL_Logo_Landscape_RGB.png",
+      "published_at": "2026-12-21T05:21:16Z"
+    },
+    {
+      "id": 1039353,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=rKJBFIQG_2I",
+      "title": "Desenzano 0 - 1 Cittadella — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/rKJBFIQG_2I/hqdefault.jpg",
+      "published_at": "2026-12-21T05:19:40Z"
+    },
+    {
       "id": 1038567,
       "type": "video",
       "url": "https://www.youtube.com/watch?v=hd_2PtSDqhc",
@@ -2814,139 +2922,31 @@
       "published_at": "2026-12-20T23:07:58Z"
     },
     {
-      "id": 1038559,
+      "id": 1039333,
       "type": "video",
-      "url": "https://www.youtube.com/watch?v=8lQQCDHChZw",
-      "title": "GA Eagles 0 - 0 Ajax — Full Highlights",
+      "url": "https://www.youtube.com/watch?v=Vqofn9vylBY",
+      "title": "Augsburg 3 - 2 Paderborn — Full Highlights",
       "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/8lQQCDHChZw/maxresdefault.jpg",
-      "published_at": "2026-12-20T23:03:35Z"
+      "thumbnail": "https://i.ytimg.com/vi/Vqofn9vylBY/maxresdefault.jpg",
+      "published_at": "2026-12-20T23:05:24Z"
     },
     {
-      "id": 1038561,
+      "id": 1039345,
       "type": "video",
-      "url": "https://www.youtube.com/watch?v=2WedFM0fVFE",
-      "title": "Feyenoord 1 - 4 Twente — Full Highlights",
+      "url": "https://www.youtube.com/watch?v=LHSg2egUcxo",
+      "title": "Elversberg 1 - 1 HSV",
       "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/2WedFM0fVFE/maxresdefault.jpg",
-      "published_at": "2026-12-20T23:02:50Z"
+      "thumbnail": "https://i.ytimg.com/vi/LHSg2egUcxo/maxresdefault.jpg",
+      "published_at": "2026-12-20T23:04:14Z"
     },
     {
-      "id": 1038191,
+      "id": 1039328,
       "type": "video",
-      "url": "https://www.youtube.com/watch?v=pDXGi87kdq4",
-      "title": "Enugu Rangers 0 - 1 Kano Pillars — Full Highlights",
+      "url": "https://www.youtube.com/watch?v=dt2uCqqHFO0",
+      "title": "Mainz 05 2 - 2 Köln",
       "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/pDXGi87kdq4/maxresdefault.jpg",
-      "published_at": "2026-12-20T23:02:35Z"
-    },
-    {
-      "id": 1038190,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=VP5UCRDu94M",
-      "title": "Santa Clara 0 - 1 Vitória — 63' Gustavo Silva",
-      "text": "63' Gustavo Silva",
-      "thumbnail": "https://i.ytimg.com/vi/VP5UCRDu94M/hqdefault.jpg",
-      "published_at": "2026-12-20T22:21:22Z"
-    },
-    {
-      "id": 1038188,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=3dGkRMq5y6Q",
-      "title": "Castellón 1 - 0 Granada — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/3dGkRMq5y6Q/maxresdefault.jpg",
-      "published_at": "2026-12-20T22:15:01Z"
-    },
-    {
-      "id": 1038189,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=GMQVzvfaQkw",
-      "title": "Atalanta 2 - 2 Napoli — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/GMQVzvfaQkw/maxresdefault.jpg",
-      "published_at": "2026-12-20T22:13:40Z"
-    },
-    {
-      "id": 1038187,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=Y4707hCQ3as",
-      "title": "Deportivo 0 - 3 Real Madrid — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/Y4707hCQ3as/maxresdefault.jpg",
-      "published_at": "2026-12-20T22:06:35Z"
-    },
-    {
-      "id": 1038167,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=VL3_P3xTFkI",
-      "title": "Logroño 0 - 5 FC Barcelona",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/VL3_P3xTFkI/hqdefault.jpg",
-      "published_at": "2026-12-20T21:28:19Z"
-    },
-    {
-      "id": 1038108,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=bZ4EsnZnruk",
-      "title": "Torreense 1 - 1 Feirense — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/bZ4EsnZnruk/hqdefault.jpg",
-      "published_at": "2026-12-20T21:03:19Z"
-    },
-    {
-      "id": 1038169,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=tAwNIGUACu8",
-      "title": "Pontevedra 2 - 0 Mirandés",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/tAwNIGUACu8/maxresdefault.jpg",
-      "published_at": "2026-12-20T21:01:31Z"
-    },
-    {
-      "id": 1038172,
-      "type": "video",
-      "url": "https://www.novasports.gr/web-tv/sport/podosfairo/event/super-league-1/video/15301264/ofi-kalamata-1-0-highlights/",
-      "title": "OFI 1 - 0 Kalamata",
-      "text": "Full Highlights",
-      "thumbnail": "https://www.novasports.gr/wp-content/uploads/2026/12/ofi-kalamata-highlights.jpg",
-      "published_at": "2026-12-20T20:56:07Z"
-    },
-    {
-      "id": 1038125,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=MER_6cuCt-M",
-      "title": "Europa 0 - 1 Gimnàstic",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/MER_6cuCt-M/maxresdefault.jpg",
-      "published_at": "2026-12-20T20:52:14Z"
-    },
-    {
-      "id": 1038176,
-      "type": "video",
-      "url": "https://www.novasports.gr/web-tv/sport/podosfairo/event/super-league-1/video/15301233/panathinaikos-iraklis-3-1-highlights/",
-      "title": "Panathinaikos 3 - 1 Iraklis",
-      "text": "Full Highlights",
-      "thumbnail": "https://www.novasports.gr/wp-content/uploads/2026/12/hls.jpg",
-      "published_at": "2026-12-20T20:52:04Z"
-    },
-    {
-      "id": 1037645,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=VIvvELDKGlQ",
-      "title": "Colombe FC 0 - 1 Orlando Pirates — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/VIvvELDKGlQ/maxresdefault.jpg",
-      "published_at": "2026-12-20T20:48:20Z"
-    },
-    {
-      "id": 1037644,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=7wEG6gqfVQc",
-      "title": "Wiliete 1 - 0 Nouadhibou — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/7wEG6gqfVQc/maxresdefault.jpg",
-      "published_at": "2026-12-20T20:37:06Z"
+      "thumbnail": "https://i.ytimg.com/vi/dt2uCqqHFO0/maxresdefault.jpg",
+      "published_at": "2026-12-20T23:03:43Z"
     }
   ],
   "tweets": [
@@ -3201,16 +3201,109 @@
       "date": "2026-12-20"
     }
   ],
-  "pulse": [],
+  "pulse": [
+    {
+      "id": 607451,
+      "league": "A-League Men",
+      "home": "Macarthur FC",
+      "away": "Central Coast Mariners",
+      "home_score": 2,
+      "away_score": 3,
+      "status": "inprogress",
+      "period": "2nd_half",
+      "moments": [
+        {
+          "id": "0561ae027826deac",
+          "minute": 81,
+          "type": "shot_blocked",
+          "team": "home",
+          "player": "C. Talbot",
+          "text": "Attempt blocked. C. Talbot (Macarthur FC), right-footed shot from a corner. xG 0.02."
+        },
+        {
+          "id": "3160337225dddc04",
+          "minute": 80,
+          "type": "corner",
+          "team": "home",
+          "player": "",
+          "text": "Corner, Macarthur FC."
+        },
+        {
+          "id": "c7bd204711e0b18d",
+          "minute": 79,
+          "type": "substitution",
+          "team": "home",
+          "player": "K. Kennedy",
+          "text": "Substitution, Macarthur FC: L. Vickery comes on for K. Kennedy."
+        },
+        {
+          "id": "b07191b8b5404228",
+          "minute": 74,
+          "type": "shot_blocked",
+          "team": "home",
+          "player": "L. Rose",
+          "text": "Attempt blocked. L. Rose (Macarthur FC), header. xG 0.05."
+        },
+        {
+          "id": "90356102a87a263d",
+          "minute": 71,
+          "type": "substitution",
+          "team": "away",
+          "player": "A. Auglah",
+          "text": "Substitution, Central Coast Mariners: A. D. Lima comes on for A. Auglah."
+        },
+        {
+          "id": "a9e7a7b27e4806a5",
+          "minute": 71,
+          "type": "substitution",
+          "team": "away",
+          "player": "H. Eames",
+          "text": "Substitution, Central Coast Mariners: L. Becvinovski comes on for H. Eames."
+        },
+        {
+          "id": "0dc02b3c8157b460",
+          "minute": 70,
+          "type": "shot_saved",
+          "team": "away",
+          "player": "H. Eames",
+          "text": "Attempt saved. H. Eames (Central Coast Mariners), right-footed shot. xG 0.03."
+        },
+        {
+          "id": "9b03494dbc28da73",
+          "minute": 66,
+          "type": "shot_blocked",
+          "team": "home",
+          "player": "A. Stamatelopoulos",
+          "text": "Attempt blocked. A. Stamatelopoulos (Macarthur FC), right-footed shot. xG 0.11."
+        },
+        {
+          "id": "b5a791564506cdd8",
+          "minute": 64,
+          "type": "substitution",
+          "team": "home",
+          "player": "J. Reec",
+          "text": "Substitution, Macarthur FC: K. Grozos comes on for J. Reec."
+        },
+        {
+          "id": "7a522f547b1de7b4",
+          "minute": 64,
+          "type": "substitution",
+          "team": "away",
+          "player": "O. Ocarroll",
+          "text": "Substitution, Central Coast Mariners: H. Steele comes on for O. Ocarroll."
+        }
+      ]
+    }
+  ],
   "counts": {
     "headlines": 20,
     "players": 12,
     "leagues": 5,
     "teams": 25,
-    "videos": 25,
+    "videos": 21,
     "tweets": 20,
     "transfers": 30,
-    "pulse_matches": 0,
-    "pulse_moments": 0
+    "pulse_matches": 1,
+    "pulse_moments": 10
   }
 }
