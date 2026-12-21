@@ -24,6 +24,33 @@
     .page-intro h2 { margin:0 0 8px; font-size:clamp(1.65rem,3vw,2.25rem); letter-spacing:-.04em; }
     .page-intro p { margin:0; color:var(--muted); line-height:1.6; }
     .content-grid { display:grid; grid-template-columns:minmax(0,2fr) minmax(280px,1fr); gap:18px; align-items:stretch; }
+    /* Full-width football hub and animated popular-fixtures ribbon */
+    .page-intro { width:100%; max-width:none; box-sizing:border-box; margin:0 0 20px; }
+    .popular-fixtures-panel { width:100%; min-width:0; box-sizing:border-box; margin:0 0 20px; padding:18px 20px; overflow:hidden; }
+    .popular-fixtures-heading { margin-bottom:13px; }
+    .popular-fixtures-heading .eyebrow { margin-bottom:5px; }
+    .popular-fixtures-live { display:inline-flex; align-items:center; gap:7px; color:#8ee8b0; font-size:.62rem; font-weight:850; letter-spacing:.1em; white-space:nowrap; }
+    .popular-fixtures-live i { width:7px; height:7px; border-radius:50%; background:#4ce18d; box-shadow:0 0 0 4px rgba(76,225,141,.12); }
+    .popular-fixtures-window { width:100%; overflow:hidden; position:relative; mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent); }
+    .popular-fixtures-window:focus-visible { outline:2px solid var(--green); outline-offset:3px; border-radius:10px; }
+    .popular-fixtures-track { display:flex; align-items:stretch; gap:12px; width:max-content; animation:popular-fixtures-slide-right 58s linear infinite; will-change:transform; }
+    .popular-fixtures-window:hover .popular-fixtures-track,.popular-fixtures-window:focus-within .popular-fixtures-track { animation-play-state:paused; }
+    .popular-fixture-card { width:258px; min-height:132px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:space-between; padding:12px; border:1px solid var(--line); border-radius:11px; background:linear-gradient(145deg,rgba(22,48,69,.95),rgba(9,23,38,.98)); }
+    .popular-fixture-meta { display:flex; justify-content:space-between; gap:8px; color:#9db3c6; font-size:.61rem; }
+    .popular-fixture-league { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .popular-fixture-time { color:#8ce9ae; font-weight:850; white-space:nowrap; }
+    .popular-fixture-teams { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:7px; margin:11px 0; }
+    .popular-fixture-side { min-width:0; display:flex; align-items:center; gap:6px; font-size:.7rem; font-weight:800; line-height:1.2; }
+    .popular-fixture-side.away { justify-content:flex-end; text-align:right; }
+    .popular-fixture-side img { width:24px; height:24px; flex:0 0 24px; object-fit:contain; }
+    .popular-fixture-side span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .popular-fixture-vs { color:#a9bbce; font-size:.62rem; font-weight:900; }
+    .popular-fixture-odds { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; }
+    .popular-fixture-odds span { padding:5px 3px; border:1px solid rgba(93,139,167,.2); border-radius:6px; color:#a8bdcf; text-align:center; font-size:.57rem; }
+    .popular-fixture-odds strong { display:block; margin-top:2px; color:#e9f5fc; font-size:.68rem; }
+    .popular-fixtures-empty { padding:18px; color:var(--muted); font-size:.8rem; }
+    @keyframes popular-fixtures-slide-right { from { transform:translateX(-50%); } to { transform:translateX(0); } }
+    @media (prefers-reduced-motion:reduce) { .popular-fixtures-track { animation:none; } }
     .main-column { display:grid; gap:20px; min-width:0; }
     .dashboard-panel { min-width:0; max-height:760px; overflow:auto; scrollbar-width:thin; scrollbar-color:#34516b transparent; }
     .dashboard-panel > .section-heading,.dashboard-panel > .live-heading,.dashboard-panel > .chat-heading { position:sticky; top:-1px; z-index:2; background:var(--panel); padding-bottom:12px; }
@@ -165,7 +192,7 @@
     .goals-express-market small.confidence-medium { color:#f6cc72; border-color:rgba(245,183,65,.38); background:rgba(245,183,65,.12); }
     .goals-express-market small.confidence-low { color:#f28b91; border-color:rgba(239,91,102,.38); background:rgba(239,91,102,.12); }
     .goals-express-note { margin:11px 0 0; color:var(--muted); font-size:.65rem; line-height:1.45; }
-    @media(max-width:900px) { .content-grid > .goals-ad-slot { grid-column:1/-1; } }
+    @media(max-width:900px) { .popular-fixture-card { width:238px; } .content-grid > .goals-ad-slot { grid-column:1/-1; } }
     @media(max-width:650px) { .content-grid > .goals-ad-slot { min-height:112px; padding:14px; gap:10px; } .goals-ad-art { width:105px; min-width:105px; height:76px; } .goals-ad-copy strong { font-size:.95rem; } .goals-ad-copy>span:last-child { font-size:.65rem; } .goals-express-panel .goals-express-market { min-height:96px; } .goals-express-grid { grid-template-columns:minmax(0,1fr); } .goals-express-card { padding:11px; } .goals-express-fixture { font-size:.78rem; } }
     .community-chat { margin:0; padding:0; border:0; }
     .chat-heading { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; }
@@ -1340,6 +1367,15 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
   </header>
   <main class="page-wrap" id="home">
     <section class="page-intro"><div class="intro-copy"><p class="eyebrow">THE FOOTBALL HUB</p><h2>Every match. More insight.</h2><p>Follow live scores, explore match analysis and keep up with the fixtures that matter — all in one place.</p><div class="intro-actions"><a class="intro-action intro-action-primary" href="#today-insights">Explore today’s insights</a><a class="intro-action" href="match-intelligence.html">View predictions</a></div><div class="intro-highlights"><span>● Live scores</span><span>◆ Match insights</span><span>◷ Football intelligence</span></div></div><div class="intro-side-note"><span class="intro-ball">⚽</span><strong>Stay close to the game.</strong><small>Scores, stats and analysis updated throughout matchday.</small></div></section>
+    <section class="panel popular-fixtures-panel" id="popular-fixtures" aria-label="Today's popular fixtures">
+      <div class="section-heading popular-fixtures-heading">
+        <div><p class="eyebrow">Matchday watch</p><h3>Today's Popular Fixtures</h3><span class="muted">The matches everyone is watching · Kick-off times in EAT</span></div>
+        <span class="popular-fixtures-live"><i></i> MATCHDAY LIVE</span>
+      </div>
+      <div class="popular-fixtures-window" tabindex="0" aria-label="Popular fixtures moving from left to right">
+        <div class="popular-fixtures-track" id="popular-fixtures-track"><div class="popular-fixtures-empty">Loading today's popular fixtures…</div></div>
+      </div>
+    </section>
     <div class="content-grid">
       <section class="panel feature motd-panel motw-panel" id="match-of-the-day" aria-label="Match of the week">
         <div class="motd-copy"><p class="eyebrow">Weekly betting spotlight</p><h3>Match of the Week</h3><p id="motd-competition">Loading featured fixture…</p></div>
@@ -2288,6 +2324,57 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
       });
     }
 
+    async function renderPopularFixtures(fixtures,teamMap,leagueMap) {
+      const track=document.getElementById("popular-fixtures-track");
+      if(!track)return;
+      try {
+        const response=await fetch("data/odds.json?cache="+Date.now(),{cache:"no-store"});
+        const oddsMap=response.ok?((await response.json()).odds||{}):{};
+        const major=["premier league","la liga","serie a","bundesliga","ligue 1","champions league","europa league","primeira liga","eredivisie"];
+        const livePattern=/LIVE|IN.?PLAY|1H|2H|HT|ET|PEN|BREAK/;
+        const donePattern=/FT|FINISHED|AET|PENALTIES|ENDED|COMPLETE|CANCEL|POSTPONED|ABANDONED/;
+        const ranked=fixtures.map(f=>{
+          const league=leagueMap.get(String(f.league_id))||{};
+          const home=teamMap.get(String(f.home_team_id))||{},away=teamMap.get(String(f.away_team_id))||{};
+          const status=String(f.status||"").toUpperCase(),live=livePattern.test(status);
+          const name=String(league.name||"").toLowerCase();
+          const kickoff=new Date(f.kickoff||0).getTime();
+          const priority=major.findIndex(x=>name.includes(x));
+          const odds=oddsMap[String(f.provider_id)]?.["1x2"]||{};
+          const validOdds=["HOME","DRAW","AWAY"].some(k=>Number(odds[k]?.price)>1);
+          return {f,league,home,away,live,priority,kickoff,validOdds};
+        }).filter(x=>!donePattern.test(String(x.f.status||"").toUpperCase())&&(x.priority>=0||x.live)&&x.kickoff>Date.now()-3*60*60*1000)
+          .sort((a,b)=>(a.live?-1:0)-(b.live?-1:0)||a.priority-b.priority||a.kickoff-b.kickoff)
+          .slice(0,12);
+        track.replaceChildren();
+        if(!ranked.length){const empty=document.createElement("div");empty.className="popular-fixtures-empty";empty.textContent="No popular fixtures are available in the current schedule.";track.appendChild(empty);return;}
+        const makeCard=item=>{
+          const card=document.createElement("article");card.className="popular-fixture-card";
+          const meta=document.createElement("div");meta.className="popular-fixture-meta";
+          const league=document.createElement("span");league.className="popular-fixture-league";league.textContent=item.league.name||"Football";
+          const time=document.createElement("span");time.className="popular-fixture-time";
+          time.textContent=item.live?"● LIVE":Number.isFinite(item.kickoff)?new Date(item.kickoff).toLocaleTimeString("en-KE",{hour:"2-digit",minute:"2-digit",timeZone:"Africa/Nairobi"})+" EAT":"TBC";
+          meta.append(league,time);
+          const teams=document.createElement("div");teams.className="popular-fixture-teams";
+          const side=(team,away)=>{const el=document.createElement("div");el.className="popular-fixture-side"+(away?" away":"");const logo=safeLogo(resolveTeamLogo(team,item.f,away?"away":"home"),team.name);if(logo)el.appendChild(logo);const name=document.createElement("span");name.textContent=team.name||"TBC";el.appendChild(name);return el;};
+          const vs=document.createElement("strong");vs.className="popular-fixture-vs";vs.textContent="VS";
+          teams.append(side(item.home,false),vs,side(item.away,true));
+          const markets=document.createElement("div");markets.className="popular-fixture-odds";
+          const market=oddsMap[String(item.f.provider_id)]?.["1x2"]||{};
+          [["1",market.HOME?.price],["X",market.DRAW?.price],["2",market.AWAY?.price]].forEach(([label,price])=>{const cell=document.createElement("span");cell.textContent=label;const value=document.createElement("strong");value.textContent=Number(price)>1?Number(price).toFixed(2):"—";cell.appendChild(value);markets.appendChild(cell);});
+          card.append(meta,teams,markets);return card;
+        };
+        const fragment=document.createDocumentFragment();
+        ranked.forEach(item=>fragment.appendChild(makeCard(item)));
+        if(ranked.length>1){ranked.forEach(item=>fragment.appendChild(makeCard(item)));}
+        track.appendChild(fragment);
+        track.style.animationDuration=Math.max(42,ranked.length*5)+"s";
+      } catch(error) {
+        console.warn("Popular fixtures could not be rendered:",error.message);
+        track.textContent="Popular fixtures are temporarily unavailable.";
+      }
+    }
+
     async function renderPopularGames(fixtures, teamMap, leagueMap, standingMap) {
       const list = document.getElementById("today-insights-list");
       const count = document.getElementById("today-insights-count");
@@ -2324,6 +2411,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
       } catch (error) { console.warn("Recent-form prediction data unavailable:",error.message); }
       const providerPredictions = await loadProviderPredictions();
       renderGoalsExpress(fixtures,teamMap,leagueMap,standingMap,formMap);
+      renderPopularFixtures(fixtures,teamMap,leagueMap);
       await renderPopularAccumulator(ranked);
       if (!list || !count) return;
       const matchOfDay = ranked.find(item => !item.isLive) || ranked[0] || null;
