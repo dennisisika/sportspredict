@@ -1057,8 +1057,10 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
       const minuteValue = pick(event, ["minute", "current_minute", "elapsed", "time_elapsed", "match_minute"]) ?? (timeValue && typeof timeValue === "object" ? pick(timeValue, ["elapsed", "minute", "current"]) : timeValue);
       return {
         id: pick(event, ["id","event_id","fixture_id"]),
-        home_team_id: pick(event, ["home_team_id","home_id"]) ?? (home && typeof home === "object" ? pick(home, ["id","team_id"]) : undefined),
-        away_team_id: pick(event, ["away_team_id","away_id"]) ?? (away && typeof away === "object" ? pick(away, ["id","team_id"]) : undefined),
+        home_team_id: pick(event, ["home_team_id","home_id"]) ?? (home && typeof home === "object" ? pick(home, ["provider_id","external_id","id","team_id"]) : undefined),
+        away_team_id: pick(event, ["away_team_id","away_id"]) ?? (away && typeof away === "object" ? pick(away, ["provider_id","external_id","id","team_id"]) : undefined),
+        home_team: home && typeof home === "object" ? home : null,
+        away_team: away && typeof away === "object" ? away : null,
         league_id: pick(event, ["league_id","competition_id"]) ?? (leagueValue && typeof leagueValue === "object" ? pick(leagueValue, ["id","league_id"]) : undefined),
         league: typeof leagueValue === "string" ? leagueValue : teamName(leagueValue) === "TBC" ? "Football" : teamName(leagueValue),
         home: teamName(home),
@@ -1299,10 +1301,11 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
               }
               const row = document.createElement("div");
               row.className = "match-row" + (section.key === "upcoming" ? " upcoming-fixture-row" : "");
-              const makeTeam = (name,teamId,side) => {
+              const makeTeam = (name,team,teamId,side) => {
                 const node = document.createElement("div");
                 node.className = (side === "home" ? "team-home" : "team-away") + " live-team";
-                const logo = safeLogo(resolveTeamLogo({provider_id:teamId},match,side),name + " crest");
+                const logoSource = team && typeof team === "object" ? team : {provider_id:teamId};
+                const logo = safeLogo(resolveTeamLogo(logoSource,match,side),name + " crest");
                 if (logo) node.appendChild(logo);
                 const label = document.createElement("span");
                 label.className = "live-team-name";
@@ -1310,8 +1313,8 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
                 node.appendChild(label);
                 return node;
               };
-              const home = makeTeam(match.home,match.home_team_id,"home");
-              const away = makeTeam(match.away,match.away_team_id,"away");
+              const home = makeTeam(match.home,match.home_team,match.home_team_id,"home");
+              const away = makeTeam(match.away,match.away_team,match.away_team_id,"away");
               const score = document.createElement("span");
               score.className = "score" + (newlyScored.has(liveMatchKey(match)) ? " has-scored" : "");
               score.textContent = section.key === "upcoming" ? "VS" : match.score;
@@ -1460,7 +1463,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
           }
         }
       }
-      const providerId = team && (team.provider_id || team.bsd_id || team.external_id);
+      const providerId = team && (team.provider_id || team.bsd_id || team.external_id || team.api_id);
       if (providerId && /^\d+$/.test(String(providerId))) return "https://sports.bzzoiro.com/img/team/" + encodeURIComponent(String(providerId)) + "/?bg=transparent";
       const eventProviderId = event && (side === "home" ? (event.home_team_id || event.home_id) : (event.away_team_id || event.away_id));
       if (eventProviderId && /^\d+$/.test(String(eventProviderId))) return "https://sports.bzzoiro.com/img/team/" + encodeURIComponent(String(eventProviderId)) + "/?bg=transparent";
