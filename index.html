@@ -131,7 +131,12 @@
     .goals-express-market { padding:7px 4px; border:1px solid #29465b; border-radius:7px; background:rgba(6,18,29,.55); text-align:center; }
     .goals-express-market strong,.goals-express-market small { display:block; }
     .goals-express-market strong { color:#a9ed79; font-size:.67rem; }
-    .goals-express-market small { display:inline-block; margin-top:5px; padding:4px 6px; border:1px solid transparent; border-radius:999px; font-size:.57rem; font-weight:800; line-height:1.2; white-space:nowrap; }
+    .goals-express-market small { display:block; width:100%; box-sizing:border-box; margin:5px auto 0; padding:4px 3px; border:1px solid transparent; border-radius:7px; font-size:clamp(.48rem,.58vw,.58rem); font-weight:800; line-height:1.25; white-space:normal; overflow-wrap:anywhere; }
+    .goals-express-market { min-width:0; }
+    .goals-express-odds { white-space:normal; overflow-wrap:anywhere; line-height:1.25; }
+    .goals-express-fixture .goals-express-team span { overflow:visible; text-overflow:clip; white-space:normal; overflow-wrap:anywhere; word-break:normal; }
+    .goals-express-fixture .goals-express-team { align-items:center; }
+    .goals-express-fixture .goals-express-team.away { flex-direction:row; }
     .goals-express-market small.confidence-high { color:#7de6a8; border-color:rgba(53,208,127,.38); background:rgba(53,208,127,.13); }
     .goals-express-market small.confidence-medium { color:#f6cc72; border-color:rgba(245,183,65,.38); background:rgba(245,183,65,.12); }
     .goals-express-market small.confidence-low { color:#f28b91; border-color:rgba(239,91,102,.38); background:rgba(239,91,102,.12); }
