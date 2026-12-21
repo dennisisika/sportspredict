@@ -1145,10 +1145,14 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
       .motw-panel .motd-kickoff{font-size:.85rem;line-height:1.35}
       .motw-panel .motw-bet-button,
       .motw-panel .motw-join-button{
-        grid-column:auto!important;width:100%!important;min-width:0;
+        grid-column:1/-1!important;
+        justify-self:center!important;
+        width:min(100%,280px)!important;
+        min-width:0;
         min-height:46px!important;padding:11px 8px!important;
         font-size:clamp(.68rem,2.8vw,.82rem)!important;
         line-height:1.2!important;white-space:normal;
+        text-align:center!important;
       }
     }
     @media(max-width:390px){
