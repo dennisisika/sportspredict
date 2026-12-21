@@ -348,6 +348,30 @@
     html[data-theme="light"] .popular-acc-match strong{color:#26313c}html[data-theme="light"] .popular-acc-summary{background:rgba(235,246,239,.7);border-color:#d8e7de}
     html[data-theme="light"] .popular-acc-total{color:#087d4b}
     @media(max-width:640px){.btts-accumulator-panel{padding:15px}.popular-accumulator{grid-template-columns:1fr}.popular-acc-summary{border-left:0;border-top:1px solid rgba(111,145,173,.22)}.popular-acc-pick{grid-template-columns:18px 30px 30px minmax(0,1fr) auto;gap:6px}.popular-acc-logo,.popular-acc-logo-fallback{width:28px;height:28px}.popular-acc-match strong{font-size:.72rem}}
+    /* BTTS accumulator: keep fixture names readable on narrow screens and stack the odds summary. */
+    @media(max-width:900px){
+      .btts-accumulator-panel{min-width:0}
+      .popular-accumulator{grid-template-columns:minmax(0,1fr)}
+      .popular-accumulator-picks{padding:13px 12px;min-width:0}
+      .popular-acc-pick{grid-template-columns:30px 30px minmax(0,1fr) auto;gap:8px;padding:12px 2px;align-items:center}
+      .popular-acc-logo,.popular-acc-logo-fallback{width:28px;height:28px;flex:0 0 28px}
+      .popular-acc-match{min-width:0;width:100%}
+      .popular-acc-match strong{white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none;line-height:1.3;font-size:.76rem}
+      .popular-acc-match small{white-space:normal;overflow-wrap:normal;word-break:normal;line-height:1.35}
+      .popular-acc-price{white-space:nowrap;justify-self:end;padding:6px 8px}
+      .popular-acc-summary{border-left:0;border-top:1px solid rgba(111,145,173,.22);padding:15px 12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:12px}
+      .popular-acc-kickoff,.popular-acc-total,.btts-acc-total-label{grid-column:1/-1}
+      .popular-acc-bet,.popular-acc-join{width:100%;max-width:none}
+      .popular-acc-status{grid-column:1/-1}
+    }
+    @media(max-width:420px){
+      .popular-acc-pick{grid-template-columns:26px 26px minmax(0,1fr) auto;gap:6px}
+      .popular-acc-logo,.popular-acc-logo-fallback{width:25px;height:25px;flex-basis:25px}
+      .popular-acc-match strong{font-size:.72rem}
+      .popular-acc-match small{font-size:.62rem}
+      .popular-acc-summary{grid-template-columns:1fr}
+      .popular-acc-bet,.popular-acc-join{max-width:260px}
+    }
     /* Popular Games spotlight */
     .popular-panel{grid-column:1/-1;padding:20px;background:linear-gradient(125deg,rgba(24,55,78,.96),rgba(13,27,43,.98));border-color:rgba(53,208,127,.28)}
     .popular-panel,.dummy-ad-panel{min-height:360px}
