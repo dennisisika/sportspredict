@@ -908,6 +908,25 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
         padding-right:2px!important;
       }
     }
+
+    /* Match of the Week betting spotlight */
+    .motw-match{width:min(900px,100%);grid-template-columns:minmax(0,1fr) minmax(230px,1.15fr) minmax(0,1fr)}
+    .motw-centre{display:flex;flex-direction:column;align-items:center;gap:9px;min-width:0;width:100%}
+    .motw-odds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}
+    .motw-odds>div{min-width:0;padding:9px 5px;border:1px solid rgba(91,210,151,.35);border-radius:9px;background:rgba(13,48,39,.7)}
+    .motw-odds small{display:block;color:#a6c9b7;font-size:.58rem;font-weight:850;letter-spacing:.06em}
+    .motw-odds strong{display:block;margin-top:3px;color:#8df0b8;font-size:1.18rem;font-variant-numeric:tabular-nums}
+    .motw-odds .motw-selected{border-color:#f5b92f;background:rgba(103,71,13,.28)}
+    .motw-odds .motw-selected small{color:#ffd36b}
+    .motw-bet-button,.motw-join-button{width:100%;max-width:330px;min-height:42px;border:0;border-radius:9px;padding:10px 14px;font-weight:900;letter-spacing:.02em;cursor:pointer}
+    .motw-bet-button{margin-top:3px;color:#18212b;background:linear-gradient(100deg,#ffd52e,#f39a00);box-shadow:0 4px 14px rgba(243,154,0,.2)}
+    .motw-join-button{color:#fff;background:linear-gradient(100deg,#269b55,#3dbb70);opacity:.72;cursor:not-allowed}
+    .motw-bet-status{min-height:14px;color:#ffd36b;font-size:.65rem;text-align:center}
+    html[data-theme="light"] .motw-odds>div{background:#edf8f1;border-color:#c8e8d5}
+    html[data-theme="light"] .motw-odds small{color:#527b65}
+    html[data-theme="light"] .motw-odds strong{color:#087d4b}
+    @media(max-width:620px){.motw-match{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:6px;padding:12px 8px}.motw-odds{gap:3px}.motw-odds>div{padding:7px 2px}.motw-odds small{font-size:.48rem}.motw-odds strong{font-size:1rem}.motw-bet-button,.motw-join-button{font-size:.68rem;padding:9px 5px}.motw-centre{gap:7px}}
+    @media(max-width:390px){.motw-match{grid-template-columns:1fr}.motw-centre{order:3}.motw-match>.motd-team:last-child{order:2}}
   </style>
 </head>
 <body>
@@ -925,9 +944,13 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
   <main class="page-wrap" id="home">
     <section class="page-intro"><p class="eyebrow">Football centre</p><h2>Follow the game.</h2><p>Live match information, results and team statistics in one place.</p></section>
     <div class="content-grid">
-      <section class="panel feature motd-panel" id="match-of-the-day" aria-label="Match of the day">
-        <div class="motd-copy"><p class="eyebrow">Today's spotlight</p><h3>Match of the Day</h3><p id="motd-competition">Finding today's standout fixture…</p><span class="motd-note">Match spotlight · stats and score projection</span></div>
-        <div class="motd-match" id="motd-match" aria-live="polite"><div class="motd-team"><span class="motd-crest" id="motd-home-logo">⚽</span><strong id="motd-home">Home team</strong></div><div class="motd-projection"><span class="motd-projection-label" id="motd-label">PROJECTED SCORE</span><strong id="motd-score">— : —</strong><span class="motd-kickoff" id="motd-kickoff">Kick-off TBC</span><span class="motd-insights" id="motd-insights">Loading match insights…</span></div><div class="motd-team"><span class="motd-crest" id="motd-away-logo">⚽</span><strong id="motd-away">Away team</strong></div></div>
+      <section class="panel feature motd-panel motw-panel" id="match-of-the-day" aria-label="Match of the week">
+        <div class="motd-copy"><p class="eyebrow">Weekly betting spotlight</p><h3>Match of the Week</h3><p id="motd-competition">Finding a fixture with a 1.40–1.60 1X2 selection…</p><span class="motd-note">Selected from upcoming fixtures using verified 1X2 market odds.</span></div>
+        <div class="motd-match motw-match" id="motd-match" aria-live="polite">
+          <div class="motd-team"><span class="motd-crest" id="motd-home-logo">⚽</span><strong id="motd-home">Home team</strong></div>
+          <div class="motw-centre"><span class="motd-projection-label">1X2 MARKET ODDS</span><div class="motw-odds" id="motw-odds"><div><small>1 · HOME</small><strong>—</strong></div><div><small>X · DRAW</small><strong>—</strong></div><div><small>2 · AWAY</small><strong>—</strong></div></div><span class="motd-kickoff" id="motd-kickoff">Kick-off TBC</span><span class="motd-insights" id="motd-insights">Loading verified market odds…</span><button class="motw-bet-button" id="motw-bet-button" type="button">BET ON THIS MATCH</button><span class="motw-bet-status" id="motw-bet-status" role="status" aria-live="polite"></span><button class="motw-join-button" id="motw-join-button" type="button" disabled title="Betgr8 link will be added when provided">JOIN BETGR8</button></div>
+          <div class="motd-team"><span class="motd-crest" id="motd-away-logo">⚽</span><strong id="motd-away">Away team</strong></div>
+        </div>
       </section>
 
       <section class="panel popular-panel" id="popular-games" aria-label="Popular games">
@@ -1845,6 +1868,98 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
       count.textContent = ranked.length+" highlighted";
     }
 
+    async function loadMatchOfWeek() {
+      const competition = document.getElementById("motd-competition");
+      const homeEl = document.getElementById("motd-home");
+      const awayEl = document.getElementById("motd-away");
+      const homeLogoEl = document.getElementById("motd-home-logo");
+      const awayLogoEl = document.getElementById("motd-away-logo");
+      const oddsEl = document.getElementById("motw-odds");
+      const kickoffEl = document.getElementById("motd-kickoff");
+      const insightsEl = document.getElementById("motd-insights");
+      if (!supabasePublicConfig || !oddsEl) return;
+      try {
+        const [oddsResponse] = await Promise.all([
+          fetch("data/odds.json?cache=" + Date.now(),{cache:"no-store"})
+        ]);
+        if (!oddsResponse.ok) throw new Error("Odds cache HTTP " + oddsResponse.status);
+        const oddsPayload = await oddsResponse.json();
+        const oddsMap = new Map(Object.entries(oddsPayload.odds || {}));
+        const start = new Date();
+        const end = new Date(start.getTime() + 7 * 24 * 60 * 60 * 1000);
+        const headers = {apikey:supabasePublicConfig.publishable_key,Authorization:"Bearer " + supabasePublicConfig.publishable_key};
+        const query = new URLSearchParams({
+          select:"provider_id,league_id,home_team_id,away_team_id,kickoff,status,home_score,away_score",
+          kickoff:"gte." + start.toISOString(),
+          order:"kickoff.asc",
+          limit:"1000"
+        });
+        const response = await fetch(supabasePublicConfig.url + "/rest/v1/fixtures?" + query.toString(),{headers,cache:"no-store"});
+        if (!response.ok) throw new Error("Weekly fixtures HTTP " + response.status);
+        const fixtures = (await response.json()).filter(f => f.kickoff && new Date(f.kickoff) < end && !/LIVE|IN.?PLAY|1H|2H|HT|HALF|FT|FINISHED|AET|PEN|ENDED|COMPLETE/i.test(String(f.status || "")));
+        const ids = [...new Set(fixtures.flatMap(f=>[f.home_team_id,f.away_team_id]).filter(Boolean))];
+        const leagues = [...new Set(fixtures.map(f=>f.league_id).filter(Boolean))];
+        const inFilter = values => "in.(" + values.map(v=>String(v).replace(/[(),]/g,"")).join(",") + ")";
+        const [teamResponse,leagueResponse] = await Promise.all([
+          ids.length ? fetch(supabasePublicConfig.url + "/rest/v1/teams?" + new URLSearchParams({select:"id,provider_id,name,logo_url",id:inFilter(ids),limit:"500"}),{headers,cache:"no-store"}) : Promise.resolve({ok:true,json:async()=>[]}),
+          leagues.length ? fetch(supabasePublicConfig.url + "/rest/v1/leagues?" + new URLSearchParams({select:"id,name,country",id:inFilter(leagues),limit:"200"}),{headers,cache:"no-store"}) : Promise.resolve({ok:true,json:async()=>[]})
+        ]);
+        if (!teamResponse.ok || !leagueResponse.ok) throw new Error("Weekly team metadata unavailable.");
+        const [teams,leagueRows] = await Promise.all([teamResponse.json(),leagueResponse.json()]);
+        const teamMap = new Map(teams.map(t=>[String(t.id),t]));
+        const leagueMap = new Map(leagueRows.map(x=>[String(x.id),x]));
+        const major = ["premier league","champions league","la liga","serie a","bundesliga","ligue 1","primeira liga","europa league"];
+        const candidates = fixtures.map(f => {
+          const market = oddsMap.get(String(f.provider_id))?.["1x2"];
+          if (!market) return null;
+          const homeOdd = Number(market.HOME?.price), drawOdd = Number(market.DRAW?.price), awayOdd = Number(market.AWAY?.price);
+          const eligible = [["HOME",homeOdd],["AWAY",awayOdd]].filter(([,v])=>Number.isFinite(v)&&v>=1.4&&v<=1.6);
+          if (!eligible.length || !Number.isFinite(drawOdd)) return null;
+          const pick = eligible.sort((a,b)=>Math.abs(a[1]-1.5)-Math.abs(b[1]-1.5))[0];
+          const league = leagueMap.get(String(f.league_id)) || {};
+          const leagueName = String(league.name || "").toLowerCase();
+          const leagueRank = major.findIndex(x=>leagueName.includes(x));
+          return {fixture:f,market,home:teamMap.get(String(f.home_team_id))||{},away:teamMap.get(String(f.away_team_id))||{},league,selected:pick[0],selectedOdd:pick[1],leagueRank:leagueRank<0?99:leagueRank};
+        }).filter(Boolean).sort((a,b)=>a.leagueRank-b.leagueRank || Math.abs(a.selectedOdd-1.5)-Math.abs(b.selectedOdd-1.5) || new Date(a.fixture.kickoff)-new Date(b.fixture.kickoff));
+        const item = candidates[0];
+        if (!item) {
+          competition.textContent = "No upcoming fixture currently has a verified home or away 1X2 odd between 1.40 and 1.60.";
+          oddsEl.innerHTML = '<div class="motw-no-odds" style="grid-column:1/-1;color:var(--muted);font-size:.75rem">Waiting for a qualifying market price.</div>';
+          insightsEl.textContent = "The selection will update when matching odds become available.";
+          return;
+        }
+        const setTeam = (node,team,side) => {
+          const name = team.name || (side==="home"?"Home team":"Away team");
+          const logoUrl = team.logo_url || (team.provider_id ? "https://sports.bzzoiro.com/img/team/" + encodeURIComponent(String(team.provider_id)) + "/?bg=transparent" : "");
+          const img = document.createElement("img");
+          img.src = logoUrl; img.alt = name + " crest"; img.loading = "lazy"; img.referrerPolicy = "no-referrer";
+          img.onerror = () => { node.replaceChildren(document.createTextNode("⚽")); };
+          node.replaceChildren(img);
+          node.id = side==="home" ? "motd-home-logo" : "motd-away-logo";
+          (side==="home"?homeEl:awayEl).textContent = name;
+        };
+        setTeam(homeLogoEl,item.home,"home"); setTeam(awayLogoEl,item.away,"away");
+        competition.textContent = (item.league.name || "Football") + (item.league.country ? " · " + item.league.country : "");
+        oddsEl.replaceChildren();
+        [["HOME","1 · HOME"],["DRAW","X · DRAW"],["AWAY","2 · AWAY"]].forEach(([key,label])=>{
+          const box=document.createElement("div");
+          if(key===item.selected) box.classList.add("motw-selected");
+          const small=document.createElement("small"); small.textContent=label;
+          const strong=document.createElement("strong");
+          const price=Number(item.market[key]?.price);
+          strong.textContent=Number.isFinite(price)?price.toFixed(2):"—";
+          box.append(small,strong); oddsEl.appendChild(box);
+        });
+        kickoffEl.textContent = new Date(item.fixture.kickoff).toLocaleString("en-KE",{weekday:"long",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Africa/Nairobi"}) + " EAT";
+        insightsEl.textContent = (item.selected==="HOME"?item.home.name:item.away.name) + " selected at " + item.selectedOdd.toFixed(2) + " · qualifying range 1.40–1.60.";
+        const betButton=document.getElementById("motw-bet-button");
+        if(betButton) betButton.onclick=()=>{const status=document.getElementById("motw-bet-status");if(status)status.textContent="Betting partner link will be connected once the Betgr8 URL is provided.";};
+      } catch(error) {
+        competition.textContent = "Match of the Week is temporarily unavailable.";
+        insightsEl.textContent = "Could not load verified fixture odds: " + error.message;
+      }
+    }
+
     async function loadTodaysGames() {
       const list = document.getElementById("today-games-list");
       const status = document.getElementById("today-status");
@@ -1860,6 +1975,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
           if (!configResponse.ok) throw new Error("Public football database configuration is unavailable.");
           supabasePublicConfig = await configResponse.json();
         }
+        await loadMatchOfWeek();
         const headers = {
           apikey: supabasePublicConfig.publishable_key,
           Authorization: "Bearer " + supabasePublicConfig.publishable_key
