@@ -971,7 +971,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
       </section>
 
       <section class="panel btts-accumulator-panel" id="popular-accumulator" aria-label="BTTS accumulator">
-        <div class="section-heading btts-acc-heading"><div><p class="eyebrow">Today's multiple</p><h3>BTTS Accumulator</h3><p class="btts-acc-subtitle">Five upcoming fixtures · BTTS Yes odds from 1.40 to 1.60</p></div><span class="btts-acc-badge">⚽ 5 PICKS · 1.40–1.60</span></div>
+        <div class="section-heading btts-acc-heading"><div><p class="eyebrow">Today's multiple</p><h3>BTTS Accumulator</h3><p class="btts-acc-subtitle">2–5 upcoming fixtures · BTTS Yes odds from 1.40 to 1.60</p></div><span class="btts-acc-badge">⚽ 2–5 PICKS · 1.40–1.60</span></div>
         <div class="popular-accumulator">
           <div class="popular-accumulator-picks"><div id="popular-acc-picks"><div class="popular-acc-empty">Building an accumulator from available match markets…</div></div><p class="popular-acc-note" id="popular-acc-note">Selections and prices are taken from the latest available odds feed.</p></div>
           <div class="popular-acc-summary"><div class="popular-acc-kickoff" id="popular-acc-kickoff">Today's accumulator</div><strong class="popular-acc-total" id="popular-acc-total">—</strong><span class="btts-acc-total-label">COMBINED ODDS</span><button class="popular-acc-bet" id="popular-acc-bet" type="button">BET ON THIS MULTIPLE</button><span class="popular-acc-status" id="popular-acc-status" role="status" aria-live="polite"></span><button class="popular-acc-join" id="popular-acc-join" type="button" disabled title="Betgr8 link will be added when provided">JOIN BETGR8</button></div>
@@ -1781,7 +1781,8 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
         const oddsMap=(await response.json()).odds||{};
         const selected=ranked.filter(item=>!item.isLive&&!item.isFinished&&item.fixture.provider_id&&item.fixture.kickoff&&new Date(item.fixture.kickoff)>new Date())
           .map(item=>{const price=Number(oddsMap[String(item.fixture.provider_id)]?.btts?.yes?.price);return Number.isFinite(price)&&price>=1.4&&price<=1.6?{...item,selectionPrice:price}:null;}).filter(Boolean).slice(0,5);
-        if(selected.length<5){picksEl.innerHTML='<div class="popular-acc-empty">Waiting for five upcoming fixtures with verified BTTS Yes odds between 1.40 and 1.60. No selections outside this odds range will be added.</div>';totalEl.textContent="—";noteEl.textContent=selected.length+" of 5 eligible fixtures currently available. The accumulator will appear when all five verified selections are found.";return;}
+        if(selected.length<2){picksEl.innerHTML='<div class="popular-acc-empty">Waiting for at least two upcoming fixtures with verified BTTS Yes odds between 1.40 and 1.60. No selections outside this odds range will be added.</div>';totalEl.textContent="—";noteEl.textContent=selected.length+" of 2 minimum eligible fixtures currently available.";return;}
+        const badge=document.querySelector(".btts-acc-badge");if(badge)badge.textContent="⚽ "+selected.length+" PICKS · 1.40–1.60";
         const combined=selected.reduce((p,x)=>p*x.selectionPrice,1);picksEl.replaceChildren();
         selected.forEach(item=>{
           const row=document.createElement("div");row.className="popular-acc-pick";
@@ -1795,7 +1796,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
         });
         totalEl.textContent=combined.toFixed(2);const earliest=selected.map(x=>new Date(x.fixture.kickoff)).sort((a,b)=>a-b)[0];
         kickoffEl.textContent="First kick-off · "+earliest.toLocaleString("en-KE",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit",timeZone:"Africa/Nairobi"})+" EAT";
-        noteEl.textContent="Combined odds multiply the displayed BTTS Yes prices. Markets and prices may change.";
+        noteEl.textContent="Combined odds multiply the "+selected.length+" displayed BTTS Yes prices. Markets and prices may change.";
         const bet=document.getElementById("popular-acc-bet");if(bet)bet.onclick=()=>{const status=document.getElementById("popular-acc-status");if(status)status.textContent="Betting partner link will be connected once the Betgr8 URL is provided.";};
       }catch(error){picksEl.innerHTML='<div class="popular-acc-empty">Accumulator odds are temporarily unavailable.</div>';totalEl.textContent="—";noteEl.textContent="Could not load verified market prices: "+error.message;}
     }
