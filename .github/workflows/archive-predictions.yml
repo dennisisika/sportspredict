@@ -1,0 +1,76 @@
+name: Archive pre-match predictions
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "data/predictions.json"
+      - ".github/workflows/archive-predictions.yml"
+permissions:
+  contents: read
+concurrency:
+  group: archive-pre-match-predictions
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Archive current predictions before kick-off
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          python - <<'PY'
+          import json, os, sys, urllib.parse, urllib.request
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          url = os.environ.get("SUPABASE_URL", "").rstrip("/")
+          key = os.environ.get("SUPABASE_SECRET_KEY", "")
+          if not url or not key:
+              raise SystemExit("SUPABASE_URL and SUPABASE_SECRET_KEY repository secrets are required.")
+
+          payload = json.loads(Path("data/predictions.json").read_text(encoding="utf-8"))
+          predictions = payload.get("predictions", []) if isinstance(payload, dict) else []
+          predictions = [p for p in predictions if isinstance(p, dict) and p.get("event_id") is not None and isinstance(p.get("match_result"), dict)]
+          if not predictions:
+              print("No provider predictions to archive.")
+              raise SystemExit(0)
+
+          ids = [str(p["event_id"]) for p in predictions]
+          # Fetch kickoff timestamps so only pre-match forecasts are archived.
+          params = urllib.parse.urlencode({"select":"provider_id,kickoff","provider_id":"in.(" + ",".join(ids) + ")","limit":"1000"})
+          request = urllib.request.Request(url + "/rest/v1/fixtures?" + params, headers={"apikey":key,"Authorization":"Bearer " + key,"Accept":"application/json"})
+          with urllib.request.urlopen(request, timeout=25) as response:
+              fixtures = json.loads(response.read().decode("utf-8"))
+          now = datetime.now(timezone.utc)
+          future_ids = set()
+          for fixture in fixtures:
+              kickoff = fixture.get("kickoff")
+              if not kickoff: continue
+              try:
+                  dt = datetime.fromisoformat(kickoff.replace("Z","+00:00"))
+                  if dt > now: future_ids.add(str(fixture.get("provider_id")))
+              except Exception:
+                  pass
+
+          rows = [{"provider_event_id":str(p["event_id"]),"prediction":p,"captured_at":now.isoformat()} for p in predictions if str(p["event_id"]) in future_ids]
+          if not rows:
+              print("No upcoming fixtures with verified kick-off times; nothing archived.")
+              raise SystemExit(0)
+
+          endpoint = url + "/rest/v1/prediction_history?on_conflict=provider_event_id"
+          body = json.dumps(rows, separators=(",",":")).encode("utf-8")
+          request = urllib.request.Request(endpoint, data=body, method="POST", headers={
+              "apikey":key,
+              "Authorization":"Bearer " + key,
+              "Content-Type":"application/json",
+              "Prefer":"resolution=merge-duplicates,return=minimal"
+          })
+          with urllib.request.urlopen(request, timeout=25) as response:
+              print("Archived " + str(len(rows)) + " pre-match predictions; Supabase HTTP " + str(response.status))
+          PY
