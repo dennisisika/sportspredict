@@ -1450,6 +1450,82 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
       color:#b13d42;background:rgba(239,91,102,.10);border-color:rgba(200,65,75,.28);
     }
 
+
+    /* Unified scoreboard cards: Live, Upcoming and Finished share one visual system. */
+    .scoreboard-section{
+      padding:10px;
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:var(--panel);
+      opacity:1;
+      min-width:0;
+    }
+    .scoreboard-section .scoreboard-section-heading{
+      display:flex;align-items:center;justify-content:space-between;gap:8px;
+      margin:0 0 3px;
+    }
+    .scoreboard-section .scoreboard-section-hint{margin:3px 0 9px}
+    .scoreboard-section .match-group{margin:0 0 9px}
+    .scoreboard-section .match-group-heading{
+      margin:0;padding:6px 8px;border:1px solid var(--line);
+      border-radius:7px;background:var(--panel-soft);color:var(--text);
+      font-size:.68rem;font-weight:800;letter-spacing:.035em;
+    }
+    .scoreboard-section .match-group-matches{
+      display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:7px 0 0;
+    }
+    .scoreboard-section .match-card{
+      display:grid;grid-template-columns:minmax(0,1fr);gap:7px;
+      min-width:0;margin:0;padding:9px 10px;
+      border:1px solid var(--line);border-radius:9px;
+      background:var(--panel-soft);box-shadow:0 2px 7px rgba(0,0,0,.045);
+      opacity:1;
+    }
+    .scoreboard-section .match-meta{
+      display:flex;align-items:center;gap:7px;min-width:0;margin:0;
+      color:var(--muted);font-size:.62rem;line-height:1.25;
+    }
+    .scoreboard-section .match-status{
+      display:inline-flex;align-items:center;gap:5px;
+      min-width:0;font-size:.62rem;font-weight:850;letter-spacing:.025em;
+    }
+    .scoreboard-section .match-row{
+      display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+      align-items:center;gap:7px;min-width:0;
+    }
+    .scoreboard-section .live-team{min-width:0;display:flex;align-items:center;gap:6px}
+    .scoreboard-section .live-team img{width:22px;height:22px;flex:0 0 22px;object-fit:contain}
+    .scoreboard-section .live-team-name{
+      min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+      color:var(--text);font-size:.72rem;font-weight:750;line-height:1.25;
+    }
+    .scoreboard-section .team-away{justify-content:flex-end;text-align:right}
+    .scoreboard-section .score{
+      color:var(--text);font-size:.88rem;font-weight:900;
+      white-space:nowrap;font-variant-numeric:tabular-nums;
+    }
+    .scoreboard-section .upcoming-fixture-row .score{color:var(--muted)}
+    .scoreboard-section.scoreboard-finished .score{color:var(--text)}
+    .scoreboard-section .match-league-label{
+      min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+      color:var(--muted);font-size:.6rem;font-weight:650;
+      padding-left:7px;border-left:1px solid var(--line);
+    }
+    .scoreboard-section.scoreboard-finished{opacity:1}
+    .scoreboard-section.scoreboard-finished .match-status{color:var(--muted)}
+    .scoreboard-section.scoreboard-live .match-status{color:var(--green)}
+    .scoreboard-section.scoreboard-upcoming .match-status{color:var(--green)}
+    .scoreboard-section .live-commentary{
+      margin:0;padding:5px 0 0;border-top:1px solid var(--line);
+    }
+    .scoreboard-section .live-commentary summary{min-height:18px}
+    @media(max-width:700px){
+      .scoreboard-section{padding:9px}
+      .scoreboard-section .match-card{padding:9px}
+      .scoreboard-section .match-row{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+      .scoreboard-section .live-team-name{font-size:.69rem}
+    }
+
 </style>
 </head>
 <body>
