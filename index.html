@@ -122,6 +122,22 @@
     .goals-express-panel .goals-express-market strong { font-size:.76rem; }
     .goals-express-panel .goals-express-market small { font-size:.65rem; }
     .goals-express-panel .goals-express-odds { font-size:.7rem; }
+    .goals-express-panel .goals-express-grid { grid-auto-rows:1fr; }
+    .goals-express-panel .goals-express-card { height:100%; box-sizing:border-box; }
+    .goals-express-panel .goals-express-fixture { min-height:54px; margin:12px 0 7px; }
+    .goals-express-panel .goals-express-projection { min-height:18px; margin:0 0 12px; }
+    .goals-express-panel .goals-express-markets { margin-top:auto; align-items:stretch; }
+    .goals-express-panel .goals-express-market { min-height:104px; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:10px 7px; }
+    .goals-express-panel .goals-express-market strong { min-height:18px; display:flex; align-items:center; justify-content:center; }
+    .goals-express-panel .goals-express-market small { min-height:30px; display:flex; align-items:center; justify-content:center; margin:6px 0 0; }
+    .goals-express-panel .goals-express-odds { min-height:18px; margin-top:auto; padding-top:7px; }
+    .content-grid > .goals-ad-slot { grid-column:1/-1; width:100%; min-width:0; min-height:132px; box-sizing:border-box; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:18px 26px; overflow:hidden; border:1px dashed rgba(133,164,190,.42); background:linear-gradient(105deg,rgba(16,43,63,.96),rgba(8,22,37,.98)); }
+    .goals-ad-copy { display:grid; gap:7px; min-width:0; }
+    .goals-ad-label { color:#7f9bb1; font-size:.61rem; font-weight:850; letter-spacing:.15em; }
+    .goals-ad-copy strong { color:#eaf4fc; font-size:clamp(1rem,1.8vw,1.45rem); }
+    .goals-ad-copy>span:last-child { color:#9eb3c5; font-size:.75rem; }
+    .goals-ad-art { width:210px; min-width:170px; height:92px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:2px; border:1px solid rgba(64,205,190,.35); border-radius:10px; background:linear-gradient(135deg,rgba(35,190,157,.16),rgba(36,94,139,.22)); color:#8ba8bb; font-size:.55rem; font-weight:850; letter-spacing:.18em; }
+    .goals-ad-art strong { color:#6ce1c0; font-size:1.15rem; line-height:1.02; letter-spacing:.08em; text-align:center; }
     .goals-express-card { min-width:0; padding:12px; border:1px solid #254158; border-radius:11px; background:linear-gradient(145deg,#10283a,#0a1928); }
     .goals-express-league { display:block; overflow:hidden; color:#8ea9bc; font-size:.62rem; text-overflow:ellipsis; white-space:nowrap; }
     .goals-express-fixture { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:7px; margin:12px 0 7px; font-size:.72rem; font-weight:800; }
@@ -149,7 +165,7 @@
     .goals-express-market small.confidence-medium { color:#f6cc72; border-color:rgba(245,183,65,.38); background:rgba(245,183,65,.12); }
     .goals-express-market small.confidence-low { color:#f28b91; border-color:rgba(239,91,102,.38); background:rgba(239,91,102,.12); }
     .goals-express-note { margin:11px 0 0; color:var(--muted); font-size:.65rem; line-height:1.45; }
-    @media(max-width:650px) { .goals-express-grid { grid-template-columns:minmax(0,1fr); } .goals-express-card { padding:11px; } .goals-express-fixture { font-size:.78rem; } }
+    @media(max-width:650px) { .content-grid > .goals-ad-slot { min-height:112px; padding:14px; gap:10px; } .goals-ad-art { width:105px; min-width:105px; height:76px; } .goals-ad-copy strong { font-size:.95rem; } .goals-ad-copy>span:last-child { font-size:.65rem; } .goals-express-panel .goals-express-market { min-height:96px; } .goals-express-grid { grid-template-columns:minmax(0,1fr); } .goals-express-card { padding:11px; } .goals-express-fixture { font-size:.78rem; } }
     .community-chat { margin:0; padding:0; border:0; }
     .chat-heading { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; }
     .chat-heading h3 { margin:0; font-size:1rem; }
@@ -1349,6 +1365,15 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
           <div class="popular-accumulator-picks"><div id="popular-acc-picks"><div class="popular-acc-empty">Building an accumulator from available match markets…</div></div><p class="popular-acc-note" id="popular-acc-note">Selections and prices are taken from the latest available odds feed.</p></div>
           <div class="popular-acc-summary"><div class="popular-acc-kickoff" id="popular-acc-kickoff">Today's accumulator</div><strong class="popular-acc-total" id="popular-acc-total">—</strong><span class="btts-acc-total-label">COMBINED ODDS</span><div class="partner-button-stack accumulator-partner-buttons" aria-label="Accumulator and partner information"><button class="popular-acc-bet partner-placeholder-button" type="button" disabled> ACCUMULATOR DETAILS </button><button class="popular-acc-join partner-placeholder-button" type="button" disabled> PARTNER INFORMATION </button></div><p class="partner-availability-note" id="accumulator-sponsor-slot">Partner placement reserved · subject to required advertising approvals.</p></div>
         </div>
+      </section>
+
+      <section class="panel goals-ad-slot" id="goals-ad-slot" aria-label="Advertisement space above Goals Express">
+        <div class="goals-ad-copy">
+          <span class="goals-ad-label">ADVERTISEMENT · AVAILABLE PLACEMENT</span>
+          <strong>Put your brand in front of football fans</strong>
+          <span>Premium banner placement · Sponsored content will be clearly identified.</span>
+        </div>
+        <div class="goals-ad-art" aria-hidden="true"><span>SPORTS</span><strong>YOUR<br>BRAND</strong><span>HERE</span></div>
       </section>
 
       <section class="panel goals-express-panel" id="goals-express" aria-label="Goals Express">
