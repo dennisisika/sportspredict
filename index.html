@@ -116,7 +116,14 @@
     .goals-express-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
     .goals-express-card { min-width:0; padding:12px; border:1px solid #254158; border-radius:11px; background:linear-gradient(145deg,#10283a,#0a1928); }
     .goals-express-league { display:block; overflow:hidden; color:#8ea9bc; font-size:.62rem; text-overflow:ellipsis; white-space:nowrap; }
-    .goals-express-fixture { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:6px; margin:10px 0; font-size:.72rem; font-weight:800; }
+    .goals-express-fixture { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:7px; margin:12px 0 7px; font-size:.72rem; font-weight:800; }
+    .goals-express-team { display:flex; align-items:center; gap:6px; min-width:0; }
+    .goals-express-team.away { justify-content:flex-end; text-align:right; }
+    .goals-express-team span { min-width:0; overflow-wrap:anywhere; line-height:1.25; }
+    .goals-express-team-logo { width:25px; height:25px; flex:0 0 25px; object-fit:contain; }
+    .goals-express-versus { color:#91a4b8; font-size:.65rem; letter-spacing:.04em; }
+    .goals-express-projection { margin:0 0 9px; color:#9db1c4; font-size:.63rem; text-align:center; }
+    .goals-express-odds { display:block; margin-top:5px; color:#dce8f2; font-size:.62rem; font-weight:850; white-space:nowrap; }
     .goals-express-fixture span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
     .goals-express-fixture span:last-child { text-align:right; }
     .goals-express-score { color:#b8f078; font-size:.86rem; white-space:nowrap; }
@@ -2178,9 +2185,14 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
       }catch(error){picksEl.innerHTML='<div class="popular-acc-empty">Accumulator odds are temporarily unavailable.</div>';totalEl.textContent="—";noteEl.textContent="Could not load verified market prices: "+error.message;}
     }
 
-    function renderGoalsExpress(fixtures,teamMap,leagueMap,standingMap,formMap) {
+    async function renderGoalsExpress(fixtures,teamMap,leagueMap,standingMap,formMap) {
       const container=document.getElementById("goals-express-list");
       if(!container)return;
+      let oddsMap={};
+      try {
+        const response=await fetch("data/odds.json?cache="+Date.now(),{cache:"no-store"});
+        if(response.ok) oddsMap=(await response.json()).odds||{};
+      } catch(error) { console.warn("Goals Express odds unavailable:",error.message); }
       const upcoming=fixtures.filter(f=>{
         const status=String(f.status||"").toUpperCase();
         return !/FT|FINISHED|AET|PENALTIES|ENDED|COMPLETE|CANCEL|POSTPONED|ABANDONED/.test(status);
@@ -2197,31 +2209,43 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
         empty.textContent="Not enough current team data to identify goal-watch fixtures. Check back after the next data refresh.";
         container.appendChild(empty);return;
       }
+      const makeLogo=team=>{
+        const url=team.logo_url||(team.provider_id?"https://sports.bzzoiro.com/img/team/"+encodeURIComponent(String(team.provider_id))+"/?bg=transparent":"");
+        const img=document.createElement("img");img.className="goals-express-team-logo";img.alt=(team.name||"Team")+" logo";img.loading="lazy";
+        if(url){img.src=url;img.referrerPolicy="no-referrer";img.onerror=()=>{img.style.display="none";};}
+        else img.style.display="none";
+        return img;
+      };
       upcoming.forEach(item=>{
         const card=document.createElement("article");card.className="goals-express-card";
         const league=document.createElement("span");league.className="goals-express-league";
         league.textContent=(item.league.name||"Football")+(item.league.country?" · "+item.league.country:"");
         const fixture=document.createElement("div");fixture.className="goals-express-fixture";
-        const home=document.createElement("span");home.textContent=item.home.name||"Home";
-        const score=document.createElement("strong");score.className="goals-express-score";score.textContent=item.homeGoals.toFixed(1)+"–"+item.awayGoals.toFixed(1);
-        score.title="Projected goals for each team, rounded to one decimal place.";
-        const away=document.createElement("span");away.textContent=item.away.name||"Away";
-        fixture.append(home,score,away);
+        const home=document.createElement("div");home.className="goals-express-team";
+        const homeName=document.createElement("span");homeName.textContent=item.home.name||"Home";home.append(makeLogo(item.home),homeName);
+        const versus=document.createElement("strong");versus.className="goals-express-versus";versus.textContent="VS";
+        const away=document.createElement("div");away.className="goals-express-team away";
+        const awayName=document.createElement("span");awayName.textContent=item.away.name||"Away";away.append(awayName,makeLogo(item.away));
+        fixture.append(home,versus,away);
+        const score=document.createElement("div");score.className="goals-express-projection";
+        score.textContent="Projected goals: "+item.homeGoals.toFixed(1)+" – "+item.awayGoals.toFixed(1);
         const markets=document.createElement("div");markets.className="goals-express-markets";
         const confidence = (high,medium) => high ? "High confidence" : medium ? "Medium confidence" : "Low confidence";
         const goalSignals = [
-          ["OVER 1.5",confidence(item.total>=2.8,item.total>=2)],
-          ["OVER 2.5",confidence(item.total>=3.4,item.total>=2.7)],
-          ["BTTS",confidence(item.homeGoals>=1.35&&item.awayGoals>=1.35,item.homeGoals>=1&&item.awayGoals>=1)]
+          ["OVER 1.5",confidence(item.total>=2.8,item.total>=2),oddsMap[String(item.f.provider_id)]?.over_under_15?.over?.price],
+          ["OVER 2.5",confidence(item.total>=3.4,item.total>=2.7),oddsMap[String(item.f.provider_id)]?.over_under_25?.over?.price],
+          ["BTTS YES",confidence(item.homeGoals>=1.35&&item.awayGoals>=1.35,item.homeGoals>=1&&item.awayGoals>=1),oddsMap[String(item.f.provider_id)]?.btts?.yes?.price]
         ];
-        goalSignals.forEach(([label,signal])=>{
+        goalSignals.forEach(([label,signal,price])=>{
           const cell=document.createElement("div");cell.className="goals-express-market";
           const strong=document.createElement("strong");strong.textContent=label;
           const small=document.createElement("small");small.textContent=signal;
           small.classList.add(signal.startsWith("High")?"confidence-high":signal.startsWith("Medium")?"confidence-medium":"confidence-low");
-          cell.append(strong,small);markets.appendChild(cell);
+          const odds=document.createElement("span");odds.className="goals-express-odds";
+          odds.textContent=Number.isFinite(Number(price))&&Number(price)>1?"Odds "+Number(price).toFixed(2):"Odds unavailable";
+          cell.append(strong,small,odds);markets.appendChild(cell);
         });
-        card.append(league,fixture,markets);container.appendChild(card);
+        card.append(league,fixture,score,markets);container.appendChild(card);
       });
     }
 
