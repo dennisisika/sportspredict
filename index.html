@@ -1781,7 +1781,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
         const oddsMap=(await response.json()).odds||{};
         const selected=ranked.filter(item=>!item.isLive&&!item.isFinished&&item.fixture.provider_id&&item.fixture.kickoff&&new Date(item.fixture.kickoff)>new Date())
           .map(item=>{const price=Number(oddsMap[String(item.fixture.provider_id)]?.btts?.yes?.price);return Number.isFinite(price)&&price>1?{...item,selectionPrice:price}:null;}).filter(Boolean).slice(0,5);
-        if(selected.length<2){picksEl.innerHTML='<div class="popular-acc-empty">Waiting for at least two upcoming fixtures with verified BTTS Yes odds between 1.40 and 1.60. Only verified available odds will be used.</div>';totalEl.textContent="—";noteEl.textContent=selected.length+" of 2 minimum eligible fixtures currently available.";return;}
+        if(selected.length<2){picksEl.innerHTML='<div class="popular-acc-empty">Waiting for at least two upcoming fixtures with verified BTTS Yes odds.</div>';totalEl.textContent="—";noteEl.textContent=selected.length+" of 2 minimum eligible fixtures currently available.";return;}
         const badge=document.querySelector(".btts-acc-badge");if(badge)badge.textContent="⚽ "+selected.length+" PICKS · any available odds";
         const combined=selected.reduce((p,x)=>p*x.selectionPrice,1);picksEl.replaceChildren();
         selected.forEach(item=>{
