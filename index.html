@@ -124,7 +124,10 @@
     .goals-express-market { padding:7px 4px; border:1px solid #29465b; border-radius:7px; background:rgba(6,18,29,.55); text-align:center; }
     .goals-express-market strong,.goals-express-market small { display:block; }
     .goals-express-market strong { color:#a9ed79; font-size:.67rem; }
-    .goals-express-market small { margin-top:3px; color:#8ea3b5; font-size:.55rem; }
+    .goals-express-market small { display:inline-block; margin-top:5px; padding:4px 6px; border:1px solid transparent; border-radius:999px; font-size:.57rem; font-weight:800; line-height:1.2; white-space:nowrap; }
+    .goals-express-market small.confidence-high { color:#7de6a8; border-color:rgba(53,208,127,.38); background:rgba(53,208,127,.13); }
+    .goals-express-market small.confidence-medium { color:#f6cc72; border-color:rgba(245,183,65,.38); background:rgba(245,183,65,.12); }
+    .goals-express-market small.confidence-low { color:#f28b91; border-color:rgba(239,91,102,.38); background:rgba(239,91,102,.12); }
     .goals-express-note { margin:11px 0 0; color:var(--muted); font-size:.65rem; line-height:1.45; }
     @media(max-width:650px) { .goals-express-grid { grid-template-columns:minmax(0,1fr); } .goals-express-card { padding:11px; } .goals-express-fixture { font-size:.78rem; } }
     .community-chat { margin:0; padding:0; border:0; }
@@ -2215,6 +2218,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
           const cell=document.createElement("div");cell.className="goals-express-market";
           const strong=document.createElement("strong");strong.textContent=label;
           const small=document.createElement("small");small.textContent=signal;
+          small.classList.add(signal.startsWith("High")?"confidence-high":signal.startsWith("Medium")?"confidence-medium":"confidence-low");
           cell.append(strong,small);markets.appendChild(cell);
         });
         card.append(league,fixture,markets);container.appendChild(card);
