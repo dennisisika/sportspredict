@@ -1686,6 +1686,31 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
       }
     }
 
+
+    /* Preserve a clear highlight on the model-selected 1X2 outcome. */
+    .motw-panel .motw-odds>div.motw-selected{
+      position:relative!important;
+      border:1.5px solid #f3bd32!important;
+      background:linear-gradient(145deg,rgba(243,189,50,.25),rgba(243,154,0,.12))!important;
+      box-shadow:inset 0 0 0 1px rgba(243,189,50,.16),0 3px 12px rgba(243,154,0,.14)!important;
+      transform:translateY(-1px);
+    }
+    .motw-panel .motw-odds>div.motw-selected small{
+      color:#f3bd32!important;font-weight:950!important;
+    }
+    .motw-panel .motw-odds>div.motw-selected strong{
+      color:#f3bd32!important;font-weight:950!important;
+    }
+    html[data-theme="light"] .motw-panel .motw-odds>div.motw-selected{
+      border-color:#d99a00!important;
+      background:linear-gradient(145deg,#fff0b8,#ffe39a)!important;
+      box-shadow:inset 0 0 0 1px rgba(217,154,0,.16),0 3px 12px rgba(180,125,0,.12)!important;
+    }
+    html[data-theme="light"] .motw-panel .motw-odds>div.motw-selected small,
+    html[data-theme="light"] .motw-panel .motw-odds>div.motw-selected strong{
+      color:#754b00!important;
+    }
+
 </style>
 </head>
 <body>
