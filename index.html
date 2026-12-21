@@ -1711,6 +1711,127 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
       color:#754b00!important;
     }
 
+
+    /* Today's Multiple — tidy pick rows, summary and action buttons. */
+    .btts-accumulator-panel{
+      padding:clamp(13px,1.8vw,20px)!important;
+      border-radius:15px!important;
+    }
+    .btts-acc-heading{margin-bottom:11px!important;align-items:center!important}
+    .btts-acc-heading h3{margin:2px 0!important;font-size:1.08rem!important;letter-spacing:-.02em}
+    .btts-acc-heading .eyebrow{margin:0 0 3px!important;font-size:.58rem!important;letter-spacing:.14em}
+    .btts-acc-subtitle{margin:3px 0 0!important;font-size:.67rem!important;color:var(--muted)!important}
+    .btts-acc-badge{
+      padding:5px 9px!important;border-radius:999px!important;
+      font-size:.57rem!important;letter-spacing:.06em!important;white-space:nowrap;
+    }
+    .btts-accumulator-panel .popular-accumulator{
+      display:grid!important;grid-template-columns:minmax(0,1fr) minmax(175px,.34fr)!important;
+      gap:0!important;overflow:hidden;border-radius:11px!important;
+      border:1px solid var(--line)!important;background:var(--panel-soft)!important;
+    }
+    .btts-accumulator-panel .popular-accumulator-picks{padding:8px 13px!important}
+    .btts-accumulator-panel .popular-acc-pick{
+      grid-template-columns:30px 30px minmax(0,1fr) auto!important;
+      gap:8px!important;padding:9px 1px!important;
+      border-bottom:1px solid var(--line)!important;
+    }
+    .btts-accumulator-panel .popular-acc-pick:last-child{border-bottom:0!important}
+    .btts-accumulator-panel .popular-acc-logo,
+    .btts-accumulator-panel .popular-acc-logo-fallback{
+      width:27px!important;height:27px!important;flex:0 0 27px!important;
+    }
+    .btts-accumulator-panel .popular-acc-match strong{
+      font-size:.72rem!important;line-height:1.25!important;color:var(--text)!important;
+    }
+    .btts-accumulator-panel .popular-acc-match small{
+      margin-top:2px!important;font-size:.61rem!important;line-height:1.25!important;
+    }
+    .btts-accumulator-panel .popular-acc-price{
+      padding:5px 8px!important;border-radius:6px!important;
+      font-size:.7rem!important;font-weight:850!important;
+    }
+    .btts-accumulator-panel .popular-acc-note{
+      margin:7px 0 0!important;font-size:.59rem!important;line-height:1.35!important;
+    }
+    .btts-accumulator-panel .popular-acc-summary{
+      display:flex!important;align-items:center!important;justify-content:center!important;
+      gap:5px!important;padding:12px!important;
+      border:0!important;border-left:1px solid var(--line)!important;
+      background:rgba(8,126,131,.055)!important;
+    }
+    .btts-accumulator-panel .popular-acc-kickoff{
+      font-size:.62rem!important;line-height:1.3!important;
+    }
+    .btts-accumulator-panel .popular-acc-total{
+      margin:1px 0!important;font-size:2rem!important;line-height:1!important;
+      letter-spacing:-.04em!important;color:var(--green)!important;
+    }
+    .btts-accumulator-panel .btts-acc-total-label{
+      font-size:.5rem!important;letter-spacing:.13em!important;
+    }
+    .btts-accumulator-panel .accumulator-partner-buttons{
+      display:grid!important;grid-template-columns:1fr 1fr!important;
+      width:100%!important;max-width:100%!important;gap:6px!important;
+      margin:7px 0 0!important;align-items:stretch!important;
+    }
+    .btts-accumulator-panel .accumulator-partner-buttons .partner-placeholder-button{
+      display:flex!important;align-items:center!important;justify-content:center!important;
+      width:100%!important;max-width:none!important;min-width:0!important;
+      min-height:32px!important;padding:6px 5px!important;margin:0!important;
+      border:1px solid var(--line)!important;border-radius:7px!important;
+      box-shadow:none!important;opacity:1!important;
+      font-size:.54rem!important;font-weight:850!important;letter-spacing:.015em!important;
+      line-height:1.15!important;white-space:normal!important;text-align:center!important;
+      cursor:not-allowed!important;
+    }
+    .btts-accumulator-panel .accumulator-partner-buttons .popular-acc-bet{
+      color:#172b3c!important;background:#e8b339!important;border-color:#d5a126!important;
+    }
+    .btts-accumulator-panel .accumulator-partner-buttons .popular-acc-join{
+      color:#087e83!important;background:rgba(8,126,131,.09)!important;border-color:rgba(8,126,131,.28)!important;
+    }
+    .btts-accumulator-panel .partner-availability-note{
+      margin:6px 0 0!important;padding:5px 7px!important;
+      font-size:.51rem!important;line-height:1.25!important;border-radius:6px!important;
+    }
+    html[data-theme="light"] .btts-accumulator-panel .popular-acc-summary{background:#edf6f3!important}
+    html[data-theme="light"] .btts-accumulator-panel .popular-acc-price{
+      color:#087e83!important;background:#e7f4ef!important;border-color:#cce5da!important;
+    }
+    @media(max-width:900px){
+      .btts-accumulator-panel .popular-accumulator{
+        grid-template-columns:minmax(0,1fr)!important;
+      }
+      .btts-accumulator-panel .popular-acc-summary{
+        display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+        justify-items:center!important;column-gap:10px!important;row-gap:4px!important;
+        border-left:0!important;border-top:1px solid var(--line)!important;padding:10px 12px!important;
+      }
+      .btts-accumulator-panel .popular-acc-kickoff,
+      .btts-accumulator-panel .popular-acc-total,
+      .btts-accumulator-panel .btts-acc-total-label,
+      .btts-accumulator-panel .accumulator-partner-buttons,
+      .btts-accumulator-panel .partner-availability-note{grid-column:1/-1!important}
+      .btts-accumulator-panel .popular-acc-kickoff{font-size:.6rem!important}
+      .btts-accumulator-panel .popular-acc-total{font-size:1.85rem!important}
+      .btts-accumulator-panel .accumulator-partner-buttons{max-width:360px!important}
+    }
+    @media(max-width:420px){
+      .btts-accumulator-panel{padding:11px!important}
+      .btts-accumulator-panel .popular-accumulator-picks{padding:6px 9px!important}
+      .btts-accumulator-panel .popular-acc-pick{grid-template-columns:25px 25px minmax(0,1fr) auto!important;gap:6px!important;padding:8px 0!important}
+      .btts-accumulator-panel .popular-acc-logo,
+      .btts-accumulator-panel .popular-acc-logo-fallback{width:23px!important;height:23px!important;flex-basis:23px!important}
+      .btts-accumulator-panel .popular-acc-match strong{font-size:.68rem!important}
+      .btts-accumulator-panel .popular-acc-match small{font-size:.57rem!important}
+      .btts-accumulator-panel .popular-acc-price{font-size:.65rem!important;padding:4px 6px!important}
+      .btts-acc-heading h3{font-size:1rem!important}
+      .btts-acc-badge{font-size:.52rem!important;padding:4px 7px!important}
+      .btts-accumulator-panel .accumulator-partner-buttons{max-width:100%!important;gap:5px!important}
+      .btts-accumulator-panel .accumulator-partner-buttons .partner-placeholder-button{min-height:30px!important;font-size:.51rem!important}
+    }
+
 </style>
 </head>
 <body>
@@ -1757,7 +1878,7 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
         <div class="section-heading btts-acc-heading"><div><p class="eyebrow">Today's multiple</p><h3>BTTS Accumulator</h3><p class="btts-acc-subtitle">2–5 upcoming fixtures</p></div><span class="btts-acc-badge">⚽ 2–5 PICKS</span></div>
         <div class="popular-accumulator">
           <div class="popular-accumulator-picks"><div id="popular-acc-picks"><div class="popular-acc-empty">Building an accumulator from available match markets…</div></div><p class="popular-acc-note" id="popular-acc-note">Selections and prices are taken from the latest available odds feed.</p></div>
-          <div class="popular-acc-summary"><div class="popular-acc-kickoff" id="popular-acc-kickoff">Today's accumulator</div><strong class="popular-acc-total" id="popular-acc-total">—</strong><span class="btts-acc-total-label">COMBINED ODDS</span><div class="partner-button-stack accumulator-partner-buttons" aria-label="Accumulator and partner information"><button class="popular-acc-bet partner-placeholder-button" type="button" disabled> ACCUMULATOR DETAILS </button><button class="popular-acc-join partner-placeholder-button" type="button" disabled> PARTNER INFORMATION </button></div><p class="partner-availability-note" id="accumulator-sponsor-slot">Partner placement reserved · subject to required advertising approvals.</p></div>
+          <div class="popular-acc-summary"><div class="popular-acc-kickoff" id="popular-acc-kickoff">Today's accumulator</div><strong class="popular-acc-total" id="popular-acc-total">—</strong><span class="btts-acc-total-label">COMBINED ODDS</span><div class="partner-button-stack accumulator-partner-buttons" aria-label="Accumulator and partner information"><button class="popular-acc-bet partner-placeholder-button" type="button" disabled> VIEW ACCUMULATOR </button><button class="popular-acc-join partner-placeholder-button" type="button" disabled> PARTNER INFO </button></div><p class="partner-availability-note" id="accumulator-sponsor-slot">Partner placement reserved · subject to required advertising approvals.</p></div>
         </div>
       </section>
 
