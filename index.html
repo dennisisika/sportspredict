@@ -131,7 +131,7 @@
     .goals-express-panel .goals-express-market strong { min-height:18px; display:flex; align-items:center; justify-content:center; }
     .goals-express-panel .goals-express-market small { min-height:30px; display:flex; align-items:center; justify-content:center; margin:6px 0 0; }
     .goals-express-panel .goals-express-odds { min-height:18px; margin-top:auto; padding-top:7px; }
-    .content-grid > .goals-ad-slot { grid-column:1/-1; width:100%; min-width:0; min-height:132px; box-sizing:border-box; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:18px 26px; overflow:hidden; border:1px dashed rgba(133,164,190,.42); background:linear-gradient(105deg,rgba(16,43,63,.96),rgba(8,22,37,.98)); }
+    .content-grid > .goals-ad-slot { grid-column:1; width:100%; min-width:0; min-height:132px; box-sizing:border-box; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:18px 26px; overflow:hidden; border:1px dashed rgba(133,164,190,.42); background:linear-gradient(105deg,rgba(16,43,63,.96),rgba(8,22,37,.98)); }
     .goals-ad-copy { display:grid; gap:7px; min-width:0; }
     .goals-ad-label { color:#7f9bb1; font-size:.61rem; font-weight:850; letter-spacing:.15em; }
     .goals-ad-copy strong { color:#eaf4fc; font-size:clamp(1rem,1.8vw,1.45rem); }
@@ -165,6 +165,7 @@
     .goals-express-market small.confidence-medium { color:#f6cc72; border-color:rgba(245,183,65,.38); background:rgba(245,183,65,.12); }
     .goals-express-market small.confidence-low { color:#f28b91; border-color:rgba(239,91,102,.38); background:rgba(239,91,102,.12); }
     .goals-express-note { margin:11px 0 0; color:var(--muted); font-size:.65rem; line-height:1.45; }
+    @media(max-width:900px) { .content-grid > .goals-ad-slot { grid-column:1/-1; } }
     @media(max-width:650px) { .content-grid > .goals-ad-slot { min-height:112px; padding:14px; gap:10px; } .goals-ad-art { width:105px; min-width:105px; height:76px; } .goals-ad-copy strong { font-size:.95rem; } .goals-ad-copy>span:last-child { font-size:.65rem; } .goals-express-panel .goals-express-market { min-height:96px; } .goals-express-grid { grid-template-columns:minmax(0,1fr); } .goals-express-card { padding:11px; } .goals-express-fixture { font-size:.78rem; } }
     .community-chat { margin:0; padding:0; border:0; }
     .chat-heading { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; }
