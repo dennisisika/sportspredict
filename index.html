@@ -27,6 +27,7 @@
     /* Full-width football hub and animated popular-fixtures ribbon */
     .page-intro { width:100%; max-width:none; box-sizing:border-box; margin:0 0 20px; }
     .popular-fixtures-panel { width:100%; min-width:0; box-sizing:border-box; margin:0 0 20px; padding:18px 20px; overflow:hidden; }
+    .popular-fixtures-badge{display:inline-flex;align-items:center;margin:0 0 12px;padding:5px 10px;border:1px solid rgba(74,210,139,.28);border-radius:999px;background:rgba(42,173,105,.12);color:#8ee8b0;font-size:.65rem;font-weight:800;letter-spacing:.045em;line-height:1.2}
     .popular-fixtures-heading { margin-bottom:13px; }
     .popular-fixtures-heading .eyebrow { margin-bottom:5px; }
     .popular-fixtures-live { display:inline-flex; align-items:center; gap:7px; color:#8ee8b0; font-size:.62rem; font-weight:850; letter-spacing:.1em; white-space:nowrap; }
@@ -1400,6 +1401,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
   <main class="page-wrap" id="home">
     <section class="page-intro"><div class="intro-copy"><p class="eyebrow">THE FOOTBALL HUB</p><h2>Every match. More insight.</h2><p>Follow live scores, explore match analysis and keep up with the fixtures that matter — all in one place.</p><div class="intro-actions"><a class="intro-action intro-action-primary" href="#today-insights">Explore today’s insights</a><a class="intro-action" href="match-intelligence.html">View predictions</a></div><div class="intro-highlights"><span>● Live scores</span><span>◆ Match insights</span><span>◷ Football intelligence</span></div></div><div class="intro-side-note"><span class="intro-ball">⚽</span><strong>Stay close to the game.</strong><small>Scores, stats and analysis updated throughout matchday.</small></div></section>
     <section class="panel popular-fixtures-panel" id="popular-fixtures" aria-label="Today's popular fixtures">
+      <span class="popular-fixtures-badge">Popular Fixtures Today</span>
       <div class="popular-fixtures-window" tabindex="0" aria-label="Popular fixtures moving from left to right">
         <div class="popular-fixtures-track" id="popular-fixtures-track"><div class="popular-fixtures-empty">Loading today's popular fixtures…</div></div>
       </div>
