@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -730,7 +730,7 @@
 /* TEAM PREDICT · VIBRANT COLOUR SYSTEM */
 :root{--page:#080d20;--panel:#111a35;--panel-soft:#192447;--line:#33436d;--text:#f5f7ff;--muted:#aab6d3;--green:#b7f34a;--accent:#35d9ff;--violet:#a78bfa;--coral:#ff718e;--gold:#ffc857}
 html[data-theme="dark"]{color-scheme:dark;--page:#080d20;--panel:#111a35;--panel-soft:#192447;--line:#33436d;--text:#f5f7ff;--muted:#aab6d3;--green:#b7f34a;--accent:#35d9ff;--violet:#a78bfa;--coral:#ff718e;--gold:#ffc857}
-html[data-theme="light"]{color-scheme:light;--page:#f4f7ff;--panel:#ffffff;--panel-soft:#eaf0ff;--line:#cbd5f3;--text:#18213e;--muted:#596783;--green:#5a9f00;--accent:#087fa8;--violet:#7652cf;--coral:#d83d68;--gold:#a96b00}
+html[data-theme="light"]{color-scheme:light;--page:#f7f9fc;--bg:#f7f9fc;--panel:#ffffff;--soft:#edf2f7;--panel-soft:#edf2f7;--line:#d8e1ea;--text:#172b4d;--muted:#607286;--green:#12b76a;--blue:#2878f0;--accent:#2878f0;--violet:#7652cf;--coral:#e5484d;--gold:#ff982b}
 body{background:radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--violet) 18%,transparent),transparent 32%),radial-gradient(ellipse at 92% 4%,color-mix(in srgb,var(--accent) 15%,transparent),transparent 30%),var(--page);color:var(--text)}
 .site-header,.head,.header,.topbar{border-color:var(--line)}
 nav a{transition:background .2s ease,border-color .2s ease,color .2s ease}
@@ -1531,7 +1531,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
         toggle.setAttribute("aria-pressed", String(light));
         document.querySelector('meta[name="theme-color"]').content = light ? "#f3f6fa" : "#07111f";
       };
-      applyTheme(saved === "light" ? "light" : "dark");
+      applyTheme(saved === "dark" ? "dark" : "light");
       toggle.addEventListener("click", () => {
         const next = root.dataset.theme === "light" ? "dark" : "light";
         localStorage.setItem("sportspredict-theme", next);
