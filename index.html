@@ -893,6 +893,21 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
   }
 }
 
+
+    /* Desktop: let the Live Matches rail grow with its full fixture list.
+       Use the page scrollbar rather than a nested scrollbar inside the livescore panel. */
+    @media(min-width:901px){
+      .content-grid>.live-chat-overlay{position:relative!important;top:auto!important;align-self:start!important}
+      .content-grid>.live-chat-overlay>.live-drawer{
+        height:auto!important;min-height:0!important;max-height:none!important;
+        overflow:visible!important;
+      }
+      .content-grid>.live-chat-overlay>.live-drawer .match-list{
+        flex:0 0 auto!important;height:auto!important;min-height:0!important;
+        max-height:none!important;overflow:visible!important;overflow-y:visible!important;
+        padding-right:2px!important;
+      }
+    }
   </style>
 </head>
 <body>
