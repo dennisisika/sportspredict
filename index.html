@@ -2258,15 +2258,22 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
       }
     }
 
-    async function renderPopularAccumulator(ranked) {
+    async function renderPopularAccumulator(fixtures,teamMap,leagueMap) {
       const picksEl=document.getElementById("popular-acc-picks"),totalEl=document.getElementById("popular-acc-total"),kickoffEl=document.getElementById("popular-acc-kickoff"),noteEl=document.getElementById("popular-acc-note");
       if(!picksEl||!totalEl)return;
       try{
         const response=await fetch("data/odds.json?cache="+Date.now(),{cache:"no-store"});if(!response.ok)throw new Error("Odds feed HTTP "+response.status);
         const oddsMap=(await response.json()).odds||{};
-        const selected=ranked.filter(item=>!item.isLive&&!item.isFinished&&item.fixture.provider_id&&item.fixture.kickoff&&new Date(item.fixture.kickoff)>new Date())
+        const accumulatorPool=fixtures.map(fixture=>{
+          const league=leagueMap.get(String(fixture.league_id))||{};
+          const home=teamMap.get(String(fixture.home_team_id))||{};
+          const away=teamMap.get(String(fixture.away_team_id))||{};
+          const status=String(fixture.status||"").toUpperCase();
+          return {fixture,league,home,away,isLive:/LIVE|IN.?PLAY|1H|2H|HT|ET|PEN|BREAK/.test(status),isFinished:/FT|FINISHED|AET|PENALTIES|ENDED|COMPLETE|CANCEL|POSTPONED|ABANDONED/.test(status)};
+        });
+        const selected=accumulatorPool.filter(item=>!item.isLive&&!item.isFinished&&item.fixture.kickoff&&new Date(item.fixture.kickoff)>new Date())
           .map(item=>{
-            const market=oddsMap[String(item.fixture.provider_id)]?.btts||{};
+            const market=oddsMap[String(item.fixture.provider_id)]?.btts||oddsMap[String(item.fixture.id)]?.btts||{};
             const yes=Number(market.yes?.price),no=Number(market.no?.price);
             const choices=[{key:"yes",label:"Both Teams To Score — YES",price:yes},{key:"no",label:"Both Teams To Score — NO",price:no}]
               .filter(choice=>Number.isFinite(choice.price)&&choice.price>1)
@@ -2466,7 +2473,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
       renderGoalsExpress(fixtures,teamMap,leagueMap,standingMap,formMap);
       setupPopularFixturesControls();
       renderPopularFixtures(fixtures,teamMap,leagueMap);
-      await renderPopularAccumulator(ranked);
+      await renderPopularAccumulator(fixtures,teamMap,leagueMap);
       if (!list || !count) return;
       const matchOfDay = ranked.find(item => !item.isLive) || ranked[0] || null;
       renderMatchOfTheDay(matchOfDay,standingMap,formMap,providerPredictions);
