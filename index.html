@@ -2205,7 +2205,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
         const away=document.createElement("span");away.textContent=item.away.name||"Away";
         fixture.append(home,score,away);
         const markets=document.createElement("div");markets.className="goals-express-markets";
-        [["OVER 1.5",item.total>=2?"Lean":"Cautious"],["OVER 2.5",item.total>=2.7?"Lean":"Cautious"],["BTTS",item.btts?"Lean":"Cautious"]].forEach(([label,signal])=>{
+        [["OVER 1.5",item.total>=2?"Positive signal":"Lower outlook"],["OVER 2.5",item.total>=2.7?"Positive signal":"Lower outlook"],["BTTS",item.btts?"Positive signal":"Lower outlook"]].forEach(([label,signal])=>{
           const cell=document.createElement("div");cell.className="goals-express-market";
           const strong=document.createElement("strong");strong.textContent=label;
           const small=document.createElement("small");small.textContent=signal;
