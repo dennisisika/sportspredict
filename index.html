@@ -2519,7 +2519,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
       count.textContent = ranked.length+" highlighted";
     }
 
-    async function loadMatchOfWeek() {
+    async function loadMatchOfDay() {
       const competition = document.getElementById("motd-competition");
       const homeEl = document.getElementById("motd-home");
       const awayEl = document.getElementById("motd-away");
@@ -2536,18 +2536,22 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
         if (!oddsResponse.ok) throw new Error("Odds cache HTTP " + oddsResponse.status);
         const oddsPayload = await oddsResponse.json();
         const oddsMap = new Map(Object.entries(oddsPayload.odds || {}));
-        const start = new Date();
-        const end = new Date(start.getTime() + 7 * 24 * 60 * 60 * 1000);
+        const nairobiParts = new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Nairobi",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+        const part = type => nairobiParts.find(x=>x.type===type)?.value;
+        const todayKey = part("year")+"-"+part("month")+"-"+part("day");
+        const start = new Date(todayKey+"T00:00:00+03:00");
+        const end = new Date(start.getTime()+24*60*60*1000);
         const headers = {apikey:supabasePublicConfig.publishable_key,Authorization:"Bearer " + supabasePublicConfig.publishable_key};
         const query = new URLSearchParams({
           select:"provider_id,league_id,home_team_id,away_team_id,kickoff,status,home_score,away_score",
           kickoff:"gte." + start.toISOString(),
+          and:"(kickoff.lt."+end.toISOString()+")",
           order:"kickoff.asc",
           limit:"1000"
         });
         const response = await fetch(supabasePublicConfig.url + "/rest/v1/fixtures?" + query.toString(),{headers,cache:"no-store"});
-        if (!response.ok) throw new Error("Weekly fixtures HTTP " + response.status);
-        const fixtures = (await response.json()).filter(f => f.kickoff && new Date(f.kickoff) < end && !/LIVE|IN.?PLAY|1H|2H|HT|HALF|FT|FINISHED|AET|PEN|ENDED|COMPLETE/i.test(String(f.status || "")));
+        if (!response.ok) throw new Error("Today's fixtures HTTP " + response.status);
+        const fixtures = (await response.json()).filter(f => f.kickoff && new Date(f.kickoff) >= start && new Date(f.kickoff) < end && !/LIVE|IN.?PLAY|1H|2H|HT|HALF|FT|FINISHED|AET|PEN|ENDED|COMPLETE/i.test(String(f.status || "")));
         const ids = [...new Set(fixtures.flatMap(f=>[f.home_team_id,f.away_team_id]).filter(Boolean))];
         const leagues = [...new Set(fixtures.map(f=>f.league_id).filter(Boolean))];
         const inFilter = values => "in.(" + values.map(v=>String(v).replace(/[(),]/g,"")).join(",") + ")";
@@ -2555,17 +2559,17 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
           ids.length ? fetch(supabasePublicConfig.url + "/rest/v1/teams?" + new URLSearchParams({select:"id,provider_id,name,logo_url",id:inFilter(ids),limit:"500"}),{headers,cache:"no-store"}) : Promise.resolve({ok:true,json:async()=>[]}),
           leagues.length ? fetch(supabasePublicConfig.url + "/rest/v1/leagues?" + new URLSearchParams({select:"id,name,country",id:inFilter(leagues),limit:"200"}),{headers,cache:"no-store"}) : Promise.resolve({ok:true,json:async()=>[]})
         ]);
-        if (!teamResponse.ok || !leagueResponse.ok) throw new Error("Weekly team metadata unavailable.");
+        if (!teamResponse.ok || !leagueResponse.ok) throw new Error("Today's team metadata unavailable.");
         const [teams,leagueRows] = await Promise.all([teamResponse.json(),leagueResponse.json()]);
         const teamMap = new Map(teams.map(t=>[String(t.id),t]));
         const leagueMap = new Map(leagueRows.map(x=>[String(x.id),x]));
         const major = ["premier league","champions league","la liga","serie a","bundesliga","ligue 1","primeira liga","europa league"];
         const candidates = fixtures.map(f => {
-          const market = oddsMap.get(String(f.provider_id))?.["1x2"];
+          const market = oddsMap.get(String(f.provider_id))?.["1x2"] || oddsMap.get(String(f.id))?.["1x2"];
           if (!market) return null;
           const homeOdd = Number(market.HOME?.price), drawOdd = Number(market.DRAW?.price), awayOdd = Number(market.AWAY?.price);
-          const eligible = [["HOME",homeOdd],["AWAY",awayOdd]].filter(([,v])=>Number.isFinite(v)&&v>=1.4&&v<=1.6);
-          if (!eligible.length || !Number.isFinite(drawOdd)) return null;
+          const eligible = [["HOME",homeOdd],["DRAW",drawOdd],["AWAY",awayOdd]].filter(([,v])=>Number.isFinite(v)&&v>=1.4&&v<=1.7);
+          if (!eligible.length) return null;
           const pick = eligible.sort((a,b)=>Math.abs(a[1]-1.5)-Math.abs(b[1]-1.5))[0];
           const league = leagueMap.get(String(f.league_id)) || {};
           const leagueName = String(league.name || "").toLowerCase();
@@ -2574,9 +2578,9 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
         }).filter(Boolean).sort((a,b)=>a.leagueRank-b.leagueRank || Math.abs(a.selectedOdd-1.5)-Math.abs(b.selectedOdd-1.5) || new Date(a.fixture.kickoff)-new Date(b.fixture.kickoff));
         const item = candidates[0];
         if (!item) {
-          competition.textContent = "No upcoming fixture currently has a verified home or away 1X2 odd between 1.40 and 1.60.";
-          oddsEl.innerHTML = '<div class="motw-no-odds" style="grid-column:1/-1;color:var(--muted);font-size:.75rem">Waiting for a qualifying market price.</div>';
-          insightsEl.textContent = "The selection will update when matching odds become available.";
+          competition.textContent = "No fixture today currently has a verified 1X2 odd between 1.40 and 1.70.";
+          oddsEl.innerHTML = '<div class="motw-no-odds" style="grid-column:1/-1;color:var(--muted);font-size:.75rem">No qualifying odds available yet.</div>';
+          insightsEl.textContent = "Today's spotlight will refresh when a verified qualifying price is available.";
           return;
         }
         const setTeam = (node,team,side) => {
@@ -2602,11 +2606,11 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
           box.append(small,strong); oddsEl.appendChild(box);
         });
         kickoffEl.textContent = new Date(item.fixture.kickoff).toLocaleString("en-KE",{weekday:"long",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Africa/Nairobi"}) + " EAT";
-        insightsEl.textContent = "";
+        insightsEl.textContent = "Daily selection · qualifying 1X2 odd: "+item.selectedOdd.toFixed(2);
         const betButton=document.getElementById("motw-bet-button");
         if(betButton) betButton.onclick=()=>{const status=document.getElementById("motw-bet-status");if(status)status.textContent="Betting partner link will be connected once the Betgr8 URL is provided.";};
       } catch(error) {
-        competition.textContent = "Match of the Week is temporarily unavailable.";
+        competition.textContent = "Match of the Day is temporarily unavailable.";
         insightsEl.textContent = "Could not load verified fixture odds: " + error.message;
       }
     }
@@ -2692,7 +2696,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
           if (!configResponse.ok) throw new Error("Public football database configuration is unavailable.");
           supabasePublicConfig = await configResponse.json();
         }
-        await loadMatchOfWeek();
+        await loadMatchOfDay();
         const headers = {
           apikey: supabasePublicConfig.publishable_key,
           Authorization: "Bearer " + supabasePublicConfig.publishable_key
