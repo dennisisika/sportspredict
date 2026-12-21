@@ -43,7 +43,7 @@
     .popular-fixture-time.is-live { color:#ff858c; }
     .popular-fixture-time.is-soon { color:#f4c86b; }
     .popular-fixture-logo-fallback { width:24px; height:24px; flex:0 0 24px; display:grid; place-items:center; border-radius:50%; color:#b9d5e8; background:#24435a; font-size:.7rem; }
-    .popular-fixture-link { margin-top:9px; color:#71dfb0; font-size:.58rem; font-weight:850; letter-spacing:.07em; text-align:right; }
+    .popular-fixture-no-odds { grid-column:1/-1; padding:8px 3px; color:#93a8b9; font-size:.62rem; text-align:center; }
     .popular-fixture-meta { display:flex; justify-content:space-between; gap:8px; color:#9db3c6; font-size:.61rem; }
     .popular-fixture-league { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
     .popular-fixture-time { color:#8ce9ae; font-weight:850; white-space:nowrap; }
@@ -2363,7 +2363,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
           const priority=major.findIndex(x=>leagueName.includes(x));
           const clubText=(String(home.name||"")+" "+String(away.name||"")).toLowerCase();
           const clubBoost=notable.some(x=>clubText.includes(x));
-          const market=oddsMap[String(f.provider_id)]?.["1x2"]||{};
+          const market=oddsMap[String(f.provider_id)]?.["1x2"]||oddsMap[String(f.id)]?.["1x2"]||{};
           const prices=["HOME","DRAW","AWAY"].map(k=>Number(market[k]?.price));
           const validOdds=prices.some(x=>Number.isFinite(x)&&x>1);
           const soon=!live&&kickoff>=now&&kickoff-now<=60*60*1000;
@@ -2374,7 +2374,7 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
         track.replaceChildren();
         if(!ranked.length){const empty=document.createElement("div");empty.className="popular-fixtures-empty";empty.textContent="No featured fixtures are available in the current schedule.";track.appendChild(empty);return;}
         const makeCard=item=>{
-          const card=document.createElement("a");card.className="popular-fixture-card";card.href="match-intelligence.html";card.setAttribute("aria-label",(item.home.name||"Home")+" versus "+(item.away.name||"Away")+", view predictions");
+          const card=document.createElement("article");card.className="popular-fixture-card";
           const meta=document.createElement("div");meta.className="popular-fixture-meta";
           const league=document.createElement("span");league.className="popular-fixture-league";league.textContent=item.league.name||"Football";
           const time=document.createElement("span");time.className="popular-fixture-time";
@@ -2389,8 +2389,9 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
           teams.append(side(item.home,false),vs,side(item.away,true));
           const markets=document.createElement("div");markets.className="popular-fixture-odds";
           [["1 · HOME",item.market.HOME?.price],["X · DRAW",item.market.DRAW?.price],["2 · AWAY",item.market.AWAY?.price]].forEach(([label,price])=>{const cell=document.createElement("span");cell.textContent=label;const value=document.createElement("strong");value.textContent=Number(price)>1?Number(price).toFixed(2):"—";cell.appendChild(value);markets.appendChild(cell);});
-          const footer=document.createElement("span");footer.className="popular-fixture-link";footer.textContent="VIEW PREDICTIONS ↗";
-          card.append(meta,teams,markets,footer);return card;
+          const hasAnyOdds=["HOME","DRAW","AWAY"].some(k=>Number(item.market[k]?.price)>1);
+          if(!hasAnyOdds){const unavailable=document.createElement("span");unavailable.className="popular-fixture-no-odds";unavailable.textContent="Odds not available for this fixture";markets.replaceChildren(unavailable);}
+          card.append(meta,teams,markets);return card;
         };
         const fragment=document.createDocumentFragment();
         ranked.forEach(item=>fragment.appendChild(makeCard(item)));
