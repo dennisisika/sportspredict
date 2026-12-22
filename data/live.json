@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-22T12:37:57.283485+00:00",
+  "fetched_at": "2026-12-22T12:46:01.262853+00:00",
   "source": "events/live (status-verified)",
   "diagnostics": {
     "primary_count": 1,
@@ -23,7 +23,7 @@
         "event_date": "2026-12-22T11:30:00Z",
         "status": "inprogress",
         "period": "2nd_half",
-        "current_minute": 51,
+        "current_minute": 59,
         "period_started_at": "2026-12-22T12:30:27Z",
         "home_score": 1,
         "away_score": 1,
@@ -34,7 +34,7 @@
         "live_websocket": true,
         "websocket_plus": false,
         "realtime_odds": true,
-        "last_updated": "2026-12-22T12:37:08Z"
+        "last_updated": "2026-12-22T12:45:09Z"
       }
     ]
   }
