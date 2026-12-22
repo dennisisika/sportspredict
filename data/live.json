@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-22T19:52:07.920251+00:00",
+  "fetched_at": "2026-12-22T20:04:17.323358+00:00",
   "source": "events/live (status-verified)",
   "diagnostics": {
     "primary_count": 3,
@@ -23,10 +23,10 @@
         "event_date": "2026-12-22T18:00:00Z",
         "status": "inprogress",
         "period": "2nd_half",
-        "current_minute": 81,
-        "period_started_at": "2026-12-22T19:14:15Z",
+        "current_minute": 93,
+        "period_started_at": "2026-12-22T19:14:14Z",
         "home_score": 1,
-        "away_score": 1,
+        "away_score": 2,
         "penalty_shootout": null,
         "extra_time_score": null,
         "home_score_ht": 0,
@@ -34,7 +34,7 @@
         "live_websocket": true,
         "websocket_plus": false,
         "realtime_odds": true,
-        "last_updated": "2026-12-22T19:51:07Z"
+        "last_updated": "2026-12-22T20:03:07Z"
       },
       {
         "id": 215607,
@@ -47,7 +47,7 @@
         "event_date": "2026-12-22T18:45:00Z",
         "status": "inprogress",
         "period": "2nd_half",
-        "current_minute": 48,
+        "current_minute": 60,
         "period_started_at": "2026-12-22T19:47:38Z",
         "home_score": 1,
         "away_score": 0,
@@ -58,7 +58,7 @@
         "live_websocket": true,
         "websocket_plus": true,
         "realtime_odds": true,
-        "last_updated": "2026-12-22T19:51:07Z"
+        "last_updated": "2026-12-22T20:03:07Z"
       },
       {
         "id": 657125,
@@ -71,7 +71,7 @@
         "event_date": "2026-12-22T19:45:00Z",
         "status": "inprogress",
         "period": "1st_half",
-        "current_minute": 6,
+        "current_minute": 18,
         "period_started_at": "2026-12-22T19:45:05Z",
         "home_score": 0,
         "away_score": 0,
@@ -82,7 +82,7 @@
         "live_websocket": true,
         "websocket_plus": true,
         "realtime_odds": true,
-        "last_updated": "2026-12-22T19:51:07Z"
+        "last_updated": "2026-12-22T20:03:07Z"
       }
     ]
   }
