@@ -1833,36 +1833,47 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
     }
 
 
-    /* Compact Football Hub intro: retain navigation and key feature cues. */
+    /* Full-width Football Hub with balanced right-side visual and clear prediction CTA. */
     .page-intro{
       display:flex!important;align-items:center!important;justify-content:space-between!important;
-      gap:18px!important;padding:15px 19px!important;margin:0 0 14px!important;
-      min-height:0!important;border-radius:13px!important;
+      gap:clamp(18px,3vw,38px)!important;width:100%!important;max-width:none!important;
+      box-sizing:border-box!important;padding:clamp(18px,2.2vw,27px) clamp(18px,2.6vw,34px)!important;
+      margin:0 0 16px!important;min-height:0!important;border-radius:15px!important;
+      background:radial-gradient(ellipse at 88% 45%,rgba(34,170,165,.17),transparent 30%),linear-gradient(112deg,#12334a,#102b3b 58%,#102d31)!important;
+      border:1px solid color-mix(in srgb,var(--green) 32%,var(--line))!important;
     }
-    .page-intro .intro-copy{min-width:0;flex:1}
-    .page-intro .eyebrow{margin:0 0 4px!important;font-size:.57rem!important;letter-spacing:.13em}
-    .page-intro h2{margin:0!important;font-size:clamp(1.15rem,2vw,1.55rem)!important;line-height:1.12!important;letter-spacing:-.035em}
-    .page-intro .intro-copy>p:not(.eyebrow){margin:4px 0 0!important;max-width:620px;font-size:.7rem!important;line-height:1.35!important}
-    .page-intro .intro-actions{display:flex;flex-wrap:wrap;gap:6px!important;margin-top:9px!important}
-    .page-intro .intro-action{min-height:29px!important;padding:6px 10px!important;font-size:.61rem!important;border-radius:7px!important}
-    .page-intro .intro-highlights{display:flex;flex-wrap:wrap;gap:6px 13px!important;margin-top:8px!important}
-    .page-intro .intro-highlights span{font-size:.58rem!important;line-height:1.2}
+    .page-intro .intro-copy{min-width:0;flex:1 1 auto}
+    .page-intro .eyebrow{margin:0 0 6px!important;font-size:.64rem!important;letter-spacing:.14em}
+    .page-intro h2{margin:0!important;font-size:clamp(1.45rem,2.4vw,2.05rem)!important;line-height:1.12!important;letter-spacing:-.04em}
+    .page-intro .intro-copy>p:not(.eyebrow){margin:7px 0 0!important;max-width:680px;font-size:clamp(.76rem,.95vw,.9rem)!important;line-height:1.45!important;color:#c2d5dc}
+    .page-intro .intro-actions{display:flex;flex-wrap:wrap;gap:9px!important;margin-top:14px!important}
+    .page-intro .intro-action{display:inline-flex;align-items:center;justify-content:center;min-height:38px!important;padding:9px 14px!important;font-size:.76rem!important;font-weight:800!important;border:1px solid rgba(160,205,214,.3)!important;border-radius:9px!important;background:rgba(255,255,255,.07)!important;color:#eefafa!important;text-decoration:none!important}
+    .page-intro .intro-action-primary{background:linear-gradient(120deg,#25c779,#0ea5a0)!important;border-color:transparent!important;color:#06271e!important}
+    .page-intro .intro-action:hover{transform:translateY(-1px);filter:brightness(1.08)}
+    .page-intro .intro-highlights{display:flex;flex-wrap:wrap;gap:7px 17px!important;margin-top:12px!important}
+    .page-intro .intro-highlights span{font-size:.67rem!important;line-height:1.25;color:#a9c8ce}
     .page-intro .intro-side-note{
-      flex:0 0 190px!important;max-width:190px!important;
-      display:grid!important;grid-template-columns:28px minmax(0,1fr)!important;
-      align-items:center!important;gap:3px 8px!important;
-      padding:9px 11px!important;border:1px solid var(--line)!important;
-      border-radius:9px!important;background:var(--panel-soft)!important;
+      flex:0 0 clamp(220px,25%,300px)!important;max-width:300px!important;min-height:116px;
+      display:grid!important;grid-template-columns:58px minmax(0,1fr)!important;
+      align-items:center!important;gap:5px 13px!important;padding:16px!important;
+      border:1px solid rgba(112,207,196,.28)!important;border-radius:13px!important;
+      background:linear-gradient(135deg,rgba(31,91,91,.62),rgba(14,45,58,.78))!important;
+      box-shadow:0 12px 28px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.08)!important;
     }
-    .page-intro .intro-ball{grid-row:1/3;font-size:1.25rem!important}
-    .page-intro .intro-side-note strong{font-size:.62rem!important;line-height:1.2}
-    .page-intro .intro-side-note small{font-size:.53rem!important;line-height:1.25}
+    .page-intro .intro-ball{grid-row:1/3;display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:rgba(45,205,151,.14);font-size:2rem!important;line-height:1}
+    .page-intro .intro-side-note strong{font-size:.78rem!important;line-height:1.25;color:#f2ffff}
+    .page-intro .intro-side-note small{font-size:.66rem!important;line-height:1.4;color:#b5d0d2}
+    @media(max-width:760px){
+      .page-intro{gap:14px!important;padding:16px!important}
+      .page-intro .intro-side-note{flex-basis:190px!important;grid-template-columns:42px minmax(0,1fr)!important;padding:11px!important}
+      .page-intro .intro-ball{width:40px;height:40px;font-size:1.5rem!important}
+    }
     @media(max-width:650px){
-      .page-intro{display:block!important;padding:12px 13px!important;margin-bottom:11px!important}
-      .page-intro .intro-copy>p:not(.eyebrow){font-size:.65rem!important}
-      .page-intro .intro-actions{margin-top:7px!important}
-      .page-intro .intro-action{min-height:28px!important;padding:5px 8px!important}
-      .page-intro .intro-highlights{gap:5px 9px!important;margin-top:7px!important}
+      .page-intro{display:block!important;padding:14px!important;margin-bottom:12px!important}
+      .page-intro .intro-copy>p:not(.eyebrow){font-size:.72rem!important}
+      .page-intro .intro-actions{margin-top:10px!important;gap:7px!important}
+      .page-intro .intro-action{min-height:35px!important;padding:8px 11px!important;font-size:.68rem!important}
+      .page-intro .intro-highlights{gap:6px 11px!important;margin-top:9px!important}
       .page-intro .intro-side-note{display:none!important}
     }
 
@@ -1881,7 +1892,7 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
     <nav aria-label="Main navigation"><a href="#home">Home</a><a href="match-intelligence.html">All Predictions</a><a href="#today-insights">Today’s Insights</a><a href="#live-centre">Live Centre</a><a href="#community">Community</a><a href="football-radar.html">Football Radar</a><a href="#accuracy-tracker">Accuracy</a><a href="#news">News</a></nav>
   </header>
   <main class="page-wrap" id="home">
-    <section class="page-intro"><div class="intro-copy"><p class="eyebrow">THE FOOTBALL HUB</p><h2>Every match. More insight.</h2><p>Follow live scores, explore match analysis and keep up with the fixtures that matter — all in one place.</p><div class="intro-actions"><a class="intro-action intro-action-primary" href="#today-insights">Explore today’s insights</a><a class="intro-action" href="match-intelligence.html">View predictions</a></div><div class="intro-highlights"><span>● Live scores</span><span>◆ Match insights</span><span>◷ Football intelligence</span></div></div><div class="intro-side-note"><span class="intro-ball">⚽</span><strong>Stay close to the game.</strong><small>Scores, stats and analysis updated throughout matchday.</small></div></section>
+    <section class="page-intro"><div class="intro-copy"><p class="eyebrow">THE FOOTBALL HUB</p><h2>Every match. More insight.</h2><p>Follow live scores, explore match analysis and keep up with the fixtures that matter — all in one place.</p><div class="intro-actions"><a class="intro-action intro-action-primary" href="#today-insights">Explore today’s insights</a><a class="intro-action" href="match-intelligence.html" aria-label="Open today's predictions">Today's Predictions</a></div><div class="intro-highlights"><span>● Live scores</span><span>◆ Match insights</span><span>◷ Football intelligence</span></div></div><div class="intro-side-note"><span class="intro-ball">⚽</span><strong>Stay close to the game.</strong><small>Scores, stats and analysis updated throughout matchday.</small></div></section>
     <section class="panel popular-fixtures-panel" id="popular-fixtures" aria-label="Today's popular fixtures">
       <span class="popular-fixtures-badge">Popular Fixtures Today</span>
       <div class="popular-fixtures-window" tabindex="0" aria-label="Popular fixtures moving from left to right">
