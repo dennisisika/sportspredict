@@ -1,6 +1,6 @@
 {
   "source": "Bzzoiro Football API v2",
-  "fetched_at": "2026-12-22T00:27:56.554695+00:00",
+  "fetched_at": "2026-12-22T13:53:35.216534+00:00",
   "date_from": "2026-12-22",
   "date_to": "2026-12-24",
   "predictions": [
@@ -14,12 +14,12 @@
         "most_likely": "2-1"
       },
       "btts": {
-        "prob_yes": 51.3
+        "prob_yes": 50.5
       },
       "match_result": {
-        "prob_home": 64.7,
-        "prob_draw": 20.9,
-        "prob_away": 14.4
+        "prob_home": 65.0,
+        "prob_draw": 20.8,
+        "prob_away": 14.1
       }
     },
     {
@@ -50,11 +50,11 @@
         "most_likely": "1-0"
       },
       "btts": {
-        "prob_yes": 35.8
+        "prob_yes": 34.8
       },
       "match_result": {
-        "prob_home": 73.7,
-        "prob_draw": 18.5,
+        "prob_home": 73.8,
+        "prob_draw": 18.4,
         "prob_away": 7.8
       }
     },
@@ -71,9 +71,9 @@
         "prob_yes": 58.5
       },
       "match_result": {
-        "prob_home": 54.9,
-        "prob_draw": 23.5,
-        "prob_away": 21.6
+        "prob_home": 55.2,
+        "prob_draw": 23.6,
+        "prob_away": 21.1
       }
     },
     {
@@ -86,7 +86,7 @@
         "most_likely": "1-1"
       },
       "btts": {
-        "prob_yes": 55.8
+        "prob_yes": 56.3
       },
       "match_result": {
         "prob_home": 24.7,
@@ -122,12 +122,12 @@
         "most_likely": "1-1"
       },
       "btts": {
-        "prob_yes": 49.0
+        "prob_yes": 51.5
       },
       "match_result": {
-        "prob_home": 67.1,
-        "prob_draw": 20.2,
-        "prob_away": 12.8
+        "prob_home": 66.2,
+        "prob_draw": 20.4,
+        "prob_away": 13.4
       }
     },
     {
@@ -140,12 +140,12 @@
         "most_likely": "1-1"
       },
       "btts": {
-        "prob_yes": 59.7
+        "prob_yes": 59.8
       },
       "match_result": {
-        "prob_home": 46.2,
-        "prob_draw": 25.9,
-        "prob_away": 27.9
+        "prob_home": 45.5,
+        "prob_draw": 26.4,
+        "prob_away": 28.1
       }
     },
     {
@@ -158,30 +158,12 @@
         "most_likely": "2-0"
       },
       "btts": {
-        "prob_yes": 49.4
+        "prob_yes": 49.2
       },
       "match_result": {
-        "prob_home": 80.0,
+        "prob_home": 80.3,
         "prob_draw": 12.5,
-        "prob_away": 7.6
-      }
-    },
-    {
-      "event_id": "657142",
-      "expected_goals": {
-        "home": 2.88,
-        "away": 0.92
-      },
-      "score": {
-        "most_likely": "2-0"
-      },
-      "btts": {
-        "prob_yes": 55.2
-      },
-      "match_result": {
-        "prob_home": 81.3,
-        "prob_draw": 11.6,
-        "prob_away": 7.1
+        "prob_away": 7.2
       }
     },
     {
@@ -194,12 +176,30 @@
         "most_likely": "2-1"
       },
       "btts": {
-        "prob_yes": 55.9
+        "prob_yes": 53.0
       },
       "match_result": {
-        "prob_home": 67.8,
-        "prob_draw": 18.2,
-        "prob_away": 14.0
+        "prob_home": 39.6,
+        "prob_draw": 28.5,
+        "prob_away": 31.9
+      }
+    },
+    {
+      "event_id": "657142",
+      "expected_goals": {
+        "home": 2.88,
+        "away": 0.92
+      },
+      "score": {
+        "most_likely": "2-0"
+      },
+      "btts": {
+        "prob_yes": 55.7
+      },
+      "match_result": {
+        "prob_home": 54.2,
+        "prob_draw": 24.1,
+        "prob_away": 21.7
       }
     },
     {
@@ -212,12 +212,12 @@
         "most_likely": "1-2"
       },
       "btts": {
-        "prob_yes": 60.4
+        "prob_yes": 56.3
       },
       "match_result": {
-        "prob_home": 17.7,
-        "prob_draw": 18.8,
-        "prob_away": 63.4
+        "prob_home": 23.6,
+        "prob_draw": 22.2,
+        "prob_away": 54.2
       }
     },
     {
@@ -230,30 +230,30 @@
         "most_likely": "1-1"
       },
       "btts": {
-        "prob_yes": 60.9
+        "prob_yes": 52.6
       },
       "match_result": {
-        "prob_home": 42.5,
-        "prob_draw": 23.4,
-        "prob_away": 34.1
+        "prob_home": 19.3,
+        "prob_draw": 25.2,
+        "prob_away": 55.4
       }
     },
     {
       "event_id": "657144",
       "expected_goals": {
-        "home": 1.66,
+        "home": 1.67,
         "away": 1.29
       },
       "score": {
         "most_likely": "1-1"
       },
       "btts": {
-        "prob_yes": 56.8
+        "prob_yes": 56.9
       },
       "match_result": {
-        "prob_home": 46.6,
-        "prob_draw": 24.6,
-        "prob_away": 28.8
+        "prob_home": 28.4,
+        "prob_draw": 27.4,
+        "prob_away": 44.2
       }
     },
     {
@@ -266,12 +266,12 @@
         "most_likely": "0-2"
       },
       "btts": {
-        "prob_yes": 56.2
+        "prob_yes": 53.9
       },
       "match_result": {
-        "prob_home": 10.2,
-        "prob_draw": 14.7,
-        "prob_away": 75.2
+        "prob_home": 20.8,
+        "prob_draw": 19.3,
+        "prob_away": 59.9
       }
     },
     {
@@ -284,7 +284,7 @@
         "most_likely": "0-0"
       },
       "btts": {
-        "prob_yes": 38.3
+        "prob_yes": 38.4
       },
       "match_result": {
         "prob_home": 21.1,
@@ -295,19 +295,19 @@
     {
       "event_id": "656682",
       "expected_goals": {
-        "home": 2.89,
+        "home": 2.9,
         "away": 0.86
       },
       "score": {
         "most_likely": "2-0"
       },
       "btts": {
-        "prob_yes": 53.5
+        "prob_yes": 50.7
       },
       "match_result": {
-        "prob_home": 82.6,
-        "prob_draw": 11.0,
-        "prob_away": 6.3
+        "prob_home": 55.9,
+        "prob_draw": 22.9,
+        "prob_away": 21.1
       }
     },
     {
@@ -320,12 +320,12 @@
         "most_likely": "1-2"
       },
       "btts": {
-        "prob_yes": 60.6
+        "prob_yes": 57.9
       },
       "match_result": {
-        "prob_home": 15.9,
-        "prob_draw": 17.6,
-        "prob_away": 66.5
+        "prob_home": 27.2,
+        "prob_draw": 25.7,
+        "prob_away": 47.1
       }
     },
     {
@@ -338,30 +338,30 @@
         "most_likely": "1-1"
       },
       "btts": {
-        "prob_yes": 45.1
+        "prob_yes": 45.2
       },
       "match_result": {
-        "prob_home": 34.0,
-        "prob_draw": 31.7,
-        "prob_away": 34.3
+        "prob_home": 29.0,
+        "prob_draw": 31.0,
+        "prob_away": 40.0
       }
     },
     {
       "event_id": "657394",
       "expected_goals": {
         "home": 1.45,
-        "away": 0.86
+        "away": 0.85
       },
       "score": {
         "most_likely": "1-0"
       },
       "btts": {
-        "prob_yes": 40.7
+        "prob_yes": 38.7
       },
       "match_result": {
-        "prob_home": 64.8,
-        "prob_draw": 22.8,
-        "prob_away": 12.4
+        "prob_home": 63.6,
+        "prob_draw": 23.7,
+        "prob_away": 12.7
       }
     },
     {
@@ -374,30 +374,12 @@
         "most_likely": "1-0"
       },
       "btts": {
-        "prob_yes": 37.1
+        "prob_yes": 35.3
       },
       "match_result": {
-        "prob_home": 66.6,
-        "prob_draw": 22.3,
-        "prob_away": 11.0
-      }
-    },
-    {
-      "event_id": "656643",
-      "expected_goals": {
-        "home": 1.51,
-        "away": 1.01
-      },
-      "score": {
-        "most_likely": "1-1"
-      },
-      "btts": {
-        "prob_yes": 53.4
-      },
-      "match_result": {
-        "prob_home": 49.6,
-        "prob_draw": 26.3,
-        "prob_away": 24.1
+        "prob_home": 69.3,
+        "prob_draw": 20.8,
+        "prob_away": 9.9
       }
     },
     {
@@ -410,12 +392,30 @@
         "most_likely": "1-1"
       },
       "btts": {
-        "prob_yes": 50.9
+        "prob_yes": 51.1
       },
       "match_result": {
-        "prob_home": 40.2,
+        "prob_home": 40.3,
         "prob_draw": 29.6,
         "prob_away": 30.1
+      }
+    },
+    {
+      "event_id": "656643",
+      "expected_goals": {
+        "home": 1.51,
+        "away": 1.01
+      },
+      "score": {
+        "most_likely": "1-1"
+      },
+      "btts": {
+        "prob_yes": 52.9
+      },
+      "match_result": {
+        "prob_home": 49.9,
+        "prob_draw": 26.3,
+        "prob_away": 23.8
       }
     },
     {
@@ -428,12 +428,12 @@
         "most_likely": "1-0"
       },
       "btts": {
-        "prob_yes": 37.4
+        "prob_yes": 39.7
       },
       "match_result": {
-        "prob_home": 72.3,
-        "prob_draw": 19.5,
-        "prob_away": 8.2
+        "prob_home": 71.3,
+        "prob_draw": 19.1,
+        "prob_away": 9.5
       }
     },
     {
@@ -449,7 +449,7 @@
         "prob_yes": 54.6
       },
       "match_result": {
-        "prob_home": 47.8,
+        "prob_home": 47.7,
         "prob_draw": 26.0,
         "prob_away": 26.3
       }
