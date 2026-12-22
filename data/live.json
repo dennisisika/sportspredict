@@ -1,8 +1,8 @@
 {
-  "fetched_at": "2026-12-22T12:51:37.796405+00:00",
+  "fetched_at": "2026-12-22T12:57:40.638289+00:00",
   "source": "events/live (status-verified)",
   "diagnostics": {
-    "primary_count": 1,
+    "primary_count": 2,
     "primary_verified_live_count": 1,
     "fallback_count": 200,
     "fallback_verified_live_count": 0,
@@ -23,9 +23,9 @@
         "event_date": "2026-12-22T11:30:00Z",
         "status": "inprogress",
         "period": "2nd_half",
-        "current_minute": 65,
-        "period_started_at": "2026-12-22T12:30:27Z",
-        "home_score": 1,
+        "current_minute": 71,
+        "period_started_at": "2026-12-22T12:30:37Z",
+        "home_score": 2,
         "away_score": 1,
         "penalty_shootout": null,
         "extra_time_score": null,
@@ -34,7 +34,7 @@
         "live_websocket": true,
         "websocket_plus": false,
         "realtime_odds": true,
-        "last_updated": "2026-12-22T12:51:07Z"
+        "last_updated": "2026-12-22T12:57:07Z"
       }
     ]
   }
