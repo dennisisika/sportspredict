@@ -1917,8 +1917,8 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
         </div>
       </section>
 
-      <section class="panel btts-accumulator-panel" id="popular-accumulator" aria-label="BTTS accumulator">
-        <div class="section-heading btts-acc-heading"><div><p class="eyebrow">Today's multiple</p><h3>BTTS Accumulator</h3><p class="btts-acc-subtitle">2–5 upcoming fixtures</p></div><span class="btts-acc-badge">⚽ 2–5 PICKS</span></div>
+      <section class="panel btts-accumulator-panel" id="popular-accumulator" aria-label="Mixed-market accumulator">
+        <div class="section-heading btts-acc-heading"><div><p class="eyebrow">Today's multiple</p><h3>Mixed-Market Accumulator</h3><p class="btts-acc-subtitle">2–5 upcoming fixtures</p></div><span class="btts-acc-badge">⚽ 2–5 PICKS</span></div>
         <div class="popular-accumulator">
           <div class="popular-accumulator-picks"><div id="popular-acc-picks"><div class="popular-acc-empty">Building an accumulator from available match markets…</div></div><p class="popular-acc-note" id="popular-acc-note">Selections and prices are taken from the latest available odds feed.</p></div>
           <div class="popular-acc-summary"><div class="popular-acc-kickoff" id="popular-acc-kickoff">Today's accumulator</div><strong class="popular-acc-total" id="popular-acc-total">—</strong><span class="btts-acc-total-label">COMBINED ODDS</span><div class="partner-button-stack accumulator-partner-buttons" aria-label="Accumulator and partner information"><button class="popular-acc-bet partner-placeholder-button" type="button" disabled> VIEW ACCUMULATOR </button><button class="popular-acc-join partner-placeholder-button" type="button" disabled> PARTNER INFO </button></div><p class="partner-availability-note" id="accumulator-sponsor-slot">Partner placement reserved · subject to required advertising approvals.</p></div>
@@ -2777,41 +2777,75 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
       const picksEl=document.getElementById("popular-acc-picks"),totalEl=document.getElementById("popular-acc-total"),kickoffEl=document.getElementById("popular-acc-kickoff"),noteEl=document.getElementById("popular-acc-note");
       if(!picksEl||!totalEl)return;
       try{
-        const response=await fetch("data/odds.json?cache="+Date.now(),{cache:"no-store"});if(!response.ok)throw new Error("Odds feed HTTP "+response.status);
+        const response=await fetch("data/odds.json?cache="+Date.now(),{cache:"no-store"});
+        if(!response.ok)throw new Error("Odds feed HTTP "+response.status);
         const oddsMap=(await response.json()).odds||{};
-        const accumulatorPool=fixtures.map(fixture=>{
-          const league=leagueMap.get(String(fixture.league_id))||{};
-          const home=teamMap.get(String(fixture.home_team_id))||{};
-          const away=teamMap.get(String(fixture.away_team_id))||{};
-          const status=String(fixture.status||"").toUpperCase();
-          return {fixture,league,home,away,isLive:/LIVE|IN.?PLAY|1H|2H|HT|ET|PEN|BREAK/.test(status),isFinished:/FT|FINISHED|AET|PENALTIES|ENDED|COMPLETE|CANCEL|POSTPONED|ABANDONED/.test(status)};
-        });
-        const selected=accumulatorPool.filter(item=>!item.isLive&&!item.isFinished&&item.fixture.kickoff&&new Date(item.fixture.kickoff)>new Date())
-          .map(item=>{
-            const market=oddsMap[String(item.fixture.provider_id)]?.btts||oddsMap[String(item.fixture.id)]?.btts||{};
-            const yes=Number(market.yes?.price),no=Number(market.no?.price);
-            const choices=[{key:"yes",label:"Both Teams To Score — YES",price:yes},{key:"no",label:"Both Teams To Score — NO",price:no}]
-              .filter(choice=>Number.isFinite(choice.price)&&choice.price>1)
-              .sort((a,b)=>a.price-b.price);
-            return choices.length?{...item,selectionPrice:choices[0].price,selectionLabel:choices[0].label,selectionSide:choices[0].key}:null;
-          }).filter(Boolean).slice(0,5);
-        if(selected.length<2){picksEl.innerHTML='<div class="popular-acc-empty">Waiting for at least two upcoming fixtures with verified BTTS Yes or No odds.</div>';totalEl.textContent="—";noteEl.textContent=selected.length+" of 2 minimum eligible fixtures currently available.";return;}
+        const candidates=fixtures.filter(f=>{
+          const status=String(f.status||"").toUpperCase();
+          return !/LIVE|IN.?PLAY|1H|2H|HT|ET|PEN|BREAK|FT|FINISHED|AET|PENALTIES|ENDED|COMPLETE|CANCEL|POSTPONED|ABANDONED/.test(status)&&f.kickoff&&new Date(f.kickoff)>new Date();
+        }).map(f=>{
+          const league=leagueMap.get(String(f.league_id))||{},home=teamMap.get(String(f.home_team_id))||{},away=teamMap.get(String(f.away_team_id))||{};
+          const odds=oddsMap[String(f.provider_id)]||oddsMap[String(f.id)]||{},choices=[];
+          const add=(market,side,label,price)=>{price=Number(price);if(Number.isFinite(price)&&price>=1.25&&price<=2.20)choices.push({market,side,label,price});};
+          const one=odds["1x2"]||{};
+          add("1x2","HOME","Home win",one.HOME?.price);add("1x2","DRAW","Draw",one.DRAW?.price);add("1x2","AWAY","Away win",one.AWAY?.price);
+          const dc=odds.double_chance||{};
+          add("double_chance","1X","Home or draw",dc["1X"]?.price);add("double_chance","X2","Away or draw",dc.X2?.price);add("double_chance","12","Either team to win",dc["12"]?.price);
+          const dnb=odds.draw_no_bet||{};
+          add("draw_no_bet","HOME","Home — draw no bet",dnb.HOME?.price);add("draw_no_bet","AWAY","Away — draw no bet",dnb.AWAY?.price);
+          ["over_under_15","over_under_25","over_under_35"].forEach(key=>{
+            const line=key.split("_").pop().replace("5",".5");
+            const market=odds[key]||{};
+            add(key,"over","Over "+line+" goals",market.over?.price);
+            add(key,"under","Under "+line+" goals",market.under?.price);
+          });
+          const btts=odds.btts||{};
+          add("btts","yes","Both teams to score — Yes",btts.yes?.price);add("btts","no","Both teams to score — No",btts.no?.price);
+          if(!choices.length)return null;
+          choices.sort((a,b)=>Math.abs(a.price-1.60)-Math.abs(b.price-1.60));
+          return {fixture:f,league,home,away,choices};
+        }).filter(Boolean);
+        // Prefer a spread of market types and balanced prices rather than BTTS-only picks.
+        const selected=[],usedFixtures=new Set(),usedMarkets=new Set();
+        const rankedChoices=candidates.flatMap(item=>item.choices.map(choice=>({ ...item,choice,rank:Math.abs(choice.price-1.60)}))).sort((a,b)=>a.rank-b.rank);
+        for(const item of rankedChoices){
+          const id=String(item.fixture.provider_id||item.fixture.id);
+          if(selected.length>=5)break;
+          if(usedFixtures.has(id)||usedMarkets.has(item.choice.market))continue;
+          selected.push({...item,selectionPrice:item.choice.price,selectionLabel:item.choice.label,marketKey:item.choice.market});
+          usedFixtures.add(id);usedMarkets.add(item.choice.market);
+        }
+        for(const item of rankedChoices){
+          const id=String(item.fixture.provider_id||item.fixture.id);
+          if(selected.length>=5)break;
+          if(usedFixtures.has(id))continue;
+          selected.push({...item,selectionPrice:item.choice.price,selectionLabel:item.choice.label,marketKey:item.choice.market});
+          usedFixtures.add(id);
+        }
+        if(selected.length<2){
+          picksEl.innerHTML='<div class="popular-acc-empty">Waiting for at least two upcoming fixtures with suitable verified odds across available markets.</div>';
+          totalEl.textContent="—";noteEl.textContent=selected.length+" of 2 minimum eligible fixtures currently available.";return;
+        }
         const badge=document.querySelector(".btts-acc-badge");if(badge)badge.textContent="⚽ "+selected.length+" PICKS";
         const combined=selected.reduce((p,x)=>p*x.selectionPrice,1);picksEl.replaceChildren();
         selected.forEach(item=>{
           const row=document.createElement("div");row.className="popular-acc-pick";
           const makeLogo=team=>{const url=team.logo_url||(team.provider_id?"https://sports.bzzoiro.com/img/team/"+encodeURIComponent(String(team.provider_id))+"/?bg=transparent":"");if(url){const img=document.createElement("img");img.className="popular-acc-logo";img.src=url;img.alt=(team.name||"Team")+" logo";img.loading="lazy";img.referrerPolicy="no-referrer";img.onerror=()=>{const fallback=document.createElement("span");fallback.className="popular-acc-logo-fallback";fallback.textContent="⚽";img.replaceWith(fallback);};return img;}const fallback=document.createElement("span");fallback.className="popular-acc-logo-fallback";fallback.textContent="⚽";return fallback;};
-          const homeLogo=makeLogo(item.home),awayLogo=makeLogo(item.away),match=document.createElement("div");match.className="popular-acc-match";
+          const match=document.createElement("div");match.className="popular-acc-match";
           const names=document.createElement("strong");names.textContent=(item.home.name||"Home")+" v "+(item.away.name||"Away");
-          const selection=document.createElement("small");selection.textContent=item.selectionLabel;match.append(names,selection);
+          const selection=document.createElement("small");selection.textContent=item.selectionLabel+" · "+(item.league.name||"Football");match.append(names,selection);
           const price=document.createElement("strong");price.className="popular-acc-price";price.textContent=item.selectionPrice.toFixed(2);
-          row.append(homeLogo,awayLogo,match,price);picksEl.appendChild(row);
+          row.append(makeLogo(item.home),makeLogo(item.away),match,price);picksEl.appendChild(row);
         });
-        totalEl.textContent=combined.toFixed(2);const earliest=selected.map(x=>new Date(x.fixture.kickoff)).sort((a,b)=>a-b)[0];
+        totalEl.textContent=combined.toFixed(2);
+        const earliest=selected.map(x=>new Date(x.fixture.kickoff)).sort((a,b)=>a-b)[0];
         kickoffEl.textContent="First kick-off · "+earliest.toLocaleString("en-KE",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit",timeZone:"Africa/Nairobi"})+" EAT";
-        noteEl.textContent="Combined odds are calculated from the displayed selections.";
+        noteEl.textContent="Mixed markets: match result, double chance, goals and BTTS where suitable odds are available. Combined odds use the displayed prices.";
         const bet=document.getElementById("popular-acc-bet");if(bet)bet.onclick=()=>{const status=document.getElementById("popular-acc-status");if(status)status.textContent="Betting partner link will be connected once the Betgr8 URL is provided.";};
-      }catch(error){picksEl.innerHTML='<div class="popular-acc-empty">Accumulator odds are temporarily unavailable.</div>';totalEl.textContent="—";noteEl.textContent="Could not load verified market prices: "+error.message;}
+      }catch(error){
+        picksEl.innerHTML='<div class="popular-acc-empty">Accumulator odds are temporarily unavailable.</div>';
+        totalEl.textContent="—";noteEl.textContent="Could not load verified market prices: "+error.message;
+      }
     }
 
     async function renderGoalsExpress(fixtures,teamMap,leagueMap,standingMap,formMap) {
