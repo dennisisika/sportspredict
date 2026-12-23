@@ -37,8 +37,7 @@
     .popular-fixtures-direction:hover,.popular-fixtures-direction:focus-visible { border-color:var(--green); color:var(--green); outline:none; }
     .popular-fixtures-window { width:100%; overflow:hidden; position:relative; mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent); }
     .popular-fixtures-window:focus-visible { outline:2px solid var(--green); outline-offset:3px; border-radius:10px; }
-    .popular-fixtures-track { display:flex; align-items:stretch; gap:12px; width:max-content; animation:popular-fixtures-slide-right 30s linear infinite; will-change:transform; }
-    .popular-fixtures-panel:hover .popular-fixtures-track,.popular-fixtures-panel:focus-within .popular-fixtures-track { animation-play-state:paused; }
+    .popular-fixtures-track { display:flex; align-items:stretch; gap:12px; width:max-content; will-change:transform; transform:translate3d(0,0,0); }
     .popular-fixture-card { width:278px; min-height:158px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:space-between; padding:13px; border:1px solid var(--line); border-radius:12px; background:linear-gradient(145deg,rgba(22,48,69,.97),rgba(9,23,38,.99)); color:inherit; text-decoration:none; transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease; }
     .popular-fixture-card:hover,.popular-fixture-card:focus-visible { border-color:var(--green); transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,.2); outline:none; }
     .popular-fixture-time.is-live { color:#ff858c; }
@@ -58,8 +57,7 @@
     .popular-fixture-odds span { padding:6px 3px; border:1px solid rgba(93,139,167,.2); border-radius:6px; color:#a8bdcf; text-align:center; font-size:.57rem; }
     .popular-fixture-odds strong { display:block; margin-top:3px; color:#e9f5fc; font-size:.68rem; }
     .popular-fixtures-empty { padding:18px; color:var(--muted); font-size:.8rem; }
-    @keyframes popular-fixtures-slide-right { from { transform:translateX(-50%); } to { transform:translateX(0); } }
-    /* Keep the fixture carousel moving even when the device requests reduced motion. */
+    /* Carousel movement is driven by JavaScript so reduced-motion settings cannot disable it. */
     @media(max-width:650px) { .popular-fixtures-panel { padding:14px 12px; } .popular-fixture-card { width:252px; min-height:154px; } .popular-fixture-side { font-size:.66rem; } .popular-fixtures-live { font-size:.54rem; } }
     .main-column { display:grid; gap:20px; min-width:0; }
     .dashboard-panel { min-width:0; max-height:760px; overflow:auto; scrollbar-width:thin; scrollbar-color:#34516b transparent; }
@@ -2906,10 +2904,33 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
         };
         const fragment=document.createDocumentFragment();
         ranked.forEach(item=>fragment.appendChild(makeCard(item)));
-        if(ranked.length>1)ranked.forEach(item=>fragment.appendChild(makeCard(item)));
+        ranked.forEach(item=>fragment.appendChild(makeCard(item)));
         track.appendChild(fragment);
-        track.style.animationDuration=Math.max(18,ranked.length*2.8)+"s";
-        track.style.animationPlayState="running";
+        // Use a JS animation loop rather than CSS keyframes: this keeps movement
+        // reliable across reduced-motion settings and allows predictable hover pause.
+        if(track._popularRaf)cancelAnimationFrame(track._popularRaf);
+        const panel=document.getElementById("popular-fixtures");
+        if(panel&&!panel.dataset.carouselPauseBound){
+          panel.addEventListener("pointerenter",()=>{track._popularPaused=true;});
+          panel.addEventListener("pointerleave",()=>{track._popularPaused=false;});
+          panel.addEventListener("focusin",()=>{track._popularPaused=true;});
+          panel.addEventListener("focusout",event=>{if(!panel.contains(event.relatedTarget))track._popularPaused=false;});
+          panel.dataset.carouselPauseBound="true";
+        }
+        track._popularPaused=false;
+        let previousFrame=0,offset=0;
+        const animatePopularFixtures=timestamp=>{
+          if(!previousFrame)previousFrame=timestamp;
+          const elapsed=Math.min((timestamp-previousFrame)/1000,0.05);
+          previousFrame=timestamp;
+          const loopWidth=track.scrollWidth/2;
+          if(!track._popularPaused&&document.visibilityState==="visible"&&loopWidth>0){
+            offset=(offset+34*elapsed)%loopWidth;
+            track.style.transform="translate3d("+(-offset)+"px,0,0)";
+          }
+          track._popularRaf=requestAnimationFrame(animatePopularFixtures);
+        };
+        track._popularRaf=requestAnimationFrame(animatePopularFixtures);
       } catch(error) {
         console.warn("Popular fixtures could not be rendered:",error.message);
         track.textContent="Popular fixtures are temporarily unavailable.";
