@@ -2779,68 +2779,98 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
       try{
         const response=await fetch("data/odds.json?cache="+Date.now(),{cache:"no-store"});
         if(!response.ok)throw new Error("Odds feed HTTP "+response.status);
-        const oddsMap=(await response.json()).odds||{};
-        const candidates=fixtures.filter(f=>{
+        const oddsPayload=await response.json(),oddsMap=oddsPayload.odds||{};
+        let upcoming=Array.isArray(fixtures)?fixtures.slice():[];
+        let teamsById=teamMap||new Map(),leaguesById=leagueMap||new Map();
+
+        // The homepage fixture list is limited to today's featured schedule.
+        // Load the next seven days independently so the accumulator can use
+        // every upcoming fixture represented in the odds cache.
+        if(supabasePublicConfig?.url&&supabasePublicConfig?.publishable_key){
+          try{
+            const now=new Date(),end=new Date(now.getTime()+7*24*60*60*1000);
+            const headers={apikey:supabasePublicConfig.publishable_key,Authorization:"Bearer "+supabasePublicConfig.publishable_key};
+            const query=new URLSearchParams({
+              select:"provider_id,league_id,home_team_id,away_team_id,kickoff,status",
+              and:"(kickoff.gte."+now.toISOString()+",kickoff.lt."+end.toISOString()+")",
+              order:"kickoff.asc",limit:"1000"
+            });
+            const scheduleResponse=await fetch(supabasePublicConfig.url+"/rest/v1/fixtures?"+query.toString(),{headers,cache:"no-store"});
+            if(scheduleResponse.ok){
+              const rows=await scheduleResponse.json();
+              if(rows.length)upcoming=rows;
+              const teamIds=[...new Set(upcoming.flatMap(f=>[f.home_team_id,f.away_team_id]).filter(Boolean))];
+              const leagueIds=[...new Set(upcoming.map(f=>f.league_id).filter(Boolean))];
+              const inFilter=values=>"in.("+values.map(v=>String(v).replace(/[(),]/g,"")).join(",")+")";
+              const [tr,lr]=await Promise.all([
+                teamIds.length?fetch(supabasePublicConfig.url+"/rest/v1/teams?"+new URLSearchParams({select:"id,provider_id,name,logo_url",id:inFilter(teamIds),limit:"1000"}),{headers,cache:"no-store"}):Promise.resolve({ok:true,json:async()=>[]}),
+                leagueIds.length?fetch(supabasePublicConfig.url+"/rest/v1/leagues?"+new URLSearchParams({select:"id,name,country",id:inFilter(leagueIds),limit:"300"}),{headers,cache:"no-store"}):Promise.resolve({ok:true,json:async()=>[]})
+              ]);
+              if(tr.ok){const rows=await tr.json();teamsById=new Map(rows.map(t=>[String(t.id),t]));}
+              if(lr.ok){const rows=await lr.json();leaguesById=new Map(rows.map(l=>[String(l.id),l]));}
+            }
+          }catch(scheduleError){console.warn("Accumulator schedule lookup failed; using homepage fixtures:",scheduleError.message);}
+        }
+
+        const candidates=upcoming.filter(f=>{
           const status=String(f.status||"").toUpperCase();
-          return !/LIVE|IN.?PLAY|1H|2H|HT|ET|PEN|BREAK|FT|FINISHED|AET|PENALTIES|ENDED|COMPLETE|CANCEL|POSTPONED|ABANDONED/.test(status)&&f.kickoff&&new Date(f.kickoff)>new Date();
+          return f.kickoff&&new Date(f.kickoff)>new Date()&&!/LIVE|IN.?PLAY|(^|\\W)(1H|2H|HT|ET|FT|AET)(\\W|$)|FINISHED|ENDED|COMPLETE|CANCEL|POSTPONED|ABANDONED/.test(status);
         }).map(f=>{
-          const league=leagueMap.get(String(f.league_id))||{},home=teamMap.get(String(f.home_team_id))||{},away=teamMap.get(String(f.away_team_id))||{};
+          const league=leaguesById.get(String(f.league_id))||{},home=teamsById.get(String(f.home_team_id))||{},away=teamsById.get(String(f.away_team_id))||{};
           const odds=oddsMap[String(f.provider_id)]||oddsMap[String(f.id)]||{},choices=[];
-          const add=(market,side,label,price)=>{price=Number(price);if(Number.isFinite(price)&&price>=1.25&&price<=2.20)choices.push({market,side,label,price});};
+          const add=(market,label,price)=>{price=Number(price);if(Number.isFinite(price)&&price>=1.20&&price<=3.00)choices.push({market,label,price});};
           const one=odds["1x2"]||{};
-          add("1x2","HOME","Home win",one.HOME?.price);add("1x2","DRAW","Draw",one.DRAW?.price);add("1x2","AWAY","Away win",one.AWAY?.price);
+          add("1x2","Home win",one.HOME?.price);add("1x2","Draw",one.DRAW?.price);add("1x2","Away win",one.AWAY?.price);
           const dc=odds.double_chance||{};
-          add("double_chance","1X","Home or draw",dc["1X"]?.price);add("double_chance","X2","Away or draw",dc.X2?.price);add("double_chance","12","Either team to win",dc["12"]?.price);
+          add("double_chance","Home or draw",dc["1X"]?.price);add("double_chance","Away or draw",dc.X2?.price);add("double_chance","Either team to win",dc["12"]?.price);
           const dnb=odds.draw_no_bet||{};
-          add("draw_no_bet","HOME","Home — draw no bet",dnb.HOME?.price);add("draw_no_bet","AWAY","Away — draw no bet",dnb.AWAY?.price);
+          add("draw_no_bet","Home — draw no bet",dnb.HOME?.price);add("draw_no_bet","Away — draw no bet",dnb.AWAY?.price);
           ["over_under_15","over_under_25","over_under_35"].forEach(key=>{
-            const line=key.split("_").pop().replace("5",".5");
-            const market=odds[key]||{};
-            add(key,"over","Over "+line+" goals",market.over?.price);
-            add(key,"under","Under "+line+" goals",market.under?.price);
+            const line=key.split("_").pop().replace("5",".5"),market=odds[key]||{};
+            add(key,"Over "+line+" goals",market.over?.price);add(key,"Under "+line+" goals",market.under?.price);
           });
           const btts=odds.btts||{};
-          add("btts","yes","Both teams to score — Yes",btts.yes?.price);add("btts","no","Both teams to score — No",btts.no?.price);
+          add("btts","Both teams to score — Yes",btts.yes?.price);add("btts","Both teams to score — No",btts.no?.price);
           if(!choices.length)return null;
-          choices.sort((a,b)=>Math.abs(a.price-1.60)-Math.abs(b.price-1.60));
+          choices.sort((a,b)=>Math.abs(a.price-1.70)-Math.abs(b.price-1.70));
           return {fixture:f,league,home,away,choices};
         }).filter(Boolean);
-        // Prefer a spread of market types and balanced prices rather than BTTS-only picks.
+
         const selected=[],usedFixtures=new Set(),usedMarkets=new Set();
-        const rankedChoices=candidates.flatMap(item=>item.choices.map(choice=>({ ...item,choice,rank:Math.abs(choice.price-1.60)}))).sort((a,b)=>a.rank-b.rank);
+        const rankedChoices=candidates.flatMap(item=>item.choices.map(choice=>({...item,choice,rank:Math.abs(choice.price-1.70)}))).sort((a,b)=>a.rank-b.rank);
         for(const item of rankedChoices){
           const id=String(item.fixture.provider_id||item.fixture.id);
           if(selected.length>=5)break;
           if(usedFixtures.has(id)||usedMarkets.has(item.choice.market))continue;
-          selected.push({...item,selectionPrice:item.choice.price,selectionLabel:item.choice.label,marketKey:item.choice.market});
+          selected.push({...item,selectionPrice:item.choice.price,selectionLabel:item.choice.label});
           usedFixtures.add(id);usedMarkets.add(item.choice.market);
         }
         for(const item of rankedChoices){
           const id=String(item.fixture.provider_id||item.fixture.id);
           if(selected.length>=5)break;
           if(usedFixtures.has(id))continue;
-          selected.push({...item,selectionPrice:item.choice.price,selectionLabel:item.choice.label,marketKey:item.choice.market});
+          selected.push({...item,selectionPrice:item.choice.price,selectionLabel:item.choice.label});
           usedFixtures.add(id);
         }
-        if(selected.length<2){
-          picksEl.innerHTML='<div class="popular-acc-empty">Waiting for at least two upcoming fixtures with suitable verified odds across available markets.</div>';
-          totalEl.textContent="—";noteEl.textContent=selected.length+" of 2 minimum eligible fixtures currently available.";return;
+        if(!selected.length){
+          picksEl.innerHTML='<div class="popular-acc-empty">No upcoming fixtures currently have matching odds. The schedule and odds feed will be checked again on the next refresh.</div>';
+          totalEl.textContent="—";noteEl.textContent="No eligible fixtures found in the next seven days.";return;
         }
         const badge=document.querySelector(".btts-acc-badge");if(badge)badge.textContent="⚽ "+selected.length+" PICKS";
         const combined=selected.reduce((p,x)=>p*x.selectionPrice,1);picksEl.replaceChildren();
         selected.forEach(item=>{
           const row=document.createElement("div");row.className="popular-acc-pick";
           const makeLogo=team=>{const url=team.logo_url||(team.provider_id?"https://sports.bzzoiro.com/img/team/"+encodeURIComponent(String(team.provider_id))+"/?bg=transparent":"");if(url){const img=document.createElement("img");img.className="popular-acc-logo";img.src=url;img.alt=(team.name||"Team")+" logo";img.loading="lazy";img.referrerPolicy="no-referrer";img.onerror=()=>{const fallback=document.createElement("span");fallback.className="popular-acc-logo-fallback";fallback.textContent="⚽";img.replaceWith(fallback);};return img;}const fallback=document.createElement("span");fallback.className="popular-acc-logo-fallback";fallback.textContent="⚽";return fallback;};
-          const match=document.createElement("div");match.className="popular-acc-match";
-          const names=document.createElement("strong");names.textContent=(item.home.name||"Home")+" v "+(item.away.name||"Away");
-          const selection=document.createElement("small");selection.textContent=item.selectionLabel+" · "+(item.league.name||"Football");match.append(names,selection);
+          const match=document.createElement("div"),names=document.createElement("strong"),selection=document.createElement("small");
+          match.className="popular-acc-match";names.textContent=(item.home.name||"Home")+" v "+(item.away.name||"Away");
+          selection.textContent=item.selectionLabel+" · "+(item.league.name||"Football");match.append(names,selection);
           const price=document.createElement("strong");price.className="popular-acc-price";price.textContent=item.selectionPrice.toFixed(2);
           row.append(makeLogo(item.home),makeLogo(item.away),match,price);picksEl.appendChild(row);
         });
         totalEl.textContent=combined.toFixed(2);
         const earliest=selected.map(x=>new Date(x.fixture.kickoff)).sort((a,b)=>a-b)[0];
         kickoffEl.textContent="First kick-off · "+earliest.toLocaleString("en-KE",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit",timeZone:"Africa/Nairobi"})+" EAT";
-        noteEl.textContent="Mixed markets: match result, double chance, goals and BTTS where suitable odds are available. Combined odds use the displayed prices.";
+        noteEl.textContent="Mixed markets across upcoming fixtures for the next seven days. Combined odds use the displayed prices; markets are selected only where a current price is available.";
         const bet=document.getElementById("popular-acc-bet");if(bet)bet.onclick=()=>{const status=document.getElementById("popular-acc-status");if(status)status.textContent="Betting partner link will be connected once the Betgr8 URL is provided.";};
       }catch(error){
         picksEl.innerHTML='<div class="popular-acc-empty">Accumulator odds are temporarily unavailable.</div>';
