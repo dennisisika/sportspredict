@@ -59,7 +59,7 @@
     .popular-fixture-odds strong { display:block; margin-top:3px; color:#e9f5fc; font-size:.68rem; }
     .popular-fixtures-empty { padding:18px; color:var(--muted); font-size:.8rem; }
     @keyframes popular-fixtures-slide-right { from { transform:translateX(-50%); } to { transform:translateX(0); } }
-    @media (prefers-reduced-motion:reduce) { .popular-fixtures-track { animation:none; } }
+    /* Keep the fixture carousel moving even when the device requests reduced motion. */
     @media(max-width:650px) { .popular-fixtures-panel { padding:14px 12px; } .popular-fixture-card { width:252px; min-height:154px; } .popular-fixture-side { font-size:.66rem; } .popular-fixtures-live { font-size:.54rem; } }
     .main-column { display:grid; gap:20px; min-width:0; }
     .dashboard-panel { min-width:0; max-height:760px; overflow:auto; scrollbar-width:thin; scrollbar-color:#34516b transparent; }
@@ -2909,7 +2909,7 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
         if(ranked.length>1)ranked.forEach(item=>fragment.appendChild(makeCard(item)));
         track.appendChild(fragment);
         track.style.animationDuration=Math.max(18,ranked.length*2.8)+"s";
-        track.style.animationPlayState=ranked.length>1?"running":"paused";
+        track.style.animationPlayState="running";
       } catch(error) {
         console.warn("Popular fixtures could not be rendered:",error.message);
         track.textContent="Popular fixtures are temporarily unavailable.";
