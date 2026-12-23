@@ -2789,14 +2789,14 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
         if(supabasePublicConfig?.url&&supabasePublicConfig?.publishable_key){
           try{
             const headers={apikey:supabasePublicConfig.publishable_key,Authorization:"Bearer "+supabasePublicConfig.publishable_key};
-            // Query fixtures by the exact event IDs present in the odds cache.
-            // This avoids relying on a date-range filter that can differ across
-            // PostgREST deployments and guarantees the join key is available.
-            const oddsEventIds=Object.keys(oddsMap);
-            const inFilter=values=>"in.("+values.map(v=>String(v).replace(/[(),]/g,"")).join(",")+")";
+            // Load the next seven days directly from the same date-range
+            // endpoint used by the working homepage fixture loader. Avoid a
+            // very long provider_id IN filter built from the historical odds cache.
+            const rangeStart=new Date().toISOString();
+            const rangeEnd=new Date(Date.now()+7*24*60*60*1000).toISOString();
             const query=new URLSearchParams({
-              select:"provider_id,league_id,home_team_id,away_team_id,kickoff,status",
-              provider_id:inFilter(oddsEventIds),
+              select:"id,provider_id,league_id,home_team_id,away_team_id,kickoff,status",
+              and:"(kickoff.gte."+rangeStart+",kickoff.lt."+rangeEnd+")",
               order:"kickoff.asc",limit:"1000"
             });
             const scheduleResponse=await fetch(supabasePublicConfig.url+"/rest/v1/fixtures?"+query.toString(),{headers,cache:"no-store"});
