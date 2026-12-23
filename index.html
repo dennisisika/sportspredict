@@ -2773,7 +2773,7 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
       }
     }
 
-    async function renderPopularAccumulator(fixtures,teamMap,leagueMap) {
+    async async function renderPopularAccumulator(fixtures,teamMap,leagueMap) {
       const picksEl=document.getElementById("popular-acc-picks"),totalEl=document.getElementById("popular-acc-total"),kickoffEl=document.getElementById("popular-acc-kickoff"),noteEl=document.getElementById("popular-acc-note");
       if(!picksEl||!totalEl)return;
       try{
