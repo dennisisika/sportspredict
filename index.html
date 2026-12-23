@@ -2805,10 +2805,10 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
               if(rows.length)upcoming=rows;
               const teamIds=[...new Set(upcoming.flatMap(f=>[f.home_team_id,f.away_team_id]).filter(Boolean))];
               const leagueIds=[...new Set(upcoming.map(f=>f.league_id).filter(Boolean))];
-              const inFilter=values=>"in.("+values.map(v=>String(v).replace(/[(),]/g,"")).join(",")+")";
+              const inFilterIds=values=>"in.("+values.map(v=>String(v).replace(/[(),]/g,"")).join(",")+")";
               const [tr,lr]=await Promise.all([
-                teamIds.length?fetch(supabasePublicConfig.url+"/rest/v1/teams?"+new URLSearchParams({select:"id,provider_id,name,logo_url",id:inFilter(teamIds),limit:"1000"}),{headers,cache:"no-store"}):Promise.resolve({ok:true,json:async()=>[]}),
-                leagueIds.length?fetch(supabasePublicConfig.url+"/rest/v1/leagues?"+new URLSearchParams({select:"id,name,country",id:inFilter(leagueIds),limit:"300"}),{headers,cache:"no-store"}):Promise.resolve({ok:true,json:async()=>[]})
+                teamIds.length?fetch(supabasePublicConfig.url+"/rest/v1/teams?"+new URLSearchParams({select:"id,provider_id,name,logo_url",id:inFilterIds(teamIds),limit:"1000"}),{headers,cache:"no-store"}):Promise.resolve({ok:true,json:async()=>[]}),
+                leagueIds.length?fetch(supabasePublicConfig.url+"/rest/v1/leagues?"+new URLSearchParams({select:"id,name,country",id:inFilterIds(leagueIds),limit:"300"}),{headers,cache:"no-store"}):Promise.resolve({ok:true,json:async()=>[]})
               ]);
               if(tr.ok){const rows=await tr.json();teamsById=new Map(rows.map(t=>[String(t.id),t]));}
               if(lr.ok){const rows=await lr.json();leaguesById=new Map(rows.map(l=>[String(l.id),l]));}
