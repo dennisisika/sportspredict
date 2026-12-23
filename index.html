@@ -2925,7 +2925,7 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
           previousFrame=timestamp;
           const loopWidth=track.scrollWidth/2;
           if(!track._popularPaused&&document.visibilityState==="visible"&&loopWidth>0){
-            offset=(offset+65*elapsed)%loopWidth;
+            offset=(offset-65*elapsed)%loopWidth;
             track.style.transform="translate3d("+(-offset)+"px,0,0)";
           }
           track._popularRaf=requestAnimationFrame(animatePopularFixtures);
