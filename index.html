@@ -2788,11 +2788,15 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
         // every upcoming fixture represented in the odds cache.
         if(supabasePublicConfig?.url&&supabasePublicConfig?.publishable_key){
           try{
-            const now=new Date(),end=new Date(now.getTime()+7*24*60*60*1000);
             const headers={apikey:supabasePublicConfig.publishable_key,Authorization:"Bearer "+supabasePublicConfig.publishable_key};
+            // Query fixtures by the exact event IDs present in the odds cache.
+            // This avoids relying on a date-range filter that can differ across
+            // PostgREST deployments and guarantees the join key is available.
+            const oddsEventIds=Object.keys(oddsMap);
+            const inFilter=values=>"in.("+values.map(v=>String(v).replace(/[(),]/g,"")).join(",")+")";
             const query=new URLSearchParams({
               select:"provider_id,league_id,home_team_id,away_team_id,kickoff,status",
-              and:"(kickoff.gte."+now.toISOString()+",kickoff.lt."+end.toISOString()+")",
+              provider_id:inFilter(oddsEventIds),
               order:"kickoff.asc",limit:"1000"
             });
             const scheduleResponse=await fetch(supabasePublicConfig.url+"/rest/v1/fixtures?"+query.toString(),{headers,cache:"no-store"});
