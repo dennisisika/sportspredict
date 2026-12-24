@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-24T15:06:58.778592+00:00",
+  "fetched_at": "2026-12-24T20:38:33.203492+00:00",
   "headlines": [
     {
       "title": "Barry to remain with England as Ipswich move off",
@@ -16,17 +16,17 @@
       "source": "BBC Sport"
     },
     {
+      "title": "'Four years of highs and lows' - Richarlison leaves Spurs in £10m deal",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cwd00g71kdk4o?at_medium=RSS&at_campaign=rss",
+      "summary": "Brazil striker Richarlison will join Trabzonspor from Tottenham in a deal worth up to £10m on 1 January.",
+      "published_at": "Thu, 24 Dec 2026 16:25:39 GMT",
+      "source": "BBC Sport"
+    },
+    {
       "title": "Norwich appoint Tomasson head coach in Clement's absence",
       "url": "https://www.bbc.co.uk/sport/football/articles/crlyygdxql3do?at_medium=RSS&at_campaign=rss",
       "summary": "Norwich City appoint Jon Dahl Tomasson as head coach while Philippe Clement undergoes treatment for cancer.",
       "published_at": "Thu, 24 Dec 2026 12:00:35 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Richarlison departs Spurs to join Trabzonspor in £10m deal",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cwd00g71kdk4o?at_medium=RSS&at_campaign=rss",
-      "summary": "Brazil striker Richarlison will join Trabzonspor from Tottenham in a deal worth up to £10m on 1 January.",
-      "published_at": "Thu, 24 Dec 2026 13:10:57 GMT",
       "source": "BBC Sport"
     },
     {
@@ -51,10 +51,10 @@
       "source": "BBC Sport"
     },
     {
-      "title": "West Brom 'great escape' hero Hoult dies aged 54",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cwm22zzy3yj8o?at_medium=RSS&at_campaign=rss",
-      "summary": "West Bromwich Albion confirm that former goalkeeper Russell Hoult - who starred in their 'great escape' season - has died at the age of 54.",
-      "published_at": "Wed, 23 Dec 2026 21:14:42 GMT",
+      "title": "Buoyant Boro, Moylan & Morrison excel - Parkin's half-term Championship report",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cq39g92mypero?at_medium=RSS&at_campaign=rss",
+      "summary": "Final Score pundit Sam Parkin puts together his top performers in the Championship so far this campaign.",
+      "published_at": "Thu, 24 Dec 2026 15:38:55 GMT",
       "source": "BBC Sport"
     },
     {
@@ -65,6 +65,13 @@
       "source": "BBC Sport"
     },
     {
+      "title": "Arsenal back in for Vinicius Jr - Friday's gossip",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cr5yy34dxx78o?at_medium=RSS&at_campaign=rss",
+      "summary": "Arsenal targeting January move for Vinicius Jr after failed summer deal, Roma interested in Chelsea's Jamie Gittens, Manchester United hoping to wrap up deal for Louis Page, plus more.",
+      "published_at": "Thu, 24 Dec 2026 18:59:18 GMT",
+      "source": "BBC Sport"
+    },
+    {
       "title": "'Right place for me' - winger Gassama extends Rangers stay",
       "url": "https://www.bbc.co.uk/sport/football/articles/cm755l410g30o?at_medium=RSS&at_campaign=rss",
       "summary": "Djeidi Gassama signs a new contract with Rangers, keeping the winger at Ibrox until the summer of 2030.",
@@ -72,17 +79,17 @@
       "source": "BBC Sport"
     },
     {
-      "title": "Man Utd push for January Nunez deal - Thursday's gossip",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c6x22ywd0p9mo?at_medium=RSS&at_campaign=rss",
-      "summary": "Manchester United boss Mauricio Pochettino pushing to sign Darwin Nunez, Everton not prepared to sell Michael Keane despite Crystal Palace interest, Liverpool closely monitoring Lamine Camara, plus more.",
-      "published_at": "Wed, 23 Dec 2026 21:39:20 GMT",
-      "source": "BBC Sport"
-    },
-    {
       "title": "Will you beat our mega football nicknames quiz?",
       "url": "https://www.bbc.co.uk/sport/football/articles/c4g4v4mm9r8o?at_medium=RSS&at_campaign=rss",
       "summary": "Do you know your Red Devils from your Saints? How about your Magpies from your Robins?",
       "published_at": "Fri, 14 Aug 2026 07:00:44 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "West Brom 'great escape' hero Hoult dies aged 54",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cwm22zzy3yj8o?at_medium=RSS&at_campaign=rss",
+      "summary": "West Bromwich Albion confirm that former goalkeeper Russell Hoult - who starred in their 'great escape' season - has died at the age of 54.",
+      "published_at": "Wed, 23 Dec 2026 21:14:42 GMT",
       "source": "BBC Sport"
     },
     {
@@ -118,13 +125,6 @@
       "url": "https://www.bbc.co.uk/sport/football/articles/c6x2w93xw0lro?at_medium=RSS&at_campaign=rss",
       "summary": "We are only halfway through the season but some are wondering who might be in the running for the 2027 Ballon d'Or. BBC Sport looks at the contenders.",
       "published_at": "Wed, 23 Dec 2026 17:45:27 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Southampton have done enough talking - Scienza",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cqx228j43021o?at_medium=RSS&at_campaign=rss",
-      "summary": "Leo Scienza believes that Southampton have \"done enough talking\" and must knuckle down if they are to turn around their poor away form.",
-      "published_at": "Thu, 24 Dec 2026 13:49:45 GMT",
       "source": "BBC Sport"
     },
     {
@@ -2796,6 +2796,78 @@
   ],
   "videos": [
     {
+      "id": 1043587,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=EVhfeIFgxKQ",
+      "title": "Beşiktaş 4 - 0 Eskişehirspor — 88' Milot Rashica",
+      "text": "88' Milot Rashica",
+      "thumbnail": "https://i.ytimg.com/vi/EVhfeIFgxKQ/hqdefault.jpg",
+      "published_at": "2026-12-24T19:25:53Z"
+    },
+    {
+      "id": 1043586,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=5Ld5eFCbFFo",
+      "title": "Beşiktaş 3 - 0 Eskişehirspor — 72' Milot Rashica",
+      "text": "72' Milot Rashica",
+      "thumbnail": "https://i.ytimg.com/vi/5Ld5eFCbFFo/hqdefault.jpg",
+      "published_at": "2026-12-24T19:08:33Z"
+    },
+    {
+      "id": 1043585,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=7v6tYyt63Hw",
+      "title": "Beşiktaş 2 - 0 Eskişehirspor — 44' Hyeon-gyu Oh",
+      "text": "44' Hyeon-gyu Oh",
+      "thumbnail": "https://i.ytimg.com/vi/7v6tYyt63Hw/hqdefault.jpg",
+      "published_at": "2026-12-24T18:20:31Z"
+    },
+    {
+      "id": 1043584,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=XsNjKdNkW9c",
+      "title": "Beşiktaş 1 - 0 Eskişehirspor — 25' Kartal Kayra Yılmaz",
+      "text": "25' Kartal Kayra Yılmaz",
+      "thumbnail": "https://i.ytimg.com/vi/XsNjKdNkW9c/hqdefault.jpg",
+      "published_at": "2026-12-24T18:06:35Z"
+    },
+    {
+      "id": 1043583,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=xQuVPtg96j8",
+      "title": "Trabzonspor 3 - 0 Sebat Gençlik — 76' Tim Jabol-Folcarelli",
+      "text": "76' Tim Jabol-Folcarelli",
+      "thumbnail": "https://i.ytimg.com/vi/xQuVPtg96j8/hqdefault.jpg",
+      "published_at": "2026-12-24T17:39:24Z"
+    },
+    {
+      "id": 1043582,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=izRXsNnMzwo",
+      "title": "Trabzonspor 2 - 0 Sebat Gençlik — 19' Franculino Djú",
+      "text": "19' Franculino Djú",
+      "thumbnail": "https://i.ytimg.com/vi/izRXsNnMzwo/hqdefault.jpg",
+      "published_at": "2026-12-24T16:26:35Z"
+    },
+    {
+      "id": 1043581,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=HcE4f5MDIxM",
+      "title": "Trabzonspor 1 - 0 Sebat Gençlik — 16' Ruslan Malinovskyi, Penalty",
+      "text": "16' Ruslan Malinovskyi, Penalty",
+      "thumbnail": "https://i.ytimg.com/vi/HcE4f5MDIxM/hqdefault.jpg",
+      "published_at": "2026-12-24T16:26:20Z"
+    },
+    {
+      "id": 1043580,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=4wD5EwQGwsk",
+      "title": "Göztepe 0 - 1 Çorum — 97' Huseyin Bulut",
+      "text": "97' Huseyin Bulut",
+      "thumbnail": "https://i.ytimg.com/vi/4wD5EwQGwsk/hqdefault.jpg",
+      "published_at": "2026-12-24T16:24:10Z"
+    },
+    {
       "id": 1043565,
       "type": "video",
       "url": "https://www.youtube.com/watch?v=8EVrQyh0wdM",
@@ -2803,6 +2875,42 @@
       "text": "Full Highlights",
       "thumbnail": "https://i.ytimg.com/vi/8EVrQyh0wdM/maxresdefault.jpg",
       "published_at": "2026-12-24T14:50:36Z"
+    },
+    {
+      "id": 1043572,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=cCLjkQdTJEc",
+      "title": "Keçiörengücü 2 - 4 Kocaelispor",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/cCLjkQdTJEc/maxresdefault.jpg",
+      "published_at": "2026-12-24T14:29:59Z"
+    },
+    {
+      "id": 1043573,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=J-xP3H7IaJ4",
+      "title": "Keçiörengücü 2 - 4 Kocaelispor",
+      "text": "90'+2 Oğuzcan Çalışkan",
+      "thumbnail": "https://i.ytimg.com/vi/J-xP3H7IaJ4/hqdefault.jpg",
+      "published_at": "2026-12-24T13:57:08Z"
+    },
+    {
+      "id": 1043574,
+      "type": "video",
+      "url": "https://x.com/aspor/status/2136088749620732247/video/1",
+      "title": "Keçiörengücü - Kocaelispor",
+      "text": "54' Red Card Francis Ezeh",
+      "thumbnail": "",
+      "published_at": "2026-12-24T13:48:45Z"
+    },
+    {
+      "id": 1043575,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=pyFGWap6EVM",
+      "title": "Keçiörengücü 1 - 4 Kocaelispor",
+      "text": "84' Metehan Altunbaş",
+      "thumbnail": "https://i.ytimg.com/vi/pyFGWap6EVM/hqdefault.jpg",
+      "published_at": "2026-12-24T13:48:24Z"
     },
     {
       "id": 1043563,
@@ -2841,6 +2949,15 @@
       "published_at": "2026-12-24T12:30:04Z"
     },
     {
+      "id": 1043578,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=xMQ082btxi8",
+      "title": "Keçiörengücü 0 - 2 Kocaelispor",
+      "text": "7' Berkan Kutlu, Penalty",
+      "thumbnail": "https://i.ytimg.com/vi/xMQ082btxi8/hqdefault.jpg",
+      "published_at": "2026-12-24T12:18:18Z"
+    },
+    {
       "id": 1043564,
       "type": "video",
       "url": "https://www.youtube.com/watch?v=Tr4ikv8g5Fo",
@@ -2850,130 +2967,13 @@
       "published_at": "2026-12-24T12:17:50Z"
     },
     {
-      "id": 1043567,
+      "id": 1043579,
       "type": "video",
-      "url": "https://x.com/aspor/status/2136059314783522917",
-      "title": "Gaziantep 5 - 0 Balıkesirspor",
-      "text": "58' Halil Dervişoğlu",
-      "thumbnail": "",
-      "published_at": "2026-12-24T11:27:13Z"
-    },
-    {
-      "id": 1043568,
-      "type": "video",
-      "url": "https://x.com/aspor/status/2136056353773007344",
-      "title": "Gaziantep 4 - 0 Balıkesirspor",
-      "text": "47' Karamba Gassama",
-      "thumbnail": "",
-      "published_at": "2026-12-24T11:12:35Z"
-    },
-    {
-      "id": 1043569,
-      "type": "video",
-      "url": "https://x.com/aspor/status/2136049880284193279",
-      "title": "Gaziantep 3 - 0 Balıkesirspor",
-      "text": "38' Ogün Özçiçek",
-      "thumbnail": "",
-      "published_at": "2026-12-24T10:44:43Z"
-    },
-    {
-      "id": 1043570,
-      "type": "video",
-      "url": "https://x.com/aspor/status/2136045363517587870",
-      "title": "Gaziantep 2 - 0 Balıkesirspor",
-      "text": "19' Sontje Hansen",
-      "thumbnail": "",
-      "published_at": "2026-12-24T10:28:45Z"
-    },
-    {
-      "id": 1043571,
-      "type": "video",
-      "url": "https://x.com/aspor/status/2136044127670444366",
-      "title": "Gaziantep 1 - 0 Balıkesirspor",
-      "text": "16' Juninho Bacuna",
-      "thumbnail": "",
-      "published_at": "2026-12-24T10:21:06Z"
-    },
-    {
-      "id": 1043559,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=9zjkrsSwFbM",
-      "title": "Yokohama 2 - 1 Yokohama FM — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/9zjkrsSwFbM/hqdefault.jpg",
-      "published_at": "2026-12-24T07:59:05Z"
-    },
-    {
-      "id": 1042767,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=GjGZzUr_ueE",
-      "title": "Tondela 2 - 2 Benfica B — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/GjGZzUr_ueE/hqdefault.jpg",
-      "published_at": "2026-12-23T22:40:21Z"
-    },
-    {
-      "id": 1042769,
-      "type": "video",
-      "url": "https://vsports.pt/vsports/vod/golo-benfica-b-martim-ferreira-87-tondela-2-2-benfica-b-135792",
-      "title": "Tondela 2 - 2 Benfica B",
-      "text": "87' Martim Ferreira",
-      "thumbnail": "https://vsports-images.ams3.cdn.digitaloceanspaces.com/images/thumbnails/video/vsports/iiliga/2627/135792_1798064003_16_9_sponsor_1_1080p.jpeg",
-      "published_at": "2026-12-23T22:16:59Z"
-    },
-    {
-      "id": 1042770,
-      "type": "video",
-      "url": "https://vsports.pt/vsports/vod/golo-tondela-tomane-75-tondela-2-1-benfica-b-135791",
-      "title": "Tondela 2 - 1 Benfica B",
-      "text": "75' Tomané",
-      "thumbnail": "https://vsports-images.ams3.cdn.digitaloceanspaces.com/images/thumbnails/video/vsports/iiliga/2627/135791_1798063214_16_9_sponsor_1_1080p.jpeg",
-      "published_at": "2026-12-23T22:06:33Z"
-    },
-    {
-      "id": 1042762,
-      "type": "video",
-      "url": "https://vsports.pt/vsports/vod/golo-benfica-b-duarte-soares-20-tondela-1-1-benfica-b-135790",
-      "title": "Tondela 1 - 1 Benfica B",
-      "text": "20' Duarte Soares",
-      "thumbnail": "https://vsports-images.ams3.cdn.digitaloceanspaces.com/images/thumbnails/video/vsports/iiliga/2627/135790_1798059723_16_9_sponsor_1_1080p.jpeg",
-      "published_at": "2026-12-23T21:07:48Z"
-    },
-    {
-      "id": 1042763,
-      "type": "video",
-      "url": "https://vsports.pt/vsports/vod/golo-tondela-jose-mari-9-tondela-1-0-benfica-b-135789",
-      "title": "Tondela 1 - 0 Benfica B",
-      "text": "9' Farru",
-      "thumbnail": "https://vsports-images.ams3.cdn.digitaloceanspaces.com/images/thumbnails/video/vsports/iiliga/2627/135789_1798059669_16_9_sponsor_1_1080p.jpeg",
-      "published_at": "2026-12-23T21:07:37Z"
-    },
-    {
-      "id": 1042709,
-      "type": "video",
-      "url": "https://www.novasports.gr/web-tv/sport/podosfairo/event/super-league-1/video/15307084/olympiakos-aek-1-1-buzzer-beater-rota-eksalloi-panigyrismoi-kai-entasi-video/",
-      "title": "Olympiacos 1 - 1 AEK",
-      "text": "90'+7 Lazaros Rota",
-      "thumbnail": "https://www.novasports.gr/wp-content/uploads/2026/12/rota-goal.jpg",
-      "published_at": "2026-12-23T20:55:32Z"
-    },
-    {
-      "id": 1042710,
-      "type": "video",
-      "url": "https://www.novasports.gr/web-tv/sport/podosfairo/event/super-league-1/video/15306682/olympiakos-aek-1-1-highlights/",
-      "title": "Olympiacos 1 - 1 AEK",
-      "text": "Full Highlights",
-      "thumbnail": "https://www.novasports.gr/wp-content/uploads/2026/12/rota.jpg",
-      "published_at": "2026-12-23T20:55:15Z"
-    },
-    {
-      "id": 1042713,
-      "type": "video",
-      "url": "https://youtu.be/ZDTjQxDHEBg",
-      "title": "PAOK 4 - 0 AEL Novibet",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/ZDTjQxDHEBg/hqdefault.jpg",
-      "published_at": "2026-12-23T20:52:57Z"
+      "url": "https://www.youtube.com/watch?v=UFssqWONv9Y",
+      "title": "Keçiörengücü 0 - 1 Kocaelispor",
+      "text": "2' Berkan Kutlu",
+      "thumbnail": "https://i.ytimg.com/vi/UFssqWONv9Y/hqdefault.jpg",
+      "published_at": "2026-12-24T12:09:55Z"
     }
   ],
   "tweets": [
@@ -3228,153 +3228,16 @@
       "date": "2026-12-22"
     }
   ],
-  "pulse": [
-    {
-      "id": 657160,
-      "league": "Tunisian Ligue Professionnelle 1",
-      "home": "Olympique Béja",
-      "away": "CS Sfaxien",
-      "home_score": 2,
-      "away_score": 3,
-      "status": "inprogress",
-      "period": "2nd_half",
-      "moments": [
-        {
-          "id": "a274184b2b2d8c69",
-          "minute": 88,
-          "type": "yellow_card",
-          "team": "home",
-          "player": "R. Hamri",
-          "text": "Yellow card for R. Hamri (Olympique Béja)."
-        },
-        {
-          "id": "eef3c0f1761e4d67",
-          "minute": 87,
-          "type": "substitution",
-          "team": "home",
-          "player": "K. Hammemi",
-          "text": "Substitution, Olympique Béja: R. Hamri comes on for K. Hammemi."
-        },
-        {
-          "id": "25a6d57883d0fba5",
-          "minute": 87,
-          "type": "substitution",
-          "team": "home",
-          "player": "F. B. Hassine",
-          "text": "Substitution, Olympique Béja: I. Ferchichi comes on for F. B. Hassine."
-        },
-        {
-          "id": "458b14a01d41b21e",
-          "minute": 83,
-          "type": "substitution",
-          "team": "away",
-          "player": "I. Belwafi",
-          "text": "Substitution, CS Sfaxien: M. Trabelsi comes on for I. Belwafi."
-        },
-        {
-          "id": "1da4e0da5faa481a",
-          "minute": 74,
-          "type": "substitution",
-          "team": "away",
-          "player": "L. Trayi",
-          "text": "Substitution, CS Sfaxien: M. Aidi comes on for L. Trayi."
-        },
-        {
-          "id": "b16a9395015e4b00",
-          "minute": 74,
-          "type": "substitution",
-          "team": "away",
-          "player": "J. Loulendo",
-          "text": "Substitution, CS Sfaxien: E. A. Ogbole comes on for J. Loulendo."
-        },
-        {
-          "id": "7bdcc24c58f94134",
-          "minute": 64,
-          "type": "substitution",
-          "team": "home",
-          "player": "C. Smaoui",
-          "text": "Substitution, Olympique Béja: H. Chairet comes on for C. Smaoui."
-        },
-        {
-          "id": "29ca3a15375ee2dd",
-          "minute": 64,
-          "type": "substitution",
-          "team": "home",
-          "player": "M. H. Hadouchi",
-          "text": "Substitution, Olympique Béja: M. Haddad comes on for M. H. Hadouchi."
-        },
-        {
-          "id": "759b640ef675f27f",
-          "minute": 62,
-          "type": "goal",
-          "team": "away",
-          "player": "A. Maâloul",
-          "text": "Goal! Olympique Béja 2-3 CS Sfaxien. A. Maâloul (CS Sfaxien) scores."
-        },
-        {
-          "id": "67db3ffb77c60512",
-          "minute": 61,
-          "type": "yellow_card",
-          "team": "home",
-          "player": "M. B. Rajeh",
-          "text": "Yellow card for M. B. Rajeh (Olympique Béja)."
-        }
-      ]
-    },
-    {
-      "id": 657427,
-      "league": "Ziraat Turkiye Kupasi",
-      "home": "Göztepe",
-      "away": "Çorum FK",
-      "home_score": 0,
-      "away_score": 0,
-      "status": "inprogress",
-      "period": "halftime",
-      "moments": [
-        {
-          "id": "8f22f83fcdb42d35",
-          "minute": 45,
-          "type": "period_end",
-          "team": "",
-          "player": "",
-          "text": "Half-time. Göztepe 0-0 Çorum FK."
-        },
-        {
-          "id": "f0d814e930fcbf53",
-          "minute": 38,
-          "type": "substitution",
-          "team": "home",
-          "player": "Rhaldney",
-          "text": "Substitution, Göztepe: A. Henrique comes on for Rhaldney."
-        },
-        {
-          "id": "275ba4d537711c8f",
-          "minute": 1,
-          "type": "period_start",
-          "team": "",
-          "player": "",
-          "text": "Kick-off: Göztepe vs Çorum FK."
-        },
-        {
-          "id": "cf2ff4a0132ebd32",
-          "minute": 1,
-          "type": "yellow_card",
-          "team": "home",
-          "player": "A. Matos",
-          "text": "Yellow card for A. Matos (Göztepe) for foul."
-        }
-      ]
-    }
-  ],
+  "pulse": [],
   "counts": {
     "headlines": 20,
     "players": 12,
     "leagues": 5,
     "teams": 25,
-    "videos": 26,
+    "videos": 27,
     "tweets": 20,
     "transfers": 30,
-    "pulse_matches": 2,
-    "pulse_moments": 14
+    "pulse_matches": 0,
+    "pulse_moments": 0
   }
 }
