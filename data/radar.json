@@ -1,11 +1,53 @@
 {
-  "fetched_at": "2026-12-24T07:31:40.918707+00:00",
+  "fetched_at": "2026-12-24T15:06:58.778592+00:00",
   "headlines": [
     {
-      "title": "Premier League cult heroes - tell us your stories",
+      "title": "Barry to remain with England as Ipswich move off",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c674480gm220o?at_medium=RSS&at_campaign=rss",
+      "summary": "Anthony Barry will remain as England assistant manager after talks for him to become the new Ipswich Town head coach were ended.",
+      "published_at": "Thu, 24 Dec 2026 12:59:24 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Sutton's predictions v Everything Everything drummer Michael Spearman",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cme33101z2pzo?at_medium=RSS&at_campaign=rss",
+      "summary": "BBC Sport football expert Chris Sutton takes on Everything Everything drummer Michael Spearman, plus the BBC readers and AI, with his predictions for this weekend's Premier League fixtures.",
+      "published_at": "Thu, 24 Dec 2026 13:56:24 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Norwich appoint Tomasson head coach in Clement's absence",
+      "url": "https://www.bbc.co.uk/sport/football/articles/crlyygdxql3do?at_medium=RSS&at_campaign=rss",
+      "summary": "Norwich City appoint Jon Dahl Tomasson as head coach while Philippe Clement undergoes treatment for cancer.",
+      "published_at": "Thu, 24 Dec 2026 12:00:35 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Richarlison departs Spurs to join Trabzonspor in £10m deal",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cwd00g71kdk4o?at_medium=RSS&at_campaign=rss",
+      "summary": "Brazil striker Richarlison will join Trabzonspor from Tottenham in a deal worth up to £10m on 1 January.",
+      "published_at": "Thu, 24 Dec 2026 13:10:57 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Yeboah, Asprilla, Wanchope - who is your club's cult hero?",
       "url": "https://www.bbc.co.uk/sport/football/articles/c5vg21m8emlro?at_medium=RSS&at_campaign=rss",
       "summary": "Every club has a cult hero. We've remembered 10 of the Premier League's greatest, and would love to hear your stories, too.",
       "published_at": "Thu, 24 Dec 2026 06:20:16 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Chasing Messi and solving No 9 issue - inside Raphinha's brilliant season",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cmdxx9xkz5d9o?at_medium=RSS&at_campaign=rss",
+      "summary": "Raphinha is on track to beat Lionel Messi's record La Liga goalscoring season - how has he adapted so well to being Barcelona's striker?",
+      "published_at": "Thu, 24 Dec 2026 07:57:18 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Liverpool favour Fajardo as new technical director",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cmwyyxrj9g3wo?at_medium=RSS&at_campaign=rss",
+      "summary": "Real Betis sporting director Manu Fajardo is expected to become Liverpool's technical director after the January transfer window.",
+      "published_at": "Thu, 24 Dec 2026 12:01:03 GMT",
       "source": "BBC Sport"
     },
     {
@@ -16,17 +58,38 @@
       "source": "BBC Sport"
     },
     {
-      "title": "Who is in Ballon d'Or contention at halfway point?",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c6x2w93xw0lro?at_medium=RSS&at_campaign=rss",
-      "summary": "We are only halfway through the season but some are wondering who might be in the running for the 2027 Ballon d'Or. BBC Sport looks at the contenders.",
-      "published_at": "Wed, 23 Dec 2026 17:45:27 GMT",
+      "title": "EFL preview: Boro going up? McClaren going down?",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cwzdd16yy4r3o?at_medium=RSS&at_campaign=rss",
+      "summary": "BBC Sport picks five key talking points from the EFL for Boxing Day.",
+      "published_at": "Thu, 24 Dec 2026 08:26:09 GMT",
       "source": "BBC Sport"
     },
     {
-      "title": "Arsenal must 'minimise risk' to Saka - Arteta",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cmvgglgjeln3o?at_medium=RSS&at_campaign=rss",
-      "summary": "Mikel Arteta says Arsenal have to \"minimise every risk\" as Bukayo Saka gets closer to a return to first team action.",
-      "published_at": "Wed, 23 Dec 2026 15:59:43 GMT",
+      "title": "'Right place for me' - winger Gassama extends Rangers stay",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cm755l410g30o?at_medium=RSS&at_campaign=rss",
+      "summary": "Djeidi Gassama signs a new contract with Rangers, keeping the winger at Ibrox until the summer of 2030.",
+      "published_at": "Thu, 24 Dec 2026 10:04:16 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Man Utd push for January Nunez deal - Thursday's gossip",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c6x22ywd0p9mo?at_medium=RSS&at_campaign=rss",
+      "summary": "Manchester United boss Mauricio Pochettino pushing to sign Darwin Nunez, Everton not prepared to sell Michael Keane despite Crystal Palace interest, Liverpool closely monitoring Lamine Camara, plus more.",
+      "published_at": "Wed, 23 Dec 2026 21:39:20 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Will you beat our mega football nicknames quiz?",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c4g4v4mm9r8o?at_medium=RSS&at_campaign=rss",
+      "summary": "Do you know your Red Devils from your Saints? How about your Magpies from your Robins?",
+      "published_at": "Fri, 14 Aug 2026 07:00:44 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Quiz: Can you guess our EFL festive footballers XI?",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c6y00r7e4pkdo?at_medium=RSS&at_campaign=rss",
+      "summary": "Can you guess our EFL Festive Footballer XI?",
+      "published_at": "Thu, 24 Dec 2026 12:12:02 GMT",
       "source": "BBC Sport"
     },
     {
@@ -44,52 +107,24 @@
       "source": "BBC Sport"
     },
     {
-      "title": "Ekitike, Bradley recovery 'slower than expected' - Iraola",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cqm22yl2gp78o?at_medium=RSS&at_campaign=rss",
-      "summary": "Andoni Iraola confirms Giovanni Leoni is set to return for Liverpool but both Conor Bradley and Hugo Ekitike have suffered minor setbacks.",
-      "published_at": "Wed, 23 Dec 2026 15:34:40 GMT",
+      "title": "Arsenal must 'minimise risk' to Saka - Arteta",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cmvgglgjeln3o?at_medium=RSS&at_campaign=rss",
+      "summary": "Mikel Arteta says Arsenal have to \"minimise every risk\" as Bukayo Saka gets closer to a return to first team action.",
+      "published_at": "Wed, 23 Dec 2026 15:59:43 GMT",
       "source": "BBC Sport"
     },
     {
-      "title": "The lost art of nicknames, and why Brazilians are dropping them",
-      "url": "https://www.bbc.co.uk/sport/football/articles/ck987n03gqyvo?at_medium=RSS&at_campaign=rss",
-      "summary": "Where once we had Ricardo 'Harry Potter' Quaresma and the 'Eighth King of Rome', it now seems the art of a good nickname in football is dying out.",
-      "published_at": "Wed, 23 Dec 2026 07:20:22 GMT",
+      "title": "Who is in Ballon d'Or contention at halfway point?",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c6x2w93xw0lro?at_medium=RSS&at_campaign=rss",
+      "summary": "We are only halfway through the season but some are wondering who might be in the running for the 2027 Ballon d'Or. BBC Sport looks at the contenders.",
+      "published_at": "Wed, 23 Dec 2026 17:45:27 GMT",
       "source": "BBC Sport"
     },
     {
-      "title": "Promes drug smuggling sentence extended",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cj622gp11xqzo?at_medium=RSS&at_campaign=rss",
-      "summary": "Former Netherlands international Quincy Promes has his prison sentence for drug smuggling and aggravated assault extended to eight years - a six-month increase.",
-      "published_at": "Wed, 23 Dec 2026 15:32:59 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Man Utd push for January Nunez deal - Thursday's gossip",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c6x22ywd0p9mo?at_medium=RSS&at_campaign=rss",
-      "summary": "Manchester United boss Mauricio Pochettino pushing to sign Darwin Nunez, Everton not prepared to sell Michael Keane despite Crystal Palace interest, Liverpool closely monitoring Lamine Camara, plus more.",
-      "published_at": "Wed, 23 Dec 2026 21:39:20 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Rogers joins Bellingham in receiving council's highest honour",
-      "url": "https://www.bbc.co.uk/news/articles/cx988e1vrjreo?at_medium=RSS&at_campaign=rss",
-      "summary": "Dudley Borough Council awards its highest honour to Halesowen-born footballer Morgan Rogers.",
-      "published_at": "Wed, 23 Dec 2026 21:40:37 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Sunderland's Brobbey suffers 'significant' injury setback",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cv5yy3ye4z0wo?at_medium=RSS&at_campaign=rss",
-      "summary": "Sunderland manager Regis le Bris says forward Brian Brobbey has suffered a \"significant\" new injury that will delay his return to action.",
-      "published_at": "Wed, 23 Dec 2026 15:53:52 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "'What happened to us can happen today' -  Man Utd's relegation warning",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cmvggd7dd0w6o?at_medium=RSS&at_campaign=rss",
-      "summary": "Sammy McIlroy, a veteran of Manchester United's 1973-74 relegation campaign, recalls what it was like to go down 53 years ago.",
-      "published_at": "Wed, 23 Dec 2026 06:57:24 GMT",
+      "title": "Southampton have done enough talking - Scienza",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cqx228j43021o?at_medium=RSS&at_campaign=rss",
+      "summary": "Leo Scienza believes that Southampton have \"done enough talking\" and must knuckle down if they are to turn around their poor away form.",
+      "published_at": "Thu, 24 Dec 2026 13:49:45 GMT",
       "source": "BBC Sport"
     },
     {
@@ -97,41 +132,6 @@
       "url": "https://www.bbc.co.uk/sport/football/articles/crlyy454l2dlo?at_medium=RSS&at_campaign=rss",
       "summary": "Test your ball knowledge against today's Who Am I?, Five in Five and Brainteaser.",
       "published_at": "Thu, 24 Dec 2026 06:22:07 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Palmer's mansion burgled as Chelsea played Villa",
-      "url": "https://www.bbc.co.uk/news/articles/cq4gg04z20xyo?at_medium=RSS&at_campaign=rss",
-      "summary": "Police say an item of jewellery and a watch were reported stolen from a property in Cobham, Surrey.",
-      "published_at": "Wed, 23 Dec 2026 15:58:56 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Maresca happy with Donnarumma despite mistakes",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cmg44q77zw4yo?at_medium=RSS&at_campaign=rss",
-      "summary": "Manchester City manager Enzo Maresca reiterates his support of goalkeeper Gianluigi Donnarumma and insists back-up Geronimo Rulli is \"good enough\" to play.",
-      "published_at": "Wed, 23 Dec 2026 13:06:21 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Bolton defender Taylor charged with rape",
-      "url": "https://www.bbc.co.uk/news/articles/cmdxx93wrx37o?at_medium=RSS&at_campaign=rss",
-      "summary": "Defender Richard Taylor, 26, has been suspended by the club while an investigation continues.",
-      "published_at": "Wed, 23 Dec 2026 12:40:52 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Celtic to 'robustly' defend O'Neill over 'misjudged' SFA charge",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c6j99jmnlx8vo?at_medium=RSS&at_campaign=rss",
-      "summary": "Celtic will \"robustly\" defend manager Martin O'Neill against a \"misjudged\" charge for comments made following their defeat at Hearts.",
-      "published_at": "Wed, 23 Dec 2026 15:07:09 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Oxford given January transfer fee restriction",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cwzdd19mz66vo?at_medium=RSS&at_campaign=rss",
-      "summary": "Oxford United are given a transfer restriction by the English Football League (EFL) that will prevent them from paying fees for new signings in January.",
-      "published_at": "Wed, 23 Dec 2026 16:07:33 GMT",
       "source": "BBC Sport"
     },
     {
@@ -2796,6 +2796,114 @@
   ],
   "videos": [
     {
+      "id": 1043565,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=8EVrQyh0wdM",
+      "title": "Ayr 1 - 0 Greenock Morton",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/8EVrQyh0wdM/maxresdefault.jpg",
+      "published_at": "2026-12-24T14:50:36Z"
+    },
+    {
+      "id": 1043563,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=TiAy7mIqwb8",
+      "title": "Keçiörengücü 1 - 3 Kocaelispor — 45' Ömer Faruk Demirel",
+      "text": "45' Ömer Faruk Demirel",
+      "thumbnail": "https://i.ytimg.com/vi/TiAy7mIqwb8/hqdefault.jpg",
+      "published_at": "2026-12-24T12:49:43Z"
+    },
+    {
+      "id": 1043562,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=AXCbqE2J-n4",
+      "title": "Keçiörengücü 0 - 3 Kocaelispor — 30' Metehan Altunbaş",
+      "text": "30' Metehan Altunbaş",
+      "thumbnail": "https://i.ytimg.com/vi/AXCbqE2J-n4/hqdefault.jpg",
+      "published_at": "2026-12-24T12:37:23Z"
+    },
+    {
+      "id": 1043561,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=jjkHuEQUF9o",
+      "title": "Gaziantep 5 - 0 Balıkesirspor — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/jjkHuEQUF9o/hqdefault.jpg",
+      "published_at": "2026-12-24T12:30:04Z"
+    },
+    {
+      "id": 1043566,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=Hsac2iscyKE",
+      "title": "Gaziantep 5 - 0 Balıkesirspor",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/Hsac2iscyKE/maxresdefault.jpg",
+      "published_at": "2026-12-24T12:30:04Z"
+    },
+    {
+      "id": 1043564,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=Tr4ikv8g5Fo",
+      "title": "Arbroath 0 - 1 Inverness CT",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/Tr4ikv8g5Fo/maxresdefault.jpg",
+      "published_at": "2026-12-24T12:17:50Z"
+    },
+    {
+      "id": 1043567,
+      "type": "video",
+      "url": "https://x.com/aspor/status/2136059314783522917",
+      "title": "Gaziantep 5 - 0 Balıkesirspor",
+      "text": "58' Halil Dervişoğlu",
+      "thumbnail": "",
+      "published_at": "2026-12-24T11:27:13Z"
+    },
+    {
+      "id": 1043568,
+      "type": "video",
+      "url": "https://x.com/aspor/status/2136056353773007344",
+      "title": "Gaziantep 4 - 0 Balıkesirspor",
+      "text": "47' Karamba Gassama",
+      "thumbnail": "",
+      "published_at": "2026-12-24T11:12:35Z"
+    },
+    {
+      "id": 1043569,
+      "type": "video",
+      "url": "https://x.com/aspor/status/2136049880284193279",
+      "title": "Gaziantep 3 - 0 Balıkesirspor",
+      "text": "38' Ogün Özçiçek",
+      "thumbnail": "",
+      "published_at": "2026-12-24T10:44:43Z"
+    },
+    {
+      "id": 1043570,
+      "type": "video",
+      "url": "https://x.com/aspor/status/2136045363517587870",
+      "title": "Gaziantep 2 - 0 Balıkesirspor",
+      "text": "19' Sontje Hansen",
+      "thumbnail": "",
+      "published_at": "2026-12-24T10:28:45Z"
+    },
+    {
+      "id": 1043571,
+      "type": "video",
+      "url": "https://x.com/aspor/status/2136044127670444366",
+      "title": "Gaziantep 1 - 0 Balıkesirspor",
+      "text": "16' Juninho Bacuna",
+      "thumbnail": "",
+      "published_at": "2026-12-24T10:21:06Z"
+    },
+    {
+      "id": 1043559,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=9zjkrsSwFbM",
+      "title": "Yokohama 2 - 1 Yokohama FM — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/9zjkrsSwFbM/hqdefault.jpg",
+      "published_at": "2026-12-24T07:59:05Z"
+    },
+    {
       "id": 1042767,
       "type": "video",
       "url": "https://www.youtube.com/watch?v=GjGZzUr_ueE",
@@ -2866,114 +2974,6 @@
       "text": "Full Highlights",
       "thumbnail": "https://i.ytimg.com/vi/ZDTjQxDHEBg/hqdefault.jpg",
       "published_at": "2026-12-23T20:52:57Z"
-    },
-    {
-      "id": 1042701,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=jzI0bx9B9D0",
-      "title": "MAS 1 - 0 Moghreb Tetouan — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/jzI0bx9B9D0/maxresdefault.jpg",
-      "published_at": "2026-12-23T20:37:26Z"
-    },
-    {
-      "id": 1042764,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=bvHe6hEpHBU",
-      "title": "Zamalek 1 - 0 El-Gaish",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/bvHe6hEpHBU/hqdefault.jpg",
-      "published_at": "2026-12-23T20:29:36Z"
-    },
-    {
-      "id": 1042760,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=g2APFTvb2No",
-      "title": "Smouha 0 - 0 Pyramids",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/g2APFTvb2No/hqdefault.jpg",
-      "published_at": "2026-12-23T20:21:04Z"
-    },
-    {
-      "id": 1042700,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=YWzfaCi5ioQ",
-      "title": "Portimonense 1 - 0 Lusitânia — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/YWzfaCi5ioQ/hqdefault.jpg",
-      "published_at": "2026-12-23T20:20:47Z"
-    },
-    {
-      "id": 1042748,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=uDrSlYQjbko",
-      "title": "Galatasaray 7 - 0 Muşspor",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/uDrSlYQjbko/hqdefault.jpg",
-      "published_at": "2026-12-23T19:55:45Z"
-    },
-    {
-      "id": 1042758,
-      "type": "video",
-      "url": "https://vsports.pt/vsports/vod/golo-portimonense-midana-bigna-60-portimonense-1-0-lourosa-fc-135782",
-      "title": "Portimonense 1 - 0 Lusitânia",
-      "text": "60' Midana Cassamá",
-      "thumbnail": "https://vsports-images.ams3.cdn.digitaloceanspaces.com/images/thumbnails/video/vsports/iiliga/2627/135782_1798055582_16_9_sponsor_1_1080p.jpeg",
-      "published_at": "2026-12-23T19:55:25Z"
-    },
-    {
-      "id": 1042714,
-      "type": "video",
-      "url": "https://www.novasports.gr/web-tv/sport/podosfairo/event/greece-kipello-elladas/video/15306869/paok-ael-o-mythou-to-4-0-me-omorfi-kefalia-video/",
-      "title": "PAOK 4 - 0 AEL Novibet",
-      "text": "79' Anestis Mythou",
-      "thumbnail": "https://www.novasports.gr/wp-content/uploads/2026/12/goal4.jpg",
-      "published_at": "2026-12-23T19:26:23Z"
-    },
-    {
-      "id": 1042699,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=im4I8yZSOoo&pp=0gcJCfMIAYcqIYzv",
-      "title": "Galatasaray 7 - 0 Muşspor — 81' Ada Yüzgeç",
-      "text": "81' Ada Yüzgeç",
-      "thumbnail": "https://i.ytimg.com/vi/im4I8yZSOoo/hqdefault.jpg",
-      "published_at": "2026-12-23T19:25:42Z"
-    },
-    {
-      "id": 1042698,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=E2_SjmWOjks",
-      "title": "Galatasaray 6 - 0 Muşspor — 69' Renato Nhaga",
-      "text": "69' Renato Nhaga",
-      "thumbnail": "https://i.ytimg.com/vi/E2_SjmWOjks/hqdefault.jpg",
-      "published_at": "2026-12-23T19:13:04Z"
-    },
-    {
-      "id": 1042719,
-      "type": "video",
-      "url": "https://x.com/thmanyahsports/status/2135794583896551703",
-      "title": "Al-Ahli 1 - 3 Al-Nassr",
-      "text": "88' Sadio Mané",
-      "thumbnail": "",
-      "published_at": "2026-12-23T19:05:28Z"
-    },
-    {
-      "id": 1042715,
-      "type": "video",
-      "url": "https://www.novasports.gr/web-tv/sport/podosfairo/event/greece-kipello-elladas/video/15306814/paok-ael-o-ntiage-kanei-to-3-0-meta-apo-fasi-diarkeias-video/",
-      "title": "PAOK 3 - 0 AEL Novibet",
-      "text": "59' Cherif Ndiaye",
-      "thumbnail": "https://www.novasports.gr/wp-content/uploads/2026/12/goal3.jpg",
-      "published_at": "2026-12-23T19:04:20Z"
-    },
-    {
-      "id": 1042716,
-      "type": "video",
-      "url": "https://www.novasports.gr/web-tv/sport/podosfairo/event/greece-kipello-elladas/video/15306789/paok-ael-to-2-0-me-ton-entiagie-video/",
-      "title": "PAOK 2 - 0 AEL Novibet",
-      "text": "57' Cherif Ndiaye",
-      "thumbnail": "https://www.novasports.gr/wp-content/uploads/2026/12/goal2.jpg",
-      "published_at": "2026-12-23T19:03:59Z"
     }
   ],
   "tweets": [
@@ -3228,16 +3228,153 @@
       "date": "2026-12-22"
     }
   ],
-  "pulse": [],
+  "pulse": [
+    {
+      "id": 657160,
+      "league": "Tunisian Ligue Professionnelle 1",
+      "home": "Olympique Béja",
+      "away": "CS Sfaxien",
+      "home_score": 2,
+      "away_score": 3,
+      "status": "inprogress",
+      "period": "2nd_half",
+      "moments": [
+        {
+          "id": "a274184b2b2d8c69",
+          "minute": 88,
+          "type": "yellow_card",
+          "team": "home",
+          "player": "R. Hamri",
+          "text": "Yellow card for R. Hamri (Olympique Béja)."
+        },
+        {
+          "id": "eef3c0f1761e4d67",
+          "minute": 87,
+          "type": "substitution",
+          "team": "home",
+          "player": "K. Hammemi",
+          "text": "Substitution, Olympique Béja: R. Hamri comes on for K. Hammemi."
+        },
+        {
+          "id": "25a6d57883d0fba5",
+          "minute": 87,
+          "type": "substitution",
+          "team": "home",
+          "player": "F. B. Hassine",
+          "text": "Substitution, Olympique Béja: I. Ferchichi comes on for F. B. Hassine."
+        },
+        {
+          "id": "458b14a01d41b21e",
+          "minute": 83,
+          "type": "substitution",
+          "team": "away",
+          "player": "I. Belwafi",
+          "text": "Substitution, CS Sfaxien: M. Trabelsi comes on for I. Belwafi."
+        },
+        {
+          "id": "1da4e0da5faa481a",
+          "minute": 74,
+          "type": "substitution",
+          "team": "away",
+          "player": "L. Trayi",
+          "text": "Substitution, CS Sfaxien: M. Aidi comes on for L. Trayi."
+        },
+        {
+          "id": "b16a9395015e4b00",
+          "minute": 74,
+          "type": "substitution",
+          "team": "away",
+          "player": "J. Loulendo",
+          "text": "Substitution, CS Sfaxien: E. A. Ogbole comes on for J. Loulendo."
+        },
+        {
+          "id": "7bdcc24c58f94134",
+          "minute": 64,
+          "type": "substitution",
+          "team": "home",
+          "player": "C. Smaoui",
+          "text": "Substitution, Olympique Béja: H. Chairet comes on for C. Smaoui."
+        },
+        {
+          "id": "29ca3a15375ee2dd",
+          "minute": 64,
+          "type": "substitution",
+          "team": "home",
+          "player": "M. H. Hadouchi",
+          "text": "Substitution, Olympique Béja: M. Haddad comes on for M. H. Hadouchi."
+        },
+        {
+          "id": "759b640ef675f27f",
+          "minute": 62,
+          "type": "goal",
+          "team": "away",
+          "player": "A. Maâloul",
+          "text": "Goal! Olympique Béja 2-3 CS Sfaxien. A. Maâloul (CS Sfaxien) scores."
+        },
+        {
+          "id": "67db3ffb77c60512",
+          "minute": 61,
+          "type": "yellow_card",
+          "team": "home",
+          "player": "M. B. Rajeh",
+          "text": "Yellow card for M. B. Rajeh (Olympique Béja)."
+        }
+      ]
+    },
+    {
+      "id": 657427,
+      "league": "Ziraat Turkiye Kupasi",
+      "home": "Göztepe",
+      "away": "Çorum FK",
+      "home_score": 0,
+      "away_score": 0,
+      "status": "inprogress",
+      "period": "halftime",
+      "moments": [
+        {
+          "id": "8f22f83fcdb42d35",
+          "minute": 45,
+          "type": "period_end",
+          "team": "",
+          "player": "",
+          "text": "Half-time. Göztepe 0-0 Çorum FK."
+        },
+        {
+          "id": "f0d814e930fcbf53",
+          "minute": 38,
+          "type": "substitution",
+          "team": "home",
+          "player": "Rhaldney",
+          "text": "Substitution, Göztepe: A. Henrique comes on for Rhaldney."
+        },
+        {
+          "id": "275ba4d537711c8f",
+          "minute": 1,
+          "type": "period_start",
+          "team": "",
+          "player": "",
+          "text": "Kick-off: Göztepe vs Çorum FK."
+        },
+        {
+          "id": "cf2ff4a0132ebd32",
+          "minute": 1,
+          "type": "yellow_card",
+          "team": "home",
+          "player": "A. Matos",
+          "text": "Yellow card for A. Matos (Göztepe) for foul."
+        }
+      ]
+    }
+  ],
   "counts": {
     "headlines": 20,
     "players": 12,
     "leagues": 5,
     "teams": 25,
-    "videos": 24,
+    "videos": 26,
     "tweets": 20,
     "transfers": 30,
-    "pulse_matches": 0,
-    "pulse_moments": 0
+    "pulse_matches": 2,
+    "pulse_moments": 14
   }
 }
