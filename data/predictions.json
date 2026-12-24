@@ -1,6 +1,6 @@
 {
   "source": "Bzzoiro Football API v2",
-  "fetched_at": "2026-12-24T13:43:35.745510+00:00",
+  "fetched_at": "2026-12-24T22:48:04.691847+00:00",
   "date_from": "2026-12-24",
   "date_to": "2026-12-26",
   "predictions": [
@@ -86,48 +86,48 @@
         "most_likely": "1-0"
       },
       "btts": {
-        "prob_yes": 46.4
+        "prob_yes": 45.7
       },
       "match_result": {
-        "prob_home": 31.7,
-        "prob_draw": 31.6,
-        "prob_away": 36.6
+        "prob_home": 32.0,
+        "prob_draw": 32.3,
+        "prob_away": 35.7
       }
     },
     {
       "event_id": "657162",
       "expected_goals": {
         "home": 0.78,
-        "away": 0.71
+        "away": 0.72
       },
       "score": {
         "most_likely": "0-0"
       },
       "btts": {
-        "prob_yes": 37.6
+        "prob_yes": 37.8
       },
       "match_result": {
-        "prob_home": 39.2,
-        "prob_draw": 34.1,
-        "prob_away": 26.7
+        "prob_home": 35.6,
+        "prob_draw": 36.3,
+        "prob_away": 28.1
       }
     },
     {
       "event_id": "657161",
       "expected_goals": {
-        "home": 1.4,
-        "away": 0.53
+        "home": 1.41,
+        "away": 0.54
       },
       "score": {
         "most_likely": "1-0"
       },
       "btts": {
-        "prob_yes": 35.7
+        "prob_yes": 36.9
       },
       "match_result": {
-        "prob_home": 63.3,
-        "prob_draw": 24.4,
-        "prob_away": 12.3
+        "prob_home": 61.6,
+        "prob_draw": 25.6,
+        "prob_away": 12.8
       }
     },
     {
@@ -140,11 +140,11 @@
         "most_likely": "0-0"
       },
       "btts": {
-        "prob_yes": 41.2
+        "prob_yes": 41.3
       },
       "match_result": {
-        "prob_home": 34.9,
-        "prob_draw": 34.3,
+        "prob_home": 35.1,
+        "prob_draw": 34.1,
         "prob_away": 30.8
       }
     }
