@@ -1,9 +1,9 @@
 {
-  "fetched_at": "2026-12-23T20:43:08.193107+00:00",
-  "source": "events/live (status-verified)",
+  "fetched_at": "2026-12-24T00:51:52.577339+00:00",
+  "source": "no verified live events",
   "diagnostics": {
-    "primary_count": 3,
-    "primary_verified_live_count": 3,
+    "primary_count": 0,
+    "primary_verified_live_count": 0,
     "fallback_count": 200,
     "fallback_verified_live_count": 0,
     "fallback_statuses": {
@@ -11,79 +11,6 @@
     }
   },
   "provider_data": {
-    "events": [
-      {
-        "id": 657545,
-        "league_id": 79,
-        "league_name": "Club Friendlies",
-        "home_team_id": 908,
-        "home_team": "Serra Branca EC",
-        "away_team_id": 892,
-        "away_team": "Maguary",
-        "event_date": "2026-12-23T20:00:00Z",
-        "status": "inprogress",
-        "period": "1st_half",
-        "current_minute": null,
-        "period_started_at": null,
-        "home_score": 0,
-        "away_score": 0,
-        "penalty_shootout": null,
-        "extra_time_score": null,
-        "home_score_ht": 0,
-        "away_score_ht": 0,
-        "live_websocket": false,
-        "websocket_plus": false,
-        "realtime_odds": false,
-        "last_updated": "2026-12-23T20:42:10Z"
-      },
-      {
-        "id": 657396,
-        "league_id": 53,
-        "league_name": "Botola Pro",
-        "home_team_id": 586,
-        "home_team": "AS FAR Rabat",
-        "away_team_id": 4771,
-        "away_team": "Union Sportive Amal Tiznit",
-        "event_date": "2026-12-23T20:00:00Z",
-        "status": "inprogress",
-        "period": "1st_half",
-        "current_minute": 42,
-        "period_started_at": "2026-12-23T19:59:30Z",
-        "home_score": 1,
-        "away_score": 0,
-        "penalty_shootout": null,
-        "extra_time_score": null,
-        "home_score_ht": 1,
-        "away_score_ht": 0,
-        "live_websocket": true,
-        "websocket_plus": false,
-        "realtime_odds": true,
-        "last_updated": "2026-12-23T20:42:10Z"
-      },
-      {
-        "id": 375437,
-        "league_id": 88,
-        "league_name": "Liga Portugal 2",
-        "home_team_id": 32,
-        "home_team": "Tondela",
-        "away_team_id": 2881,
-        "away_team": "SL Benfica B",
-        "event_date": "2026-12-23T20:15:00Z",
-        "status": "inprogress",
-        "period": "1st_half",
-        "current_minute": 25,
-        "period_started_at": "2026-12-23T20:16:24Z",
-        "home_score": 1,
-        "away_score": 1,
-        "penalty_shootout": null,
-        "extra_time_score": null,
-        "home_score_ht": 1,
-        "away_score_ht": 1,
-        "live_websocket": true,
-        "websocket_plus": false,
-        "realtime_odds": true,
-        "last_updated": "2026-12-23T20:42:10Z"
-      }
-    ]
+    "events": []
   }
 }
