@@ -1,9 +1,9 @@
 {
-  "fetched_at": "2026-12-24T20:08:05.660604+00:00",
-  "source": "events/live (status-verified)",
+  "fetched_at": "2026-12-25T00:07:31.599228+00:00",
+  "source": "no verified live events",
   "diagnostics": {
-    "primary_count": 1,
-    "primary_verified_live_count": 1,
+    "primary_count": 0,
+    "primary_verified_live_count": 0,
     "fallback_count": 200,
     "fallback_verified_live_count": 0,
     "fallback_statuses": {
@@ -11,31 +11,6 @@
     }
   },
   "provider_data": {
-    "events": [
-      {
-        "id": 657397,
-        "league_id": 53,
-        "league_name": "Botola Pro",
-        "home_team_id": 2067,
-        "home_team": "Raja Club Athletic",
-        "away_team_id": 2064,
-        "away_team": "Wydad Casablanca",
-        "event_date": "2026-12-24T18:00:00Z",
-        "status": "inprogress",
-        "period": "2nd_half",
-        "current_minute": 94,
-        "period_started_at": "2026-12-24T19:17:51Z",
-        "home_score": 3,
-        "away_score": 2,
-        "penalty_shootout": null,
-        "extra_time_score": null,
-        "home_score_ht": 2,
-        "away_score_ht": 2,
-        "live_websocket": false,
-        "websocket_plus": false,
-        "realtime_odds": true,
-        "last_updated": "2026-12-24T20:07:08Z"
-      }
-    ]
+    "events": []
   }
 }
