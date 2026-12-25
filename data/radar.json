@@ -1,6 +1,13 @@
 {
-  "fetched_at": "2026-12-24T20:38:33.203492+00:00",
+  "fetched_at": "2026-12-25T00:48:36.084150+00:00",
   "headlines": [
+    {
+      "title": "Who will be football's winners and losers in 2027? BBC Sport predictions",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c6pqr0xz1zzeo?at_medium=RSS&at_campaign=rss",
+      "summary": "BBC Sport predict who will be the big winners and losers this season in the Premier League, WSL, Europe and Women's World Cup.",
+      "published_at": "Thu, 24 Dec 2026 23:02:45 GMT",
+      "source": "BBC Sport"
+    },
     {
       "title": "Barry to remain with England as Ipswich move off",
       "url": "https://www.bbc.co.uk/sport/football/articles/c674480gm220o?at_medium=RSS&at_campaign=rss",
@@ -72,13 +79,6 @@
       "source": "BBC Sport"
     },
     {
-      "title": "'Right place for me' - winger Gassama extends Rangers stay",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cm755l410g30o?at_medium=RSS&at_campaign=rss",
-      "summary": "Djeidi Gassama signs a new contract with Rangers, keeping the winger at Ibrox until the summer of 2030.",
-      "published_at": "Thu, 24 Dec 2026 10:04:16 GMT",
-      "source": "BBC Sport"
-    },
-    {
       "title": "Will you beat our mega football nicknames quiz?",
       "url": "https://www.bbc.co.uk/sport/football/articles/c4g4v4mm9r8o?at_medium=RSS&at_campaign=rss",
       "summary": "Do you know your Red Devils from your Saints? How about your Magpies from your Robins?",
@@ -90,6 +90,13 @@
       "url": "https://www.bbc.co.uk/sport/football/articles/cwm22zzy3yj8o?at_medium=RSS&at_campaign=rss",
       "summary": "West Bromwich Albion confirm that former goalkeeper Russell Hoult - who starred in their 'great escape' season - has died at the age of 54.",
       "published_at": "Wed, 23 Dec 2026 21:14:42 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "'Right place for me' - winger Gassama extends Rangers stay",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cm755l410g30o?at_medium=RSS&at_campaign=rss",
+      "summary": "Djeidi Gassama signs a new contract with Rangers, keeping the winger at Ibrox until the summer of 2030.",
+      "published_at": "Thu, 24 Dec 2026 10:04:16 GMT",
       "source": "BBC Sport"
     },
     {
@@ -118,13 +125,6 @@
       "url": "https://www.bbc.co.uk/sport/football/articles/cmvgglgjeln3o?at_medium=RSS&at_campaign=rss",
       "summary": "Mikel Arteta says Arsenal have to \"minimise every risk\" as Bukayo Saka gets closer to a return to first team action.",
       "published_at": "Wed, 23 Dec 2026 15:59:43 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Who is in Ballon d'Or contention at halfway point?",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c6x2w93xw0lro?at_medium=RSS&at_campaign=rss",
-      "summary": "We are only halfway through the season but some are wondering who might be in the running for the 2027 Ballon d'Or. BBC Sport looks at the contenders.",
-      "published_at": "Wed, 23 Dec 2026 17:45:27 GMT",
       "source": "BBC Sport"
     },
     {
@@ -2796,6 +2796,69 @@
   ],
   "videos": [
     {
+      "id": 1043607,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=2Ohgns7UZCk",
+      "title": "Raja CA 3 - 2 WAC — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/2Ohgns7UZCk/maxresdefault.jpg",
+      "published_at": "2026-12-24T21:22:19Z"
+    },
+    {
+      "id": 1043615,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=hDJSzsP4pK8",
+      "title": "Dodoma Jiji FC 0 - 5 Young Africans",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/hDJSzsP4pK8/hqdefault.jpg",
+      "published_at": "2026-12-24T20:14:03Z"
+    },
+    {
+      "id": 1043589,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=Xhibk4qwVQE",
+      "title": "Cleopatra FC 2 - 2 Al Ahly",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/Xhibk4qwVQE/hqdefault.jpg",
+      "published_at": "2026-12-24T20:13:17Z"
+    },
+    {
+      "id": 1043590,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=wkAIGJEPVCM",
+      "title": "Cleopatra FC - Al Ahly",
+      "text": "90'+8 Red Card Mohamed Bassam",
+      "thumbnail": "https://i.ytimg.com/vi/wkAIGJEPVCM/hqdefault.jpg",
+      "published_at": "2026-12-24T20:12:48Z"
+    },
+    {
+      "id": 1043599,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=23J6sxzWBG4",
+      "title": "Beşiktaş 5 - 0 Eskişehirspor",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/23J6sxzWBG4/hqdefault.jpg",
+      "published_at": "2026-12-24T19:55:53Z"
+    },
+    {
+      "id": 1043591,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=lCcUFK3VvNI",
+      "title": "Cleopatra FC 2 - 2 Al Ahly",
+      "text": "70' Achraf Bencharki",
+      "thumbnail": "https://i.ytimg.com/vi/lCcUFK3VvNI/hqdefault.jpg",
+      "published_at": "2026-12-24T19:36:12Z"
+    },
+    {
+      "id": 1043600,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=oc2e1sBmyRc",
+      "title": "Beşiktaş 5 - 0 Eskişehirspor",
+      "text": "89' Milot Rashica",
+      "thumbnail": "https://i.ytimg.com/vi/oc2e1sBmyRc/hqdefault.jpg",
+      "published_at": "2026-12-24T19:29:04Z"
+    },
+    {
       "id": 1043587,
       "type": "video",
       "url": "https://www.youtube.com/watch?v=EVhfeIFgxKQ",
@@ -2805,6 +2868,15 @@
       "published_at": "2026-12-24T19:25:53Z"
     },
     {
+      "id": 1043592,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=QWYSRdghudM",
+      "title": "Cleopatra FC 2 - 1 Al Ahly",
+      "text": "51' Achraf Bencharki",
+      "thumbnail": "https://i.ytimg.com/vi/QWYSRdghudM/hqdefault.jpg",
+      "published_at": "2026-12-24T19:17:19Z"
+    },
+    {
       "id": 1043586,
       "type": "video",
       "url": "https://www.youtube.com/watch?v=5Ld5eFCbFFo",
@@ -2812,6 +2884,33 @@
       "text": "72' Milot Rashica",
       "thumbnail": "https://i.ytimg.com/vi/5Ld5eFCbFFo/hqdefault.jpg",
       "published_at": "2026-12-24T19:08:33Z"
+    },
+    {
+      "id": 1043609,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=6OTX5O7aWKU",
+      "title": "Trabzonspor 4 - 1 Sebat Gençlik",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/6OTX5O7aWKU/hqdefault.jpg",
+      "published_at": "2026-12-24T18:41:24Z"
+    },
+    {
+      "id": 1043593,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=jUHCDkjRcWU",
+      "title": "Cleopatra FC 2 - 0 Al Ahly",
+      "text": "29' Nejc Gradišar",
+      "thumbnail": "https://i.ytimg.com/vi/jUHCDkjRcWU/hqdefault.jpg",
+      "published_at": "2026-12-24T18:38:09Z"
+    },
+    {
+      "id": 1043594,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=YHYlI0N_4dE",
+      "title": "Cleopatra FC 1 - 0 Al Ahly",
+      "text": "24' Nejc Gradišar",
+      "thumbnail": "https://i.ytimg.com/vi/YHYlI0N_4dE/hqdefault.jpg",
+      "published_at": "2026-12-24T18:33:27Z"
     },
     {
       "id": 1043585,
@@ -2832,6 +2931,33 @@
       "published_at": "2026-12-24T18:06:35Z"
     },
     {
+      "id": 1043610,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=vWdF4a9iQSw",
+      "title": "Trabzonspor 4 - 1 Sebat Gençlik",
+      "text": "90'+5 Umut Nayir, Penalty",
+      "thumbnail": "https://i.ytimg.com/vi/vWdF4a9iQSw/hqdefault.jpg",
+      "published_at": "2026-12-24T18:01:05Z"
+    },
+    {
+      "id": 1043611,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=jhdp0Hkdwxc",
+      "title": "Trabzonspor 3 - 1 Sebat Gençlik",
+      "text": "88' Harun Özcan",
+      "thumbnail": "https://i.ytimg.com/vi/jhdp0Hkdwxc/hqdefault.jpg",
+      "published_at": "2026-12-24T17:54:14Z"
+    },
+    {
+      "id": 1043595,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=KAbWyobp5dg",
+      "title": "Al-Sharjah 1 - 2 Al-Ain",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/KAbWyobp5dg/hqdefault.jpg",
+      "published_at": "2026-12-24T17:43:45Z"
+    },
+    {
       "id": 1043583,
       "type": "video",
       "url": "https://www.youtube.com/watch?v=xQuVPtg96j8",
@@ -2841,139 +2967,13 @@
       "published_at": "2026-12-24T17:39:24Z"
     },
     {
-      "id": 1043582,
+      "id": 1043605,
       "type": "video",
-      "url": "https://www.youtube.com/watch?v=izRXsNnMzwo",
-      "title": "Trabzonspor 2 - 0 Sebat Gençlik — 19' Franculino Djú",
-      "text": "19' Franculino Djú",
-      "thumbnail": "https://i.ytimg.com/vi/izRXsNnMzwo/hqdefault.jpg",
-      "published_at": "2026-12-24T16:26:35Z"
-    },
-    {
-      "id": 1043581,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=HcE4f5MDIxM",
-      "title": "Trabzonspor 1 - 0 Sebat Gençlik — 16' Ruslan Malinovskyi, Penalty",
-      "text": "16' Ruslan Malinovskyi, Penalty",
-      "thumbnail": "https://i.ytimg.com/vi/HcE4f5MDIxM/hqdefault.jpg",
-      "published_at": "2026-12-24T16:26:20Z"
-    },
-    {
-      "id": 1043580,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=4wD5EwQGwsk",
-      "title": "Göztepe 0 - 1 Çorum — 97' Huseyin Bulut",
-      "text": "97' Huseyin Bulut",
-      "thumbnail": "https://i.ytimg.com/vi/4wD5EwQGwsk/hqdefault.jpg",
-      "published_at": "2026-12-24T16:24:10Z"
-    },
-    {
-      "id": 1043565,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=8EVrQyh0wdM",
-      "title": "Ayr 1 - 0 Greenock Morton",
+      "url": "https://www.youtube.com/watch?v=g2JmNd780pA",
+      "title": "Göztepe 0 - 1 Çorum",
       "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/8EVrQyh0wdM/maxresdefault.jpg",
-      "published_at": "2026-12-24T14:50:36Z"
-    },
-    {
-      "id": 1043572,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=cCLjkQdTJEc",
-      "title": "Keçiörengücü 2 - 4 Kocaelispor",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/cCLjkQdTJEc/maxresdefault.jpg",
-      "published_at": "2026-12-24T14:29:59Z"
-    },
-    {
-      "id": 1043573,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=J-xP3H7IaJ4",
-      "title": "Keçiörengücü 2 - 4 Kocaelispor",
-      "text": "90'+2 Oğuzcan Çalışkan",
-      "thumbnail": "https://i.ytimg.com/vi/J-xP3H7IaJ4/hqdefault.jpg",
-      "published_at": "2026-12-24T13:57:08Z"
-    },
-    {
-      "id": 1043574,
-      "type": "video",
-      "url": "https://x.com/aspor/status/2136088749620732247/video/1",
-      "title": "Keçiörengücü - Kocaelispor",
-      "text": "54' Red Card Francis Ezeh",
-      "thumbnail": "",
-      "published_at": "2026-12-24T13:48:45Z"
-    },
-    {
-      "id": 1043575,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=pyFGWap6EVM",
-      "title": "Keçiörengücü 1 - 4 Kocaelispor",
-      "text": "84' Metehan Altunbaş",
-      "thumbnail": "https://i.ytimg.com/vi/pyFGWap6EVM/hqdefault.jpg",
-      "published_at": "2026-12-24T13:48:24Z"
-    },
-    {
-      "id": 1043563,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=TiAy7mIqwb8",
-      "title": "Keçiörengücü 1 - 3 Kocaelispor — 45' Ömer Faruk Demirel",
-      "text": "45' Ömer Faruk Demirel",
-      "thumbnail": "https://i.ytimg.com/vi/TiAy7mIqwb8/hqdefault.jpg",
-      "published_at": "2026-12-24T12:49:43Z"
-    },
-    {
-      "id": 1043562,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=AXCbqE2J-n4",
-      "title": "Keçiörengücü 0 - 3 Kocaelispor — 30' Metehan Altunbaş",
-      "text": "30' Metehan Altunbaş",
-      "thumbnail": "https://i.ytimg.com/vi/AXCbqE2J-n4/hqdefault.jpg",
-      "published_at": "2026-12-24T12:37:23Z"
-    },
-    {
-      "id": 1043561,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=jjkHuEQUF9o",
-      "title": "Gaziantep 5 - 0 Balıkesirspor — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/jjkHuEQUF9o/hqdefault.jpg",
-      "published_at": "2026-12-24T12:30:04Z"
-    },
-    {
-      "id": 1043566,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=Hsac2iscyKE",
-      "title": "Gaziantep 5 - 0 Balıkesirspor",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/Hsac2iscyKE/maxresdefault.jpg",
-      "published_at": "2026-12-24T12:30:04Z"
-    },
-    {
-      "id": 1043578,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=xMQ082btxi8",
-      "title": "Keçiörengücü 0 - 2 Kocaelispor",
-      "text": "7' Berkan Kutlu, Penalty",
-      "thumbnail": "https://i.ytimg.com/vi/xMQ082btxi8/hqdefault.jpg",
-      "published_at": "2026-12-24T12:18:18Z"
-    },
-    {
-      "id": 1043564,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=Tr4ikv8g5Fo",
-      "title": "Arbroath 0 - 1 Inverness CT",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/Tr4ikv8g5Fo/maxresdefault.jpg",
-      "published_at": "2026-12-24T12:17:50Z"
-    },
-    {
-      "id": 1043579,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=UFssqWONv9Y",
-      "title": "Keçiörengücü 0 - 1 Kocaelispor",
-      "text": "2' Berkan Kutlu",
-      "thumbnail": "https://i.ytimg.com/vi/UFssqWONv9Y/hqdefault.jpg",
-      "published_at": "2026-12-24T12:09:55Z"
+      "thumbnail": "https://i.ytimg.com/vi/g2JmNd780pA/maxresdefault.jpg",
+      "published_at": "2026-12-24T16:55:38Z"
     }
   ],
   "tweets": [
@@ -3088,6 +3088,104 @@
   ],
   "transfers": [
     {
+      "id": 1308573,
+      "player": "Szymon Stanisławski",
+      "from": "Star Starachowice",
+      "to": "Moravia Morawica",
+      "date": "2026-12-24"
+    },
+    {
+      "id": 1308533,
+      "player": "Kevon Gray",
+      "from": "Gateshead",
+      "to": "Leicester City U21",
+      "date": "2026-12-24"
+    },
+    {
+      "id": 1308527,
+      "player": "Remiero Moulton",
+      "from": "Dagenham & Redbridge",
+      "to": "Watford U21",
+      "date": "2026-12-24"
+    },
+    {
+      "id": 1308557,
+      "player": "Yaniv Bazini",
+      "from": "Orange County SC",
+      "to": "Rhode Island FC",
+      "date": "2026-12-23"
+    },
+    {
+      "id": 1308545,
+      "player": "Shamit Shome",
+      "from": "New York Cosmos",
+      "to": "No team",
+      "date": "2026-12-23"
+    },
+    {
+      "id": 1308544,
+      "player": "Malachi Jones",
+      "from": "New York City FC",
+      "to": "Nashville SC",
+      "date": "2026-12-23"
+    },
+    {
+      "id": 1308536,
+      "player": "Davide Marsura",
+      "from": "No team",
+      "to": "Ħamrun Spartans FC",
+      "date": "2026-12-23"
+    },
+    {
+      "id": 1308535,
+      "player": "Vasilis Patsatzoglou",
+      "from": "GS Ilioupolis",
+      "to": "APO Fostiras Tavrou",
+      "date": "2026-12-23"
+    },
+    {
+      "id": 1308526,
+      "player": "Noah Allen",
+      "from": "Inter Miami CF",
+      "to": "Chicago Fire",
+      "date": "2026-12-23"
+    },
+    {
+      "id": 1308525,
+      "player": "Matthew Corcoran",
+      "from": "Nashville SC",
+      "to": "Charlotte FC",
+      "date": "2026-12-23"
+    },
+    {
+      "id": 1308524,
+      "player": "Houssou Landru",
+      "from": "Charleston Battery",
+      "to": "AC Boise",
+      "date": "2026-12-23"
+    },
+    {
+      "id": 1308489,
+      "player": "Pietro Giannini",
+      "from": "Caldiero Terme",
+      "to": "Oppeano",
+      "date": "2026-12-23"
+    },
+    {
+      "id": 1308487,
+      "player": "Louis Millard",
+      "from": "Swindon Town",
+      "to": "Bath City",
+      "date": "2026-12-23"
+    },
+    {
+      "id": 1308477,
+      "player": "Marcel Wenig",
+      "from": "No team",
+      "to": "1. FC Nürnberg II",
+      "date": "2026-12-23"
+    },
+    {
       "id": 1308330,
       "player": "Ruon Tongyik",
       "from": "No team",
@@ -3128,104 +3226,6 @@
       "from": "APIA Leichhardt FC",
       "to": "Avondale FC",
       "date": "2026-12-23"
-    },
-    {
-      "id": 1308300,
-      "player": "Jason Dean Bissi Mouelle",
-      "from": "Hamburger SV II U23",
-      "to": "Hamburger SV",
-      "date": "2026-12-22"
-    },
-    {
-      "id": 1308136,
-      "player": "Leah Doyle",
-      "from": "No team",
-      "to": "Athlone Town FC",
-      "date": "2026-12-22"
-    },
-    {
-      "id": 1307052,
-      "player": "Giuseppe Bovalina",
-      "from": "Vancouver Whitecaps",
-      "to": "Sydney FC",
-      "date": "2026-12-22"
-    },
-    {
-      "id": 1307051,
-      "player": "Włodzimierz Puton",
-      "from": "Star Starachowice",
-      "to": "Moravia Morawica",
-      "date": "2026-12-22"
-    },
-    {
-      "id": 1307050,
-      "player": "Lauren Davidson",
-      "from": "SK Brann Kvinner",
-      "to": "Tottenham FC",
-      "date": "2026-12-22"
-    },
-    {
-      "id": 1307030,
-      "player": "Federico Mastropietro",
-      "from": "No team",
-      "to": "Paganese",
-      "date": "2026-12-22"
-    },
-    {
-      "id": 1306975,
-      "player": "Alexah Rachelle Fite",
-      "from": "FC Pyunik Yerevan",
-      "to": "Valletta FC",
-      "date": "2026-12-22"
-    },
-    {
-      "id": 1306952,
-      "player": "Ashley Clarke",
-      "from": "Chelmsford City",
-      "to": "Woking",
-      "date": "2026-12-22"
-    },
-    {
-      "id": 1306951,
-      "player": "Vinicius Balieiro",
-      "from": "Chapecoense",
-      "to": "Guarani",
-      "date": "2026-12-22"
-    },
-    {
-      "id": 1306942,
-      "player": "Ericson da Silva",
-      "from": "Botafogo-SP",
-      "to": "Guarani",
-      "date": "2026-12-22"
-    },
-    {
-      "id": 1306928,
-      "player": "Luciano Romero",
-      "from": "Argentino de Merlo",
-      "to": "Real Potosí",
-      "date": "2026-12-22"
-    },
-    {
-      "id": 1306927,
-      "player": "Nikolaos Vasilakis",
-      "from": "AO Platanias",
-      "to": "No team",
-      "date": "2026-12-22"
-    },
-    {
-      "id": 1306919,
-      "player": "Anthony Gordillo",
-      "from": "Alianza Atlético de Sullana",
-      "to": "Carlos A. Mannucci",
-      "date": "2026-12-22"
-    },
-    {
-      "id": 1306916,
-      "player": "Faris Mohammed",
-      "from": "Euxton Villa",
-      "to": "AFC Fylde",
-      "date": "2026-12-22"
     }
   ],
   "pulse": [],
@@ -3234,7 +3234,7 @@
     "players": 12,
     "leagues": 5,
     "teams": 25,
-    "videos": 27,
+    "videos": 22,
     "tweets": 20,
     "transfers": 30,
     "pulse_matches": 0,
