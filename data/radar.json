@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-25T14:47:33.402978+00:00",
+  "fetched_at": "2026-12-25T20:17:05.145365+00:00",
   "headlines": [
     {
       "title": "66 goals in 10 games - the most remarkable day in English football history?",
@@ -2685,6 +2685,13 @@
           "home": "Hull City",
           "away": "Leeds United",
           "status": "notstarted"
+        },
+        {
+          "id": 209720,
+          "date": "2027-01-01T20:00:00+00:00",
+          "home": "Leeds United",
+          "away": "Everton",
+          "status": "notstarted"
         }
       ]
     },
@@ -2795,6 +2802,15 @@
     }
   ],
   "videos": [
+    {
+      "id": 1045983,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=Rhj30f4f16w",
+      "title": "KACM 0 - 0 FUS Rabat — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/Rhj30f4f16w/maxresdefault.jpg",
+      "published_at": "2026-12-25T18:38:37Z"
+    },
     {
       "id": 1043607,
       "type": "video",
@@ -2965,15 +2981,6 @@
       "text": "76' Tim Jabol-Folcarelli",
       "thumbnail": "https://i.ytimg.com/vi/xQuVPtg96j8/hqdefault.jpg",
       "published_at": "2026-12-24T17:39:24Z"
-    },
-    {
-      "id": 1043605,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=g2JmNd780pA",
-      "title": "Göztepe 0 - 1 Çorum",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/g2JmNd780pA/maxresdefault.jpg",
-      "published_at": "2026-12-24T16:55:38Z"
     }
   ],
   "tweets": [
@@ -3228,201 +3235,16 @@
       "date": "2026-12-23"
     }
   ],
-  "pulse": [
-    {
-      "id": 657161,
-      "league": "Tunisian Ligue Professionnelle 1",
-      "home": "Stade Tunisien",
-      "away": "JS Omrane",
-      "home_score": 1,
-      "away_score": 0,
-      "status": "inprogress",
-      "period": "2nd_half",
-      "moments": [
-        {
-          "id": "cdeeac479ac831ba",
-          "minute": 78,
-          "type": "substitution",
-          "team": "away",
-          "player": "G. B. Hamida ",
-          "text": "Substitution, JS Omrane: B. Touati comes on for G. B. Hamida ."
-        },
-        {
-          "id": "433ae6428896224b",
-          "minute": 75,
-          "type": "substitution",
-          "team": "home",
-          "player": "B. Camara",
-          "text": "Substitution, Stade Tunisien: Y. Dhaflaoui comes on for B. Camara."
-        },
-        {
-          "id": "6c6b0622a73f2773",
-          "minute": 75,
-          "type": "substitution",
-          "team": "home",
-          "player": "N. Farhati",
-          "text": "Substitution, Stade Tunisien: A. Dkhili comes on for N. Farhati."
-        },
-        {
-          "id": "ae478a1a1d352a8f",
-          "minute": 66,
-          "type": "substitution",
-          "team": "away",
-          "player": "A. B. Amor",
-          "text": "Substitution, JS Omrane: A. Jouini comes on for A. B. Amor."
-        },
-        {
-          "id": "8255d46b69ef46f8",
-          "minute": 66,
-          "type": "substitution",
-          "team": "away",
-          "player": "O. Belhay",
-          "text": "Substitution, JS Omrane: M. Askri comes on for O. Belhay."
-        },
-        {
-          "id": "c3e649e2ba3ad624",
-          "minute": 61,
-          "type": "substitution",
-          "team": "home",
-          "player": "A. D. Ndiaye",
-          "text": "Substitution, Stade Tunisien: Y. Toure comes on for A. D. Ndiaye."
-        },
-        {
-          "id": "3e8792f5081cbbca",
-          "minute": 57,
-          "type": "yellow_card",
-          "team": "away",
-          "player": "K. A. Aly",
-          "text": "Yellow card for K. A. Aly (JS Omrane)."
-        },
-        {
-          "id": "4344e59527f3e92c",
-          "minute": 54,
-          "type": "substitution",
-          "team": "home",
-          "player": "M. Gharbi",
-          "text": "Substitution, Stade Tunisien: A. Fedi comes on for M. Gharbi."
-        },
-        {
-          "id": "f4fc89adb0ae903e",
-          "minute": 46,
-          "type": "period_start",
-          "team": "",
-          "player": "",
-          "text": "The second half is under way."
-        },
-        {
-          "id": "2dd2ef1007e0b8c7",
-          "minute": 46,
-          "type": "substitution",
-          "team": "away",
-          "player": "H. Guezmir",
-          "text": "Substitution, JS Omrane: C. Zoughlami comes on for H. Guezmir."
-        }
-      ]
-    },
-    {
-      "id": 657162,
-      "league": "Tunisian Ligue Professionnelle 1",
-      "home": "CA Bizertin",
-      "away": "PS Sakiet Eddaïer",
-      "home_score": 0,
-      "away_score": 0,
-      "status": "inprogress",
-      "period": "2nd_half",
-      "moments": [
-        {
-          "id": "b984e8e90cba3930",
-          "minute": 82,
-          "type": "yellow_card",
-          "team": "away",
-          "player": "Unknown",
-          "text": "Yellow card for Unknown (PS Sakiet Eddaïer)."
-        },
-        {
-          "id": "17c7925d1a7f3bb7",
-          "minute": 72,
-          "type": "substitution",
-          "team": "home",
-          "player": "C. Abdelli",
-          "text": "Substitution, CA Bizertin: M. L. Bah comes on for C. Abdelli."
-        },
-        {
-          "id": "2bfb7f81527b5a13",
-          "minute": 64,
-          "type": "substitution",
-          "team": "away",
-          "player": "C. Ouni",
-          "text": "Substitution, PS Sakiet Eddaïer: H. B. Amer comes on for C. Ouni."
-        },
-        {
-          "id": "12f2f9267f696f55",
-          "minute": 62,
-          "type": "substitution",
-          "team": "home",
-          "player": "W. Timi",
-          "text": "Substitution, CA Bizertin: O. N. Ayinde comes on for W. Timi."
-        },
-        {
-          "id": "d40cdfce6095aecf",
-          "minute": 53,
-          "type": "yellow_card",
-          "team": "away",
-          "player": "F. Ajroudi",
-          "text": "Yellow card for F. Ajroudi (PS Sakiet Eddaïer)."
-        },
-        {
-          "id": "f4fc89adb0ae903e",
-          "minute": 46,
-          "type": "period_start",
-          "team": "",
-          "player": "",
-          "text": "The second half is under way."
-        },
-        {
-          "id": "8f22f83fcdb42d35",
-          "minute": 45,
-          "type": "period_end",
-          "team": "",
-          "player": "",
-          "text": "Half-time. CA Bizertin 0-0 PS Sakiet Eddaïer."
-        },
-        {
-          "id": "0f4a2372233dd784",
-          "minute": 43,
-          "type": "second_yellow_card",
-          "team": "away",
-          "player": "I. B. Bertrand",
-          "text": "Second yellow card for I. B. Bertrand (PS Sakiet Eddaïer), who is sent off."
-        },
-        {
-          "id": "56ebfa4bca76c493",
-          "minute": 37,
-          "type": "yellow_card",
-          "team": "away",
-          "player": "I. B. Bertrand",
-          "text": "Yellow card for I. B. Bertrand (PS Sakiet Eddaïer)."
-        },
-        {
-          "id": "a9af8a8cf27396df",
-          "minute": 8,
-          "type": "red_card",
-          "team": "home",
-          "player": "Z. Berrima",
-          "text": "Red card! Z. Berrima (CA Bizertin) is sent off."
-        }
-      ]
-    }
-  ],
+  "pulse": [],
   "counts": {
     "headlines": 20,
     "players": 12,
     "leagues": 5,
     "teams": 25,
-    "videos": 22,
+    "videos": 23,
     "tweets": 20,
     "transfers": 30,
-    "pulse_matches": 2,
-    "pulse_moments": 20
+    "pulse_matches": 0,
+    "pulse_moments": 0
   }
 }
