@@ -1,9 +1,9 @@
 {
-  "fetched_at": "2026-12-26T09:48:23.867537+00:00",
-  "source": "events/live (status-verified)",
+  "fetched_at": "2026-12-26T11:25:33.170855+00:00",
+  "source": "no verified live events",
   "diagnostics": {
-    "primary_count": 1,
-    "primary_verified_live_count": 1,
+    "primary_count": 0,
+    "primary_verified_live_count": 0,
     "fallback_count": 200,
     "fallback_verified_live_count": 0,
     "fallback_statuses": {
@@ -11,31 +11,6 @@
     }
   },
   "provider_data": {
-    "events": [
-      {
-        "id": 607452,
-        "league_id": 104,
-        "league_name": "A-League Men",
-        "home_team_id": 2386,
-        "home_team": "Western Sydney Wanderers",
-        "away_team_id": 2389,
-        "away_team": "Newcastle Jets",
-        "event_date": "2026-12-26T08:40:00Z",
-        "status": "inprogress",
-        "period": "2nd_half",
-        "current_minute": 49,
-        "period_started_at": "2026-12-26T09:42:33Z",
-        "home_score": 2,
-        "away_score": 1,
-        "penalty_shootout": null,
-        "extra_time_score": null,
-        "home_score_ht": 2,
-        "away_score_ht": 1,
-        "live_websocket": true,
-        "websocket_plus": true,
-        "realtime_odds": true,
-        "last_updated": "2026-12-26T09:47:08Z"
-      }
-    ]
+    "events": []
   }
 }
