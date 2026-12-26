@@ -1,9 +1,9 @@
 {
-  "fetched_at": "2026-12-26T19:51:12.381841+00:00",
-  "source": "events/live (status-verified)",
+  "fetched_at": "2026-12-26T23:08:37.623493+00:00",
+  "source": "no verified live events",
   "diagnostics": {
-    "primary_count": 3,
-    "primary_verified_live_count": 3,
+    "primary_count": 0,
+    "primary_verified_live_count": 0,
     "fallback_count": 200,
     "fallback_verified_live_count": 0,
     "fallback_statuses": {
@@ -11,79 +11,6 @@
     }
   },
   "provider_data": {
-    "events": [
-      {
-        "id": 657400,
-        "league_id": 53,
-        "league_name": "Botola Pro",
-        "home_team_id": 5186,
-        "home_team": "Moghreb Atlético Tetuán",
-        "away_team_id": 586,
-        "away_team": "AS FAR Rabat",
-        "event_date": "2026-12-26T18:00:00Z",
-        "status": "inprogress",
-        "period": "2nd_half",
-        "current_minute": 87,
-        "period_started_at": "2026-12-26T19:07:33Z",
-        "home_score": 0,
-        "away_score": 2,
-        "penalty_shootout": null,
-        "extra_time_score": null,
-        "home_score_ht": 0,
-        "away_score_ht": 1,
-        "live_websocket": true,
-        "websocket_plus": false,
-        "realtime_odds": true,
-        "last_updated": "2026-12-26T19:50:14Z"
-      },
-      {
-        "id": 212859,
-        "league_id": 14,
-        "league_name": "Pro League",
-        "home_team_id": 238,
-        "home_team": "RAAL La Louvière",
-        "away_team_id": 2414,
-        "away_team": "SK Beveren",
-        "event_date": "2026-12-26T19:45:00Z",
-        "status": "inprogress",
-        "period": "1st_half",
-        "current_minute": 5,
-        "period_started_at": "2026-12-26T19:45:10Z",
-        "home_score": 0,
-        "away_score": 0,
-        "penalty_shootout": null,
-        "extra_time_score": null,
-        "home_score_ht": 0,
-        "away_score_ht": 0,
-        "live_websocket": true,
-        "websocket_plus": true,
-        "realtime_odds": true,
-        "last_updated": "2026-12-26T19:50:14Z"
-      },
-      {
-        "id": 212861,
-        "league_id": 14,
-        "league_name": "Pro League",
-        "home_team_id": 239,
-        "home_team": "Standard Liège",
-        "away_team_id": 116,
-        "away_team": "Royale Union Saint-Gilloise",
-        "event_date": "2026-12-26T19:45:00Z",
-        "status": "inprogress",
-        "period": "1st_half",
-        "current_minute": 4,
-        "period_started_at": "2026-12-26T19:45:48Z",
-        "home_score": 0,
-        "away_score": 0,
-        "penalty_shootout": null,
-        "extra_time_score": null,
-        "home_score_ht": 0,
-        "away_score_ht": 0,
-        "live_websocket": true,
-        "websocket_plus": true,
-        "realtime_odds": true,
-        "last_updated": "2026-12-26T19:50:14Z"
-      }
-    ]
+    "events": []
   }
 }
