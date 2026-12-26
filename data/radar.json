@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-25T20:17:05.145365+00:00",
+  "fetched_at": "2026-12-26T00:18:57.408497+00:00",
   "headlines": [
     {
       "title": "66 goals in 10 games - the most remarkable day in English football history?",
@@ -3095,6 +3095,62 @@
   ],
   "transfers": [
     {
+      "id": 1308718,
+      "player": "Alex Scalia",
+      "from": "Unitas Sciacca",
+      "to": "Leonzio",
+      "date": "2026-12-25"
+    },
+    {
+      "id": 1308716,
+      "player": "Callum McFarlane",
+      "from": "Hampton & Richmond Borough",
+      "to": "Solihull Moors",
+      "date": "2026-12-25"
+    },
+    {
+      "id": 1308715,
+      "player": "Owen Cochrane",
+      "from": "Hampton & Richmond Borough",
+      "to": "Maidenhead United",
+      "date": "2026-12-25"
+    },
+    {
+      "id": 1308714,
+      "player": "Josh Bailey",
+      "from": "Halesowen Town",
+      "to": "Tamworth",
+      "date": "2026-12-25"
+    },
+    {
+      "id": 1308699,
+      "player": "Léo Fernandes",
+      "from": "Balzan F.C.",
+      "to": "Jataiense",
+      "date": "2026-12-25"
+    },
+    {
+      "id": 1308735,
+      "player": "Adrian Szynka",
+      "from": "Star Starachowice",
+      "to": "MKS Victoria Września",
+      "date": "2026-12-24"
+    },
+    {
+      "id": 1308701,
+      "player": "Nikola Petković",
+      "from": "Charlotte FC",
+      "to": "Seattle Sounders FC",
+      "date": "2026-12-24"
+    },
+    {
+      "id": 1308695,
+      "player": "Zein Farran",
+      "from": "Jwaaya FC",
+      "to": "Al-Ahed",
+      "date": "2026-12-24"
+    },
+    {
       "id": 1308573,
       "player": "Szymon Stanisławski",
       "from": "Star Starachowice",
@@ -3114,6 +3170,20 @@
       "from": "Dagenham & Redbridge",
       "to": "Watford U21",
       "date": "2026-12-24"
+    },
+    {
+      "id": 1308707,
+      "player": "Amr Khaled",
+      "from": "FC Aarau",
+      "to": "No team",
+      "date": "2026-12-23"
+    },
+    {
+      "id": 1308706,
+      "player": "Tomislav Arković",
+      "from": "FC Aarau",
+      "to": "No team",
+      "date": "2026-12-23"
     },
     {
       "id": 1308557,
@@ -3163,76 +3233,6 @@
       "from": "Nashville SC",
       "to": "Charlotte FC",
       "date": "2026-12-23"
-    },
-    {
-      "id": 1308524,
-      "player": "Houssou Landru",
-      "from": "Charleston Battery",
-      "to": "AC Boise",
-      "date": "2026-12-23"
-    },
-    {
-      "id": 1308489,
-      "player": "Pietro Giannini",
-      "from": "Caldiero Terme",
-      "to": "Oppeano",
-      "date": "2026-12-23"
-    },
-    {
-      "id": 1308487,
-      "player": "Louis Millard",
-      "from": "Swindon Town",
-      "to": "Bath City",
-      "date": "2026-12-23"
-    },
-    {
-      "id": 1308477,
-      "player": "Marcel Wenig",
-      "from": "No team",
-      "to": "1. FC Nürnberg II",
-      "date": "2026-12-23"
-    },
-    {
-      "id": 1308330,
-      "player": "Ruon Tongyik",
-      "from": "No team",
-      "to": "South Melbourne FC",
-      "date": "2026-12-23"
-    },
-    {
-      "id": 1308313,
-      "player": "Mark Ajay Kurita",
-      "from": "Muras United",
-      "to": "Preah Khan Reach Svay Rieng FC",
-      "date": "2026-12-23"
-    },
-    {
-      "id": 1308303,
-      "player": "Joakim Latonen",
-      "from": "IF Gnistan",
-      "to": "Ilves",
-      "date": "2026-12-23"
-    },
-    {
-      "id": 1308302,
-      "player": "Ramell Carter",
-      "from": "Tamworth",
-      "to": "Hull City U21",
-      "date": "2026-12-23"
-    },
-    {
-      "id": 1308295,
-      "player": "Cedwyn Scott",
-      "from": "South Shields",
-      "to": "Gateshead",
-      "date": "2026-12-23"
-    },
-    {
-      "id": 1308270,
-      "player": "Jordan Segreto",
-      "from": "APIA Leichhardt FC",
-      "to": "Avondale FC",
-      "date": "2026-12-23"
     }
   ],
   "pulse": [],
@@ -3241,7 +3241,7 @@
     "players": 12,
     "leagues": 5,
     "teams": 25,
-    "videos": 23,
+    "videos": 22,
     "tweets": 20,
     "transfers": 30,
     "pulse_matches": 0,
