@@ -1756,20 +1756,27 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
       font-size:.5rem!important;letter-spacing:.13em!important;
     }
     .btts-accumulator-panel .accumulator-partner-buttons{
-      display:grid!important;grid-template-columns:1fr 1fr!important;
-      width:100%!important;max-width:100%!important;gap:6px!important;
-      margin:7px 0 0!important;align-items:stretch!important;
+      display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+      width:100%!important;max-width:360px!important;gap:9px!important;
+      margin:10px auto 2px!important;align-items:stretch!important;
     }
     .btts-accumulator-panel .accumulator-partner-buttons .partner-placeholder-button{
       display:flex!important;align-items:center!important;justify-content:center!important;
       width:100%!important;max-width:none!important;min-width:0!important;
-      min-height:32px!important;padding:6px 5px!important;margin:0!important;
-      border:1px solid var(--line)!important;border-radius:7px!important;
-      box-shadow:none!important;opacity:1!important;
-      font-size:.54rem!important;font-weight:850!important;letter-spacing:.015em!important;
-      line-height:1.15!important;white-space:normal!important;text-align:center!important;
+      min-height:42px!important;padding:8px 10px!important;margin:0!important;
+      border:1px solid var(--line)!important;border-radius:9px!important;
+      box-shadow:0 2px 7px rgba(20,55,55,.08)!important;opacity:1!important;
+      font-size:.64rem!important;font-weight:900!important;letter-spacing:.025em!important;
+      line-height:1.2!important;white-space:normal!important;text-align:center!important;
       cursor:not-allowed!important;
     }
+    .btts-accumulator-panel .acc-cash-estimator{
+      width:100%!important;max-width:360px!important;margin:7px auto 2px!important;
+      grid-template-columns:minmax(105px,.8fr) minmax(0,1.2fr)!important;
+      padding:10px 13px!important;gap:7px 12px!important;
+    }
+    .btts-accumulator-panel .acc-stake-input{min-height:36px!important;font-size:.82rem!important}
+    .btts-accumulator-panel .acc-cash-return strong{font-size:1.08rem!important}
     .btts-accumulator-panel .accumulator-partner-buttons .popular-acc-bet{
       color:#172b3c!important;background:#e8b339!important;border-color:#d5a126!important;
     }
