@@ -2931,7 +2931,7 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
           }catch(e){console.warn("1X2 accumulator schedule lookup failed:",e.message);}
         }
         const candidates=upcoming.filter(f=>{
-          const status=String(f.status||"").toUpperCase().replace(/[\\s-]+/g,"_");
+          const status=String(f.status||"").toUpperCase().replace(/[\s-]+/g,"_");
           return f.kickoff&&new Date(f.kickoff)>new Date()&&!/(LIVE|IN.?PLAY|IN_PROGRESS|^(1H|2H|HT|ET|FT|AET|PEN|PENALTIES)$|FINISHED|ENDED|COMPLETE|CANCEL|POSTPONED|ABANDONED)/.test(status);
         }).map(f=>{
           const market=(oddsMap[String(f.provider_id)]||oddsMap[String(f.id)]||{})["1x2"]||{};
