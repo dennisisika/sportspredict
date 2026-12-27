@@ -36,13 +36,13 @@ main{padding:36px 0 70px}.hero{padding:28px;border:1px solid var(--line);border-
 const $=id=>document.getElementById(id);
 let config=null,fixtures=[],teams=new Map(),leagues=new Map(),odds={},active='weekly',currentCombined=0;
 const types={
- weekly:{title:'Weekly Accumulator',eyebrow:'LONG-RANGE MULTIPLE',subtitle:'At least 15 fixtures · Upcoming seven days',min:15,max:20,kind:'weekly'},
- daily:{title:'Daily 7',eyebrow:'TODAY’S MATCHDAY MULTIPLE',subtitle:'Seven fixtures · Today in East Africa time',min:7,max:7,kind:'daily'},
- btts:{title:'BTTS Multiple',eyebrow:'GOAL MARKET SPECIAL',subtitle:'Both Teams To Score · Yes or No',min:2,max:10,kind:'btts'},
- mixed:{title:'Mixed Accumulator',eyebrow:'MULTI-MARKET COMBINATION',subtitle:'Match result, goals and BTTS markets',min:5,max:8,kind:'mixed'},
- high:{title:'High Odds 3',eyebrow:'BIG-PRICE CHALLENGE',subtitle:'Three higher-priced selections',min:3,max:3,kind:'high'},
- safer:{title:"Today's Safer Picks",eyebrow:'LOWER-PRICE SHORTLIST',subtitle:'Shorter-priced bookmaker favourites · Not risk-free',min:3,max:6,kind:'safer'},
- weekend:{title:'Weekend Specials',eyebrow:'WEEKEND MATCHDAY',subtitle:'Weekend fixtures only · When available',min:3,max:8,kind:'weekend'}
+ weekly:{title:'Weekly Accumulator',eyebrow:'LONG-RANGE MULTIPLE',subtitle:'Up to 20 fixtures · Upcoming seven days',min:1,max:20,kind:'weekly'},
+ daily:{title:'Daily 7',eyebrow:'TODAY’S MATCHDAY MULTIPLE',subtitle:'Up to 7 fixtures · Today in East Africa time',min:1,max:7,kind:'daily'},
+ btts:{title:'BTTS Multiple',eyebrow:'GOAL MARKET SPECIAL',subtitle:'Available BTTS Yes or No selections',min:1,max:10,kind:'btts'},
+ mixed:{title:'Mixed Accumulator',eyebrow:'MULTI-MARKET COMBINATION',subtitle:'Available match result, goals and BTTS markets',min:1,max:8,kind:'mixed'},
+ high:{title:'High Odds 3',eyebrow:'BIG-PRICE CHALLENGE',subtitle:'Up to 3 higher-priced selections',min:1,max:3,kind:'high'},
+ safer:{title:"Today's Safer Picks",eyebrow:'LOWER-PRICE SHORTLIST',subtitle:'Available shorter-priced bookmaker favourites · Not risk-free',min:1,max:6,kind:'safer'},
+ weekend:{title:'Weekend Specials',eyebrow:'WEEKEND MATCHDAY',subtitle:'Available weekend fixtures · Up to 8 selections',min:1,max:8,kind:'weekend'}
 };
 function headers(){return {apikey:config.publishable_key,Authorization:'Bearer '+config.publishable_key}}
 async function get(path){const r=await fetch(config.url+'/rest/v1/'+path,{headers:headers(),cache:'no-store'});if(!r.ok)throw Error('Fixture database HTTP '+r.status);return r.json()}
@@ -86,10 +86,10 @@ function candidatesFor(type){
 function logo(t){let u=t.logo_url;if(!u&&t.provider_id)u='https://sports.bzzoiro.com/img/team/'+encodeURIComponent(t.provider_id)+'/?bg=transparent';return u||''}
 function cash(v){return 'KSh '+Math.round(v).toLocaleString('en-KE')}
 function render(){
- const cfg=types[active],items=candidatesFor(active),list=$('pick-list');$('panel-title').textContent=cfg.title;$('panel-eyebrow').textContent=cfg.eyebrow;$('panel-subtitle').textContent=cfg.subtitle;$('pick-count').textContent=items.length+' PICKS';
+ const cfg=types[active],items=candidatesFor(active),list=$('pick-list');$('panel-title').textContent=cfg.title;$('panel-eyebrow').textContent=cfg.eyebrow;$('panel-subtitle').textContent=cfg.subtitle;$('pick-count').textContent=items.length+' '+(items.length===1?'PICK':'PICKS');
  document.querySelectorAll('.type-card').forEach(b=>b.classList.toggle('active',b.dataset.type===active));
- if(items.length<cfg.min){
-  list.innerHTML='<div class="empty">Not enough upcoming fixtures currently have verified odds for this accumulator. Found '+items.length+' eligible picks; '+cfg.min+' are required. Check again after the next odds refresh.</div>';
+ if(items.length===0){
+  list.innerHTML='<div class="empty">No eligible upcoming fixtures with verified bookmaker odds are available for this category right now. We will check again automatically when the data refreshes.</div>';
   $('combined').textContent='—';$('return').textContent='—';$('profit').textContent='—';$('kickoff').textContent='First kick-off · —';currentCombined=0;return;
  }
  list.innerHTML=items.map(x=>{const h=x.home,a=x.away,lu=logo(h),au=logo(a);return '<div class="pick"><div class="teamlogos">'+(lu?'<img src="'+lu+'" alt="">':'⚽')+(au?'<img src="'+au+'" alt="">':'⚽')+'</div><div class="match"><strong>'+esc(h.name||'Home')+' v '+esc(a.name||'Away')+'</strong><span class="market">'+esc(x.choice.label)+'</span><small>'+esc(x.league.name||'Football')+' · '+x.choice.bookmakers+' bookmakers · '+fixtureTime(x.fixture).toLocaleString('en-KE',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Africa/Nairobi'})+'</small></div><strong class="price">'+x.choice.price.toFixed(2)+'</strong></div>'}).join('');
