@@ -545,6 +545,19 @@
     html[data-theme="light"] .accuracy-metric,html[data-theme="light"] .accuracy-result{background:#f7fafc;border-color:#dbe5eb}
     @media(max-width:760px){.accuracy-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.accuracy-heading{flex-wrap:wrap}}
     @media(max-width:460px){.content-grid>.accuracy-panel{padding:15px}.accuracy-result{grid-template-columns:minmax(0,1fr) auto;gap:8px}.accuracy-result-status{grid-column:1/-1;justify-self:start}.accuracy-history-head{align-items:flex-start;flex-wrap:wrap}}
+    .daily-expert-panel{grid-column:1/-1;min-width:0}
+    .daily-expert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px}
+    .daily-expert-card{display:grid;gap:10px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel-soft)}
+    .daily-expert-card-top,.daily-expert-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .daily-expert-league,.daily-expert-market{font-size:.65rem;color:var(--muted)}
+    .daily-expert-confidence{padding:5px 8px;border-radius:999px;background:rgba(8,126,131,.12);color:var(--green);font-size:.62rem;font-weight:850;white-space:nowrap}
+    .daily-expert-fixture{font-size:.86rem;font-weight:800;line-height:1.4}
+    .daily-expert-selection{font-size:1rem;font-weight:900;color:var(--green)}
+    .daily-expert-probability{font-size:.72rem;color:var(--muted)}
+    .daily-expert-note{margin:12px 0 0;color:var(--muted);font-size:.67rem;line-height:1.5}
+    .daily-expert-count{padding:6px 9px;border-radius:999px;background:rgba(8,126,131,.1);color:var(--green);font-size:.65rem;font-weight:800;white-space:nowrap}
+    html[data-theme="light"] .daily-expert-card{background:#f7fbfa;border-color:#d6e7e4}
+    @media(max-width:520px){.daily-expert-grid{grid-template-columns:minmax(0,1fr)}}
     .popular-card{position:relative;min-width:0;padding:13px;border:1px solid rgba(111,145,173,.24);border-radius:12px;background:rgba(5,17,29,.62);transition:transform .18s,border-color .18s}
     .popular-card:hover{transform:translateY(-2px);border-color:rgba(53,208,127,.5)}
     .popular-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;color:var(--muted);font-size:.65rem}
@@ -1947,6 +1960,15 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
         </div>
       </section>
 
+      <section class="panel daily-expert-panel" id="daily-expert-picks" aria-label="Daily expert picks">
+        <div class="section-heading">
+          <div><p class="eyebrow">Data-driven selections</p><h3>Daily Expert Picks</h3><span class="muted">Top selections ranked from the provider's match probabilities. These are model signals, not guaranteed outcomes.</span></div>
+          <span class="daily-expert-count" id="daily-expert-count">Loading picks…</span>
+        </div>
+        <div class="daily-expert-grid" id="daily-expert-list" aria-live="polite"><div class="empty-state">Analysing today's available predictions…</div></div>
+        <p class="daily-expert-note" id="daily-expert-note">Only fixtures with an available provider prediction and a clear model probability are shown. Always check team news before a match.</p>
+      </section>
+
       <section class="panel dummy-ad-panel" id="ad-space-popular" aria-label="Advertisement space">
         <div class="dummy-ad-content">
           <span class="dummy-ad-label" id="homepage-ad-label">DEMO ADVERTISEMENT</span>
@@ -3163,6 +3185,64 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
       }
     }
 
+    function renderDailyExpertPicks(fixtures,teamMap,leagueMap,providerPredictions) {
+      const container=document.getElementById("daily-expert-list");
+      const count=document.getElementById("daily-expert-count");
+      if(!container||!count)return;
+      const selections=[];
+      (fixtures||[]).forEach(fixture=>{
+        const status=String(fixture.status||"").toUpperCase();
+        if(/LIVE|IN.?PLAY|1H|2H|HT|ET|PEN|FT|FINISHED|ENDED|COMPLETE|CANCEL|POSTPONED|ABANDONED/.test(status))return;
+        if(fixture.kickoff&&new Date(fixture.kickoff)<=new Date())return;
+        const prediction=providerPredictions?.get(String(fixture.provider_id));
+        if(!prediction)return;
+        const home=teamMap.get(String(fixture.home_team_id))||{};
+        const away=teamMap.get(String(fixture.away_team_id))||{};
+        const league=leagueMap.get(String(fixture.league_id))||{};
+        const result=prediction.match_result||{};
+        const outcomes=[
+          {key:"prob_home",label:(home.name||"Home")+" win",market:"Match result"},
+          {key:"prob_draw",label:"Draw",market:"Match result"},
+          {key:"prob_away",label:(away.name||"Away")+" win",market:"Match result"}
+        ].map(x=>({...x,probability:Number(result[x.key])}));
+        const btts=Number(prediction.btts?.prob_yes);
+        if(Number.isFinite(btts))outcomes.push({label:"Both teams to score — Yes",market:"BTTS",probability:btts});
+        const valid=outcomes.filter(x=>Number.isFinite(x.probability)&&x.probability>=50&&x.probability<=100)
+          .sort((a,b)=>b.probability-a.probability);
+        if(!valid.length)return;
+        const best=valid[0];
+        selections.push({fixture,home,away,league,prediction,...best});
+      });
+      selections.sort((a,b)=>b.probability-a.probability);
+      const chosen=selections.slice(0,6);
+      container.replaceChildren();
+      if(!chosen.length){
+        const empty=document.createElement("div");empty.className="empty-state";
+        empty.textContent="No upcoming fixtures currently have a clear provider prediction. Picks will appear when the prediction feed refreshes.";
+        container.appendChild(empty);count.textContent="No qualifying picks";return;
+      }
+      chosen.forEach(item=>{
+        const card=document.createElement("article");card.className="daily-expert-card";
+        const top=document.createElement("div");top.className="daily-expert-card-top";
+        const league=document.createElement("span");league.className="daily-expert-league";
+        league.textContent=(item.league.name||"Football")+(item.league.country?" · "+item.league.country:"");
+        const confidence=document.createElement("span");confidence.className="daily-expert-confidence";
+        confidence.textContent=item.probability>=65?"High model signal":item.probability>=58?"Positive model signal":"Model lean";
+        top.append(league,confidence);
+        const fixture=document.createElement("div");fixture.className="daily-expert-fixture";
+        fixture.textContent=(item.home.name||"Home")+" vs "+(item.away.name||"Away");
+        const market=document.createElement("span");market.className="daily-expert-market";market.textContent=item.market;
+        const selection=document.createElement("div");selection.className="daily-expert-selection";selection.textContent=item.label;
+        const bottom=document.createElement("div");bottom.className="daily-expert-card-bottom";
+        const probability=document.createElement("strong");probability.className="daily-expert-probability";
+        probability.textContent="Model probability: "+item.probability.toFixed(1)+"%";
+        const kickoff=document.createElement("span");kickoff.className="daily-expert-market";
+        kickoff.textContent=item.fixture.kickoff?new Date(item.fixture.kickoff).toLocaleTimeString("en-KE",{hour:"2-digit",minute:"2-digit",timeZone:"Africa/Nairobi"})+" EAT":"Kick-off TBC";
+        bottom.append(probability,kickoff);card.append(top,fixture,market,selection,bottom);container.appendChild(card);
+      });
+      count.textContent=chosen.length+" selections";
+    }
+
     async function renderPopularGames(fixtures, teamMap, leagueMap, standingMap) {
       const list = document.getElementById("today-insights-list");
       const count = document.getElementById("today-insights-count");
@@ -3198,6 +3278,7 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
         formMap = await loadRecentFormForTeams(predictionTeamIds,new Date(firstKickoff).toISOString());
       } catch (error) { console.warn("Recent-form prediction data unavailable:",error.message); }
       const providerPredictions = await loadProviderPredictions();
+      renderDailyExpertPicks(fixtures,teamMap,leagueMap,providerPredictions);
       renderGoalsExpress(fixtures,teamMap,leagueMap,standingMap,formMap);
       renderPopularFixtures(fixtures,teamMap,leagueMap);
       await renderPopularAccumulator(fixtures,teamMap,leagueMap);
