@@ -553,6 +553,7 @@
     .daily-expert-confidence{padding:5px 8px;border-radius:999px;background:rgba(8,126,131,.12);color:var(--green);font-size:.62rem;font-weight:850;white-space:nowrap}
     .daily-expert-fixture{font-size:.86rem;font-weight:800;line-height:1.4}
     .daily-expert-selection{font-size:1rem;font-weight:900;color:var(--green)}
+    .daily-expert-odds{display:inline-flex;justify-self:start;padding:6px 10px;border-radius:8px;background:rgba(8,126,131,.12);color:var(--green);font-size:.85rem;font-weight:900;letter-spacing:.02em}
     .daily-expert-probability{font-size:.72rem;color:var(--muted)}
     .daily-expert-note{margin:12px 0 0;color:var(--muted);font-size:.67rem;line-height:1.5}
     .daily-expert-count{padding:6px 9px;border-radius:999px;background:rgba(8,126,131,.1);color:var(--green);font-size:.65rem;font-weight:800;white-space:nowrap}
@@ -3187,11 +3188,16 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
       }
     }
 
-    function renderDailyExpertPicks(fixtures,teamMap,leagueMap,providerPredictions) {
+    async function renderDailyExpertPicks(fixtures,teamMap,leagueMap,providerPredictions) {
       const container=document.getElementById("daily-expert-list");
       const count=document.getElementById("daily-expert-count");
       if(!container||!count)return;
       const selections=[];
+      let oddsMap={};
+      try {
+        const oddsResponse=await fetch("data/odds.json?cache="+Date.now(),{cache:"no-store"});
+        if(oddsResponse.ok)oddsMap=(await oddsResponse.json()).odds||{};
+      } catch(error) { console.warn("Daily Expert Picks odds unavailable:",error.message); }
       (fixtures||[]).forEach(fixture=>{
         const status=String(fixture.status||"").toUpperCase();
         if(/LIVE|IN.?PLAY|1H|2H|HT|ET|PEN|FT|FINISHED|ENDED|COMPLETE|CANCEL|POSTPONED|ABANDONED/.test(status))return;
@@ -3213,14 +3219,25 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
           .sort((a,b)=>b.probability-a.probability);
         if(!valid.length)return;
         const best=valid[0];
-        selections.push({fixture,home,away,league,prediction,...best});
+        const fixtureOdds=oddsMap[String(fixture.provider_id)]||oddsMap[String(fixture.id)]||{};
+        let price=null,bookmakers=0,oddsMarket="";
+        if(best.market==="Match result"){
+          const outcomeKey=best.key==="prob_home"?"HOME":best.key==="prob_draw"?"DRAW":"AWAY";
+          const quote=fixtureOdds["1x2"]?.[outcomeKey];
+          price=Number(quote?.price);bookmakers=Number(quote?.bookmaker_count||0);oddsMarket="1X2";
+        } else {
+          const quote=fixtureOdds.btts?.yes;
+          price=Number(quote?.price);bookmakers=Number(quote?.bookmaker_count||0);oddsMarket="BTTS";
+        }
+        if(!Number.isFinite(price)||price<=1||bookmakers<1)return;
+        selections.push({fixture,home,away,league,prediction,...best,price,bookmakers,oddsMarket});
       });
       selections.sort((a,b)=>b.probability-a.probability);
       const chosen=selections.slice(0,6);
       container.replaceChildren();
       if(!chosen.length){
         const empty=document.createElement("div");empty.className="empty-state";
-        empty.textContent="No upcoming fixtures currently have a clear provider prediction. Picks will appear when the prediction feed refreshes.";
+        empty.textContent="No upcoming fixtures currently have both a clear provider prediction and bookmaker-backed odds. Picks will appear when both feeds refresh.";
         container.appendChild(empty);count.textContent="No qualifying picks";return;
       }
       chosen.forEach(item=>{
@@ -3238,11 +3255,14 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
         const bottom=document.createElement("div");bottom.className="daily-expert-card-bottom";
         const probability=document.createElement("strong");probability.className="daily-expert-probability";
         probability.textContent="Model probability: "+item.probability.toFixed(1)+"%";
+        const odds=document.createElement("strong");odds.className="daily-expert-odds";
+        odds.textContent="Odds "+item.price.toFixed(2);
+        odds.title=item.oddsMarket+" price from "+item.bookmakers+" bookmaker"+(item.bookmakers===1?"":"s");
         const kickoff=document.createElement("span");kickoff.className="daily-expert-market";
         kickoff.textContent=item.fixture.kickoff?new Date(item.fixture.kickoff).toLocaleTimeString("en-KE",{hour:"2-digit",minute:"2-digit",timeZone:"Africa/Nairobi"})+" EAT":"Kick-off TBC";
-        bottom.append(probability,kickoff);card.append(top,fixture,market,selection,bottom);container.appendChild(card);
+        bottom.append(probability,kickoff);card.append(top,fixture,market,selection,odds,bottom);container.appendChild(card);
       });
-      count.textContent=chosen.length+" selections";
+      count.textContent=chosen.length+" priced selections";
     }
 
     async function renderPopularGames(fixtures, teamMap, leagueMap, standingMap) {
@@ -3280,7 +3300,7 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
         formMap = await loadRecentFormForTeams(predictionTeamIds,new Date(firstKickoff).toISOString());
       } catch (error) { console.warn("Recent-form prediction data unavailable:",error.message); }
       const providerPredictions = await loadProviderPredictions();
-      renderDailyExpertPicks(fixtures,teamMap,leagueMap,providerPredictions);
+      await renderDailyExpertPicks(fixtures,teamMap,leagueMap,providerPredictions);
       renderGoalsExpress(fixtures,teamMap,leagueMap,standingMap,formMap);
       renderPopularFixtures(fixtures,teamMap,leagueMap);
       await renderPopularAccumulator(fixtures,teamMap,leagueMap);
