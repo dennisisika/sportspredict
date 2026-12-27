@@ -1,0 +1,153 @@
+(() => {
+  'use strict';
+  if (window.__sportsPredictDockReady) return;
+  window.__sportsPredictDockReady = true;
+  const home = document.getElementById('live-centre');
+  const host = home ? document.querySelector('.live-chat-overlay') : document.body;
+  if (!host) return;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    .sp-dock{display:contents}
+    .sp-dock-panel{position:fixed!important;z-index:1300!important;top:0!important;bottom:0!important;width:min(460px,92vw)!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;padding: max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))!important;display:flex!important;flex-direction:column!important;gap:12px!important;overflow:hidden!important;border-radius:0!important;background:var(--panel,#fff)!important;color:var(--text,#17202a)!important;border:1px solid var(--line,#dce3e8)!important;transition:transform .28s ease,visibility .28s ease!important}
+    .sp-dock-live{left:0!important;right:auto!important;transform:translateX(-105%)!important}
+    .sp-dock-live.sp-open{transform:translateX(0)!important;visibility:visible!important;pointer-events:auto!important}
+    .sp-dock-chat{right:0!important;left:auto!important;transform:translateX(105%)!important}
+    .sp-dock-chat.sp-open{transform:translateX(0)!important;visibility:visible!important;pointer-events:auto!important}
+    .sp-dock-panel:not(.sp-open){visibility:hidden!important;pointer-events:none!important}
+    .sp-dock-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line,#ddd)}
+    .sp-dock-head h3{margin:0;font-size:1.05rem}
+    .sp-dock-close{font-size:1.35rem;min-width:38px;min-height:38px}
+    .sp-dock-tools{display:flex;gap:8px;align-items:center}
+    .sp-dock-tools select{min-width:0;flex:1}
+    .sp-dock-list,.sp-dock-feed{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}
+    .sp-dock-match,.sp-dock-message{padding:10px;border:1px solid var(--line,#ddd);border-radius:11px;background:var(--surface-2,var(--panel,#fff))}
+    .sp-dock-match small,.sp-dock-message small{display:block;color:var(--muted,#667);font-size:.72rem;margin-bottom:5px}
+    .sp-dock-teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;font-size:.82rem;font-weight:700}
+    .sp-dock-teams span:last-child{text-align:right}
+    .sp-dock-score{font-variant-numeric:tabular-nums;white-space:nowrap}
+    .sp-dock-empty{padding:14px;color:var(--muted,#667);font-size:.85rem}
+    .sp-dock-form{display:grid;gap:8px}
+    .sp-dock-form input,.sp-dock-form textarea{width:100%;box-sizing:border-box}
+    .sp-dock-form textarea{min-height:68px;resize:vertical}
+    .sp-dock-status{font-size:.75rem;color:var(--muted,#667)}
+    .sp-dock-launcher{position:fixed!important;z-index:1400!important;bottom:max(14px,env(safe-area-inset-bottom))!important;top:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-height:48px!important;padding:8px 13px!important;max-width:46vw!important;border-radius:14px!important;box-shadow:0 8px 24px rgba(0,0,0,.22)!important}
+    .sp-dock-live-btn{left:max(12px,env(safe-area-inset-left))!important;right:auto!important}
+    .sp-dock-chat-btn{right:max(12px,env(safe-area-inset-right))!important;left:auto!important}
+    .sp-dock-launcher[hidden]{display:none!important}
+    @media(max-width:480px){.sp-dock-launcher{min-height:44px!important;padding:7px 10px!important;font-size:.72rem!important}.sp-dock-panel{width:100vw!important}}
+  `;
+  document.head.appendChild(style);
+
+  const existing = !!home;
+  let livePanel, chatPanel, liveButton, chatButton, liveList, chatFeed, chatForm, chatStatus, chatClient;
+  const el = (tag, cls, text) => { const n=document.createElement(tag); if(cls)n.className=cls; if(text!==undefined)n.textContent=text; return n; };
+  if (existing) {
+    livePanel=home; chatPanel=document.getElementById('community');
+    liveButton=document.getElementById('live-launcher'); chatButton=document.getElementById('chat-launcher');
+    liveList=document.getElementById('match-list'); chatFeed=document.getElementById('chat-feed');
+    chatForm=document.getElementById('chat-form'); chatStatus=document.getElementById('chat-status');
+    livePanel.classList.add('sp-dock-panel','sp-dock-live');
+    if(chatPanel) chatPanel.classList.add('sp-dock-panel','sp-dock-chat');
+    if(liveButton) liveButton.classList.add('sp-dock-launcher','sp-dock-live-btn');
+    if(chatButton) chatButton.classList.add('sp-dock-launcher','sp-dock-chat-btn');
+  } else {
+    const dock=el('div','sp-dock'); host.appendChild(dock);
+    livePanel=el('aside','sp-dock-panel sp-dock-live panel'); livePanel.id='sp-live-panel';
+    const lh=el('div','sp-dock-head'); lh.append(el('h3','', 'Live Matches'));
+    const lc=el('button','sp-dock-close','×'); lc.type='button'; lc.setAttribute('aria-label','Close live matches'); lh.append(lc);
+    const tools=el('div','sp-dock-tools'); const refresh=el('button','','Refresh');refresh.type='button';tools.append(refresh);
+    liveList=el('div','sp-dock-list'); livePanel.append(lh,tools,liveList);
+    chatPanel=el('aside','sp-dock-panel sp-dock-chat panel');chatPanel.id='sp-chat-panel';
+    const ch=el('div','sp-dock-head');ch.append(el('h3','','Community Chat'));
+    const cc=el('button','sp-dock-close','×');cc.type='button';cc.setAttribute('aria-label','Close community chat');ch.append(cc);
+    chatFeed=el('div','sp-dock-feed');chatStatus=el('div','sp-dock-status','Connecting to community chat…');
+    chatForm=el('form','sp-dock-form');chatForm.innerHTML='<input name="nickname" maxlength="20" minlength="2" placeholder="Choose a nickname" required><textarea name="body" maxlength="300" placeholder="Share your football thoughts…" required></textarea><button type="submit">Send message</button>';
+    chatPanel.append(ch,chatFeed,chatForm,chatStatus);dock.append(livePanel,chatPanel);
+    liveButton=el('button','sp-dock-launcher sp-dock-live-btn','⚽ Live Scores');liveButton.type='button';liveButton.setAttribute('aria-controls',livePanel.id);
+    chatButton=el('button','sp-dock-launcher sp-dock-chat-btn','▤ Community Chat');chatButton.type='button';chatButton.setAttribute('aria-controls',chatPanel.id);
+    dock.append(liveButton,chatButton);
+    refresh.addEventListener('click',loadLive);
+    lc.addEventListener('click',()=>close(livePanel,liveButton));cc.addEventListener('click',()=>close(chatPanel,chatButton));
+  }
+
+  function close(panel,button){panel.classList.remove('sp-open','is-open');panel.classList.add('is-closed');panel.setAttribute('aria-hidden','true');button.hidden=false;button.setAttribute('aria-expanded','false')}
+  function open(panel,button,other,otherButton){
+    close(other,otherButton);panel.classList.remove('is-closed');panel.classList.add('sp-open','is-open');panel.setAttribute('aria-hidden','false');button.hidden=true;button.setAttribute('aria-expanded','true');
+  }
+  function bindButton(button,panel,other,otherButton){
+    if(!button||!panel)return;
+    button.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();open(panel,button,other,otherButton)},true);
+  }
+  if(chatPanel && livePanel && liveButton && chatButton){
+    bindButton(liveButton,livePanel,chatPanel,chatButton);bindButton(chatButton,chatPanel,livePanel,liveButton);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'){close(livePanel,liveButton);close(chatPanel,chatButton)}});
+    // Normalise initial state and prevent hidden legacy drawer classes from blocking opening.
+    close(livePanel,liveButton);close(chatPanel,chatButton);
+  }
+
+  async function loadLive(){
+    if(!liveList)return;
+    liveList.replaceChildren(el('div','sp-dock-empty','Loading live and upcoming fixtures…'));
+    try{
+      const response=await fetch('data/live.json?cache='+Date.now(),{cache:'no-store'});
+      if(!response.ok)throw new Error('Live data unavailable (HTTP '+response.status+')');
+      const data=await response.json();
+      const events=data?.provider_data?.events||data?.events||[];
+      liveList.replaceChildren();
+      if(!events.length){liveList.append(el('div','sp-dock-empty','No live or upcoming fixtures are currently in the feed.'));return}
+      events.sort((a,b)=>new Date(a.event_date||a.kickoff||0)-new Date(b.event_date||b.kickoff||0));
+      events.forEach(ev=>{
+        const card=el('article','sp-dock-match');
+        const date=ev.event_date||ev.kickoff||'';
+        const status=String(ev.status||'').replace(/[_-]/g,' ').toUpperCase();
+        const when=status.includes('PROGRESS')||status==='LIVE'?('LIVE · '+(ev.current_minute?ev.current_minute+'′':'')):date?new Date(date).toLocaleString('en-KE',{timeZone:'Africa/Nairobi',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'short'} )+' EAT':'Kick-off TBC';
+        card.append(el('small','',String(ev.league_name||ev.league||'Football')+' · '+when));
+        const row=el('div','sp-dock-teams');
+        row.append(el('span','',String(ev.home_team?.name||ev.home_team||ev.home||'Home')),el('strong','sp-dock-score',ev.home_score!=null||ev.away_score!=null?String(ev.home_score??0)+' - '+String(ev.away_score??0):'VS'),el('span','',String(ev.away_team?.name||ev.away_team||ev.away||'Away')));
+        card.append(row);liveList.append(card);
+      });
+      const stamp=data.fetched_at?new Date(data.fetched_at).toLocaleTimeString('en-KE',{timeZone:'Africa/Nairobi',hour:'2-digit',minute:'2-digit'}):'';
+      liveList.prepend(el('div','sp-dock-empty',events.length+' fixtures · Feed updated '+stamp+' EAT'));
+    }catch(err){liveList.replaceChildren(el('div','sp-dock-empty',err.message+' — try Refresh shortly.'))}
+  }
+  loadLive();window.setInterval(loadLive,60000);
+
+  async function initChat(){
+    if(!chatFeed||!chatForm)return;
+    try{
+      const cfgRes=await fetch('data/supabase-public-config.json?cache='+Date.now(),{cache:'no-store'});
+      if(!cfgRes.ok)throw new Error('Chat configuration unavailable');
+      const cfg=await cfgRes.json();
+      const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+      chatClient=createClient(cfg.url,cfg.publishable_key);
+      const {data,error}=await chatClient.from('chat_messages').select('id,nickname,body,created_at').order('created_at',{ascending:false}).limit(50);
+      if(error)throw error;
+      chatFeed.replaceChildren();
+      (data||[]).reverse().forEach(addMessage);
+      chatClient.channel('sportspredict-community').on('postgres_changes',{event:'INSERT',schema:'public',table:'chat_messages'},p=>addMessage(p.new)).subscribe();
+      chatStatus.textContent='Connected. Keep the discussion respectful.';
+    }catch(err){chatStatus.textContent='Chat temporarily unavailable: '+err.message;chatFeed.replaceChildren(el('div','sp-dock-empty','Community messages could not be loaded.'))}
+  }
+  function addMessage(m){
+    if(!m||!chatFeed||chatFeed.querySelector('[data-mid="'+m.id+'"]'))return;
+    const n=el('article','sp-dock-message');n.dataset.mid=m.id;
+    n.append(el('strong','',m.nickname||'Guest'),el('small','',m.created_at?new Date(m.created_at).toLocaleString():''));
+    n.append(el('div','',m.body||''));chatFeed.append(n);chatFeed.scrollTop=chatFeed.scrollHeight;
+  }
+  if(chatForm){
+    chatForm.addEventListener('submit',async e=>{
+      e.preventDefault();if(!chatClient){chatStatus.textContent='Chat is not connected.';return}
+      const nickname=chatForm.elements.nickname?.value?.trim()||document.getElementById('chat-nickname')?.value?.trim();
+      const body=chatForm.elements.body?.value?.trim()||document.getElementById('chat-message')?.value?.trim();
+      if(!nickname||nickname.length<2||!body){chatStatus.textContent='Enter a nickname and message.';return}
+      chatStatus.textContent='Sending…';
+      const sessionKey='sportspredict_guest_session';let session;
+      try{session=sessionStorage.getItem(sessionKey);if(!session){session=crypto.randomUUID();sessionStorage.setItem(sessionKey,session)}}catch(_){session='guest-'+Date.now()}
+      const {data,error}=await chatClient.from('chat_messages').insert({nickname,body,guest_session:session}).select('id,nickname,body,created_at').single();
+      if(error){chatStatus.textContent='Message not sent: '+error.message;return}
+      addMessage(data);chatForm.reset();chatStatus.textContent='Message sent.';
+    });
+    initChat();
+  }
+})();
