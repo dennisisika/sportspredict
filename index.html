@@ -3754,8 +3754,24 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
 
     async function refreshLiveScores() {
       refreshButton.disabled = true;
-      refreshNote.textContent = "Updating today's scoreboard…";
+      refreshNote.textContent = "Loading verified live scores…";
       try {
+        // Render the shared verified live feed first. This keeps the homepage
+        // scoreboard independent of Supabase availability and its local-day query.
+        const liveFeedResponse = await fetch("data/live.json?cache=" + Date.now(),{cache:"no-store"});
+        if (!liveFeedResponse.ok) throw new Error("Live cache returned HTTP " + liveFeedResponse.status);
+        const liveFeed = await liveFeedResponse.json();
+        const liveFeedEvents = liveFeed?.provider_data?.events || liveFeed?.events || [];
+        const liveFeedMatches = liveFeedEvents.map(normaliseEvent);
+        cachedMatches = liveFeedMatches;
+        fetchedAt = liveFeed.fetched_at || null;
+        dataBadge.textContent = "LIVE FEED";
+        updateLeagueOptions();
+        renderMatches();
+        const verifiedLiveCount = cachedMatches.filter(match=>matchSection(match)==="live").length;
+        refreshNote.textContent = verifiedLiveCount + " verified live · feed updated " +
+          (fetchedAt ? new Date(fetchedAt).toLocaleTimeString("en-KE",{timeZone:"Africa/Nairobi"}) + " EAT" : "just now");
+
         if (!supabasePublicConfig) {
           const configResponse = await fetch("data/supabase-public-config.json?cache=" + Date.now(), {cache:"no-store"});
           if (!configResponse.ok) throw new Error("Supabase public configuration is not available.");
