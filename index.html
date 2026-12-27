@@ -450,6 +450,33 @@
     html[data-theme="dark"] .acc-stake-input:focus{background:#193744;border-color:#72e1d2;outline-color:rgba(114,225,210,.2)}
     html[data-theme="dark"] .acc-cash-return strong{color:#72e1d2}
     .popular-acc-bet,.popular-acc-join{width:100%;max-width:245px;min-height:40px;border:0;border-radius:9px;padding:10px 12px;font-size:.71rem;font-weight:900;letter-spacing:.035em;cursor:pointer}.popular-acc-bet{color:#27333a;background:linear-gradient(100deg,#ffd66b,#f5b942)}.popular-acc-join{color:#fff;background:linear-gradient(100deg,#0b9b8c,#16b8a6);opacity:.78;cursor:not-allowed}
+    /* Dedicated 1X2 accumulator treatment */
+    #popular-1x2-accumulator{background:linear-gradient(135deg,#f2fbff 0%,#fff 72%);border-color:#cfe3ef}
+    #popular-1x2-accumulator .btts-acc-heading h3{color:#183d55}
+    #popular-1x2-accumulator .popular-1x2-badge{background:#e1f0fb;color:#17628b}
+    #popular-1x2-accumulator .popular-acc-price{background:#e8f3ff;border-color:#c9e0f2;color:#17628b}
+    #popular-1x2-accumulator .popular-acc-total{color:#176b98}
+    #popular-1x2-accumulator .popular-1x2-mix{display:flex;justify-content:center;gap:7px;width:100%;flex-wrap:wrap}
+    #popular-1x2-accumulator .popular-1x2-mix span{display:flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid #d9e8f0;border-radius:999px;background:#f5faff;color:#567282;font-size:.65rem;font-weight:900}
+    #popular-1x2-accumulator .popular-1x2-mix b{color:#176b98;font-size:.75rem}
+    #popular-1x2-accumulator .popular-1x2-outcome{display:inline-flex;align-items:center;justify-content:center;min-width:54px;margin:0 0 4px;padding:4px 7px;border-radius:6px;font-size:.59rem;font-weight:950;letter-spacing:.04em}
+    #popular-1x2-accumulator .popular-1x2-outcome.home{background:#e5f3ff;color:#176b98}
+    #popular-1x2-accumulator .popular-1x2-outcome.draw{background:#fff4dc;color:#95620a}
+    #popular-1x2-accumulator .popular-1x2-outcome.away{background:#e5f7ed;color:#187447}
+    #popular-1x2-accumulator .popular-acc-pick{grid-template-columns:34px 34px minmax(0,1fr) auto}
+    #popular-1x2-accumulator .popular-acc-summary{background:linear-gradient(160deg,#f1f8ff,#fff)}
+    #popular-1x2-accumulator .popular-acc-total-label{color:#698596}
+    html[data-theme="dark"] #popular-1x2-accumulator{background:linear-gradient(135deg,#172f43,#172b3c);border-color:#31536b}
+    html[data-theme="dark"] #popular-1x2-accumulator .btts-acc-heading h3{color:#eff7fb}
+    html[data-theme="dark"] #popular-1x2-accumulator .popular-1x2-badge{background:rgba(76,166,218,.16);color:#9bd8fa}
+    html[data-theme="dark"] #popular-1x2-accumulator .popular-acc-price{background:rgba(76,166,218,.13);border-color:rgba(76,166,218,.3);color:#9bd8fa}
+    html[data-theme="dark"] #popular-1x2-accumulator .popular-acc-total{color:#8bd1f5}
+    html[data-theme="dark"] #popular-1x2-accumulator .popular-1x2-mix span{background:#1a3448;border-color:#35566b;color:#b8cedb}
+    html[data-theme="dark"] #popular-1x2-accumulator .popular-1x2-mix b{color:#9bd8fa}
+    html[data-theme="dark"] #popular-1x2-accumulator .popular-1x2-outcome.home{background:#1b3d55;color:#9bd8fa}
+    html[data-theme="dark"] #popular-1x2-accumulator .popular-1x2-outcome.draw{background:#4b3d20;color:#f5d58a}
+    html[data-theme="dark"] #popular-1x2-accumulator .popular-1x2-outcome.away{background:#1d4938;color:#9be2b8}
+    html[data-theme="dark"] #popular-1x2-accumulator .popular-acc-summary{background:linear-gradient(160deg,#142b3d,#10212e)}
     .popular-acc-status{min-height:13px;color:#71858a;font-size:.62rem}.popular-acc-empty{padding:15px;border:1px dashed #c9dfda;border-radius:9px;background:#f8fcfb;color:#647d81;font-size:.76rem;line-height:1.5}
     html[data-theme="dark"] .btts-accumulator-panel{background:linear-gradient(135deg,#173b42,#172b3c);border-color:#285b59}html[data-theme="dark"] .btts-acc-heading h3{color:#f0f8f6}html[data-theme="dark"] .btts-acc-subtitle,html[data-theme="dark"] .popular-acc-kickoff,html[data-theme="dark"] .popular-acc-note,html[data-theme="dark"] .btts-acc-total-label{color:#a8c0c0}
     html[data-theme="dark"] .btts-acc-badge{background:rgba(22,184,166,.16);color:#72e1d2}html[data-theme="dark"] .popular-accumulator{background:#142634;border-color:#34515c;color:#edf7f5}html[data-theme="dark"] .popular-acc-pick{border-color:rgba(190,220,215,.12)}html[data-theme="dark"] .popular-acc-match strong{color:#edf7f5}html[data-theme="dark"] .popular-acc-match small{color:#a8c0c0}
@@ -1960,7 +1987,7 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
         <div class="section-heading btts-acc-heading"><div><p class="eyebrow">Daily multiple</p><h3>Today’s Accumulator</h3><p class="btts-acc-subtitle">2–5 upcoming matches · Home win, Draw or Away win</p></div><span class="btts-acc-badge popular-1x2-badge">⚽ 2–5 1X2 PICKS</span></div>
         <div class="popular-accumulator">
           <div class="popular-accumulator-picks"><div id="popular-1x2-acc-picks"><div class="popular-acc-empty">Finding upcoming fixtures with verified 1X2 odds…</div></div><p class="popular-acc-note" id="popular-1x2-acc-note">One match-result selection per fixture, using bookmaker-backed 1X2 prices.</p></div>
-          <div class="popular-acc-summary"><div class="popular-acc-kickoff" id="popular-1x2-acc-kickoff">Today's accumulator</div><strong class="popular-acc-total" id="popular-1x2-acc-total">—</strong><span class="btts-acc-total-label">COMBINED ODDS</span><div class="acc-cash-estimator"><label>Stake (KSh)<input class="acc-stake-input" type="number" min="1" step="1" value="100" inputmode="numeric" aria-label="Stake amount in Kenyan shillings"></label><div class="acc-cash-return"><span>Potential return</span><strong class="acc-return-value">—</strong></div><small class="acc-profit-value">Potential profit: —</small></div><div class="partner-button-stack accumulator-partner-buttons" aria-label="1X2 accumulator and partner information"><button class="popular-acc-bet partner-placeholder-button" type="button" disabled> VIEW ACCUMULATOR </button><button class="popular-acc-join partner-placeholder-button" type="button" disabled> PARTNER INFO </button></div><p class="partner-availability-note" id="popular-1x2-sponsor-slot">Partner placement reserved · subject to required advertising approvals.</p></div>
+          <div class="popular-acc-summary"><div class="popular-acc-kickoff" id="popular-1x2-acc-kickoff">Today's accumulator</div><strong class="popular-acc-total" id="popular-1x2-acc-total">—</strong><span class="btts-acc-total-label">COMBINED ODDS</span><div class="popular-1x2-mix" aria-label="Accumulator outcome mix"><span data-outcome="HOME">1 <b>0</b></span><span data-outcome="DRAW">X <b>0</b></span><span data-outcome="AWAY">2 <b>0</b></span></div><div class="acc-cash-estimator"><label>Stake (KSh)<input class="acc-stake-input" type="number" min="1" step="1" value="100" inputmode="numeric" aria-label="Stake amount in Kenyan shillings"></label><div class="acc-cash-return"><span>Potential return</span><strong class="acc-return-value">—</strong></div><small class="acc-profit-value">Potential profit: —</small></div><div class="partner-button-stack accumulator-partner-buttons" aria-label="1X2 accumulator and partner information"><button class="popular-acc-bet partner-placeholder-button" type="button" disabled> VIEW ACCUMULATOR </button><button class="popular-acc-join partner-placeholder-button" type="button" disabled> PARTNER INFO </button></div><p class="partner-availability-note" id="popular-1x2-sponsor-slot">Partner placement reserved · subject to required advertising approvals.</p></div>
         </div>
       </section>
 
@@ -2954,13 +2981,21 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
           if(url){const img=document.createElement("img");img.className="popular-acc-logo";img.src=url;img.alt=(team.name||"Team")+" logo";img.loading="lazy";img.referrerPolicy="no-referrer";img.onerror=()=>{const fallback=document.createElement("span");fallback.className="popular-acc-logo-fallback";fallback.textContent="⚽";img.replaceWith(fallback);};return img;}
           const fallback=document.createElement("span");fallback.className="popular-acc-logo-fallback";fallback.textContent="⚽";return fallback;
         };
+        const outcomeCounts={HOME:0,DRAW:0,AWAY:0};
         candidates.forEach(item=>{
+          outcomeCounts[item.choice.key]++;
           const row=document.createElement("div");row.className="popular-acc-pick";
-          const match=document.createElement("div"),names=document.createElement("strong"),selection=document.createElement("small"),price=document.createElement("strong");
+          const match=document.createElement("div"),names=document.createElement("strong"),selection=document.createElement("small"),price=document.createElement("strong"),outcome=document.createElement("span");
           match.className="popular-acc-match";names.textContent=(item.home.name||"Home")+" v "+(item.away.name||"Away");
-          selection.textContent=item.choice.label+" · "+(item.league.name||"Football")+" · "+item.choice.bookmakers+" bookmakers";
-          match.append(names,selection);price.className="popular-acc-price";price.textContent=item.choice.price.toFixed(2);
+          const outcomeClass=item.choice.key==="HOME"?"home":item.choice.key==="DRAW"?"draw":"away";
+          outcome.className="popular-1x2-outcome "+outcomeClass;
+          outcome.textContent=item.choice.key==="HOME"?"1 · HOME":item.choice.key==="DRAW"?"X · DRAW":"2 · AWAY";
+          selection.textContent=(item.league.name||"Football")+" · "+item.choice.bookmakers+" bookmakers";
+          match.append(names,outcome,selection);price.className="popular-acc-price";price.textContent=item.choice.price.toFixed(2);
           row.append(makeLogo(item.home),makeLogo(item.away),match,price);picksEl.appendChild(row);
+        });
+        section.querySelectorAll(".popular-1x2-mix [data-outcome]").forEach(el=>{
+          const key=el.getAttribute("data-outcome"),count=el.querySelector("b");if(count)count.textContent=outcomeCounts[key]||0;
         });
         totalEl.textContent=combined.toFixed(2);if(badge)badge.textContent="⚽ "+candidates.length+" 1X2 PICKS";
         const summary=section.querySelector(".popular-acc-summary"),stakeInput=summary?.querySelector(".acc-stake-input"),returnValue=summary?.querySelector(".acc-return-value"),profitValue=summary?.querySelector(".acc-profit-value");
