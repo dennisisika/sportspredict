@@ -1956,11 +1956,11 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
         <p class="goals-express-note" id="goals-express-note">Model estimates are indicative, not guarantees. Always check team news and available markets.</p>
       </section>
 
-      <section class="panel btts-accumulator-panel" id="popular-accumulator" aria-label="Today’s accumulator">
-        <div class="section-heading btts-acc-heading"><div><p class="eyebrow">Daily multiple</p><h3>Today’s Accumulator</h3><p class="btts-acc-subtitle">A curated set of 2–5 upcoming match picks</p></div><span class="btts-acc-badge">⚽ 2–5 PICKS</span></div>
+      <section class="panel btts-accumulator-panel" id="popular-1x2-accumulator" aria-label="Today’s accumulator">
+        <div class="section-heading btts-acc-heading"><div><p class="eyebrow">Daily multiple</p><h3>Today’s Accumulator</h3><p class="btts-acc-subtitle">2–5 upcoming matches · Home win, Draw or Away win</p></div><span class="btts-acc-badge popular-1x2-badge">⚽ 2–5 1X2 PICKS</span></div>
         <div class="popular-accumulator">
-          <div class="popular-accumulator-picks"><div id="popular-acc-picks"><div class="popular-acc-empty">Building an accumulator from available match markets…</div></div><p class="popular-acc-note" id="popular-acc-note">Selections and prices are taken from the latest available odds feed.</p></div>
-          <div class="popular-acc-summary"><div class="popular-acc-kickoff" id="popular-acc-kickoff">Today's accumulator</div><strong class="popular-acc-total" id="popular-acc-total">—</strong><span class="btts-acc-total-label">COMBINED ODDS</span><div class="acc-cash-estimator"><label>Stake (KSh)<input class="acc-stake-input" type="number" min="1" step="1" value="100" inputmode="numeric" aria-label="Stake amount in Kenyan shillings"></label><div class="acc-cash-return"><span>Potential return</span><strong class="acc-return-value">—</strong></div><small class="acc-profit-value">Potential profit: —</small></div><div class="partner-button-stack accumulator-partner-buttons" aria-label="Accumulator and partner information"><button class="popular-acc-bet partner-placeholder-button" type="button" disabled> VIEW ACCUMULATOR </button><button class="popular-acc-join partner-placeholder-button" type="button" disabled> PARTNER INFO </button></div><p class="partner-availability-note" id="accumulator-sponsor-slot">Partner placement reserved · subject to required advertising approvals.</p></div>
+          <div class="popular-accumulator-picks"><div id="popular-1x2-acc-picks"><div class="popular-acc-empty">Finding upcoming fixtures with verified 1X2 odds…</div></div><p class="popular-acc-note" id="popular-1x2-acc-note">One match-result selection per fixture, using bookmaker-backed 1X2 prices.</p></div>
+          <div class="popular-acc-summary"><div class="popular-acc-kickoff" id="popular-1x2-acc-kickoff">Today's accumulator</div><strong class="popular-acc-total" id="popular-1x2-acc-total">—</strong><span class="btts-acc-total-label">COMBINED ODDS</span><div class="acc-cash-estimator"><label>Stake (KSh)<input class="acc-stake-input" type="number" min="1" step="1" value="100" inputmode="numeric" aria-label="Stake amount in Kenyan shillings"></label><div class="acc-cash-return"><span>Potential return</span><strong class="acc-return-value">—</strong></div><small class="acc-profit-value">Potential profit: —</small></div><div class="partner-button-stack accumulator-partner-buttons" aria-label="1X2 accumulator and partner information"><button class="popular-acc-bet partner-placeholder-button" type="button" disabled> VIEW ACCUMULATOR </button><button class="popular-acc-join partner-placeholder-button" type="button" disabled> PARTNER INFO </button></div><p class="partner-availability-note" id="popular-1x2-sponsor-slot">Partner placement reserved · subject to required advertising approvals.</p></div>
         </div>
       </section>
 
@@ -2882,21 +2882,15 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
         });
         totalEl.textContent=combined.toFixed(2);
         // Update the cash illustration wherever the accumulator summary is rendered.
-        document.querySelectorAll(".popular-acc-summary").forEach(summary=>{
-          const stakeInput=summary.querySelector(".acc-stake-input");
-          const returnValue=summary.querySelector(".acc-return-value");
-          const profitValue=summary.querySelector(".acc-profit-value");
-          if(!stakeInput||!returnValue||!profitValue)return;
-          const currency=value=>"KSh "+Math.round(value).toLocaleString("en-KE");
-          const updateCash=()=>{
-            const stake=Math.max(0,Number(stakeInput.value)||0);
-            const potentialReturn=stake*combined;
-            returnValue.textContent=currency(potentialReturn);
-            profitValue.textContent="Potential profit: "+currency(potentialReturn-stake);
-          };
-          stakeInput.oninput=updateCash;
-          updateCash();
-        });
+        const summary=document.querySelector("#popular-accumulator .popular-acc-summary");
+        if(summary){
+          const stakeInput=summary.querySelector(".acc-stake-input"),returnValue=summary.querySelector(".acc-return-value"),profitValue=summary.querySelector(".acc-profit-value");
+          if(stakeInput&&returnValue&&profitValue){
+            const currency=value=>"KSh "+Math.round(value).toLocaleString("en-KE");
+            const updateCash=()=>{const stake=Math.max(0,Number(stakeInput.value)||0),potentialReturn=stake*combined;returnValue.textContent=currency(potentialReturn);profitValue.textContent="Potential profit: "+currency(potentialReturn-stake);};
+            stakeInput.oninput=updateCash;updateCash();
+          }
+        }
         const earliest=selected.map(x=>new Date(x.fixture.kickoff)).sort((a,b)=>a-b)[0];
         kickoffEl.textContent="First kick-off · "+earliest.toLocaleString("en-KE",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit",timeZone:"Africa/Nairobi"})+" EAT";
         noteEl.textContent="BTTS selections across upcoming fixtures in the next seven days. Every displayed price is above 1.00 and backed by bookmaker data.";
@@ -2904,6 +2898,83 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
       }catch(error){
         picksEl.innerHTML='<div class="popular-acc-empty">Accumulator odds are temporarily unavailable.</div>';
         totalEl.textContent="—";noteEl.textContent="Could not load verified market prices: "+error.message;
+      }
+    }
+
+    
+    async function renderPopular1X2Accumulator(fixtures,teamMap,leagueMap){
+      const section=document.getElementById("popular-1x2-accumulator");
+      if(!section)return;
+      const picksEl=section.querySelector("#popular-1x2-acc-picks"),totalEl=section.querySelector("#popular-1x2-acc-total"),kickoffEl=section.querySelector("#popular-1x2-acc-kickoff"),noteEl=section.querySelector("#popular-1x2-acc-note"),badge=section.querySelector(".popular-1x2-badge");
+      try{
+        const response=await fetch("data/odds.json?cache="+Date.now(),{cache:"no-store"});
+        if(!response.ok)throw new Error("Odds feed HTTP "+response.status);
+        const payload=await response.json(),oddsMap=payload.odds||{};
+        let upcoming=Array.isArray(fixtures)?fixtures.slice():[],teams=teamMap||new Map(),leagues=leagueMap||new Map();
+        if(supabasePublicConfig?.url&&supabasePublicConfig?.publishable_key){
+          try{
+            const headers={apikey:supabasePublicConfig.publishable_key,Authorization:"Bearer "+supabasePublicConfig.publishable_key};
+            const start=new Date().toISOString(),end=new Date(Date.now()+7*24*60*60*1000).toISOString();
+            const query=new URLSearchParams({select:"id,provider_id,league_id,home_team_id,away_team_id,kickoff,status",and:"(kickoff.gte."+start+",kickoff.lt."+end+")",order:"kickoff.asc",limit:"1000"});
+            const schedule=await fetch(supabasePublicConfig.url+"/rest/v1/fixtures?"+query.toString(),{headers,cache:"no-store"});
+            if(schedule.ok){
+              const rows=await schedule.json();if(rows.length)upcoming=rows;
+              const teamIds=[...new Set(upcoming.flatMap(f=>[f.home_team_id,f.away_team_id]).filter(Boolean))],leagueIds=[...new Set(upcoming.map(f=>f.league_id).filter(Boolean))];
+              const inIds=values=>"in.("+values.map(v=>String(v).replace(/[(),]/g,"")).join(",")+")";
+              const [tr,lr]=await Promise.all([
+                teamIds.length?fetch(supabasePublicConfig.url+"/rest/v1/teams?"+new URLSearchParams({select:"id,provider_id,name,logo_url",id:inIds(teamIds),limit:"1000"}),{headers,cache:"no-store"}):Promise.resolve({ok:true,json:async()=>[]}),
+                leagueIds.length?fetch(supabasePublicConfig.url+"/rest/v1/leagues?"+new URLSearchParams({select:"id,name,country",id:inIds(leagueIds),limit:"300"}),{headers,cache:"no-store"}):Promise.resolve({ok:true,json:async()=>[]})
+              ]);
+              if(tr.ok)teams=new Map((await tr.json()).map(t=>[String(t.id),t]));
+              if(lr.ok)leagues=new Map((await lr.json()).map(l=>[String(l.id),l]));
+            }
+          }catch(e){console.warn("1X2 accumulator schedule lookup failed:",e.message);}
+        }
+        const candidates=upcoming.filter(f=>{
+          const status=String(f.status||"").toUpperCase().replace(/[\\s-]+/g,"_");
+          return f.kickoff&&new Date(f.kickoff)>new Date()&&!/(LIVE|IN.?PLAY|IN_PROGRESS|^(1H|2H|HT|ET|FT|AET|PEN|PENALTIES)$|FINISHED|ENDED|COMPLETE|CANCEL|POSTPONED|ABANDONED)/.test(status);
+        }).map(f=>{
+          const market=(oddsMap[String(f.provider_id)]||oddsMap[String(f.id)]||{})["1x2"]||{};
+          const outcomes=[{key:"HOME",label:"1 · Home win"},{key:"DRAW",label:"X · Draw"},{key:"AWAY",label:"2 · Away win"}]
+            .map(o=>({...o,price:Number(market[o.key]?.price),bookmakers:Number(market[o.key]?.bookmaker_count||0)}))
+            .filter(o=>Number.isFinite(o.price)&&o.price>1&&o.bookmakers>0)
+            .sort((a,b)=>a.price-b.price);
+          if(!outcomes.length)return null;
+          return {fixture:f,home:teams.get(String(f.home_team_id))||{},away:teams.get(String(f.away_team_id))||{},league:leagues.get(String(f.league_id))||{},choice:outcomes[0]};
+        }).filter(Boolean).sort((a,b)=>a.choice.price-b.choice.price||new Date(a.fixture.kickoff)-new Date(b.fixture.kickoff)).slice(0,5);
+        if(candidates.length<2){
+          picksEl.innerHTML='<div class="popular-acc-empty">Not enough upcoming fixtures have verified 1X2 odds. At least two eligible matches are needed.</div>';
+          totalEl.textContent="—";if(badge)badge.textContent="⚽ 2–5 1X2 PICKS";
+          noteEl.textContent="Waiting for at least two upcoming fixtures with bookmaker-backed Home/Draw/Away prices.";return;
+        }
+        const combined=candidates.reduce((product,item)=>product*item.choice.price,1);
+        picksEl.replaceChildren();
+        const makeLogo=team=>{
+          const url=team.logo_url||(team.provider_id?"https://sports.bzzoiro.com/img/team/"+encodeURIComponent(String(team.provider_id))+"/?bg=transparent":"");
+          if(url){const img=document.createElement("img");img.className="popular-acc-logo";img.src=url;img.alt=(team.name||"Team")+" logo";img.loading="lazy";img.referrerPolicy="no-referrer";img.onerror=()=>{const fallback=document.createElement("span");fallback.className="popular-acc-logo-fallback";fallback.textContent="⚽";img.replaceWith(fallback);};return img;}
+          const fallback=document.createElement("span");fallback.className="popular-acc-logo-fallback";fallback.textContent="⚽";return fallback;
+        };
+        candidates.forEach(item=>{
+          const row=document.createElement("div");row.className="popular-acc-pick";
+          const match=document.createElement("div"),names=document.createElement("strong"),selection=document.createElement("small"),price=document.createElement("strong");
+          match.className="popular-acc-match";names.textContent=(item.home.name||"Home")+" v "+(item.away.name||"Away");
+          selection.textContent=item.choice.label+" · "+(item.league.name||"Football")+" · "+item.choice.bookmakers+" bookmakers";
+          match.append(names,selection);price.className="popular-acc-price";price.textContent=item.choice.price.toFixed(2);
+          row.append(makeLogo(item.home),makeLogo(item.away),match,price);picksEl.appendChild(row);
+        });
+        totalEl.textContent=combined.toFixed(2);if(badge)badge.textContent="⚽ "+candidates.length+" 1X2 PICKS";
+        const summary=section.querySelector(".popular-acc-summary"),stakeInput=summary?.querySelector(".acc-stake-input"),returnValue=summary?.querySelector(".acc-return-value"),profitValue=summary?.querySelector(".acc-profit-value");
+        if(stakeInput&&returnValue&&profitValue){
+          const currency=value=>"KSh "+Math.round(value).toLocaleString("en-KE");
+          const updateCash=()=>{const stake=Math.max(0,Number(stakeInput.value)||0),potential=stake*combined;returnValue.textContent=currency(potential);profitValue.textContent="Potential profit: "+currency(potential-stake);};
+          stakeInput.oninput=updateCash;updateCash();
+        }
+        const earliest=candidates.map(x=>new Date(x.fixture.kickoff)).sort((a,b)=>a-b)[0];
+        kickoffEl.textContent="First kick-off · "+earliest.toLocaleString("en-KE",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit",timeZone:"Africa/Nairobi"})+" EAT";
+        noteEl.textContent="1X2 match-result picks from upcoming fixtures in the next seven days. Each displayed price is backed by bookmaker data. The selected outcome is the shortest-priced 1X2 option for each match.";
+      }catch(error){
+        picksEl.innerHTML='<div class="popular-acc-empty">1X2 accumulator odds are temporarily unavailable.</div>';
+        totalEl.textContent="—";noteEl.textContent="Could not load verified 1X2 prices: "+error.message;
       }
     }
 
@@ -3095,6 +3166,8 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
       renderGoalsExpress(fixtures,teamMap,leagueMap,standingMap,formMap);
       renderPopularFixtures(fixtures,teamMap,leagueMap);
       await renderPopularAccumulator(fixtures,teamMap,leagueMap);
+      await renderPopular1X2Accumulator(fixtures,teamMap,leagueMap);
+
       if (!list || !count) return;
       const matchOfDay = ranked.find(item => !item.isLive) || ranked[0] || null;
       renderMatchOfTheDay(matchOfDay,standingMap,formMap,providerPredictions);
