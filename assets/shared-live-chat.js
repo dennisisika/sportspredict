@@ -71,10 +71,10 @@
     lc.addEventListener('click',()=>close(livePanel,liveButton));cc.addEventListener('click',()=>close(chatPanel,chatButton));
   }
 
-  function close(panel,button){panel.classList.remove('sp-open','is-open');panel.classList.add('is-closed');panel.setAttribute('aria-hidden','true');button.hidden=false;button.setAttribute('aria-expanded','false')}
+  function close(panel,button){panel.classList.remove('sp-open','is-open');panel.classList.add('is-closed');panel.setAttribute('aria-hidden','true');panel.style.setProperty('transform',panel===livePanel?'translateX(-105%)':'translateX(105%)','important');panel.style.setProperty('visibility','hidden','important');panel.style.setProperty('pointer-events','none','important');button.hidden=false;button.style.setProperty('display','flex','important');button.setAttribute('aria-expanded','false')}
   function open(panel,button,other,otherButton){
     if(panel.classList.contains('sp-open')){close(panel,button);return;}
-    close(other,otherButton);panel.classList.remove('is-closed');panel.classList.add('sp-open','is-open');panel.setAttribute('aria-hidden','false');button.hidden=false;button.setAttribute('aria-expanded','true');
+    close(other,otherButton);panel.classList.remove('is-closed');panel.classList.add('sp-open','is-open');panel.setAttribute('aria-hidden','false');panel.style.setProperty('display','flex','important');panel.style.setProperty('visibility','visible','important');panel.style.setProperty('pointer-events','auto','important');panel.style.setProperty('transform','translateX(0)','important');panel.style.setProperty('z-index','1500','important');button.hidden=false;button.style.setProperty('display','flex','important');button.setAttribute('aria-expanded','true');
   }
   function bindButton(button,panel,other,otherButton){
     if(!button||!panel)return;
@@ -112,7 +112,7 @@
       liveList.prepend(el('div','sp-dock-empty',events.length+' fixtures · Feed updated '+stamp+' EAT'));
     }catch(err){liveList.replaceChildren(el('div','sp-dock-empty',err.message+' — try Refresh shortly.'))}
   }
-  loadLive();window.setInterval(loadLive,60000);
+  if(!existing){loadLive();window.setInterval(loadLive,60000);}
 
   async function initChat(){
     if(!chatFeed||!chatForm)return;
