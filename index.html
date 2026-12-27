@@ -1994,6 +1994,73 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
   .content-grid{row-gap:12px!important}
   .content-grid>.live-chat-overlay>.live-drawer{max-height:68vh!important}
 }
+
+/* Unified Live Scores + Community Chat controls for desktop and mobile.
+   Live matches opens from the left; chat opens from the right. */
+.live-chat-overlay{display:contents!important}
+.live-chat-overlay>.live-drawer,
+.live-chat-overlay>.chat-panel{
+  position:fixed!important;top:0!important;bottom:0!important;
+  width:min(460px,92vw)!important;max-width:92vw!important;
+  height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
+  margin:0!important;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))!important;
+  display:flex!important;flex-direction:column!important;gap:12px!important;
+  border-radius:0!important;z-index:1300!important;overflow:hidden!important;
+  transition:transform .3s ease,visibility .3s ease!important;
+}
+.live-chat-overlay>.live-drawer{
+  left:0!important;right:auto!important;
+  transform:translateX(-105%)!important;
+  border-left:0!important;border-right:1px solid var(--line)!important;
+}
+.live-chat-overlay>.live-drawer.is-open{
+  transform:translateX(0)!important;visibility:visible!important;pointer-events:auto!important;
+}
+.live-chat-overlay>.live-drawer.is-closed{
+  transform:translateX(-105%)!important;visibility:hidden!important;pointer-events:none!important;
+}
+.live-chat-overlay>.chat-panel{
+  left:auto!important;right:0!important;
+  transform:translateX(105%)!important;
+  border-right:0!important;border-left:1px solid var(--line)!important;
+}
+.live-chat-overlay>.chat-panel.is-open{
+  transform:translateX(0)!important;visibility:visible!important;pointer-events:auto!important;
+}
+.live-chat-overlay>.chat-panel.is-closed{
+  transform:translateX(105%)!important;visibility:hidden!important;pointer-events:none!important;
+}
+.live-chat-overlay>.live-launcher,
+.live-chat-overlay>.launcher-chat{
+  position:fixed!important;top:auto!important;bottom:max(16px,env(safe-area-inset-bottom))!important;
+  z-index:1400!important;display:flex!important;align-items:center!important;
+  min-height:50px!important;max-width:46vw!important;
+  transform:none!important;visibility:visible!important;
+}
+.live-chat-overlay>.live-launcher{
+  left:max(16px,env(safe-area-inset-left))!important;right:auto!important;
+}
+.live-chat-overlay>.launcher-chat{
+  right:max(16px,env(safe-area-inset-right))!important;left:auto!important;
+}
+.live-chat-overlay>.live-launcher[hidden],
+.live-chat-overlay>.launcher-chat[hidden]{display:none!important}
+.live-chat-overlay>.live-drawer .match-list{flex:1!important;min-height:0!important;overflow-y:auto!important}
+.live-chat-overlay>.chat-panel .chat-content{flex:1!important;min-height:0!important;overflow:hidden!important}
+.live-chat-overlay>.chat-panel .chat-feed{min-height:120px!important;max-height:none!important}
+@media(max-width:480px){
+  .live-chat-overlay>.live-launcher,
+  .live-chat-overlay>.launcher-chat{min-height:46px!important;padding:6px 10px!important;gap:7px!important;border-radius:13px!important}
+  .live-chat-overlay>.live-launcher .launcher-icon,
+  .live-chat-overlay>.launcher-chat .launcher-icon{width:29px!important;height:29px!important;flex-basis:29px!important}
+  .live-chat-overlay>.live-launcher .launcher-copy strong,
+  .live-chat-overlay>.launcher-chat .launcher-copy strong{font-size:.68rem!important}
+  .live-chat-overlay>.live-launcher .launcher-copy small,
+  .live-chat-overlay>.launcher-chat .launcher-copy small{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .live-chat-overlay>.live-drawer,.live-chat-overlay>.chat-panel{transition:none!important}
+}
 </style>
 </head>
 <body>
