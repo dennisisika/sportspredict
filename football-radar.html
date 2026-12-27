@@ -171,7 +171,8 @@ html[data-theme="light"] body{background:radial-gradient(ellipse at 8% 0%,rgba(8
 html[data-theme="light"] .theme-toggle,html[data-theme="light"] nav a.active,html[data-theme="light"] button.primary{border-color:rgba(8,126,131,.35)}
 html[data-theme="light"] a:hover,html[data-theme="light"] .eyebrow{color:var(--green)}
 html[data-theme="light"] .theme-toggle:hover{color:var(--green);border-color:var(--green)}
-</style></head><body>
+</style>  <link rel="stylesheet" href="betting-slip.css">
+</head><body>
 <header class="site-header"><h1 class="brand">Sports<span>Predict</span></h1><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="match-intelligence.html">All Predictions</a><a href="accumulators.html">Accumulators</a><a href="index.html#today-games">Match Day</a><a href="football-radar.html" aria-current="page">Football Radar</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">☀ Light mode</button></nav></header>
 <main class="page-wrap"><section class="page-intro"><p class="eyebrow">The football world, in one place</p><h2>Football Radar</h2><p>Highlights, club updates, confirmed player movements and live match developments. No fixture list—just the latest football stories.</p></section>
       <section class="panel radar-panel" id="football-radar" aria-label="Football Radar">
@@ -328,4 +329,5 @@ html[data-theme="light"] .theme-toggle:hover{color:var(--green);border-color:var
   window.setInterval(refreshRadar, 60 * 1000);
 })();
 </script>
-<script>(()=>{const root=document.documentElement,toggle=document.getElementById('theme-toggle'),saved=localStorage.getItem('sportspredict-theme');const apply=t=>{root.dataset.theme=t;toggle.textContent=t==='light'?'☾ Dark mode':'☀ Light mode';toggle.setAttribute('aria-label',t==='light'?'Switch to dark mode':'Switch to light mode')};apply(saved==='dark'?'dark':'light');toggle.addEventListener('click',()=>{const next=root.dataset.theme==='light'?'dark':'light';localStorage.setItem('sportspredict-theme',next);apply(next)})})();</script></body></html>
+<script>(()=>{const root=document.documentElement,toggle=document.getElementById('theme-toggle'),saved=localStorage.getItem('sportspredict-theme');const apply=t=>{root.dataset.theme=t;toggle.textContent=t==='light'?'☾ Dark mode':'☀ Light mode';toggle.setAttribute('aria-label',t==='light'?'Switch to dark mode':'Switch to light mode')};apply(saved==='dark'?'dark':'light');toggle.addEventListener('click',()=>{const next=root.dataset.theme==='light'?'dark':'light';localStorage.setItem('sportspredict-theme',next);apply(next)})})();</script>  <script src="betting-slip.js" defer></script>
+</body></html>
