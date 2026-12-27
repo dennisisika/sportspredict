@@ -11,9 +11,9 @@
     .sp-dock{display:contents}
     .sp-dock-panel{position:fixed!important;z-index:1300!important;top:0!important;bottom:0!important;width:min(460px,92vw)!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;padding: max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))!important;display:flex!important;flex-direction:column!important;gap:12px!important;overflow:hidden!important;border-radius:0!important;background:var(--panel,#fff)!important;color:var(--text,#17202a)!important;border:1px solid var(--line,#dce3e8)!important;transition:transform .28s ease,visibility .28s ease!important}
     .sp-dock-live{left:0!important;right:auto!important;transform:translateX(-105%)!important}
-    .sp-dock-live.sp-open{transform:translateX(0)!important;visibility:visible!important;pointer-events:auto!important}
+    .sp-dock-live.sp-open,.live-chat-overlay>.live-drawer.sp-open{transform:translateX(0)!important;visibility:visible!important;pointer-events:auto!important}
     .sp-dock-chat{right:0!important;left:auto!important;transform:translateX(105%)!important}
-    .sp-dock-chat.sp-open{transform:translateX(0)!important;visibility:visible!important;pointer-events:auto!important}
+    .sp-dock-chat.sp-open,.live-chat-overlay>.chat-panel.sp-open{transform:translateX(0)!important;visibility:visible!important;pointer-events:auto!important}
     .sp-dock-panel:not(.sp-open){visibility:hidden!important;pointer-events:none!important}
     .sp-dock-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line,#ddd)}
     .sp-dock-head h3{margin:0;font-size:1.05rem}
@@ -135,7 +135,7 @@
     n.append(el('strong','',m.nickname||'Guest'),el('small','',m.created_at?new Date(m.created_at).toLocaleString():''));
     n.append(el('div','',m.body||''));chatFeed.append(n);chatFeed.scrollTop=chatFeed.scrollHeight;
   }
-  if(chatForm){
+  if(chatForm && !existing){
     chatForm.addEventListener('submit',async e=>{
       e.preventDefault();if(!chatClient){chatStatus.textContent='Chat is not connected.';return}
       const nickname=chatForm.elements.nickname?.value?.trim()||document.getElementById('chat-nickname')?.value?.trim();
