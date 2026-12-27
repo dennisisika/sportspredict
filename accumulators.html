@@ -80,7 +80,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 @media(max-width:370px){.grid{gap:7px}.type-card{padding:11px}.type-card.active{padding:10px}.type-card h2{font-size:.82rem}.count{font-size:.5rem}.hero h1{font-size:2.15rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 
-</style>  <link rel="stylesheet" href="betting-slip.css">
+</style>
 </head>
 <body>
 <header><div class="wrap head"><a class="brand" href="index.html">Sports<span>Predict</span></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="match-intelligence.html">All Predictions</a><a class="active" href="accumulators.html" aria-current="page">Accumulators</a><a href="football-radar.html">Football Radar</a><a href="index.html#today-insights">Insights</a></nav><button class="theme" id="theme-toggle" type="button">☾ Dark mode</button></div></header>
@@ -157,7 +157,7 @@ function render(){
   list.innerHTML='<div class="empty">No eligible upcoming fixtures with verified bookmaker odds are available for this category right now. We will check again automatically when the data refreshes.</div>';
   $('combined').textContent='—';$('return').textContent='—';$('profit').textContent='—';$('kickoff').textContent='First kick-off · —';currentCombined=0;return;
  }
- list.innerHTML=items.map(x=>{const h=x.home,a=x.away,lu=logo(h),au=logo(a);return '<div class="pick"><div class="teamlogos">'+(lu?'<img src="'+lu+'" alt="">':'⚽')+(au?'<img src="'+au+'" alt="">':'⚽')+'</div><div class="match"><strong>'+esc(h.name||'Home')+' v '+esc(a.name||'Away')+'</strong><span class="market">'+esc(x.choice.label)+'</span><small>'+esc(x.league.name||'Football')+' · '+x.choice.bookmakers+' bookmakers · '+fixtureTime(x.fixture).toLocaleString('en-KE',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Africa/Nairobi'})+'</small><button class="sp-slip-add" type="button" data-slip-add data-fixture="'+esc(x.fixture.provider_id||x.fixture.id)+'" data-home="'+esc(h.name||'Home')+'" data-away="'+esc(a.name||'Away')+'" data-league="'+esc(x.league.name||'Football')+'" data-selection="'+esc(x.choice.label)+'" data-market="'+esc(x.choice.market)+'" data-price="'+x.choice.price+'" data-kickoff="'+esc(fixtureTime(x.fixture).toLocaleString('en-KE',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Africa/Nairobi'}))+'">＋ Add to slip</button></div><strong class="price">'+x.choice.price.toFixed(2)+'</strong></div>'}).join('');
+ list.innerHTML=items.map(x=>{const h=x.home,a=x.away,lu=logo(h),au=logo(a);return '<div class="pick"><div class="teamlogos">'+(lu?'<img src="'+lu+'" alt="">':'⚽')+(au?'<img src="'+au+'" alt="">':'⚽')+'</div><div class="match"><strong>'+esc(h.name||'Home')+' v '+esc(a.name||'Away')+'</strong><span class="market">'+esc(x.choice.label)+'</span><small>'+esc(x.league.name||'Football')+' · '+x.choice.bookmakers+' bookmakers · '+fixtureTime(x.fixture).toLocaleString('en-KE',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Africa/Nairobi'})+'</small></div><strong class="price">'+x.choice.price.toFixed(2)+'</strong></div>'}).join('');
  currentCombined=items.reduce((v,x)=>v*x.choice.price,1);$('combined').textContent=currentCombined.toFixed(2);$('kickoff').textContent='First kick-off · '+items.map(x=>fixtureTime(x.fixture)).sort((a,b)=>a-b)[0].toLocaleString('en-KE',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Africa/Nairobi'})+' EAT';updateCash();
 }
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -178,5 +178,5 @@ async function load(){
  }catch(e){$('feed-status').textContent='Could not load accumulator data: '+e.message;$('pick-list').innerHTML='<div class="empty">Fixture or odds data is temporarily unavailable. Please refresh shortly.</div>';$('pick-count').textContent='FEED UNAVAILABLE'}
 }
 document.querySelectorAll('.type-card').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.type;render()}));$('stake').addEventListener('input',updateCash);$('theme-toggle').addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';$('theme-toggle').textContent=dark?'☀ Light mode':'☾ Dark mode';try{localStorage.setItem('sp-theme',dark?'dark':'light')}catch(e){}});try{const saved=localStorage.getItem('sp-theme');if(saved){document.documentElement.dataset.theme=saved;$('theme-toggle').textContent=saved==='dark'?'☀ Light mode':'☾ Dark mode'}}catch(e){}load();setInterval(load,5*60*1000);
-</script>  <script src="betting-slip.js" defer></script>
+</script>
 </body></html>
