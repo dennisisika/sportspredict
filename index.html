@@ -1941,6 +1941,59 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
       .page-intro .intro-side-note{display:none!important}
     }
 
+
+/* Responsive webview correction: do not force a narrow desktop sidebar on phones
+   whose embedded browser reports a desktop-sized CSS viewport. */
+@media (max-width:1024px){
+  .content-grid{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    column-gap:0!important;
+    row-gap:14px!important;
+    align-items:start!important;
+  }
+  .content-grid>.feature,
+  .content-grid>.daily-expert-panel,
+  .content-grid>.btts-accumulator-panel,
+  .content-grid>.popular-panel,
+  .content-grid>.dummy-ad-panel,
+  .content-grid>.goals-ad-slot,
+  .content-grid>.goals-express-panel,
+  .content-grid>.today-insights-panel,
+  .content-grid>.accuracy-panel,
+  .content-grid>.today-panel,
+  .content-grid>.live-chat-overlay{
+    grid-column:1/-1!important;
+    grid-row:auto!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+  }
+  .content-grid>.live-chat-overlay{
+    position:relative!important;
+    inset:auto!important;
+    display:flex!important;
+    flex-direction:column!important;
+    min-height:0!important;
+    align-self:stretch!important;
+  }
+  .content-grid>.live-chat-overlay>.live-drawer{
+    position:relative!important;
+    inset:auto!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:min(72vh,680px)!important;
+    margin:0!important;
+    transform:none!important;
+    border-radius:14px!important;
+  }
+}
+@media (max-width:640px){
+  .page-wrap{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+  .content-grid{row-gap:12px!important}
+  .content-grid>.live-chat-overlay>.live-drawer{max-height:68vh!important}
+}
 </style>
 </head>
 <body>
