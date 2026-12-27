@@ -2039,21 +2039,7 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
         <div class="today-insights-grid" id="today-insights-list" aria-live="polite"><div class="empty-state">Preparing today's match insights…</div></div>
         <p class="refresh-note" id="today-status" role="status">Insights are based on available fixtures and league standings.</p>
       </section>
-      <section class="panel accuracy-panel" id="accuracy-tracker" aria-label="Prediction accuracy tracker">
-        <div class="section-heading accuracy-heading">
-          <div><p class="eyebrow">Transparent performance</p><h3>Prediction Accuracy Tracker</h3><span class="muted">Our archived pre-match forecasts compared with verified final scores.</span></div>
-          <span class="accuracy-live-label"><span></span> RESULTS VERIFIED</span>
-        </div>
-        <div class="accuracy-metrics" aria-live="polite">
-          <div class="accuracy-metric"><span>1X2 accuracy</span><strong id="accuracy-1x2">—</strong><small id="accuracy-1x2-count">Awaiting records</small></div>
-          <div class="accuracy-metric"><span>BTTS accuracy</span><strong id="accuracy-btts">—</strong><small id="accuracy-btts-count">Awaiting records</small></div>
-          <div class="accuracy-metric"><span>Exact score</span><strong id="accuracy-score">—</strong><small id="accuracy-score-count">Awaiting records</small></div>
-          <div class="accuracy-metric accuracy-total"><span>Completed tracked matches</span><strong id="accuracy-total">0</strong><small>Only archived forecasts are counted</small></div>
-        </div>
-        <div class="accuracy-history-head"><strong>Recent verified results</strong><a href="match-intelligence.html">Explore match analysis ↗</a></div>
-        <div class="accuracy-history" id="accuracy-history"><div class="empty-state">Preparing the prediction record…</div></div>
-        <p class="accuracy-status" id="accuracy-status" role="status">Accuracy is calculated from archived forecasts and completed results. No historical performance is assumed.</p>
-      </section>
+
 
       <div class="live-chat-overlay">
       <aside class="panel dashboard-panel live-panel live-drawer is-closed" id="live-centre" aria-label="Live matches" aria-hidden="true">
@@ -2086,6 +2072,22 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
       <section class="panel" id="statistics"><div class="section-heading"><h3>Statistics</h3><span class="muted">Coming next</span></div><div class="empty-state">This section will contain team and competition statistics once we build the next feature.</div></section>
       <section class="panel" id="news"><div class="section-heading"><h3>Latest football news</h3><span class="muted">Coming next</span></div><div class="empty-state">A dedicated football news section will be added after the live matches feature.</div></section>
     </div>
+      <section class="panel accuracy-panel" id="accuracy-tracker" aria-label="Historical results and prediction accuracy">
+        <div class="section-heading accuracy-heading">
+          <div><p class="eyebrow">Historical record</p><h3>Historical Results & Accuracy</h3><span class="muted">Settled selections and verified scores. Only picks saved before kick-off should contribute to these figures.</span></div>
+          <span class="accuracy-live-label"><span></span> RESULTS VERIFIED</span>
+        </div>
+        <div class="accuracy-metrics" aria-live="polite">
+          <div class="accuracy-metric"><span>1X2 accuracy</span><strong id="accuracy-1x2">—</strong><small id="accuracy-1x2-count">Awaiting records</small></div>
+          <div class="accuracy-metric"><span>BTTS accuracy</span><strong id="accuracy-btts">—</strong><small id="accuracy-btts-count">Awaiting records</small></div>
+          <div class="accuracy-metric"><span>Exact score</span><strong id="accuracy-score">—</strong><small id="accuracy-score-count">Awaiting records</small></div>
+          <div class="accuracy-metric accuracy-total"><span>Completed tracked matches</span><strong id="accuracy-total">0</strong><small>Only archived forecasts are counted</small></div>
+        </div>
+        <div class="accuracy-history-head"><strong>Latest settled picks</strong><a href="match-intelligence.html">Explore match analysis ↗</a></div>
+        <div class="accuracy-history" id="accuracy-history"><div class="empty-state">Historical archive is not populated yet.</div></div>
+        <p class="accuracy-status" id="accuracy-status" role="status">Historical performance will appear once pre-match selections are archived and matched to verified final scores. No past results are estimated or invented.</p>
+      </section>
+
   </main>
   <footer class="site-footer page-wrap">
     <div class="footer-info"><p class="footer-copy">Follow SportsPredict</p><p class="affiliate-disclosure">Affiliate disclosure: SportsPredict may receive a commission from qualifying partner referrals. This does not determine our match analysis or predictions.</p><p class="responsible-note"><strong>18+ only.</strong> Gambling is addictive. Play responsibly. Partner gambling advertisements will be published only where required approvals and disclosures are in place.</p></div>
