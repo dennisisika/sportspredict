@@ -83,6 +83,33 @@
     button.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();open(panel,button,other,otherButton)},true);
   }
   if(chatPanel && livePanel && liveButton && chatButton){
+    // Document-level capture is the final fallback: it runs before page-level
+    // handlers and survives legacy homepage listeners and mobile layout rules.
+    document.addEventListener('click', function(event){
+      const launcher = event.target && event.target.closest ? event.target.closest('#live-launcher') : null;
+      if(!launcher) return;
+      event.preventDefault();
+      event.stopPropagation();
+      event.stopImmediatePropagation();
+      const isOpen = livePanel.classList.contains('sp-open');
+      if(isOpen){ close(livePanel,liveButton); return; }
+      close(chatPanel,chatButton);
+      livePanel.classList.remove('is-closed');
+      livePanel.classList.add('sp-open','is-open');
+      livePanel.setAttribute('aria-hidden','false');
+      livePanel.style.setProperty('display','flex','important');
+      livePanel.style.setProperty('position','fixed','important');
+      livePanel.style.setProperty('inset','0 auto 0 0','important');
+      livePanel.style.setProperty('width','min(460px,100vw)','important');
+      livePanel.style.setProperty('height','100dvh','important');
+      livePanel.style.setProperty('transform','translateX(0)','important');
+      livePanel.style.setProperty('visibility','visible','important');
+      livePanel.style.setProperty('pointer-events','auto','important');
+      livePanel.style.setProperty('z-index','1700','important');
+      liveButton.hidden=false;
+      liveButton.style.setProperty('display','flex','important');
+      liveButton.setAttribute('aria-expanded','true');
+    }, true);
     bindButton(liveButton,livePanel,chatPanel,chatButton);bindButton(chatButton,chatPanel,livePanel,liveButton);
     const chatClose=document.getElementById('chat-toggle');
     const liveClose=document.getElementById('live-close');
