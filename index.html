@@ -3019,7 +3019,8 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
           previousFrame=timestamp;
           const loopWidth=track.scrollWidth/2;
           if(!track._popularPaused&&document.visibilityState==="visible"&&loopWidth>0){
-            offset=(offset-65*elapsed)%loopWidth;
+            // Move more gently from left to right; wrap seamlessly across the duplicated cards.
+            offset=(offset-28*elapsed+loopWidth)%loopWidth;
             track.style.transform="translate3d("+(-offset)+"px,0,0)";
           }
           track._popularRaf=requestAnimationFrame(animatePopularFixtures);
