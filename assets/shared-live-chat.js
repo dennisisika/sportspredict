@@ -33,6 +33,8 @@
     .sp-dock-status{font-size:.75rem;color:var(--muted,#667)}
     .sp-dock-launcher{position:fixed!important;z-index:1400!important;bottom:max(14px,env(safe-area-inset-bottom))!important;top:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-height:48px!important;padding:8px 13px!important;max-width:46vw!important;border-radius:14px!important;box-shadow:0 8px 24px rgba(0,0,0,.22)!important}
     .sp-dock-live-btn{left:max(12px,env(safe-area-inset-left))!important;right:auto!important}
+    /* Override the homepage's more-specific mobile rule that hid the live launcher. */
+    #live-launcher.sp-dock-launcher,#live-launcher.sp-dock-launcher[hidden]{display:flex!important;visibility:visible!important;pointer-events:auto!important;position:fixed!important;z-index:1600!important;left:max(12px,env(safe-area-inset-left))!important;right:auto!important;bottom:max(14px,env(safe-area-inset-bottom))!important;transform:none!important}
     .sp-dock-chat-btn{right:max(12px,env(safe-area-inset-right))!important;left:auto!important}
     .sp-dock-launcher[hidden]{display:flex!important;visibility:visible!important}
     @media(max-width:480px){.sp-dock-launcher{min-height:44px!important;padding:7px 10px!important;font-size:.72rem!important}.sp-dock-panel{width:100vw!important}}
