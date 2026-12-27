@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-27T01:43:42.179537+00:00",
+  "fetched_at": "2026-12-27T07:53:14.601482+00:00",
   "headlines": [
     {
       "title": "Doku spares Donnarumma's blushes as Man City beat Newcastle",
@@ -62,6 +62,13 @@
       "url": "https://www.bbc.co.uk/sport/football/articles/cxj00r620qvjo?at_medium=RSS&at_campaign=rss",
       "summary": "Andoni Iraola says referee Darren England made \"a lot of mistakes in a row\" leading up to Hull's equaliser against Liverpool.",
       "published_at": "Sat, 26 Dec 2026 21:16:32 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Who am I? Plus today's other quizzes",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c6kggnredy42o?at_medium=RSS&at_campaign=rss",
+      "summary": "Test your ball knowledge against today's Who Am I?, Five in Five and Brainteaser.",
+      "published_at": "Sun, 27 Dec 2026 06:21:42 GMT",
       "source": "BBC Sport"
     },
     {
@@ -132,13 +139,6 @@
       "url": "https://www.bbc.co.uk/sport/football/videos/cmn55rd2pvp2o?at_medium=RSS&at_campaign=rss",
       "summary": "Enzo Maresca admits he is considering Gianluigi Donnarumma's future as Manchester City's starting goalkeeper, after the Italian made another mistake which led to a goal during his side's 2-1 win over Newcastle United in the Premier League.",
       "published_at": "Sat, 26 Dec 2026 23:02:03 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "The referee 'panicked' - Iraola critical over Hull equaliser",
-      "url": "https://www.bbc.co.uk/sport/football/videos/c3ewwx9d49nlo?at_medium=RSS&at_campaign=rss",
-      "summary": "Andoni Iraola is unhappy with a decision to force Joe Gomez off the pitch after play was stopped when the Liverpool defender was fouled - with Hull then equalising as the visitors were down to 10 men.",
-      "published_at": "Sat, 26 Dec 2026 20:22:07 GMT",
       "source": "BBC Sport"
     }
   ],
@@ -304,7 +304,7 @@
           "ga": 22,
           "gd": 12,
           "points": 34,
-          "form": "WDDWD",
+          "form": "WWDDW",
           "live": false,
           "zone": {
             "key": "cl",
@@ -324,7 +324,7 @@
           "ga": 11,
           "gd": 25,
           "points": 33,
-          "form": "WWDDL",
+          "form": "WWWDD",
           "live": false,
           "zone": {
             "key": "cl",
@@ -344,7 +344,7 @@
           "ga": 17,
           "gd": 7,
           "points": 30,
-          "form": "WDLWD",
+          "form": "DWDLW",
           "live": false,
           "zone": {
             "key": "cl",
@@ -364,7 +364,7 @@
           "ga": 23,
           "gd": 8,
           "points": 28,
-          "form": "WWDWD",
+          "form": "WWWDW",
           "live": false,
           "zone": {
             "key": "el",
@@ -384,7 +384,7 @@
           "ga": 14,
           "gd": 8,
           "points": 27,
-          "form": "WDWLW",
+          "form": "LWDWL",
           "live": false,
           "zone": null
         },
@@ -400,7 +400,7 @@
           "ga": 17,
           "gd": 12,
           "points": 26,
-          "form": "LWDDW",
+          "form": "DLWDD",
           "live": false,
           "zone": null
         },
@@ -416,7 +416,7 @@
           "ga": 17,
           "gd": 6,
           "points": 25,
-          "form": "LWDWD",
+          "form": "DLWDW",
           "live": false,
           "zone": null
         },
@@ -432,7 +432,7 @@
           "ga": 23,
           "gd": 3,
           "points": 25,
-          "form": "WWLWW",
+          "form": "LWWLW",
           "live": false,
           "zone": null
         },
@@ -464,7 +464,7 @@
           "ga": 17,
           "gd": 1,
           "points": 23,
-          "form": "LLDDD",
+          "form": "WLLDD",
           "live": false,
           "zone": null
         },
@@ -480,7 +480,7 @@
           "ga": 23,
           "gd": -1,
           "points": 23,
-          "form": "DLLDW",
+          "form": "LDLLD",
           "live": false,
           "zone": null
         },
@@ -512,7 +512,7 @@
           "ga": 25,
           "gd": -7,
           "points": 18,
-          "form": "LLDLD",
+          "form": "LLLDL",
           "live": false,
           "zone": null
         },
@@ -528,7 +528,7 @@
           "ga": 25,
           "gd": -9,
           "points": 17,
-          "form": "DDWLL",
+          "form": "WDDWL",
           "live": false,
           "zone": null
         },
@@ -560,7 +560,7 @@
           "ga": 27,
           "gd": -12,
           "points": 13,
-          "form": "LLDDL",
+          "form": "LLLDD",
           "live": false,
           "zone": null
         },
@@ -576,7 +576,7 @@
           "ga": 35,
           "gd": -17,
           "points": 13,
-          "form": "LLLLD",
+          "form": "DLLLL",
           "live": false,
           "zone": {
             "key": "rel",
@@ -2428,16 +2428,7 @@
       "position": 1,
       "points": 35,
       "played": 14,
-      "form": {
-        "matches": 5,
-        "won": 5,
-        "drawn": 0,
-        "lost": 0,
-        "goals_for": 10,
-        "goals_against": 2,
-        "points_per_match": 3.0,
-        "sequence": "WWWWW"
-      },
+      "form": null,
       "fixtures": []
     },
     {
@@ -2915,6 +2906,15 @@
       "published_at": "2026-12-27T00:02:33Z"
     },
     {
+      "id": 1046945,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=yGCFDS5cReI",
+      "title": "Newcastle 1 - 2 Man City",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/yGCFDS5cReI/maxresdefault.jpg",
+      "published_at": "2026-12-27T00:01:57Z"
+    },
+    {
       "id": 1046910,
       "type": "video",
       "url": "https://www.youtube.com/watch?v=wXlG0xxO1PQ",
@@ -2939,6 +2939,15 @@
       "title": "MK Dons 3 - 1 Leyton Orient — Full Highlights",
       "text": "Full Highlights",
       "thumbnail": "https://i.ytimg.com/vi/eLBJJZEfX4o/maxresdefault.jpg",
+      "published_at": "2026-12-27T00:00:14Z"
+    },
+    {
+      "id": 1046942,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=_qXL1Z3g4i4",
+      "title": "MK Dons 3 - 1 Leyton Orient",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/_qXL1Z3g4i4/maxresdefault.jpg",
       "published_at": "2026-12-27T00:00:14Z"
     },
     {
@@ -2969,6 +2978,15 @@
       "published_at": "2026-12-26T23:23:25Z"
     },
     {
+      "id": 1046948,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=uomGviYj_HM",
+      "title": "Stevenage 0 - 3 Reading",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/uomGviYj_HM/maxresdefault.jpg",
+      "published_at": "2026-12-26T23:23:25Z"
+    },
+    {
       "id": 1046913,
       "type": "video",
       "url": "https://www.youtube.com/watch?v=cNv_vQWETMM",
@@ -2985,51 +3003,6 @@
       "text": "Full Highlights",
       "thumbnail": "https://i.ytimg.com/vi/oD7sphuj0S8/maxresdefault.jpg",
       "published_at": "2026-12-26T22:29:17Z"
-    },
-    {
-      "id": 1046906,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=PaZZmysauqk",
-      "title": "Yeovil 3 - 0 Sutton — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/PaZZmysauqk/maxresdefault.jpg",
-      "published_at": "2026-12-26T22:15:19Z"
-    },
-    {
-      "id": 1046905,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=Ia_kBvGV0Pk",
-      "title": "Shrewsbury 0 - 1 Swindon — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/Ia_kBvGV0Pk/hqdefault.jpg",
-      "published_at": "2026-12-26T22:10:17Z"
-    },
-    {
-      "id": 1046903,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=9QmNwewLzmM",
-      "title": "Newcastle 1 - 2 Man City — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/9QmNwewLzmM/maxresdefault.jpg",
-      "published_at": "2026-12-26T22:04:24Z"
-    },
-    {
-      "id": 1046899,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=Msq97VqzyLU",
-      "title": "Livingston 3 - 2 Stenhousemuir — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/Msq97VqzyLU/maxresdefault.jpg",
-      "published_at": "2026-12-26T22:00:39Z"
-    },
-    {
-      "id": 1046902,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=pqGhba_SoDQ",
-      "title": "Dunfermline 1 - 0 Raith Rovers — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/pqGhba_SoDQ/maxresdefault.jpg",
-      "published_at": "2026-12-26T21:59:50Z"
     }
   ],
   "tweets": [
@@ -3284,16 +3257,153 @@
       "date": "2026-12-24"
     }
   ],
-  "pulse": [],
+  "pulse": [
+    {
+      "id": 657567,
+      "league": "Emperor Cup",
+      "home": "Kashima Antlers",
+      "away": "Yokohama FC",
+      "home_score": 1,
+      "away_score": 0,
+      "status": "inprogress",
+      "period": "2nd_half",
+      "moments": [
+        {
+          "id": "e67f7c15da3a7d77",
+          "minute": 58,
+          "type": "goal",
+          "team": "home",
+          "player": "A. Motosuna",
+          "text": "Goal! Kashima Antlers 1-0 Yokohama FC. A. Motosuna (Kashima Antlers) scores."
+        },
+        {
+          "id": "f4fc89adb0ae903e",
+          "minute": 46,
+          "type": "period_start",
+          "team": "",
+          "player": "",
+          "text": "The second half is under way."
+        },
+        {
+          "id": "8f22f83fcdb42d35",
+          "minute": 45,
+          "type": "period_end",
+          "team": "",
+          "player": "",
+          "text": "Half-time. Kashima Antlers 0-0 Yokohama FC."
+        },
+        {
+          "id": "275ba4d537711c8f",
+          "minute": 1,
+          "type": "period_start",
+          "team": "",
+          "player": "",
+          "text": "Kick-off: Kashima Antlers vs Yokohama FC."
+        }
+      ]
+    },
+    {
+      "id": 607453,
+      "league": "A-League Men",
+      "home": "Melbourne City",
+      "away": "Auckland FC",
+      "home_score": 1,
+      "away_score": 0,
+      "status": "inprogress",
+      "period": "halftime",
+      "moments": [
+        {
+          "id": "ffddcfd30f870d8a",
+          "minute": 45,
+          "type": "added_time",
+          "team": "",
+          "player": "",
+          "text": "2 minutes of added time."
+        },
+        {
+          "id": "8f22f83fcdb42d35",
+          "minute": 45,
+          "type": "period_end",
+          "team": "",
+          "player": "",
+          "text": "Half-time. Melbourne City 1-0 Auckland FC."
+        },
+        {
+          "id": "e26312d59662eca8",
+          "minute": 44,
+          "type": "substitution",
+          "team": "home",
+          "player": "M. Memeti",
+          "text": "Substitution, Melbourne City: R. Ballah comes on for M. Memeti."
+        },
+        {
+          "id": "9ca0d536bafaf2a6",
+          "minute": 42,
+          "type": "corner",
+          "team": "away",
+          "player": "",
+          "text": "Corner, Auckland FC."
+        },
+        {
+          "id": "c0f1985f4299fd9b",
+          "minute": 36,
+          "type": "corner",
+          "team": "home",
+          "player": "",
+          "text": "Corner, Melbourne City."
+        },
+        {
+          "id": "854b259fc4b104e6",
+          "minute": 36,
+          "type": "shot_missed",
+          "team": "home",
+          "player": "M. Memeti",
+          "text": "Attempt missed. M. Memeti (Melbourne City), right-footed shot. xG 0.26."
+        },
+        {
+          "id": "84353196318d3e88",
+          "minute": 32,
+          "type": "shot_blocked",
+          "team": "away",
+          "player": "L. Bayliss",
+          "text": "Attempt blocked. L. Bayliss (Auckland FC), right-footed shot from a set piece. xG 0.02."
+        },
+        {
+          "id": "0dec010bda1c4deb",
+          "minute": 28,
+          "type": "shot_missed",
+          "team": "home",
+          "player": "E. Marcondes",
+          "text": "Attempt missed. E. Marcondes (Melbourne City), right-footed shot from a free kick. xG 0.05."
+        },
+        {
+          "id": "e8c87ede605fd42f",
+          "minute": 25,
+          "type": "shot_blocked",
+          "team": "home",
+          "player": "A. Mabil",
+          "text": "Attempt blocked. A. Mabil (Melbourne City), right-footed shot. xG 0.10."
+        },
+        {
+          "id": "ee3bec2bc31f83ef",
+          "minute": 25,
+          "type": "shot_blocked",
+          "team": "home",
+          "player": "A. Behich",
+          "text": "Attempt blocked. A. Behich (Melbourne City), right-footed shot. xG 0.09."
+        }
+      ]
+    }
+  ],
   "counts": {
     "headlines": 20,
     "players": 12,
     "leagues": 5,
     "teams": 25,
-    "videos": 27,
+    "videos": 18,
     "tweets": 20,
     "transfers": 30,
-    "pulse_matches": 0,
-    "pulse_moments": 0
+    "pulse_matches": 2,
+    "pulse_moments": 14
   }
 }
