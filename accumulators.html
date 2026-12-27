@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eaf5f4">
+<title>Accumulators | SportsPredict</title>
+<meta name="description" content="Explore data-backed football accumulator ideas with live fixture odds and stake return estimates.">
+<style>
+:root{color-scheme:light;--bg:#eef7f5;--surface:#fff;--surface2:#f4faf9;--ink:#163943;--muted:#6b8387;--line:#d8e8e4;--teal:#087e83;--gold:#efb632;--blue:#176b98;--shadow:0 12px 34px rgba(23,62,65,.07)}
+html[data-theme=dark]{color-scheme:dark;--bg:#0c1d29;--surface:#142b38;--surface2:#193543;--ink:#eff8f7;--muted:#a9c0c1;--line:#31505a;--teal:#72dfd0;--gold:#f1bf4b;--blue:#8bd1f5;--shadow:0 12px 34px rgba(0,0,0,.18)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}.wrap{width:min(1180px,calc(100% - 32px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.head{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:1.25rem;font-weight:950;letter-spacing:-.04em;text-decoration:none;color:var(--ink)}.brand span{color:var(--teal)}nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}nav a{color:var(--muted);text-decoration:none;font-size:.86rem;font-weight:800}nav a.active,nav a:hover{color:var(--teal)}.theme{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:8px 12px;font-weight:800;cursor:pointer}
+main{padding:36px 0 70px}.hero{padding:28px;border:1px solid var(--line);border-radius:24px;background:radial-gradient(circle at 88% 5%,rgba(8,126,131,.14),transparent 35%),linear-gradient(135deg,var(--surface),var(--surface2));box-shadow:var(--shadow)}.eyebrow{color:var(--teal);font-weight:950;letter-spacing:.14em;font-size:.7rem;text-transform:uppercase;margin:0 0 8px}.hero h1{font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.055em;line-height:1.05;margin:0}.hero p{max-width:720px;color:var(--muted);margin:12px 0 0}.status{margin:18px 0 0;display:flex;align-items:center;gap:9px;color:var(--muted);font-size:.82rem}.dot{width:8px;height:8px;border-radius:50%;background:#d69c2c}.dot.live{background:#159a71;box-shadow:0 0 0 4px rgba(21,154,113,.12)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:22px 0}.type-card{padding:18px;border:1px solid var(--line);border-radius:17px;background:var(--surface);box-shadow:var(--shadow);cursor:pointer;text-align:left;color:var(--ink);transition:transform .18s,border-color .18s}.type-card:hover{transform:translateY(-2px);border-color:var(--teal)}.type-card.active{border:2px solid var(--teal);padding:17px;background:linear-gradient(145deg,var(--surface),var(--surface2))}.type-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.type-icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--surface2);font-size:1.25rem}.count{font-size:.68rem;font-weight:900;color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--surface));border-radius:999px;padding:5px 8px}.type-card h2{font-size:1rem;margin:13px 0 4px}.type-card p{font-size:.78rem;color:var(--muted);margin:0;min-height:38px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}.panel-head{padding:22px 24px 16px;display:flex;justify-content:space-between;align-items:flex-start;gap:15px;border-bottom:1px solid var(--line)}.panel-head h2{font-size:1.45rem;letter-spacing:-.035em;margin:0}.panel-head p{color:var(--muted);margin:5px 0 0;font-size:.86rem}.tag{white-space:nowrap;border-radius:999px;padding:7px 10px;background:color-mix(in srgb,var(--teal) 11%,var(--surface));color:var(--teal);font-weight:900;font-size:.68rem}.content{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(270px,.75fr)}.picks{padding:12px 22px}.pick{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.pick:last-child{border:0}.teamlogos{display:flex;align-items:center}.teamlogos img{width:26px;height:26px;object-fit:contain}.teamlogos img+img{margin-left:-4px}.match{min-width:0}.match strong{display:block;font-size:.87rem;line-height:1.3}.match small{display:block;color:var(--muted);font-size:.72rem;margin-top:4px}.market{display:inline-block;margin-top:5px;padding:3px 7px;border-radius:6px;background:var(--surface2);color:var(--teal);font-size:.63rem;font-weight:900}.price{padding:7px 10px;border:1px solid color-mix(in srgb,var(--teal) 25%,var(--line));background:color-mix(in srgb,var(--teal) 9%,var(--surface));border-radius:9px;color:var(--teal);font-weight:950;font-variant-numeric:tabular-nums}
+.summary{padding:22px;background:var(--surface2);border-left:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:9px}.summary small{color:var(--muted);font-weight:800}.total{font-size:2.7rem;line-height:1;color:var(--teal);font-weight:1000;letter-spacing:-.06em;font-variant-numeric:tabular-nums}.summary label{display:block;text-align:center;font-size:.72rem;color:var(--muted);font-weight:900}.stake{margin-top:8px;width:100%;max-width:190px;text-align:center;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:900 1.1rem inherit;font-size:1.1rem;font-weight:900}.returns{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:5px}.returns div{padding:10px 7px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}.returns span{display:block;font-size:.65rem;color:var(--muted);font-weight:800}.returns strong{display:block;color:var(--teal);font-size:.95rem;margin-top:3px}.disclaimer{margin:0;padding:14px 22px;border-top:1px solid var(--line);color:var(--muted);font-size:.72rem}.empty{padding:32px 16px;text-align:center;color:var(--muted)}.loading{opacity:.65}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content{grid-template-columns:1fr}.summary{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:560px){.wrap{width:min(100% - 22px,1180px)}.head{padding:10px 0;align-items:flex-start;flex-direction:column;gap:7px}nav{gap:12px}nav a{font-size:.76rem}.hero{padding:22px 18px;border-radius:18px}.grid{gap:9px;margin:14px 0}.type-card{padding:13px;border-radius:14px}.type-card.active{padding:12px}.type-card p{font-size:.7rem;min-height:50px}.type-card h2{font-size:.88rem}.type-icon{width:34px;height:34px}.panel-head{padding:18px 15px}.picks{padding:8px 14px}.pick{grid-template-columns:27px minmax(0,1fr) auto;gap:8px}.teamlogos img{width:23px;height:23px}.match strong{font-size:.79rem}.match small{font-size:.66rem}.price{font-size:.76rem;padding:6px 8px}.summary{padding:20px 14px}.total{font-size:2.45rem}}
+</style></head>
+<body>
+<header><div class="wrap head"><a class="brand" href="index.html">Sports<span>Predict</span></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="match-intelligence.html">All Predictions</a><a class="active" href="accumulators.html" aria-current="page">Accumulators</a><a href="football-radar.html">Football Radar</a><a href="index.html#today-insights">Insights</a></nav><button class="theme" id="theme-toggle" type="button">☾ Dark mode</button></div></header>
+<main class="wrap">
+<section class="hero"><p class="eyebrow">Your football multiples hub</p><h1>Accumulators</h1><p>Explore different match combinations, from longer weekly slips to focused daily picks. Every selection is drawn from the latest available fixture and bookmaker odds data.</p><div class="status"><span class="dot" id="feed-dot"></span><span id="feed-status">Connecting to fixture and odds feeds…</span></div></section>
+<div class="grid" id="type-grid">
+<button class="type-card active" data-type="weekly"><div class="type-top"><span class="type-icon">🗓️</span><span class="count">15+ MATCHES</span></div><h2>Weekly Accumulator</h2><p>A long-form multiple built from upcoming fixtures across the next seven days.</p></button>
+<button class="type-card" data-type="daily"><div class="type-top"><span class="type-icon">⚽</span><span class="count">7 MATCHES</span></div><h2>Daily 7</h2><p>Seven selected match-result picks for today's football schedule.</p></button>
+<button class="type-card" data-type="btts"><div class="type-top"><span class="type-icon">🥅</span><span class="count">BTTS YES / NO</span></div><h2>BTTS Multiple</h2><p>Both Teams To Score selections, with Yes or No chosen per match.</p></button>
+<button class="type-card" data-type="mixed"><div class="type-top"><span class="type-icon">🎯</span><span class="count">MIXED MARKETS</span></div><h2>Mixed Accumulator</h2><p>A varied combination of match result, goals and BTTS markets.</p></button>
+<button class="type-card" data-type="high"><div class="type-top"><span class="type-icon">🚀</span><span class="count">3 MATCHES</span></div><h2>High Odds 3</h2><p>Three higher-priced outcomes for a bigger combined-odds target.</p></button>
+<button class="type-card" data-type="safer"><div class="type-top"><span class="type-icon">🛡️</span><span class="count">LOWER ODDS</span></div><h2>Today's Safer Picks</h2><p>Shorter-priced selections. Lower odds do not mean guaranteed wins.</p></button>
+<button class="type-card" data-type="weekend"><div class="type-top"><span class="type-icon">🏟️</span><span class="count">WEEKEND</span></div><h2>Weekend Specials</h2><p>A weekend-only shortlist when enough verified fixtures are available.</p></button>
+</div>
+<section class="panel" aria-live="polite"><div class="panel-head"><div><p class="eyebrow" id="panel-eyebrow">LONG-RANGE MULTIPLE</p><h2 id="panel-title">Weekly Accumulator</h2><p id="panel-subtitle">At least 15 fixtures · Upcoming seven days</p></div><span class="tag" id="pick-count">BUILDING PICKS</span></div><div class="content"><div class="picks" id="pick-list"><div class="empty">Loading fixtures and verified odds…</div></div><aside class="summary"><small>COMBINED ODDS</small><strong class="total" id="combined">—</strong><label for="stake">Stake amount · KSh<input id="stake" class="stake" type="number" min="1" step="1" value="100" inputmode="numeric"></label><div class="returns"><div><span>POTENTIAL RETURN</span><strong id="return">—</strong></div><div><span>POTENTIAL PROFIT</span><strong id="profit">—</strong></div></div><small id="kickoff">First kick-off · —</small></aside></div><p class="disclaimer" id="disclaimer">Selections are estimates based on available bookmaker odds, not guarantees. Check team news, market rules and final prices before placing any bet.</p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let config=null,fixtures=[],teams=new Map(),leagues=new Map(),odds={},active='weekly',currentCombined=0;
+const types={
+ weekly:{title:'Weekly Accumulator',eyebrow:'LONG-RANGE MULTIPLE',subtitle:'At least 15 fixtures · Upcoming seven days',min:15,max:20,kind:'weekly'},
+ daily:{title:'Daily 7',eyebrow:'TODAY’S MATCHDAY MULTIPLE',subtitle:'Seven fixtures · Today in East Africa time',min:7,max:7,kind:'daily'},
+ btts:{title:'BTTS Multiple',eyebrow:'GOAL MARKET SPECIAL',subtitle:'Both Teams To Score · Yes or No',min:2,max:10,kind:'btts'},
+ mixed:{title:'Mixed Accumulator',eyebrow:'MULTI-MARKET COMBINATION',subtitle:'Match result, goals and BTTS markets',min:5,max:8,kind:'mixed'},
+ high:{title:'High Odds 3',eyebrow:'BIG-PRICE CHALLENGE',subtitle:'Three higher-priced selections',min:3,max:3,kind:'high'},
+ safer:{title:"Today's Safer Picks",eyebrow:'LOWER-PRICE SHORTLIST',subtitle:'Shorter-priced bookmaker favourites · Not risk-free',min:3,max:6,kind:'safer'},
+ weekend:{title:'Weekend Specials',eyebrow:'WEEKEND MATCHDAY',subtitle:'Weekend fixtures only · When available',min:3,max:8,kind:'weekend'}
+};
+function headers(){return {apikey:config.publishable_key,Authorization:'Bearer '+config.publishable_key}}
+async function get(path){const r=await fetch(config.url+'/rest/v1/'+path,{headers:headers(),cache:'no-store'});if(!r.ok)throw Error('Fixture database HTTP '+r.status);return r.json()}
+function dateParts(d){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Nairobi',year:'numeric',month:'2-digit',day:'2-digit'}).format(d).split('-').map(Number);return p}
+function startOfToday(){const [y,m,d]=dateParts(new Date());return new Date(Date.UTC(y,m-1,d)-3*3600000)}
+function fixtureTime(f){return new Date(f.kickoff)}
+function validFixture(f){const status=String(f.status||'').toUpperCase().replace(/[\s-]+/g,'_');return f.kickoff&&fixtureTime(f)>new Date()&&!/(LIVE|IN.?PLAY|IN_PROGRESS|^(1H|2H|HT|ET|FT|AET|PEN|PENALTIES)$|FINISHED|ENDED|COMPLETE|CANCEL|POSTPONED|ABANDONED)/.test(status)}
+function outcome(price,bookmakers,label,key,market){const p=Number(price),b=Number(bookmakers||0);return Number.isFinite(p)&&p>1&&b>0?{price:p,bookmakers:b,label,key,market}:null}
+function marketsFor(f){return odds[String(f.provider_id)]||odds[String(f.id)]||{}}
+function candidatesFor(type){
+ const now=new Date(),today=startOfToday(),tomorrow=new Date(today.getTime()+86400000),weekEnd=new Date(today.getTime()+7*86400000);
+ let fs=fixtures.filter(validFixture).filter(f=>fixtureTime(f)<weekEnd);
+ if(type==='daily')fs=fs.filter(f=>fixtureTime(f)>=today&&fixtureTime(f)<tomorrow);
+ if(type==='weekend')fs=fs.filter(f=>[0,6].includes(new Date(fixtureTime(f).toLocaleString('en-US',{timeZone:'Africa/Nairobi'})).getDay()));
+ const items=[];
+ for(const f of fs){
+  const m=marketsFor(f),one=m['1x2']||{},btts=m.btts||{},ou=m.over_under_15||{};
+  const opts=[
+   outcome(one.HOME?.price,one.HOME?.bookmaker_count,'1 · Home win','HOME','1X2'),
+   outcome(one.DRAW?.price,one.DRAW?.bookmaker_count,'X · Draw','DRAW','1X2'),
+   outcome(one.AWAY?.price,one.AWAY?.bookmaker_count,'2 · Away win','AWAY','1X2')
+  ].filter(Boolean).sort((a,b)=>a.price-b.price);
+  const bt=[outcome(btts.yes?.price,btts.yes?.bookmaker_count,'BTTS · Yes','YES','BTTS'),outcome(btts.no?.price,btts.no?.bookmaker_count,'BTTS · No','NO','BTTS')].filter(Boolean).sort((a,b)=>Math.abs(a.price-1.7)-Math.abs(b.price-1.7));
+  const goals=[outcome(ou.over?.price,ou.over?.bookmaker_count,'Over 1.5 goals','OVER','Goals'),outcome(ou.under?.price,ou.under?.bookmaker_count,'Under 1.5 goals','UNDER','Goals')].filter(Boolean);
+  let choice=null;
+  if(type==='btts')choice=bt[0]||null;
+  else if(type==='high')choice=[...opts,...bt,...goals].filter(x=>x.price>=2.4).sort((a,b)=>b.price-a.price)[0]||null;
+  else if(type==='safer')choice=[...opts,...bt,...goals].filter(x=>x.price>=1.12&&x.price<=1.5).sort((a,b)=>a.price-b.price)[0]||null;
+  else if(type==='mixed'){
+    const pool=[opts[0],bt[0],goals.find(x=>x.key==='OVER')].filter(Boolean);
+    choice=pool.sort((a,b)=>a.price-b.price)[0]||null;
+  }else choice=opts[0]||null;
+  if(choice)items.push({fixture:f,choice,home:teams.get(String(f.home_team_id))||{},away:teams.get(String(f.away_team_id))||{},league:leagues.get(String(f.league_id))||{}});
+ }
+ if(type==='high')items.sort((a,b)=>b.choice.price-a.choice.price);
+ else if(type==='safer')items.sort((a,b)=>a.choice.price-b.choice.price);
+ else items.sort((a,b)=>a.choice.price-b.choice.price);
+ const cfg=types[type];
+ return items.slice(0,cfg.max);
+}
+function logo(t){let u=t.logo_url;if(!u&&t.provider_id)u='https://sports.bzzoiro.com/img/team/'+encodeURIComponent(t.provider_id)+'/?bg=transparent';return u||''}
+function cash(v){return 'KSh '+Math.round(v).toLocaleString('en-KE')}
+function render(){
+ const cfg=types[active],items=candidatesFor(active),list=$('pick-list');$('panel-title').textContent=cfg.title;$('panel-eyebrow').textContent=cfg.eyebrow;$('panel-subtitle').textContent=cfg.subtitle;$('pick-count').textContent=items.length+' PICKS';
+ document.querySelectorAll('.type-card').forEach(b=>b.classList.toggle('active',b.dataset.type===active));
+ if(items.length<cfg.min){
+  list.innerHTML='<div class="empty">Not enough upcoming fixtures currently have verified odds for this accumulator. Found '+items.length+' eligible picks; '+cfg.min+' are required. Check again after the next odds refresh.</div>';
+  $('combined').textContent='—';$('return').textContent='—';$('profit').textContent='—';$('kickoff').textContent='First kick-off · —';currentCombined=0;return;
+ }
+ list.innerHTML=items.map(x=>{const h=x.home,a=x.away,lu=logo(h),au=logo(a);return '<div class="pick"><div class="teamlogos">'+(lu?'<img src="'+lu+'" alt="">':'⚽')+(au?'<img src="'+au+'" alt="">':'⚽')+'</div><div class="match"><strong>'+esc(h.name||'Home')+' v '+esc(a.name||'Away')+'</strong><span class="market">'+esc(x.choice.label)+'</span><small>'+esc(x.league.name||'Football')+' · '+x.choice.bookmakers+' bookmakers · '+fixtureTime(x.fixture).toLocaleString('en-KE',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Africa/Nairobi'})+'</small></div><strong class="price">'+x.choice.price.toFixed(2)+'</strong></div>'}).join('');
+ currentCombined=items.reduce((v,x)=>v*x.choice.price,1);$('combined').textContent=currentCombined.toFixed(2);$('kickoff').textContent='First kick-off · '+items.map(x=>fixtureTime(x.fixture)).sort((a,b)=>a-b)[0].toLocaleString('en-KE',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Africa/Nairobi'})+' EAT';updateCash();
+}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function updateCash(){const stake=Math.max(0,Number($('stake').value)||0),ret=stake*currentCombined;$('return').textContent=currentCombined?cash(ret):'—';$('profit').textContent=currentCombined?cash(ret-stake):'—'}
+async function load(){
+ try{
+  const [cr,or]=await Promise.all([fetch('data/supabase-public-config.json?'+Date.now(),{cache:'no-store'}),fetch('data/odds.json?'+Date.now(),{cache:'no-store'})]);
+  if(!cr.ok||!or.ok)throw Error('A required data feed is unavailable');
+  config=await cr.json();const payload=await or.json();odds=payload.odds||{};
+  if(!config.url||!config.publishable_key)throw Error('Database configuration is incomplete');
+  const now=new Date(),end=new Date(startOfToday().getTime()+7*86400000);
+  const q=new URLSearchParams({select:'id,provider_id,league_id,home_team_id,away_team_id,kickoff,status',kickoff:'gte.'+now.toISOString(),order:'kickoff.asc',limit:'1500'});
+  fixtures=await get('fixtures?'+q.toString());fixtures=fixtures.filter(f=>fixtureTime(f)<end);
+  const tids=[...new Set(fixtures.flatMap(f=>[String(f.home_team_id),String(f.away_team_id)]))],lids=[...new Set(fixtures.map(f=>String(f.league_id)))],inFilter=a=>'in.('+a.map(x=>String(x).replace(/[(),]/g,'')).join(',')+')';
+  const [tr,lr]=await Promise.all([tids.length?get('teams?'+new URLSearchParams({select:'id,provider_id,name,logo_url',id:inFilter(tids),limit:'1000'})):[],lids.length?get('leagues?'+new URLSearchParams({select:'id,name,country',id:inFilter(lids),limit:'500'})):[]]);
+  teams=new Map(tr.map(t=>[String(t.id),t]));leagues=new Map(lr.map(l=>[String(l.id),l]));
+  $('feed-dot').classList.add('live');const updated=payload.fetched_at?new Date(payload.fetched_at).toLocaleString('en-KE',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Nairobi'}):'latest cache';$('feed-status').textContent=fixtures.length+' upcoming fixtures loaded · Odds feed updated '+updated+' EAT';render();
+ }catch(e){$('feed-status').textContent='Could not load accumulator data: '+e.message;$('pick-list').innerHTML='<div class="empty">Fixture or odds data is temporarily unavailable. Please refresh shortly.</div>';$('pick-count').textContent='FEED UNAVAILABLE'}
+}
+document.querySelectorAll('.type-card').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.type;render()}));$('stake').addEventListener('input',updateCash);$('theme-toggle').addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';$('theme-toggle').textContent=dark?'☀ Light mode':'☾ Dark mode';try{localStorage.setItem('sp-theme',dark?'dark':'light')}catch(e){}});try{const saved=localStorage.getItem('sp-theme');if(saved){document.documentElement.dataset.theme=saved;$('theme-toggle').textContent=saved==='dark'?'☀ Light mode':'☾ Dark mode'}}catch(e){}load();setInterval(load,5*60*1000);
+</script></body></html>
