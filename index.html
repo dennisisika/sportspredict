@@ -3815,7 +3815,24 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
           match.league_country = league.country || "";
           return match;
         });
-        fetchedAt = rows.reduce((latest,row)=>!latest || String(row.updated_at||"")>String(latest)?row.updated_at:latest,null);
+        // Always merge the verified live feed: Supabase's local-day fixture query can
+        // be empty or omit matches whose kickoff falls outside the Nairobi date range.
+        try {
+          const feedResponse = await fetch("data/live.json?cache=" + Date.now(),{cache:"no-store"});
+          if(feedResponse.ok){
+            const feed = await feedResponse.json();
+            const liveEvents = feed?.provider_data?.events || feed?.events || [];
+            const liveMatches = liveEvents.filter(event => {
+              const status=String(event.status||"").toUpperCase().replace(/[^A-Z]/g,"");
+              return ["LIVE","INPROGRESS","INPLAY","1H","HT","2H","ET","AET","PEN","P","BREAK","PAUSED"].includes(status);
+            }).map(event => normaliseEvent(event));
+            const byId = new Map(cachedMatches.map(match=>[String(match.id),match]));
+            liveMatches.forEach(match=>byId.set(String(match.id),match));
+            cachedMatches = [...byId.values()];
+            fetchedAt = feed.fetched_at || fetchedAt;
+          }
+        } catch(feedError) { console.warn("Verified live feed could not be merged:",feedError); }
+        fetchedAt = fetchedAt || rows.reduce((latest,row)=>!latest || String(row.updated_at||"")>String(latest)?row.updated_at:latest,null);
         dataBadge.textContent = "TODAY'S SCORES";
         updateLeagueOptions();
         renderMatches();
