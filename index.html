@@ -435,6 +435,16 @@
     .popular-acc-price{padding:6px 10px;border:1px solid #ccece3;border-radius:8px;background:#e8f8f3;color:#087c70;font-size:.78rem;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
     .popular-acc-note{margin:10px 0 0;color:#71858a;font-size:.68rem;line-height:1.5}.popular-acc-summary{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:18px 16px;border-left:1px solid #e2eeeb;background:linear-gradient(160deg,#f4fbf8,#fff);text-align:center}
     .popular-acc-kickoff{font-size:.75rem;line-height:1.4;color:#617b80}.popular-acc-total{font-size:2.45rem;line-height:1.08;font-weight:900;color:#087c70;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.btts-acc-total-label{font-size:.58rem;letter-spacing:.14em;color:#71858a;font-weight:900}
+    .acc-cash-estimator{width:100%;max-width:245px;display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:7px 10px;padding:10px 11px;border:1px solid #dcece7;border-radius:10px;background:#fff;text-align:left}
+    .acc-cash-estimator label{display:grid;gap:4px;color:#71858a;font-size:.61rem;font-weight:800}
+    .acc-stake-input{width:100%;min-width:0;padding:7px 6px;border:1px solid #cbded9;border-radius:7px;background:#f8fcfb;color:#203c46;font:800 .78rem inherit;font-variant-numeric:tabular-nums}
+    .acc-cash-return{display:grid;gap:3px;text-align:right}.acc-cash-return span,.acc-profit-value{color:#71858a;font-size:.59rem;font-weight:700}
+    .acc-cash-return strong{color:#087c70;font-size:.98rem;font-weight:900;font-variant-numeric:tabular-nums}
+    .acc-profit-value{grid-column:1/-1;text-align:center;margin:0;color:#087c70}
+    html[data-theme="dark"] .acc-cash-estimator{background:#192f3c;border-color:#34515c}
+    html[data-theme="dark"] .acc-cash-estimator label,html[data-theme="dark"] .acc-cash-return span,html[data-theme="dark"] .acc-profit-value{color:#a8c0c0}
+    html[data-theme="dark"] .acc-stake-input{background:#142634;border-color:#45616a;color:#edf7f5}
+    html[data-theme="dark"] .acc-cash-return strong{color:#72e1d2}
     .popular-acc-bet,.popular-acc-join{width:100%;max-width:245px;min-height:40px;border:0;border-radius:9px;padding:10px 12px;font-size:.71rem;font-weight:900;letter-spacing:.035em;cursor:pointer}.popular-acc-bet{color:#27333a;background:linear-gradient(100deg,#ffd66b,#f5b942)}.popular-acc-join{color:#fff;background:linear-gradient(100deg,#0b9b8c,#16b8a6);opacity:.78;cursor:not-allowed}
     .popular-acc-status{min-height:13px;color:#71858a;font-size:.62rem}.popular-acc-empty{padding:15px;border:1px dashed #c9dfda;border-radius:9px;background:#f8fcfb;color:#647d81;font-size:.76rem;line-height:1.5}
     html[data-theme="dark"] .btts-accumulator-panel{background:linear-gradient(135deg,#173b42,#172b3c);border-color:#285b59}html[data-theme="dark"] .btts-acc-heading h3{color:#f0f8f6}html[data-theme="dark"] .btts-acc-subtitle,html[data-theme="dark"] .popular-acc-kickoff,html[data-theme="dark"] .popular-acc-note,html[data-theme="dark"] .btts-acc-total-label{color:#a8c0c0}
@@ -1898,7 +1908,7 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
         <div class="section-heading btts-acc-heading"><div><p class="eyebrow">Today's multiple</p><h3>BTTS Accumulator</h3><p class="btts-acc-subtitle">2–5 upcoming fixtures</p></div><span class="btts-acc-badge">⚽ 2–5 BTTS PICKS</span></div>
         <div class="popular-accumulator">
           <div class="popular-accumulator-picks"><div id="popular-acc-picks"><div class="popular-acc-empty">Finding upcoming matches with verified BTTS odds…</div></div><p class="popular-acc-note" id="popular-acc-note">Selections and prices are taken from the latest available odds feed.</p></div>
-          <div class="popular-acc-summary"><div class="popular-acc-kickoff" id="popular-acc-kickoff">Today's accumulator</div><strong class="popular-acc-total" id="popular-acc-total">—</strong><span class="btts-acc-total-label">COMBINED ODDS</span><div class="partner-button-stack accumulator-partner-buttons" aria-label="Accumulator and partner information"><button class="popular-acc-bet partner-placeholder-button" type="button" disabled> VIEW ACCUMULATOR </button><button class="popular-acc-join partner-placeholder-button" type="button" disabled> PARTNER INFO </button></div><p class="partner-availability-note" id="accumulator-sponsor-slot">Partner placement reserved · subject to required advertising approvals.</p></div>
+          <div class="popular-acc-summary"><div class="popular-acc-kickoff" id="popular-acc-kickoff">Today's accumulator</div><strong class="popular-acc-total" id="popular-acc-total">—</strong><span class="btts-acc-total-label">COMBINED ODDS</span><div class="acc-cash-estimator"><label>Stake (KSh)<input class="acc-stake-input" type="number" min="1" step="1" value="100" inputmode="numeric" aria-label="Stake amount in Kenyan shillings"></label><div class="acc-cash-return"><span>Potential return</span><strong class="acc-return-value">—</strong></div><small class="acc-profit-value">Potential profit: —</small></div><div class="partner-button-stack accumulator-partner-buttons" aria-label="Accumulator and partner information"><button class="popular-acc-bet partner-placeholder-button" type="button" disabled> VIEW ACCUMULATOR </button><button class="popular-acc-join partner-placeholder-button" type="button" disabled> PARTNER INFO </button></div><p class="partner-availability-note" id="accumulator-sponsor-slot">Partner placement reserved · subject to required advertising approvals.</p></div>
         </div>
       </section>
 
@@ -1924,7 +1934,7 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
         <div class="section-heading btts-acc-heading"><div><p class="eyebrow">Daily multiple</p><h3>Today’s Accumulator</h3><p class="btts-acc-subtitle">A curated set of 2–5 upcoming match picks</p></div><span class="btts-acc-badge">⚽ 2–5 PICKS</span></div>
         <div class="popular-accumulator">
           <div class="popular-accumulator-picks"><div id="popular-acc-picks"><div class="popular-acc-empty">Building an accumulator from available match markets…</div></div><p class="popular-acc-note" id="popular-acc-note">Selections and prices are taken from the latest available odds feed.</p></div>
-          <div class="popular-acc-summary"><div class="popular-acc-kickoff" id="popular-acc-kickoff">Today's accumulator</div><strong class="popular-acc-total" id="popular-acc-total">—</strong><span class="btts-acc-total-label">COMBINED ODDS</span><div class="partner-button-stack accumulator-partner-buttons" aria-label="Accumulator and partner information"><button class="popular-acc-bet partner-placeholder-button" type="button" disabled> VIEW ACCUMULATOR </button><button class="popular-acc-join partner-placeholder-button" type="button" disabled> PARTNER INFO </button></div><p class="partner-availability-note" id="accumulator-sponsor-slot">Partner placement reserved · subject to required advertising approvals.</p></div>
+          <div class="popular-acc-summary"><div class="popular-acc-kickoff" id="popular-acc-kickoff">Today's accumulator</div><strong class="popular-acc-total" id="popular-acc-total">—</strong><span class="btts-acc-total-label">COMBINED ODDS</span><div class="acc-cash-estimator"><label>Stake (KSh)<input class="acc-stake-input" type="number" min="1" step="1" value="100" inputmode="numeric" aria-label="Stake amount in Kenyan shillings"></label><div class="acc-cash-return"><span>Potential return</span><strong class="acc-return-value">—</strong></div><small class="acc-profit-value">Potential profit: —</small></div><div class="partner-button-stack accumulator-partner-buttons" aria-label="Accumulator and partner information"><button class="popular-acc-bet partner-placeholder-button" type="button" disabled> VIEW ACCUMULATOR </button><button class="popular-acc-join partner-placeholder-button" type="button" disabled> PARTNER INFO </button></div><p class="partner-availability-note" id="accumulator-sponsor-slot">Partner placement reserved · subject to required advertising approvals.</p></div>
         </div>
       </section>
 
@@ -2845,6 +2855,22 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
           row.append(makeLogo(item.home),makeLogo(item.away),match,price);picksEl.appendChild(row);
         });
         totalEl.textContent=combined.toFixed(2);
+        // Update the cash illustration wherever the accumulator summary is rendered.
+        document.querySelectorAll(".popular-acc-summary").forEach(summary=>{
+          const stakeInput=summary.querySelector(".acc-stake-input");
+          const returnValue=summary.querySelector(".acc-return-value");
+          const profitValue=summary.querySelector(".acc-profit-value");
+          if(!stakeInput||!returnValue||!profitValue)return;
+          const currency=value=>"KSh "+Math.round(value).toLocaleString("en-KE");
+          const updateCash=()=>{
+            const stake=Math.max(0,Number(stakeInput.value)||0);
+            const potentialReturn=stake*combined;
+            returnValue.textContent=currency(potentialReturn);
+            profitValue.textContent="Potential profit: "+currency(potentialReturn-stake);
+          };
+          stakeInput.oninput=updateCash;
+          updateCash();
+        });
         const earliest=selected.map(x=>new Date(x.fixture.kickoff)).sort((a,b)=>a-b)[0];
         kickoffEl.textContent="First kick-off · "+earliest.toLocaleString("en-KE",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit",timeZone:"Africa/Nairobi"})+" EAT";
         noteEl.textContent="BTTS selections across upcoming fixtures in the next seven days. Every displayed price is above 1.00 and backed by bookmaker data.";
