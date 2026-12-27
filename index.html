@@ -2817,8 +2817,8 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
         }
 
         const candidates=upcoming.filter(f=>{
-          const status=String(f.status||"").toUpperCase();
-          return f.kickoff&&new Date(f.kickoff)>new Date()&&!/LIVE|IN.?PLAY|(^|\\W)(1H|2H|HT|ET|FT|AET)(\\W|$)|FINISHED|ENDED|COMPLETE|CANCEL|POSTPONED|ABANDONED/.test(status);
+          const status=String(f.status||"").toUpperCase().replace(/[\\s-]+/g,"_");
+          return f.kickoff&&new Date(f.kickoff)>new Date()&&!/(LIVE|IN.?PLAY|IN_PROGRESS|^(1H|2H|HT|ET|FT|AET|PEN|PENALTIES)$|FINISHED|ENDED|COMPLETE|CANCEL|POSTPONED|ABANDONED)/.test(status);
         }).map(f=>{
           const league=leaguesById.get(String(f.league_id))||{},home=teamsById.get(String(f.home_team_id))||{},away=teamsById.get(String(f.away_team_id))||{};
           const odds=oddsMap[String(f.provider_id)]||oddsMap[String(f.id)]||{},choices=[];
@@ -2856,7 +2856,7 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
           picksEl.innerHTML='<div class="popular-acc-empty">Not enough upcoming fixtures currently have verified BTTS odds above 1.00. At least two eligible matches are needed for the Daily Multiple.</div>';
           totalEl.textContent="—";noteEl.textContent="Waiting for at least two upcoming fixtures with bookmaker-backed BTTS prices.";return;
         }
-        const badge=document.querySelector(".btts-acc-badge");if(badge)badge.textContent="⚽ "+selected.length+" PICKS";
+        const badge=document.querySelector(".btts-acc-badge");if(badge)badge.textContent="⚽ "+selected.length+" BTTS PICKS";
         const combined=selected.reduce((p,x)=>p*x.selectionPrice,1);picksEl.replaceChildren();
         selected.forEach(item=>{
           const row=document.createElement("div");row.className="popular-acc-pick";
