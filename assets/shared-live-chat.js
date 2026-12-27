@@ -82,6 +82,10 @@
   }
   if(chatPanel && livePanel && liveButton && chatButton){
     bindButton(liveButton,livePanel,chatPanel,chatButton);bindButton(chatButton,chatPanel,livePanel,liveButton);
+    const chatClose=document.getElementById('chat-toggle');
+    const liveClose=document.getElementById('live-close');
+    if(chatClose)chatClose.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();close(chatPanel,chatButton)},true);
+    if(liveClose)liveClose.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();close(livePanel,liveButton)},true);
     document.addEventListener('keydown',e=>{if(e.key==='Escape'){close(livePanel,liveButton);close(chatPanel,chatButton)}});
     // Normalise initial state and prevent hidden legacy drawer classes from blocking opening.
     close(livePanel,liveButton);close(chatPanel,chatButton);
