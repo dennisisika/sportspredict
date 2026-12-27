@@ -11,10 +11,10 @@
     .sp-dock{display:contents}
     .sp-dock-panel{position:fixed!important;z-index:1300!important;top:0!important;bottom:0!important;width:min(460px,92vw)!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;padding: max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))!important;display:flex!important;flex-direction:column!important;gap:12px!important;overflow:hidden!important;border-radius:0!important;background:var(--panel,#fff)!important;color:var(--text,#17202a)!important;border:1px solid var(--line,#dce3e8)!important;transition:transform .28s ease,visibility .28s ease!important}
     .sp-dock-live{left:0!important;right:auto!important;transform:translateX(-105%)!important}
-    .sp-dock-live.sp-open,.live-chat-overlay>.live-drawer.sp-open{transform:translateX(0)!important;visibility:visible!important;pointer-events:auto!important}
+    .sp-dock-live.sp-open,.live-chat-overlay>.live-drawer.sp-dock-panel.sp-open,.live-chat-overlay>.live-drawer.sp-dock-live.sp-open{transform:translateX(0)!important;translate:0 0!important;visibility:visible!important;pointer-events:auto!important;display:flex!important}
     .sp-dock-chat{right:0!important;left:auto!important;transform:translateX(105%)!important}
-    .sp-dock-chat.sp-open,.live-chat-overlay>.chat-panel.sp-open{transform:translateX(0)!important;visibility:visible!important;pointer-events:auto!important}
-    .sp-dock-panel:not(.sp-open){visibility:hidden!important;pointer-events:none!important}
+    .sp-dock-chat.sp-open,.live-chat-overlay>.chat-panel.sp-dock-panel.sp-open,.live-chat-overlay>.chat-panel.sp-dock-chat.sp-open{transform:translateX(0)!important;translate:0 0!important;visibility:visible!important;pointer-events:auto!important;display:flex!important}
+    .sp-dock-panel:not(.sp-open){visibility:hidden!important;pointer-events:none!important}\n    .live-chat-overlay>.live-drawer.sp-dock-panel:not(.sp-open),.live-chat-overlay>.chat-panel.sp-dock-panel:not(.sp-open){visibility:hidden!important;pointer-events:none!important}
     .sp-dock-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line,#ddd)}
     .sp-dock-head h3{margin:0;font-size:1.05rem}
     .sp-dock-close{font-size:1.35rem;min-width:38px;min-height:38px}
@@ -34,7 +34,7 @@
     .sp-dock-launcher{position:fixed!important;z-index:1400!important;bottom:max(14px,env(safe-area-inset-bottom))!important;top:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-height:48px!important;padding:8px 13px!important;max-width:46vw!important;border-radius:14px!important;box-shadow:0 8px 24px rgba(0,0,0,.22)!important}
     .sp-dock-live-btn{left:max(12px,env(safe-area-inset-left))!important;right:auto!important}
     .sp-dock-chat-btn{right:max(12px,env(safe-area-inset-right))!important;left:auto!important}
-    .sp-dock-launcher[hidden]{display:none!important}
+    .sp-dock-launcher[hidden]{display:flex!important;visibility:visible!important}
     @media(max-width:480px){.sp-dock-launcher{min-height:44px!important;padding:7px 10px!important;font-size:.72rem!important}.sp-dock-panel{width:100vw!important}}
   `;
   document.head.appendChild(style);
@@ -73,7 +73,8 @@
 
   function close(panel,button){panel.classList.remove('sp-open','is-open');panel.classList.add('is-closed');panel.setAttribute('aria-hidden','true');button.hidden=false;button.setAttribute('aria-expanded','false')}
   function open(panel,button,other,otherButton){
-    close(other,otherButton);panel.classList.remove('is-closed');panel.classList.add('sp-open','is-open');panel.setAttribute('aria-hidden','false');button.hidden=true;button.setAttribute('aria-expanded','true');
+    if(panel.classList.contains('sp-open')){close(panel,button);return;}
+    close(other,otherButton);panel.classList.remove('is-closed');panel.classList.add('sp-open','is-open');panel.setAttribute('aria-hidden','false');button.hidden=false;button.setAttribute('aria-expanded','true');
   }
   function bindButton(button,panel,other,otherButton){
     if(!button||!panel)return;
