@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-27T23:37:13.035504+00:00",
+  "fetched_at": "2026-12-28T03:20:13.821537+00:00",
   "headlines": [
     {
       "title": "Disasi header earns Palace deserved draw against Arsenal",
@@ -55,6 +55,13 @@
       "url": "https://www.bbc.co.uk/sport/football/articles/cqrkkej1kjmro?at_medium=RSS&at_campaign=rss",
       "summary": "Crystal Palace boss Thomas Frank praises his side's performance against Arsenal, but feels the Premier League leaders' goal should have been ruled out for handball.",
       "published_at": "Sun, 27 Dec 2026 23:01:46 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Who has made Troy's Premier League team of the week?",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c9kggrzydz8ko?at_medium=RSS&at_campaign=rss",
+      "summary": "After every round of Premier League matches this season, Troy Deeney gives us his team of the week. Do you agree with his choices?",
+      "published_at": "Sun, 27 Dec 2026 23:56:04 GMT",
       "source": "BBC Sport"
     },
     {
@@ -132,13 +139,6 @@
       "url": "https://www.bbc.co.uk/sport/football/articles/cxj00r620qvjo?at_medium=RSS&at_campaign=rss",
       "summary": "Andoni Iraola says referee Darren England made \"a lot of mistakes in a row\" leading up to Hull's equaliser against Liverpool.",
       "published_at": "Sat, 26 Dec 2026 21:16:32 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Rooney says Moyes criticism is unfair, but can he survive latest slump?",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cw8rrj268mdpo?at_medium=RSS&at_campaign=rss",
-      "summary": "Boos greeted the final whistle at Everton as they lost to Sunderland, extending their winless run to seven games, but can David Moyes turn things around?",
-      "published_at": "Sat, 26 Dec 2026 19:22:15 GMT",
       "source": "BBC Sport"
     }
   ],
@@ -284,7 +284,7 @@
           "ga": 15,
           "gd": 14,
           "points": 38,
-          "form": "WWDDD",
+          "form": "DWWDD",
           "live": false,
           "zone": {
             "key": "cl",
@@ -416,7 +416,7 @@
           "ga": 30,
           "gd": 3,
           "points": 26,
-          "form": "LDWWL",
+          "form": "WLDWW",
           "live": false,
           "zone": null
         },
@@ -496,7 +496,7 @@
           "ga": 23,
           "gd": -6,
           "points": 18,
-          "form": "WDDDW",
+          "form": "LWDDD",
           "live": false,
           "zone": null
         },
@@ -544,7 +544,7 @@
           "ga": 37,
           "gd": -19,
           "points": 16,
-          "form": "DLLWL",
+          "form": "LDLLW",
           "live": false,
           "zone": null
         },
@@ -560,7 +560,7 @@
           "ga": 35,
           "gd": -12,
           "points": 14,
-          "form": "LLWLL",
+          "form": "WLLWL",
           "live": false,
           "zone": null
         },
@@ -596,7 +596,7 @@
           "ga": 39,
           "gd": -16,
           "points": 13,
-          "form": "DWDLL",
+          "form": "DDWDL",
           "live": false,
           "zone": {
             "key": "rel",
@@ -2908,6 +2908,15 @@
   ],
   "videos": [
     {
+      "id": 1049189,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=wOeTJfEiYss",
+      "title": "Hearts 1 - 0 Hibernian — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/wOeTJfEiYss/maxresdefault.jpg",
+      "published_at": "2026-12-28T00:00:59Z"
+    },
+    {
       "id": 1049188,
       "type": "video",
       "url": "https://youtu.be/_CfUYsbJgWw",
@@ -2926,6 +2935,24 @@
       "published_at": "2026-12-27T23:04:02Z"
     },
     {
+      "id": 1049191,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=45dDyKgcnBQ&pp=ygUWQWwtTmFzc3IgMSAtIDIgQWwtV2FzbA%3D%3D",
+      "title": "Al-Nassr 1 - 2 Al-Wasl",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/45dDyKgcnBQ/hqdefault.jpg",
+      "published_at": "2026-12-27T23:02:44Z"
+    },
+    {
+      "id": 1049192,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=aiE04YBn27Y",
+      "title": "Crystal Palace 1 - 1 Arsenal",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/aiE04YBn27Y/maxresdefault.jpg",
+      "published_at": "2026-12-27T22:53:51Z"
+    },
+    {
       "id": 1049185,
       "type": "video",
       "url": "https://www.youtube.com/watch?v=xMWLOVyWnUY",
@@ -2942,6 +2969,15 @@
       "text": "Full Highlights",
       "thumbnail": "https://i.ytimg.com/vi/CBpqMoFFb0E/maxresdefault.jpg",
       "published_at": "2026-12-27T22:20:36Z"
+    },
+    {
+      "id": 1049193,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=WiiWvBNlrY4",
+      "title": "Coventry 1 - 3 Chelsea",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/WiiWvBNlrY4/maxresdefault.jpg",
+      "published_at": "2026-12-27T22:00:58Z"
     },
     {
       "id": 1049184,
@@ -3050,42 +3086,6 @@
       "text": "Full Highlights",
       "thumbnail": "https://i.ytimg.com/vi/CUaW9r7_mGA/maxresdefault.jpg",
       "published_at": "2026-12-27T18:33:28Z"
-    },
-    {
-      "id": 1049154,
-      "type": "video",
-      "url": "https://vsports.pt/vsports/vod/golo-felgueiras-mario-rivas-11-felgueiras-1-0-a-academica-135838",
-      "title": "Felgueiras 1 - 0 Académica",
-      "text": "11' Mario Rivas",
-      "thumbnail": "https://vsports-images.ams3.cdn.digitaloceanspaces.com/images/thumbnails/video/vsports/iiliga/2627/135838_1798395672_16_9_sponsor_1_1080p.jpeg",
-      "published_at": "2026-12-27T18:27:03Z"
-    },
-    {
-      "id": 1049179,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=KIvAUYPhBlY",
-      "title": "Pyramids 1 - 0 Zamalek",
-      "text": "6' Nasser Maher, Penalty",
-      "thumbnail": "https://i.ytimg.com/vi/KIvAUYPhBlY/hqdefault.jpg",
-      "published_at": "2026-12-27T18:18:17Z"
-    },
-    {
-      "id": 1048207,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=W4izVjsktO0",
-      "title": "Arezzo 1 - 1 Vicenza — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/W4izVjsktO0/maxresdefault.jpg",
-      "published_at": "2026-12-27T18:03:18Z"
-    },
-    {
-      "id": 1048204,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=ejiGLjGSbCI",
-      "title": "Südtirol 0 - 3 Carrarese — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/ejiGLjGSbCI/maxresdefault.jpg",
-      "published_at": "2026-12-27T18:03:05Z"
     }
   ],
   "tweets": [
@@ -3200,11 +3200,32 @@
   ],
   "transfers": [
     {
+      "id": 1310932,
+      "player": "Christian Molara",
+      "from": "Mezzolara",
+      "to": "SS Correggese Calcio 1948",
+      "date": "2026-12-27"
+    },
+    {
+      "id": 1310918,
+      "player": "Nikolay Zlatev",
+      "from": "Hanworth Villa",
+      "to": "Southend United U18",
+      "date": "2026-12-27"
+    },
+    {
       "id": 1310903,
       "player": "Alexis Strickland",
       "from": "Athlone Town FC",
       "to": "Real SC",
       "date": "2026-12-27"
+    },
+    {
+      "id": 1310922,
+      "player": "Gadafi Wahab",
+      "from": "Kitara FC",
+      "to": "Jamus SSC",
+      "date": "2026-12-26"
     },
     {
       "id": 1310910,
@@ -3298,6 +3319,13 @@
       "date": "2026-12-25"
     },
     {
+      "id": 1310936,
+      "player": "Jack Maher",
+      "from": "Nashville SC",
+      "to": "San Jose Earthquakes",
+      "date": "2026-12-24"
+    },
+    {
       "id": 1309901,
       "player": "Jadel Katongo",
       "from": "No team",
@@ -3309,34 +3337,6 @@
       "player": "Simone Fiore",
       "from": "FBC Gravina",
       "to": "Angri 1927",
-      "date": "2026-12-24"
-    },
-    {
-      "id": 1309868,
-      "player": "Marcos Camarda",
-      "from": "Santiago Wanderers",
-      "to": "Coquimbo Unido",
-      "date": "2026-12-24"
-    },
-    {
-      "id": 1308735,
-      "player": "Adrian Szynka",
-      "from": "Star Starachowice",
-      "to": "MKS Victoria Września",
-      "date": "2026-12-24"
-    },
-    {
-      "id": 1308701,
-      "player": "Nikola Petković",
-      "from": "Charlotte FC",
-      "to": "Seattle Sounders FC",
-      "date": "2026-12-24"
-    },
-    {
-      "id": 1308695,
-      "player": "Zein Farran",
-      "from": "Jwaaya FC",
-      "to": "Al-Ahed",
       "date": "2026-12-24"
     }
   ],
