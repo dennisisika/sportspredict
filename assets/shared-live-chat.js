@@ -30,23 +30,28 @@
     .sp-dock-scoreboard-hint{margin:0 0 7px;color:var(--muted,#667);font-size:.65rem}
     .sp-dock-league{display:flex;align-items:center;gap:10px;min-height:58px;padding:8px 11px;margin-top:8px;border-radius:10px 10px 0 0;background:#062b35;color:#eaf6f8}
     .sp-dock-league-logo{width:42px;height:42px;flex:0 0 42px;object-fit:contain;border-radius:9px;background:#fff;padding:3px}
+    .sp-dock-league-fallback{display:grid;place-items:center;font-size:1.45rem;line-height:1}
     .sp-dock-league-copy{display:grid;gap:3px;min-width:0}
     .sp-dock-league-name{font-size:.83rem;font-weight:850;letter-spacing:.02em}
     .sp-dock-league-country{display:flex;align-items:center;gap:7px;color:#c1d4d9;font-size:.67rem;font-weight:750;text-transform:uppercase}
     .sp-dock-league-flag{font-size:1rem;line-height:1}
-    .sp-dock-match{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:6px;padding:9px 10px;border:0;border-bottom:1px solid rgba(145,164,184,.16);border-radius:0;background:#020d12;color:#e6edf5}
+    .sp-dock-match{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(48px,auto) 26px;grid-template-rows:repeat(2,minmax(24px,auto));align-items:center;column-gap:10px;row-gap:5px;padding:9px 10px;border:0;border-bottom:1px solid rgba(145,164,184,.16);border-radius:0;background:#020d12;color:#e6edf5}
     .sp-dock-match:last-child{border-radius:0 0 9px 9px}
-    .sp-dock-match-teams{display:grid;gap:5px;min-width:0}
-    .sp-dock-team-row{display:grid;grid-template-columns:minmax(0,1fr) 24px;align-items:center;gap:10px;min-width:0}
+    .sp-dock-match-teams{display:contents}
+    .sp-dock-team-row{display:contents}
     .sp-dock-team{display:flex;align-items:center;gap:8px;min-width:0;width:100%;overflow:hidden;white-space:nowrap}
     .sp-dock-team img{width:22px;height:22px;flex:0 0 22px;object-fit:contain;display:block}
     .sp-dock-team-name{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.8rem;font-weight:600}
-    .sp-dock-match-centre{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;color:#e11d55;font-size:.67rem;font-weight:850;white-space:nowrap}
+    .sp-dock-match-centre{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:48px;color:#e11d55;font-size:.67rem;font-weight:850;white-space:nowrap}
     .sp-dock-match-status,.sp-dock-match-minute{font-size:.67rem;font-weight:850}
     .sp-dock-match-scores{display:contents}
-    .sp-dock-score{display:block;text-align:right;min-width:24px;color:#e11d55;font-size:.85rem;font-weight:900;font-variant-numeric:tabular-nums}
+    .sp-dock-score{display:block;grid-column:3;text-align:right;min-width:24px;color:#e11d55;font-size:.85rem;font-weight:900;font-variant-numeric:tabular-nums}
+    .sp-dock-team-row:first-child .sp-dock-team{grid-column:1;grid-row:1}
+    .sp-dock-team-row:last-child .sp-dock-team{grid-column:1;grid-row:2}
+    .sp-dock-team-row:first-child .sp-dock-score{grid-row:1}
+    .sp-dock-team-row:last-child .sp-dock-score{grid-row:2}
     .sp-dock-match.is-finished .sp-dock-match-centre,.sp-dock-match.is-finished .sp-dock-score{color:var(--muted,#94a3b8)}
-    @media(max-width:520px){.sp-dock-match{grid-template-columns:minmax(0,1fr);gap:6px;padding:9px 8px}.sp-dock-team-row{grid-template-columns:minmax(0,1fr) 22px;gap:7px}.sp-dock-team img{width:21px;height:21px;flex-basis:21px}.sp-dock-team-name{font-size:.76rem}.sp-dock-match-centre{font-size:.68rem}}
+    @media(max-width:520px){.sp-dock-match{grid-template-columns:minmax(0,1fr) minmax(42px,auto) 22px;column-gap:7px;row-gap:5px;padding:9px 8px}.sp-dock-team img{width:21px;height:21px;flex-basis:21px}.sp-dock-team-name{font-size:.76rem}.sp-dock-match-centre{min-width:42px;font-size:.68rem}}
     .sp-dock-goal{grid-column:1/-1;display:flex;align-items:center;gap:7px;margin-top:5px;padding:5px 8px;border:1px solid rgba(239,68,68,.58);border-radius:7px;background:linear-gradient(100deg,rgba(239,68,68,.2),rgba(239,68,68,.06));color:#ff9a9a;font-size:.69rem;font-weight:900;letter-spacing:.04em;animation:sp-goal-in .35s ease-out both}
     .sp-dock-score.has-scored{animation:sp-score-bounce .9s cubic-bezier(.2,.8,.2,1) both}
   .sp-dock-team-row.is-scoring{animation:sp-team-flash 1.15s ease-out both;border-radius:6px}
@@ -250,10 +255,11 @@
         const leagueText=leagueName.toLowerCase();
         const country=first.country_name||first.country||first.league_country||first.country_name_en||
           (leagueText.includes('nigeria')?'Nigeria':leagueText.includes('qatar')?'Qatar':leagueText.includes('saudi')?'Saudi Arabia':leagueText.includes('premier league')||leagueText.includes('championship')||leagueText.includes('national league')?'England':leagueText.includes('la liga')?'Spain':leagueText.includes('serie a')?'Italy':leagueText.includes('bundesliga')?'Germany':leagueText.includes('ligue 1')?'France':'');
-        const leagueLogo=first.league_logo||first.league_image||first.competition_logo||'';
+        const leagueLogo=first.league_logo||first.league_image||first.competition_logo||first.league?.logo||first.competition?.logo||'';
         const leagueHead=el('div','sp-dock-league');
-        if(leagueLogo){const img=document.createElement('img');img.className='sp-dock-league-logo';img.src=leagueLogo;img.alt='';img.loading='lazy';img.onerror=()=>img.remove();leagueHead.append(img);}
-        else leagueHead.append(el('span','sp-dock-league-logo','⚽'));
+        const logoFallback=el('span','sp-dock-league-logo sp-dock-league-fallback',flagFor(country));
+        if(leagueLogo){const img=document.createElement('img');img.className='sp-dock-league-logo';img.src=leagueLogo;img.alt='';img.loading='lazy';img.onerror=()=>{img.replaceWith(logoFallback);};leagueHead.append(img);}
+        else leagueHead.append(logoFallback);
         const copy=el('div','sp-dock-league-copy');
         copy.append(el('strong','sp-dock-league-name',leagueName));
         const countryLine=el('div','sp-dock-league-country');
