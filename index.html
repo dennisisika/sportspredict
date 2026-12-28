@@ -2533,7 +2533,7 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
               const status=document.createElement("span");status.className="match-status";status.textContent=section.key==="live"?displayMatchStatus(match.status,match.minute):"FT";centre.appendChild(status);
               if(section.key==="live"&&match.minute){const minute=document.createElement("span");minute.className="match-time";minute.textContent=match.minute;centre.appendChild(minute);}
               const scores=document.createElement("div");scores.className="match-scores";
-              const scoreValues=String(match.score||"— - —").split(/\\s*[-–:]\\s*/);
+              const scoreValues=String(match.score||"— - —").split(/\s*[-–:]\s*/);
               const hs=document.createElement("span");hs.textContent=scoreValues[0]||"—";const as=document.createElement("span");as.textContent=scoreValues[1]||"—";scores.append(hs,as);
               if(newlyScored.has(liveMatchKey(match)))scores.classList.add("has-scored");
               card.append(teams,centre,scores);
