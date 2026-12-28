@@ -23,27 +23,31 @@
     .sp-dock-list,.sp-dock-feed{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}
 
     .sp-dock-section-title{font-size:.72rem;font-weight:800;letter-spacing:.08em;color:var(--muted,#667);padding:8px 2px 2px}
-    .sp-dock-scoreboard{display:grid;grid-auto-rows:max-content;align-content:start;gap:7px}
-    .sp-dock-scoreboard-section{display:grid;gap:5px}
-    .sp-dock-scoreboard-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;color:var(--text,#17202a);font-size:.8rem;font-weight:850;letter-spacing:.04em}
+    .sp-dock-scoreboard{display:grid;grid-auto-rows:max-content;align-content:start;gap:12px}
+    .sp-dock-scoreboard-section{display:grid;gap:0}
+    .sp-dock-scoreboard-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 5px;color:var(--text,#17202a);font-size:.8rem;font-weight:850;letter-spacing:.04em}
     .sp-dock-scoreboard-heading span{display:grid;place-items:center;min-width:23px;height:22px;padding:0 6px;border-radius:999px;background:var(--surface-2,#edf2f7);color:var(--muted,#667);font-size:.68rem}
-    .sp-dock-scoreboard-hint{margin:0 0 3px;color:var(--muted,#667);font-size:.65rem}
-    .sp-dock-match{position:relative;padding:7px 9px;border:1px solid rgba(145,164,184,.22);border-radius:9px;background:#0a1725;color:#e6edf5}
-    .sp-dock-match-meta{display:flex;align-items:center;gap:6px;margin-bottom:5px;color:#94a3b8;font-size:.62rem;line-height:1.2}
-    .sp-dock-match-status{display:inline-flex;align-items:center;gap:6px;padding:3px 6px;border:1px solid rgba(53,208,127,.35);border-radius:999px;background:rgba(53,208,127,.09);color:#159957;font-size:.61rem;font-weight:850;letter-spacing:.035em;white-space:nowrap}
-    .sp-dock-match-status:before{content:'';width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(53,208,127,.12)}
-    .sp-dock-match.is-finished .sp-dock-match-status{color:var(--muted,#667);border-color:var(--line,#dce3e8);background:transparent}
-    .sp-dock-match.is-finished .sp-dock-match-status:before{background:var(--muted,#667);box-shadow:none}
-    .sp-dock-match-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(4px,.8vw,7px);font-size:.78rem;font-weight:600}
-    .sp-dock-team{display:flex;align-items:center;gap:clamp(4px,.8vw,7px);min-width:0;width:100%;overflow:hidden;white-space:nowrap}
-    .sp-dock-team.away{justify-content:flex-start;flex-direction:row-reverse}
-    .sp-dock-team img{width:clamp(16px,2vw,21px);height:clamp(16px,2vw,21px);flex:0 0 clamp(16px,2vw,21px);object-fit:contain;display:block}
-    .sp-dock-team-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .sp-dock-team.away .sp-dock-team-name{text-align:right}
-    .sp-dock-score{white-space:nowrap;font-size:.92rem;font-weight:850;font-variant-numeric:tabular-nums;color:#ef4444}
-    .sp-dock-score.has-scored{animation:sp-score-pop .9s cubic-bezier(.2,.8,.2,1);transform-origin:center}
-    .sp-dock-match.is-finished .sp-dock-score{color:var(--muted,#667)}
-    .sp-dock-goal{display:flex;align-items:center;gap:7px;margin-top:5px;padding:5px 8px;border:1px solid rgba(239,68,68,.58);border-radius:7px;background:linear-gradient(100deg,rgba(239,68,68,.2),rgba(239,68,68,.06));color:#dc2626;font-size:.69rem;font-weight:900;letter-spacing:.04em;animation:sp-goal-in .35s ease-out both}
+    .sp-dock-scoreboard-hint{margin:0 0 7px;color:var(--muted,#667);font-size:.65rem}
+    .sp-dock-league{display:flex;align-items:center;gap:10px;min-height:58px;padding:8px 11px;margin-top:8px;border-radius:10px 10px 0 0;background:#062b35;color:#eaf6f8}
+    .sp-dock-league-logo{width:42px;height:42px;flex:0 0 42px;object-fit:contain;border-radius:9px;background:#fff;padding:3px}
+    .sp-dock-league-copy{display:grid;gap:3px;min-width:0}
+    .sp-dock-league-name{font-size:.83rem;font-weight:850;letter-spacing:.02em}
+    .sp-dock-league-country{display:flex;align-items:center;gap:7px;color:#c1d4d9;font-size:.67rem;font-weight:750;text-transform:uppercase}
+    .sp-dock-league-flag{font-size:1rem;line-height:1}
+    .sp-dock-match{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto 26px;align-items:center;gap:10px;padding:9px 10px;border:0;border-bottom:1px solid rgba(145,164,184,.16);border-radius:0;background:#020d12;color:#e6edf5}
+    .sp-dock-match:last-child{border-radius:0 0 9px 9px}
+    .sp-dock-match-teams{display:grid;gap:5px;min-width:0}
+    .sp-dock-team{display:flex;align-items:center;gap:8px;min-width:0;width:100%;overflow:hidden;white-space:nowrap}
+    .sp-dock-team img{width:22px;height:22px;flex:0 0 22px;object-fit:contain;display:block}
+    .sp-dock-team-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.8rem;font-weight:600}
+    .sp-dock-match-centre{display:grid;justify-items:center;gap:3px;min-width:42px;color:#e11d55;font-size:.72rem;font-weight:850;white-space:nowrap}
+    .sp-dock-match-status{font-size:.67rem;font-weight:850}
+    .sp-dock-match-minute{font-size:.67rem;font-weight:850}
+    .sp-dock-match-scores{display:grid;justify-items:end;gap:5px;min-width:18px;color:#e11d55;font-size:.85rem;font-weight:900;font-variant-numeric:tabular-nums}
+    .sp-dock-match.is-finished .sp-dock-match-centre,.sp-dock-match.is-finished .sp-dock-match-scores{color:var(--muted,#94a3b8)}
+    .sp-dock-goal{grid-column:1/-1;display:flex;align-items:center;gap:7px;margin-top:5px;padding:5px 8px;border:1px solid rgba(239,68,68,.58);border-radius:7px;background:linear-gradient(100deg,rgba(239,68,68,.2),rgba(239,68,68,.06));color:#ff9a9a;font-size:.69rem;font-weight:900;letter-spacing:.04em;animation:sp-goal-in .35s ease-out both}
+    .sp-dock-score.has-scored{animation:sp-score-pop .9s cubic-bezier(.2,.8,.2,1)}
+    @media(max-width:520px){.sp-dock-match{grid-template-columns:minmax(0,1fr) auto 20px;gap:7px;padding:9px 8px}.sp-dock-team img{width:21px;height:21px;flex-basis:21px}.sp-dock-team-name{font-size:.76rem}.sp-dock-match-centre{min-width:35px;font-size:.68rem}.sp-dock-match-scores{font-size:.82rem}.sp-dock-league{min-height:54px}}
     .sp-dock-empty{padding:9px 2px;color:var(--muted,#667);font-size:.7rem}
     @keyframes sp-score-pop{0%{transform:scale(1);color:var(--text)}35%{transform:scale(1.35);color:#ff6b6b;text-shadow:0 0 16px rgba(239,68,68,.6)}100%{transform:scale(1);color:#ef4444}}
     @keyframes sp-goal-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
@@ -202,53 +206,77 @@
     node.append(el('span','sp-dock-team-name',team.name));
     return node;
   }
-  function eventKey(ev){return String(ev.id??ev.event_id??((teamData(ev,'home').name)+'-'+(teamData(ev,'away').name)));}
+  function countryCode(country){
+    const names={England:'GB',Scotland:'GB',Wales:'GB',Northern_Ireland:'GB',Spain:'ES',Italy:'IT',Germany:'DE',France:'FR',Portugal:'PT',Nigeria:'NG',Qatar:'QA',Saudi_Arabia:'SA',Kenya:'KE',Netherlands:'NL',Belgium:'BE',Turkey:'TR',Greece:'GR',Brazil:'BR',Argentina:'AR',Egypt:'EG',Morocco:'MA',South_Africa:'ZA',United_States:'US',USA:'US',Japan:'JP',Australia:'AU'};
+    const key=String(country||'').replace(/ /g,'_');
+    return names[key]||(/^[A-Z]{2}$/.test(key)?key:'');
+  }
+  function flagFor(country){
+    const code=countryCode(country);
+    return code?String.fromCodePoint(...[...code].map(ch=>127397+ch.charCodeAt(0))):'🌍';
+  }
+  function eventKey(ev){return String(ev.id??ev.event_id??(teamData(ev,'home').name+'-'+teamData(ev,'away').name));}
   function renderLive(){
     const filter=livePanel.querySelector('.sp-dock-tools select')?.value||'all';
     const events=currentLiveEvents.filter(ev=>liveSection(ev)!=='other'&&(filter==='all'||String(ev.league_name||ev.league||'Football')===filter));
     liveList.replaceChildren();
     const scoreboard=el('div','sp-dock-scoreboard');
     ['live','finished'].forEach(section=>{
-      const group=events.filter(ev=>liveSection(ev)===section);
+      const sectionEvents=events.filter(ev=>liveSection(ev)===section);
       const wrap=el('section','sp-dock-scoreboard-section');
       const heading=el('h4','sp-dock-scoreboard-heading',section==='live'?'LIVE GAMES':'FINISHED');
-      heading.append(el('span','',String(group.length)));
+      heading.append(el('span','',String(sectionEvents.length)));
       wrap.append(heading,el('p','sp-dock-scoreboard-hint',section==='live'?'Happening now':'Full-time results'));
-      if(!group.length)wrap.append(el('p','sp-dock-empty',section==='live'?'No matches are live right now.':'No finished matches yet.'));
-      group.sort((a,b)=>section==='live'?String(a.league_name||a.league||'').localeCompare(String(b.league_name||b.league||'')):new Date(b.event_date||b.kickoff||0)-new Date(a.event_date||a.kickoff||0));
-      group.forEach(ev=>{
-        const key=eventKey(ev),card=el('article','sp-dock-match'+(section==='finished'?' is-finished':''));
-        const league=String(ev.league_name||ev.league||'Football');
-        const meta=el('div','sp-dock-match-meta');
-        const status=section==='finished'?'FULL TIME':displayStatus(ev);
-        const statusNode=el('span','sp-dock-match-status',status);
-        meta.append(statusNode);
-        if(section==='live'&&(ev.current_minute??ev.minute)!=null&&String(ev.current_minute??ev.minute)!=='')meta.append(el('span','',String(ev.current_minute??ev.minute).replace(/[′']/g,'')+'′'));
-        meta.append(el('span','',league));
-        const row=el('div','sp-dock-match-row');
-        const home=teamData(ev,'home'),away=teamData(ev,'away');
-        const scoreText=String(ev.home_score??'—')+' - '+String(ev.away_score??'—');
-        const numeric=ev.home_score!=null&&ev.away_score!=null?[Number(ev.home_score),Number(ev.away_score)]:null;
-        const previous=previousLiveScores.get(key);
-        const scored=section==='live'&&numeric&&previous&&(numeric[0]>previous[0]||numeric[1]>previous[1]);
-        const score=el('span','sp-dock-score'+(scored?' has-scored':''),scoreText);
-        row.append(teamNode(ev,'home'),score,teamNode(ev,'away'));
-        card.append(meta,row);
-        if(scored){
-          const scorer=numeric[0]>previous[0]?home.name:away.name;
-          const alert={team:scorer,expires:Date.now()+10000};
-          activeGoalAlerts.set(key,alert);
-          card.append(el('div','sp-dock-goal','GOAL! '+scorer));
-          window.setTimeout(()=>{if(activeGoalAlerts.get(key)===alert){activeGoalAlerts.delete(key);renderLive();}},10000);
-        }else{
-          const alert=activeGoalAlerts.get(key);
-          if(section==='live'&&alert&&alert.expires>Date.now())card.append(el('div','sp-dock-goal','GOAL! '+alert.team));
-        }
-        if(numeric)previousLiveScores.set(key,numeric);
-        scoreboard.append(wrap);
-        wrap.append(card);
+      if(!sectionEvents.length)wrap.append(el('p','sp-dock-empty',section==='live'?'No matches are live right now.':'No finished matches yet.'));
+      const leagues=new Map();
+      sectionEvents.forEach(ev=>{
+        const name=String(ev.league_name||ev.league||'Other competitions');
+        if(!leagues.has(name))leagues.set(name,[]);
+        leagues.get(name).push(ev);
       });
-      if(!group.length)scoreboard.append(wrap);
+      [...leagues.entries()].sort((a,b)=>a[0].localeCompare(b[0])).forEach(([leagueName,leagueEvents])=>{
+        const first=leagueEvents[0];
+        const country=first.country_name||first.country||first.league_country||first.country_name_en||'';
+        const leagueLogo=first.league_logo||first.league_image||first.competition_logo||'';
+        const leagueHead=el('div','sp-dock-league');
+        if(leagueLogo){const img=document.createElement('img');img.className='sp-dock-league-logo';img.src=leagueLogo;img.alt='';img.loading='lazy';img.onerror=()=>img.remove();leagueHead.append(img);}
+        const copy=el('div','sp-dock-league-copy');
+        copy.append(el('strong','sp-dock-league-name',leagueName));
+        const countryLine=el('div','sp-dock-league-country');
+        countryLine.append(el('span','sp-dock-league-flag',flagFor(country)),el('span','',String(country||'Football').replace(/_/g,' ')));
+        copy.append(countryLine);leagueHead.append(copy);wrap.append(leagueHead);
+        leagueEvents.sort((a,b)=>new Date(a.event_date||a.kickoff||0)-new Date(b.event_date||b.kickoff||0));
+        leagueEvents.forEach(ev=>{
+          const key=eventKey(ev),card=el('article','sp-dock-match'+(section==='finished'?' is-finished':''));
+          const home=teamData(ev,'home'),away=teamData(ev,'away');
+          const teams=el('div','sp-dock-match-teams');
+          teams.append(teamNode(ev,'home'),teamNode(ev,'away'));
+          const centre=el('div','sp-dock-match-centre');
+          const minute=ev.current_minute??ev.minute??'';
+          centre.append(el('span','sp-dock-match-status',section==='finished'?'FT':displayStatus(ev)));
+          if(section==='live'&&minute!=='')centre.append(el('span','sp-dock-match-minute',String(minute).replace(/[′']/g,'')+'′'));
+          const scores=el('div','sp-dock-match-scores');
+          scores.append(el('span','',String(ev.home_score??'—')),el('span','',String(ev.away_score??'—')));
+          const numeric=ev.home_score!=null&&ev.away_score!=null?[Number(ev.home_score),Number(ev.away_score)]:null;
+          const previous=previousLiveScores.get(key);
+          const scored=section==='live'&&numeric&&previous&&(numeric[0]>previous[0]||numeric[1]>previous[1]);
+          if(scored)scores.classList.add('has-scored');
+          card.append(teams,centre,scores);
+          if(scored){
+            const scorer=numeric[0]>previous[0]?home.name:away.name;
+            const alert={team:scorer,expires:Date.now()+10000};
+            activeGoalAlerts.set(key,alert);
+            card.append(el('div','sp-dock-goal','⚽ GOAL! '+scorer));
+            window.setTimeout(()=>{if(activeGoalAlerts.get(key)===alert){activeGoalAlerts.delete(key);renderLive();}},10000);
+          }else{
+            const alert=activeGoalAlerts.get(key);
+            if(section==='live'&&alert&&alert.expires>Date.now())card.append(el('div','sp-dock-goal','⚽ GOAL! '+alert.team));
+          }
+          if(numeric)previousLiveScores.set(key,numeric);
+          wrap.append(card);
+        });
+      });
+      scoreboard.append(wrap);
     });
     liveList.append(scoreboard);
     if(currentFeedStamp)liveList.append(el('div','sp-dock-empty',currentFeedStamp));
