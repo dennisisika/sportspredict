@@ -28,8 +28,8 @@
     .sp-dock-scoreboard-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;color:var(--text,#17202a);font-size:.8rem;font-weight:850;letter-spacing:.04em}
     .sp-dock-scoreboard-heading span{display:grid;place-items:center;min-width:23px;height:22px;padding:0 6px;border-radius:999px;background:var(--surface-2,#edf2f7);color:var(--muted,#667);font-size:.68rem}
     .sp-dock-scoreboard-hint{margin:0 0 3px;color:var(--muted,#667);font-size:.65rem}
-    .sp-dock-match{position:relative;padding:7px 9px;border:1px solid var(--line,#dce3e8);border-radius:9px;background:var(--surface-2,#f7f9fb)}
-    .sp-dock-match-meta{display:flex;align-items:center;gap:6px;margin-bottom:5px;color:var(--muted,#667);font-size:.62rem;line-height:1.2}
+    .sp-dock-match{position:relative;padding:7px 9px;border:1px solid rgba(145,164,184,.22);border-radius:9px;background:#0a1725;color:#e6edf5}
+    .sp-dock-match-meta{display:flex;align-items:center;gap:6px;margin-bottom:5px;color:#94a3b8;font-size:.62rem;line-height:1.2}
     .sp-dock-match-status{display:inline-flex;align-items:center;gap:6px;padding:3px 6px;border:1px solid rgba(53,208,127,.35);border-radius:999px;background:rgba(53,208,127,.09);color:#159957;font-size:.61rem;font-weight:850;letter-spacing:.035em;white-space:nowrap}
     .sp-dock-match-status:before{content:'';width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(53,208,127,.12)}
     .sp-dock-match.is-finished .sp-dock-match-status{color:var(--muted,#667);border-color:var(--line,#dce3e8);background:transparent}
