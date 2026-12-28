@@ -236,10 +236,13 @@
       });
       [...leagues.entries()].sort((a,b)=>a[0].localeCompare(b[0])).forEach(([leagueName,leagueEvents])=>{
         const first=leagueEvents[0];
-        const country=first.country_name||first.country||first.league_country||first.country_name_en||'';
+        const leagueText=leagueName.toLowerCase();
+        const country=first.country_name||first.country||first.league_country||first.country_name_en||
+          (leagueText.includes('nigeria')?'Nigeria':leagueText.includes('qatar')?'Qatar':leagueText.includes('saudi')?'Saudi Arabia':leagueText.includes('premier league')||leagueText.includes('championship')||leagueText.includes('national league')?'England':leagueText.includes('la liga')?'Spain':leagueText.includes('serie a')?'Italy':leagueText.includes('bundesliga')?'Germany':leagueText.includes('ligue 1')?'France':'');
         const leagueLogo=first.league_logo||first.league_image||first.competition_logo||'';
         const leagueHead=el('div','sp-dock-league');
         if(leagueLogo){const img=document.createElement('img');img.className='sp-dock-league-logo';img.src=leagueLogo;img.alt='';img.loading='lazy';img.onerror=()=>img.remove();leagueHead.append(img);}
+        else leagueHead.append(el('span','sp-dock-league-logo','⚽'));
         const copy=el('div','sp-dock-league-copy');
         copy.append(el('strong','sp-dock-league-name',leagueName));
         const countryLine=el('div','sp-dock-league-country');
