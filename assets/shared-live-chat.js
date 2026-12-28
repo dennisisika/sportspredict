@@ -134,6 +134,7 @@
   }
 
   let currentLiveEvents=[];
+  let currentFeedStamp='';
   const previousLiveScores=new Map();
   const activeGoalAlerts=new Map();
   function liveSection(ev){
@@ -190,6 +191,7 @@
         liveList.append(card);
       });
     });
+    if(currentFeedStamp)liveList.prepend(el('div','sp-dock-empty',currentFeedStamp));
   }
   async function loadLive(){
     if(!liveList)return;
@@ -207,9 +209,9 @@
         select.replaceChildren(new Option('All leagues','all'),...leagues.map(name=>new Option(name,name)));
         select.value=leagues.includes(previous)?previous:'all';
       }
+      const stamp=data.fetched_at?new Date(data.fetched_at).toLocaleTimeString('en-KE',{timeZone:'Africa/Nairobi',hour:'2-digit',minute:'2-digit'}):'not available';
+      currentFeedStamp=currentLiveEvents.filter(ev=>liveSection(ev)!=='other').length+' games · Feed updated '+stamp+' EAT';
       renderLive();
-      const stamp=data.fetched_at?new Date(data.fetched_at).toLocaleTimeString('en-KE',{timeZone:'Africa/Nairobi',hour:'2-digit',minute:'2-digit'}):'';
-      liveList.prepend(el('div','sp-dock-empty',currentLiveEvents.filter(ev=>liveSection(ev)!=='other').length+' games · Feed updated '+stamp+' EAT'));
     }catch(err){liveList.replaceChildren(el('div','sp-dock-empty',err.message+' — try Refresh shortly.'))}
   }
   if(!existing){loadLive();window.setInterval(loadLive,60000);}
