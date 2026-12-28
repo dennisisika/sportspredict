@@ -2510,55 +2510,33 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
             const group = document.createElement("div");
             group.className = "match-group" + (section.key === "upcoming" ? " upcoming-time-list" : "");
             if (leagueName) {
-              const heading = document.createElement("h5");
-              heading.className = "match-group-heading";
-              heading.textContent = leagueName;
-              group.appendChild(heading);
+              const heading=document.createElement("div");heading.className="match-group-heading";
+              const mark=document.createElement("span");mark.className="match-league-mark";mark.textContent="⚽";
+              const copy=document.createElement("span");copy.className="match-league-copy";
+              const name=document.createElement("strong");name.textContent=leagueName;
+              const country=document.createElement("small");const lt=leagueName.toLowerCase();
+              const cn=lt.includes("nigeria")?"Nigeria":lt.includes("qatar")?"Qatar":lt.includes("saudi")?"Saudi Arabia":lt.includes("premier league")||lt.includes("championship")||lt.includes("national league")?"England":lt.includes("la liga")?"Spain":lt.includes("serie a")?"Italy":lt.includes("bundesliga")?"Germany":lt.includes("ligue 1")?"France":"";
+              country.textContent=(cn?countryFlag(cn)+"  "+cn:"🌍  Football");copy.append(name,country);heading.append(mark,copy);group.appendChild(heading);
             }
-            const groupMatches = document.createElement("div");
-            groupMatches.className = "match-group-matches";
-            leagueMatches.forEach(match => {
-              const card = document.createElement("article");
-              card.className = "match-card" + (section.key === "finished" ? " is-finished" : "");
-              const meta = document.createElement("div");
-              meta.className = "match-meta";
-              const status = document.createElement("span");
-              status.className = "match-status";
-              status.textContent = section.key === "live" ? displayMatchStatus(match.status,match.minute) : section.key === "finished" ? "FULL TIME" : formatKickoff(match.kickoff);
-              meta.appendChild(status);
-              if (section.key === "upcoming" && match.league) {
-                const league = document.createElement("span");
-                league.className = "match-league-label";
-                league.textContent = match.league;
-                meta.appendChild(league);
-              }
-              if (section.key === "live" && match.minute) {
-                const minute = document.createElement("span");
-                minute.className = "match-time";
-                minute.textContent = match.minute;
-                meta.appendChild(minute);
-              }
-              const row = document.createElement("div");
-              row.className = "match-row" + (section.key === "upcoming" ? " upcoming-fixture-row" : "");
-              const makeTeam = (name,team,teamId,side) => {
-                const node = document.createElement("div");
-                node.className = (side === "home" ? "team-home" : "team-away") + " live-team";
-                const logoSource = team && typeof team === "object" ? team : {provider_id:teamId};
-                const logo = safeLogo(resolveTeamLogo(logoSource,match,side),name + " crest");
-                if (logo) node.appendChild(logo);
-                const label = document.createElement("span");
-                label.className = "live-team-name";
-                label.textContent = name;
-                node.appendChild(label);
-                return node;
+            const groupMatches=document.createElement("div");groupMatches.className="match-group-matches";
+            leagueMatches.forEach(match=>{
+              const card=document.createElement("article");card.className="match-card"+(section.key==="finished"?" is-finished":"");
+              const teams=document.createElement("div");teams.className="match-teams-stack";
+              const makeTeam=(name,team,teamId,side)=>{
+                const node=document.createElement("div");node.className="live-team "+side;
+                const logoSource=team&&typeof team==="object"?team:{provider_id:teamId};
+                const logo=safeLogo(resolveTeamLogo(logoSource,match,side),name+" crest");if(logo)node.appendChild(logo);
+                const label=document.createElement("span");label.className="live-team-name";label.textContent=name;node.appendChild(label);return node;
               };
-              const home = makeTeam(match.home,match.home_team,match.home_team_id,"home");
-              const away = makeTeam(match.away,match.away_team,match.away_team_id,"away");
-              const score = document.createElement("span");
-              score.className = "score" + (newlyScored.has(liveMatchKey(match)) ? " has-scored" : "");
-              score.textContent = section.key === "upcoming" ? "VS" : match.score;
-              row.append(home,score,away);
-              card.append(meta,row);
+              teams.append(makeTeam(match.home,match.home_team,match.home_team_id,"home"),makeTeam(match.away,match.away_team,match.away_team_id,"away"));
+              const centre=document.createElement("div");centre.className="match-centre";
+              const status=document.createElement("span");status.className="match-status";status.textContent=section.key==="live"?displayMatchStatus(match.status,match.minute):"FT";centre.appendChild(status);
+              if(section.key==="live"&&match.minute){const minute=document.createElement("span");minute.className="match-time";minute.textContent=match.minute;centre.appendChild(minute);}
+              const scores=document.createElement("div");scores.className="match-scores";
+              const scoreValues=String(match.score||"— - —").split(/\\s*[-–:]\\s*/);
+              const hs=document.createElement("span");hs.textContent=scoreValues[0]||"—";const as=document.createElement("span");as.textContent=scoreValues[1]||"—";scores.append(hs,as);
+              if(newlyScored.has(liveMatchKey(match)))scores.classList.add("has-scored");
+              card.append(teams,centre,scores);
               const alert = activeGoalAlerts.get(liveMatchKey(match));
               if (alert && section.key === "live") {
                 const banner = document.createElement("div");
