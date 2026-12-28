@@ -254,6 +254,9 @@
      .match-card .goal-alert{grid-column:1/-1;transform-origin:left center;animation:sp-goal-banner-in .32s cubic-bezier(.2,.8,.2,1) both}
      .match-card .team-score.has-scored{animation:sp-score-bounce .9s cubic-bezier(.2,.8,.2,1) both}
      .match-card .live-team-row.is-scoring{animation:sp-team-flash 1.15s ease-out both;border-radius:6px}
+     .match-card .team-event-badge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;margin-left:5px;min-width:17px;height:18px;padding:0 4px;border-radius:4px;background:#dc2626;color:#fff;font-size:.68rem;font-weight:950;line-height:1}
+     .match-card .team-goal-badge{display:inline-flex;align-items:center;gap:3px;flex:0 0 auto;margin-left:5px;padding:2px 6px;border-radius:999px;background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.5);color:#ff7777;font-size:.62rem;font-weight:900;animation:sp-goal-banner-in .32s ease-out both}
+     .match-card .live-team-row.is-scoring .live-team-name{color:#ff9a9a}
      @keyframes sp-score-bounce{0%{transform:scale(1);color:#e11d55;text-shadow:none}28%{transform:scale(1.55);color:#fff;text-shadow:0 0 16px rgba(239,68,68,.9)}58%{transform:scale(.92);color:#ff7777}100%{transform:scale(1);color:#e11d55;text-shadow:none}}
      @keyframes sp-team-flash{0%{background:rgba(239,68,68,0)}24%{background:rgba(239,68,68,.2);box-shadow:inset 3px 0 #ef4444}100%{background:rgba(239,68,68,0);box-shadow:inset 0 0 transparent}}
      @keyframes sp-goal-banner-in{0%{opacity:0;transform:translateY(-7px) scale(.98)}65%{opacity:1;transform:translateY(1px) scale(1.01)}100%{opacity:1;transform:translateY(0) scale(1)}}
@@ -2438,7 +2441,7 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
         if (current && previous && (current[0] > previous[0] || current[1] > previous[1])) {
           const scoringTeam = current[0] > previous[0] ? match.home : match.away;
           const token = String(Date.now()) + "-" + key;
-          const alert = {text:"GOAL! " + scoringTeam,token};
+          const alert = {text:"GOAL! " + scoringTeam,team:scoringTeam,side:current[0] > previous[0] ? "home" : "away",token};
           activeGoalAlerts.set(key,alert);
           newlyScored.set(key,current[0] > previous[0] ? 'home' : 'away');
           window.setTimeout(() => {
@@ -2535,25 +2538,29 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
                 const label=document.createElement("span");label.className="live-team-name";label.textContent=name;node.appendChild(label);return node;
               };
               const scoreValues=String(match.score||"— - —").split(/\s*[-–:]\s*/);
-              const goalSides=newlyScored.has(liveMatchKey(match))?true:false;
-              const hs=document.createElement("span");hs.className="team-score"+(goalSides&&scoreNumbers(match.score)?" has-scored":"");hs.textContent=scoreValues[0]||"—";
-              const as=document.createElement("span");as.className="team-score"+(goalSides&&scoreNumbers(match.score)?" has-scored":"");as.textContent=scoreValues[1]||"—";
-              const homeRow=document.createElement("div");homeRow.className="live-team-row"+(scoringSide==="home"?" is-scoring":"");homeRow.append(makeTeam(match.home,match.home_team,match.home_team_id,"home"),hs);
-              const awayRow=document.createElement("div");awayRow.className="live-team-row"+(scoringSide==="away"?" is-scoring":"");awayRow.append(makeTeam(match.away,match.away_team,match.away_team_id,"away"),as);
-              teams.append(homeRow,awayRow);
+              const goalAlert=activeGoalAlerts.get(liveMatchKey(match));
+              const scoringSide=newlyScored.get(liveMatchKey(match))||(goalAlert&&goalAlert.side);
+              const hs=document.createElement("span");hs.className="team-score"+(scoringSide==="home"?" has-scored":"");hs.textContent=scoreValues[0]||"—";
+              const as=document.createElement("span");as.className="team-score"+(scoringSide==="away"?" has-scored":"");as.textContent=scoreValues[1]||"—";
+              const addTeamBadges=(node,side)=>{
+                if(goalAlert&&goalAlert.side===side&&section.key==="live"){const badge=document.createElement("span");badge.className="team-goal-badge";badge.textContent="⚽ GOAL";node.appendChild(badge);}
+                const cards=(match.commentary||[]).filter(line=>{
+                  const kind=String(line.category||line.type||"").toLowerCase();
+                  if(!(kind.includes("red-card")||kind.includes("red card")||kind.includes("second yellow")||/red card|sent off|second yellow/.test(String(line.text||"").toLowerCase())))return false;
+                  const id=line.team_id??line.team?.id, name=String(line.team_name||line.team?.name||"").toLowerCase();
+                  return id!=null?String(id)===String(side==="home"?match.home_team_id:match.away_team_id):name===String(side==="home"?match.home:match.away).toLowerCase();
+                }).length;
+                if(cards){const badge=document.createElement("span");badge.className="team-event-badge";badge.textContent=String(cards);badge.title=cards+" red card"+(cards===1?"":"s");node.appendChild(badge);}
+              };
+              const homeTeam=makeTeam(match.home,match.home_team,match.home_team_id,"home"),awayTeam=makeTeam(match.away,match.away_team,match.away_team_id,"away");
+              addTeamBadges(homeTeam,"home");addTeamBadges(awayTeam,"away");
+              const homeRow=document.createElement("div");homeRow.className="live-team-row"+(scoringSide==="home"?" is-scoring":"");homeRow.append(homeTeam,hs);
+              const awayRow=document.createElement("div");awayRow.className="live-team-row"+(scoringSide==="away"?" is-scoring":"");awayRow.append(awayTeam,as);              teams.append(homeRow,awayRow);
               const centre=document.createElement("div");centre.className="match-centre";
               const status=document.createElement("span");status.className="match-status";status.textContent=section.key==="live"?displayMatchStatus(match.status,match.minute):"FT";centre.appendChild(status);
               if(section.key==="live"&&match.minute){const minute=document.createElement("span");minute.className="match-time";minute.textContent=match.minute;centre.appendChild(minute);}
               card.append(centre,teams);
-              const alert = activeGoalAlerts.get(liveMatchKey(match));
-              if (alert && section.key === "live") {
-                const banner = document.createElement("div");
-                banner.className = "goal-alert";
-                banner.dataset.goalKey = liveMatchKey(match);
-                banner.dataset.goalToken = alert.token;
-                banner.textContent = alert.text;
-                card.appendChild(banner);
-              }
+
               groupMatches.appendChild(card);
             });
             group.appendChild(groupMatches);
