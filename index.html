@@ -239,21 +239,21 @@
      .match-league-copy strong{font-size:.83rem;font-weight:850;letter-spacing:.02em}
      .match-league-copy small{color:#c1d4d9;font-size:.67rem;font-weight:750;text-transform:uppercase}
      .match-group-matches{gap:0}
-     .match-card{display:grid;grid-template-columns:minmax(0,1fr) auto 26px;align-items:center;gap:10px;padding:9px 10px;border:0;border-bottom:1px solid rgba(145,164,184,.16);border-radius:0;background:#020d12}
+     .match-card{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:6px;padding:9px 10px;border:0;border-bottom:1px solid rgba(145,164,184,.16);border-radius:0;background:#020d12}
      .match-teams-stack{display:grid;gap:5px;min-width:0}
-     .match-card .live-team{gap:8px}
+     .match-card .live-team-row{display:grid;grid-template-columns:minmax(0,1fr) 24px;align-items:center;gap:10px;min-width:0}
+     .match-card .live-team{gap:8px;min-width:0}
      .match-card .live-team img{width:22px;height:22px;flex:0 0 22px}
      .match-card .live-team-name{font-size:.8rem}
-     .match-centre{display:grid;justify-items:center;gap:3px;min-width:42px;color:#e11d55;font-size:.72rem;font-weight:850;white-space:nowrap}
-     .match-centre .match-status{color:#e11d55;border:0;background:transparent;padding:0;font-size:.67rem}
-     .match-centre .match-status:before{display:none}
-     .match-centre .match-time{color:#e11d55}
-     .match-scores{display:grid;justify-items:end;gap:5px;min-width:18px;color:#e11d55;font-size:.85rem;font-weight:900;font-variant-numeric:tabular-nums}
-     .match-card.is-finished .match-centre,.match-card.is-finished .match-scores{color:var(--muted)}
+     .match-card .team-score{display:block;text-align:right;color:#e11d55;font-size:.85rem;font-weight:900;font-variant-numeric:tabular-nums}
+     .match-card .match-centre{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;color:#e11d55;font-size:.67rem;font-weight:850}
+     .match-card .match-centre .match-status{color:inherit;border:0;background:transparent;padding:0;font-size:.67rem}
+     .match-card .match-centre .match-status:before{display:none}
+     .match-card .match-centre .match-time{color:inherit}
+     .match-card.is-finished .match-centre,.match-card.is-finished .team-score{color:var(--muted)}
      .match-card .goal-alert{grid-column:1/-1}
-     @media(max-width:520px){.match-card{grid-template-columns:minmax(0,1fr) auto 20px;gap:7px;padding:9px 8px}.match-card .live-team img{width:21px;height:21px;flex-basis:21px}.match-card .live-team-name{font-size:.76rem}.match-centre{min-width:35px;font-size:.68rem}.match-scores{font-size:.82rem}}
-
-    .match-meta { position:relative; display:flex; align-items:center; justify-content:flex-start; gap:6px; margin-bottom:4px; color:var(--muted); font-size:.62rem; line-height:1; }
+     @media(max-width:520px){.match-card{grid-template-columns:minmax(0,1fr);gap:6px;padding:9px 8px}.match-card .live-team img{width:21px;height:21px;flex-basis:21px}.match-card .live-team-name{font-size:.76rem}}
+     .match-meta { position:relative; display:flex; align-items:center; justify-content:flex-start; gap:6px; margin-bottom:4px; color:var(--muted); font-size:.62rem; line-height:1; }
     .match-status { display:inline-flex; align-items:center; gap:6px; color:var(--green); font-weight:850; letter-spacing:.035em; white-space:nowrap; }
     .match-status { padding:3px 6px; border:1px solid rgba(53,208,127,.35); border-radius:999px; background:rgba(53,208,127,.09); font-size:.61rem; }
     .today-status.is-live,.popular-phase.is-live { display:inline-flex; align-items:center; gap:5px; padding:4px 8px; border:1px solid rgba(53,208,127,.4); border-radius:999px; background:rgba(53,208,127,.1); color:var(--green); font-size:.62rem; font-weight:900; letter-spacing:.04em; }
@@ -2528,15 +2528,16 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
                 const logo=safeLogo(resolveTeamLogo(logoSource,match,side),name+" crest");if(logo)node.appendChild(logo);
                 const label=document.createElement("span");label.className="live-team-name";label.textContent=name;node.appendChild(label);return node;
               };
-              teams.append(makeTeam(match.home,match.home_team,match.home_team_id,"home"),makeTeam(match.away,match.away_team,match.away_team_id,"away"));
+              const scoreValues=String(match.score||"— - —").split(/\s*[-–:]\s*/);
+              const hs=document.createElement("span");hs.className="team-score"+(newlyScored.has(liveMatchKey(match))?" has-scored":"");hs.textContent=scoreValues[0]||"—";
+              const as=document.createElement("span");as.className="team-score"+(newlyScored.has(liveMatchKey(match))?" has-scored":"");as.textContent=scoreValues[1]||"—";
+              const homeRow=document.createElement("div");homeRow.className="live-team-row";homeRow.append(makeTeam(match.home,match.home_team,match.home_team_id,"home"),hs);
+              const awayRow=document.createElement("div");awayRow.className="live-team-row";awayRow.append(makeTeam(match.away,match.away_team,match.away_team_id,"away"),as);
+              teams.append(homeRow,awayRow);
               const centre=document.createElement("div");centre.className="match-centre";
               const status=document.createElement("span");status.className="match-status";status.textContent=section.key==="live"?displayMatchStatus(match.status,match.minute):"FT";centre.appendChild(status);
               if(section.key==="live"&&match.minute){const minute=document.createElement("span");minute.className="match-time";minute.textContent=match.minute;centre.appendChild(minute);}
-              const scores=document.createElement("div");scores.className="match-scores";
-              const scoreValues=String(match.score||"— - —").split(/\s*[-–:]\s*/);
-              const hs=document.createElement("span");hs.textContent=scoreValues[0]||"—";const as=document.createElement("span");as.textContent=scoreValues[1]||"—";scores.append(hs,as);
-              if(newlyScored.has(liveMatchKey(match)))scores.classList.add("has-scored");
-              card.append(teams,centre,scores);
+              card.append(centre,teams);
               const alert = activeGoalAlerts.get(liveMatchKey(match));
               if (alert && section.key === "live") {
                 const banner = document.createElement("div");
