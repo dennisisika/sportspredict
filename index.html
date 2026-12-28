@@ -3754,8 +3754,7 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
       }
     }
 
-    leagueFilter.addEventListener("change", renderMatches);
-    refreshButton.addEventListener("click", refreshLiveScores);
+    // Live-score rendering and refresh are owned by assets/shared-live-chat.js on every page.
     const chatToggle = document.getElementById("chat-toggle");
     const chatPanel = document.getElementById("community");
     const chatLauncher = document.getElementById("chat-launcher");
@@ -4058,8 +4057,7 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
     loadAdCampaigns();
 
 
-    refreshLiveScores();
-    window.setInterval(refreshLiveScores, 30000);
+    // Shared Live Scores script owns the single feed refresh loop.
     loadTodaysGames();
     window.setInterval(loadTodaysGames, 300000);
   </script>
