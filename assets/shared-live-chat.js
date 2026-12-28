@@ -101,6 +101,9 @@
     liveList=document.getElementById('match-list'); chatFeed=document.getElementById('chat-feed');
     chatForm=document.getElementById('chat-form'); chatStatus=document.getElementById('chat-status');
     livePanel.classList.add('sp-dock-panel','sp-dock-live');
+    liveList?.classList.add('sp-dock-list');
+    livePanel.querySelector('.live-tools')?.classList.add('sp-dock-tools');
+    livePanel.querySelector('#refresh-button')?.addEventListener('click',loadLive);
     if(chatPanel) chatPanel.classList.add('sp-dock-panel','sp-dock-chat');
     if(liveButton) liveButton.classList.add('sp-dock-launcher','sp-dock-live-btn');
     if(chatButton) chatButton.classList.add('sp-dock-launcher','sp-dock-chat-btn');
@@ -347,7 +350,9 @@
       currentFeedStamp=currentLiveEvents.filter(ev=>liveSection(ev)!=='other').length+' games · Feed updated '+stamp+' EAT';
       renderLive();
     }catch(err){liveList.replaceChildren(el('div','sp-dock-empty',err.message+' — try Refresh shortly.'))}
-  }  if(!existing){loadLive();window.setInterval(loadLive,60000);}
+  }
+  loadLive();
+  window.setInterval(loadLive,60000);
 
   async function initChat(){
     if(!chatFeed||!chatForm)return;
