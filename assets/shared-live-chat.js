@@ -35,7 +35,7 @@
     .sp-dock-live-btn{left:max(12px,env(safe-area-inset-left))!important;right:auto!important}
     /* Override the homepage's more-specific mobile rule that hid the live launcher. */
     #live-launcher.sp-dock-launcher,#live-launcher.sp-dock-launcher[hidden]{display:flex!important;visibility:visible!important;pointer-events:auto!important;position:fixed!important;z-index:1600!important;left:max(12px,env(safe-area-inset-left))!important;right:auto!important;bottom:max(14px,env(safe-area-inset-bottom))!important;transform:none!important}
-    #live-centre.sp-dock-panel #live-close,#live-centre.sp-dock-panel #live-expand{display:inline-flex!important;visibility:visible!important;pointer-events:auto!important;position:relative!important;z-index:1800!important;align-items:center!important;justify-content:center!important;min-width:42px!important;min-height:42px!important;opacity:1!important}
+    .content-grid>.live-chat-overlay>.live-drawer.sp-dock-panel{position:fixed!important;inset:0 auto 0 0!important;left:0!important;right:auto!important;width:min(460px,92vw)!important;height:100dvh!important;max-height:100dvh!important;z-index:1700!important;transform:translateX(-105%)!important;border-radius:0!important;overflow:hidden!important}\n    .content-grid>.live-chat-overlay>.live-drawer.sp-dock-panel.sp-open{transform:translateX(0)!important;visibility:visible!important;pointer-events:auto!important}\n    .content-grid>.live-chat-overlay>.live-drawer.sp-dock-panel #live-close{display:inline-flex!important;visibility:visible!important;pointer-events:auto!important;position:relative!important;z-index:1800!important;align-items:center!important;justify-content:center!important;min-width:42px!important;min-height:42px!important;opacity:1!important}\n    .content-grid>.live-chat-overlay>.live-drawer.sp-dock-panel #live-expand{display:none!important}
     .sp-dock-chat-btn{right:max(12px,env(safe-area-inset-right))!important;left:auto!important}
     .sp-dock-launcher[hidden]{display:flex!important;visibility:visible!important}
     @media(max-width:480px){.sp-dock-launcher{min-height:44px!important;padding:7px 10px!important;font-size:.72rem!important}.sp-dock-panel{width:100vw!important}}
@@ -89,7 +89,7 @@
     document.addEventListener('click', function(event){
       const target = event.target && event.target.closest ? event.target : null;
       if(!target) return;
-      const closeControl = target.closest('#live-close, #live-expand');
+      const closeControl = target.closest('#live-close');
       if(closeControl && livePanel.contains(closeControl)){
         event.preventDefault();
         event.stopPropagation();
