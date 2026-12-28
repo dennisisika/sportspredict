@@ -272,8 +272,8 @@
           const homeScore=el('span','sp-dock-score'+(homeScored?' has-scored':''),String(ev.home_score??'—'));
           const awayScore=el('span','sp-dock-score'+(awayScored?' has-scored':''),String(ev.away_score??'—'));
           scores.append(homeScore,awayScore);
-          if(homeScored)teamNode(ev,'home').classList.add('is-scoring');
-          if(awayScored)teamNode(ev,'away').classList.add('is-scoring');
+          if(homeScored&&teams.children[0])teams.children[0].classList.add('is-scoring');
+          if(awayScored&&teams.children[1])teams.children[1].classList.add('is-scoring');
           card.append(teams,centre,scores);
           const scored=Boolean(homeScored||awayScored);
           if(scored){
