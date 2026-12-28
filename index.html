@@ -2437,7 +2437,6 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
 
       const sections = [
         {key:"live",title:"LIVE GAMES",hint:"Happening now"},
-        {key:"upcoming",title:"UPCOMING",hint:"Kick-offs later today"},
         {key:"finished",title:"FINISHED",hint:"Full-time results"}
       ];
       const formatKickoff = value => {
@@ -2451,7 +2450,7 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
           .sort((a,b) => {
             if (section.key === "live") return String(a.league).localeCompare(String(b.league));
             const av = new Date(a.kickoff || 0).getTime(), bv = new Date(b.kickoff || 0).getTime();
-            return section.key === "finished" ? bv-av : av-bv;
+            return bv-av;
           });
         const wrap = document.createElement("section");
         wrap.className = "scoreboard-section scoreboard-" + section.key;
@@ -2471,7 +2470,7 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
         if (!sectionMatches.length) {
           const empty = document.createElement("p");
           empty.className = "scoreboard-empty";
-          empty.textContent = section.key === "live" ? "No matches are live right now." : section.key === "upcoming" ? "No upcoming fixtures today." : "No finished matches yet.";
+          empty.textContent = section.key === "live" ? "No matches are live right now." : "No finished matches yet.";
           wrap.appendChild(empty);
         } else {
           const leagueGroups = new Map();
@@ -3768,9 +3767,9 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
         updateLeagueOptions();
         renderMatches();
         const liveCount = cachedMatches.filter(match => matchSection(match) === "live").length;
-        const upcomingCount = cachedMatches.filter(match => matchSection(match) === "upcoming").length;
+        
         const finishedCount = cachedMatches.filter(match => matchSection(match) === "finished").length;
-        refreshNote.textContent = liveCount + " live · " + upcomingCount + " upcoming · " + finishedCount + " finished · updated " +
+        refreshNote.textContent = liveCount + " live · " + finishedCount + " finished · updated " +
           (fetchedAt ? new Date(fetchedAt).toLocaleTimeString("en-KE", {timeZone:"Africa/Nairobi"}) + " EAT" : "just now");
       } catch (error) {
         await loadCachedMatches();
