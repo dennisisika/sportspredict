@@ -22,6 +22,7 @@
     .sp-dock-tools select{min-width:0;flex:1}
     .sp-dock-list,.sp-dock-feed{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}
     .sp-dock-section-title{font-size:.72rem;font-weight:800;letter-spacing:.08em;color:var(--muted,#667);padding:8px 2px 2px}
+    .sp-dock-live-indicator{display:inline-flex;align-items:center;gap:5px;color:#dc2626;font-weight:800}.sp-dock-live-indicator:before{content:'';width:7px;height:7px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.13);animation:sp-live-pulse 1.2s infinite}.sp-dock-goal{margin-top:7px;padding:6px 8px;border-radius:8px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.4);color:#dc2626;font-size:.76rem;font-weight:800;animation:sp-goal-in .25s ease-out}@keyframes sp-live-pulse{50%{opacity:.35}}@keyframes sp-goal-in{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
     .sp-dock-team{display:flex;align-items:center;gap:6px;min-width:0}.sp-dock-team img{width:20px;height:20px;object-fit:contain;flex:0 0 20px}.sp-dock-match,.sp-dock-message{padding:10px;border:1px solid var(--line,#ddd);border-radius:11px;background:var(--surface-2,var(--panel,#fff))}
     .sp-dock-match small,.sp-dock-message small{display:block;color:var(--muted,#667);font-size:.72rem;margin-bottom:5px}
     .sp-dock-teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;font-size:.82rem;font-weight:700}
@@ -133,6 +134,8 @@
   }
 
   let currentLiveEvents=[];
+  const previousLiveScores=new Map();
+  const activeGoalAlerts=new Map();
   function liveSection(ev){
     const status=String(ev.status||ev.status_short||ev.state||'').trim().toUpperCase();
     if(/^(FT|AET|PEN|FINISHED|ENDED|FULL TIME|FULLTIME)$/.test(status)||/FINISH|ENDED/.test(status))return 'finished';
@@ -162,10 +165,29 @@
         const card=el('article','sp-dock-match');
         const status=String(ev.status||ev.status_short||'').replace(/[_-]/g,' ').toUpperCase();
         const minute=ev.current_minute!=null?' · '+ev.current_minute+'′':'';
-        card.append(el('small','',String(ev.league_name||ev.league||'Football')+' · '+(section==='live'?(status||'LIVE')+minute:(status||'FULL TIME'))));
+        const meta=el('small','',String(ev.league_name||ev.league||'Football')+' · ');
+        if(section==='live'){
+          meta.append(el('span','sp-dock-live-indicator',(status||'LIVE')+minute));
+        }else meta.append(document.createTextNode(status||'FULL TIME'));
+        card.append(meta);
         const row=el('div','sp-dock-teams');
-        row.append(teamNode(ev,'home'),el('strong','sp-dock-score',ev.home_score!=null||ev.away_score!=null?String(ev.home_score??0)+' - '+String(ev.away_score??0):'—'),teamNode(ev,'away'));
-        card.append(row);liveList.append(card);
+        const score=String(ev.home_score??'—')+' - '+String(ev.away_score??'—');
+        row.append(teamNode(ev,'home'),el('strong','sp-dock-score',score),teamNode(ev,'away'));
+        card.append(row);
+        const key=String(ev.id??ev.event_id??((ev.home_team?.name||ev.home||'home')+'-'+(ev.away_team?.name||ev.away||'away')));
+        const numeric=ev.home_score!=null&&ev.away_score!=null?[Number(ev.home_score),Number(ev.away_score)]:null;
+        const previous=previousLiveScores.get(key);
+        const alert=activeGoalAlerts.get(key);
+        if(section==='live'&&alert&&alert.expires>Date.now())card.append(el('div','sp-dock-goal','⚽ GOAL · '+alert.team));
+        if(section==='live'&&numeric&&previous&&(numeric[0]>previous[0]||numeric[1]>previous[1])){
+          const team=numeric[0]>previous[0]?(ev.home_team?.name||ev.home_team||ev.home||'Home'):(ev.away_team?.name||ev.away_team||ev.away||'Away');
+          const goal={team:String(team),expires:Date.now()+10000};
+          activeGoalAlerts.set(key,goal);
+          card.append(el('div','sp-dock-goal','⚽ GOAL · '+goal.team));
+          window.setTimeout(()=>{if(activeGoalAlerts.get(key)===goal){activeGoalAlerts.delete(key);renderLive()}},10000);
+        }
+        if(numeric)previousLiveScores.set(key,numeric);
+        liveList.append(card);
       });
     });
   }
