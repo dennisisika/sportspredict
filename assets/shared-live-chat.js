@@ -104,6 +104,10 @@
     liveList?.classList.add('sp-dock-list');
     livePanel.querySelector('.live-tools')?.classList.add('sp-dock-tools');
     livePanel.querySelector('#refresh-button')?.addEventListener('click',loadLive);
+    const homeBadge=livePanel.querySelector('#data-badge');
+    if(homeBadge)homeBadge.textContent='SHARED LIVE FEED';
+    const homeNote=livePanel.querySelector('#refresh-note');
+    if(homeNote)homeNote.hidden=true;
     if(chatPanel) chatPanel.classList.add('sp-dock-panel','sp-dock-chat');
     if(liveButton) liveButton.classList.add('sp-dock-launcher','sp-dock-live-btn');
     if(chatButton) chatButton.classList.add('sp-dock-launcher','sp-dock-chat-btn');
