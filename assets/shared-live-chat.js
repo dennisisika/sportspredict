@@ -48,6 +48,9 @@
     .sp-dock-goal{grid-column:1/-1;display:flex;align-items:center;gap:7px;margin-top:5px;padding:5px 8px;border:1px solid rgba(239,68,68,.58);border-radius:7px;background:linear-gradient(100deg,rgba(239,68,68,.2),rgba(239,68,68,.06));color:#ff9a9a;font-size:.69rem;font-weight:900;letter-spacing:.04em;animation:sp-goal-in .35s ease-out both}
     .sp-dock-score.has-scored{animation:sp-score-bounce .9s cubic-bezier(.2,.8,.2,1) both}
   .sp-dock-team.is-scoring{animation:sp-team-flash 1.15s ease-out both;border-radius:6px}
+  .sp-dock-team .sp-dock-red-card{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;margin-left:4px;min-width:17px;height:18px;padding:0 4px;border-radius:4px;background:#dc2626;color:#fff;font-size:.68rem;font-weight:950;line-height:1}
+  .sp-dock-team .sp-dock-goal-badge{display:inline-flex;align-items:center;gap:3px;flex:0 0 auto;margin-left:4px;padding:2px 6px;border-radius:999px;background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.5);color:#ff7777;font-size:.62rem;font-weight:900;animation:sp-goal-banner-in .32s ease-out both}
+  .sp-dock-team.is-scoring .sp-dock-team-name{color:#ff9a9a}
   .sp-dock-goal{transform-origin:left center;animation:sp-goal-banner-in .32s cubic-bezier(.2,.8,.2,1) both}
   @keyframes sp-score-bounce{0%{transform:scale(1);color:#e11d55;text-shadow:none}28%{transform:scale(1.5);color:#fff;text-shadow:0 0 16px rgba(239,68,68,.9)}58%{transform:scale(.92);color:#ff7777}100%{transform:scale(1);color:#e11d55;text-shadow:none}}
   @keyframes sp-team-flash{0%{background:rgba(239,68,68,0)}24%{background:rgba(239,68,68,.2);box-shadow:inset 3px 0 #ef4444}100%{background:rgba(239,68,68,0);box-shadow:inset 0 0 transparent}}
@@ -272,19 +275,38 @@
           const homeScore=el('span','sp-dock-score'+(homeScored?' has-scored':''),String(ev.home_score??'—'));
           const awayScore=el('span','sp-dock-score'+(awayScored?' has-scored':''),String(ev.away_score??'—'));
           scores.append(homeScore,awayScore);
+          const cardCount=side=>{
+            const direct=Number(ev[side+'_red_cards']??ev[side+'_red_card_count']??ev[side+'_red_card']??0);
+            const list=ev.commentary||ev.events||ev.incidents||ev.match_events||[];
+            const fromEvents=Array.isArray(list)?list.filter(item=>{
+              const kind=String(item.category||item.type||item.event_type||item.description||'').toLowerCase();
+              if(!(kind.includes('red card')||kind.includes('red-card')||kind.includes('second yellow')||kind.includes('sent off')))return false;
+              const id=item.team_id??item.team?.id,name=String(item.team_name||item.team?.name||'').toLowerCase(),team=side==='home'?home:away;
+              return id!=null?String(id)===String(ev[side+'_team_id']):name===team.name.toLowerCase();
+            }).length:0;
+            return Math.max(Number.isFinite(direct)?direct:0,fromEvents);
+          };
+          const addBadges=(node,side)=>{
+            if(section==='live'&&((side==='home'&&homeScored)||(side==='away'&&awayScored)))node.append(el('span','sp-dock-goal-badge','⚽ GOAL'));
+            const count=cardCount(side);if(count>0){const badge=el('span','sp-dock-red-card',String(count));badge.title=count+' red card'+(count===1?'':'s');node.append(badge);}
+          };
+          if(teams.children[0])addBadges(teams.children[0],'home');
+          if(teams.children[1])addBadges(teams.children[1],'away');
           if(homeScored&&teams.children[0])teams.children[0].classList.add('is-scoring');
           if(awayScored&&teams.children[1])teams.children[1].classList.add('is-scoring');
           card.append(teams,centre,scores);
           const scored=Boolean(homeScored||awayScored);
           if(scored){
-            const scorer=homeScored?home.name:away.name;
-            const alert={team:scorer,expires:Date.now()+10000};
+            const scorer=homeScored?home.name:away.name,side=homeScored?'home':'away';
+            const alert={team:scorer,side,expires:Date.now()+10000};
             activeGoalAlerts.set(key,alert);
-            card.append(el('div','sp-dock-goal','⚽ GOAL! '+scorer));
             window.setTimeout(()=>{if(activeGoalAlerts.get(key)===alert){activeGoalAlerts.delete(key);renderLive();}},10000);
           }else{
             const alert=activeGoalAlerts.get(key);
-            if(section==='live'&&alert&&alert.expires>Date.now())card.append(el('div','sp-dock-goal','⚽ GOAL! '+alert.team));
+            if(section==='live'&&alert&&alert.expires>Date.now()){
+              const node=teams.children[alert.side==='home'?0:1];
+              if(node&&!node.querySelector('.sp-dock-goal-badge'))node.append(el('span','sp-dock-goal-badge','⚽ GOAL'));
+            }
           }
           if(numeric)previousLiveScores.set(key,numeric);
           wrap.append(card);
