@@ -2440,7 +2440,7 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
           const token = String(Date.now()) + "-" + key;
           const alert = {text:"GOAL! " + scoringTeam,token};
           activeGoalAlerts.set(key,alert);
-          newlyScored.set(key,true);
+          newlyScored.set(key,current[0] > previous[0] ? 'home' : 'away');
           window.setTimeout(() => {
             const active = activeGoalAlerts.get(key);
             if (!active || active.token !== token) return;
@@ -2538,8 +2538,8 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
               const goalSides=newlyScored.has(liveMatchKey(match))?true:false;
               const hs=document.createElement("span");hs.className="team-score"+(goalSides&&scoreNumbers(match.score)?" has-scored":"");hs.textContent=scoreValues[0]||"—";
               const as=document.createElement("span");as.className="team-score"+(goalSides&&scoreNumbers(match.score)?" has-scored":"");as.textContent=scoreValues[1]||"—";
-              const homeRow=document.createElement("div");homeRow.className="live-team-row";homeRow.append(makeTeam(match.home,match.home_team,match.home_team_id,"home"),hs);
-              const awayRow=document.createElement("div");awayRow.className="live-team-row";awayRow.append(makeTeam(match.away,match.away_team,match.away_team_id,"away"),as);
+              const homeRow=document.createElement("div");homeRow.className="live-team-row"+(scoringSide==="home"?" is-scoring":"");homeRow.append(makeTeam(match.home,match.home_team,match.home_team_id,"home"),hs);
+              const awayRow=document.createElement("div");awayRow.className="live-team-row"+(scoringSide==="away"?" is-scoring":"");awayRow.append(makeTeam(match.away,match.away_team,match.away_team_id,"away"),as);
               teams.append(homeRow,awayRow);
               const centre=document.createElement("div");centre.className="match-centre";
               const status=document.createElement("span");status.className="match-status";status.textContent=section.key==="live"?displayMatchStatus(match.status,match.minute):"FT";centre.appendChild(status);
