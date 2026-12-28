@@ -3754,111 +3754,27 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
 
     async function refreshLiveScores() {
       refreshButton.disabled = true;
-      refreshNote.textContent = "Loading verified live scores…";
+      refreshNote.textContent = "Loading shared live scores…";
       try {
-        // Render the shared verified live feed first. This keeps the homepage
-        // scoreboard independent of Supabase availability and its local-day query.
-        const liveFeedResponse = await fetch("data/live.json?cache=" + Date.now(),{cache:"no-store"});
-        if (!liveFeedResponse.ok) throw new Error("Live cache returned HTTP " + liveFeedResponse.status);
-        const liveFeed = await liveFeedResponse.json();
-        const liveFeedEvents = liveFeed?.provider_data?.events || liveFeed?.events || [];
-        const liveFeedMatches = liveFeedEvents.map(normaliseEvent);
-        cachedMatches = liveFeedMatches;
-        fetchedAt = liveFeed.fetched_at || null;
-        dataBadge.textContent = "LIVE FEED";
+        // All pages use the same published cache so scores and match status stay consistent.
+        const response = await fetch("data/live.json?cache=" + Date.now(), {cache:"no-store"});
+        if (!response.ok) throw new Error("Live cache returned HTTP " + response.status);
+        const payload = await response.json();
+        const providerData = payload.provider_data || payload.data || payload;
+        const events = Array.isArray(providerData) ? providerData : (providerData.events || providerData.results || []);
+        cachedMatches = events.map(normaliseEvent);
+        fetchedAt = payload.fetched_at || null;
+        dataBadge.textContent = "SHARED LIVE FEED";
         updateLeagueOptions();
         renderMatches();
-        const verifiedLiveCount = cachedMatches.filter(match=>matchSection(match)==="live").length;
-        refreshNote.textContent = verifiedLiveCount + " verified live · feed updated " +
-          (fetchedAt ? new Date(fetchedAt).toLocaleTimeString("en-KE",{timeZone:"Africa/Nairobi"}) + " EAT" : "just now");
-
-        if (!supabasePublicConfig) {
-          const configResponse = await fetch("data/supabase-public-config.json?cache=" + Date.now(), {cache:"no-store"});
-          if (!configResponse.ok) throw new Error("Supabase public configuration is not available.");
-          supabasePublicConfig = await configResponse.json();
-        }
-        const range = todayLocalRange();
-        const headers = {
-          apikey:supabasePublicConfig.publishable_key,
-          Authorization:"Bearer " + supabasePublicConfig.publishable_key
-        };
-        const query = new URLSearchParams({
-          select:"provider_id,league_id,home_team_id,away_team_id,kickoff,status,home_score,away_score,raw_data,updated_at",
-          and:"(kickoff.gte." + range.start + ",kickoff.lt." + range.end + ")",
-          order:"kickoff.asc",
-          limit:"1000"
-        });
-        const response = await fetch(supabasePublicConfig.url + "/rest/v1/fixtures?" + query.toString(),{headers,cache:"no-store"});
-        if (!response.ok) throw new Error("Supabase returned HTTP " + response.status);
-        const rows = await response.json();
-        const teamIds = [...new Set(rows.flatMap(row=>[row.home_team_id,row.away_team_id]).filter(Boolean))];
-        const leagueIds = [...new Set(rows.map(row=>row.league_id).filter(Boolean))];
-        const inFilter = values => "in.(" + values.map(value=>String(value).replace(/[(),]/g,"")).join(",") + ")";
-        const teamQuery = new URLSearchParams({select:"id,provider_id,name,logo_url",id:inFilter(teamIds),limit:"500"});
-        const leagueQuery = new URLSearchParams({select:"id,provider_id,name,country,logo_url",id:inFilter(leagueIds),limit:"200"});
-        const [teamResponse,leagueResponse] = await Promise.all([
-          teamIds.length ? fetch(supabasePublicConfig.url + "/rest/v1/teams?" + teamQuery.toString(),{headers,cache:"no-store"}) : Promise.resolve({ok:true,json:async()=>[]}),
-          leagueIds.length ? fetch(supabasePublicConfig.url + "/rest/v1/leagues?" + leagueQuery.toString(),{headers,cache:"no-store"}) : Promise.resolve({ok:true,json:async()=>[]})
-        ]);
-        if (!teamResponse.ok || !leagueResponse.ok) throw new Error("Team or league metadata query failed.");
-        const [teams,leagues] = await Promise.all([teamResponse.json(),leagueResponse.json()]);
-        const teamMap = new Map(teams.map(team=>[String(team.id),team]));
-        const leagueMap = new Map(leagues.map(league=>[String(league.id),league]));
-        cachedMatches = rows.map(row => {
-          const raw = row.raw_data && typeof row.raw_data === "object" ? {...row.raw_data} : {};
-          const homeTeam = teamMap.get(String(row.home_team_id)) || {};
-          const awayTeam = teamMap.get(String(row.away_team_id)) || {};
-          const league = leagueMap.get(String(row.league_id)) || {};
-          const event = {
-            ...raw,
-            id:row.provider_id || raw.id,
-            home_team:raw.home_team || {id:row.home_team_id,name:homeTeam.name,logo_url:homeTeam.logo_url},
-            away_team:raw.away_team || {id:row.away_team_id,name:awayTeam.name,logo_url:awayTeam.logo_url},
-            league:raw.league || league.name || "Other competitions",
-            league_id:row.league_id,
-            home_score:row.home_score ?? raw.home_score,
-            away_score:row.away_score ?? raw.away_score,
-            status:row.status || raw.status,
-            event_date:row.kickoff || raw.event_date
-          };
-          const match = normaliseEvent(event);
-          match.kickoff = row.kickoff;
-          match.home_team_id = row.home_team_id || match.home_team_id;
-          match.away_team_id = row.away_team_id || match.away_team_id;
-          match.home_team = homeTeam;
-          match.away_team = awayTeam;
-          match.league = league.name || match.league;
-          match.league_country = league.country || "";
-          return match;
-        });
-        // Always merge the verified live feed: Supabase's local-day fixture query can
-        // be empty or omit matches whose kickoff falls outside the Nairobi date range.
-        try {
-          const feedResponse = await fetch("data/live.json?cache=" + Date.now(),{cache:"no-store"});
-          if(feedResponse.ok){
-            const feed = await feedResponse.json();
-            const liveEvents = feed?.provider_data?.events || feed?.events || [];
-            const liveMatches = liveEvents.filter(event => {
-              const status=String(event.status||"").toUpperCase().replace(/[^A-Z]/g,"");
-              return ["LIVE","INPROGRESS","INPLAY","1H","HT","2H","ET","AET","PEN","P","BREAK","PAUSED"].includes(status);
-            }).map(event => normaliseEvent(event));
-            const byId = new Map(cachedMatches.map(match=>[String(match.id),match]));
-            liveMatches.forEach(match=>byId.set(String(match.id),match));
-            cachedMatches = [...byId.values()];
-            fetchedAt = feed.fetched_at || fetchedAt;
-          }
-        } catch(feedError) { console.warn("Verified live feed could not be merged:",feedError); }
-        fetchedAt = fetchedAt || rows.reduce((latest,row)=>!latest || String(row.updated_at||"")>String(latest)?row.updated_at:latest,null);
-        dataBadge.textContent = "TODAY'S SCORES";
-        updateLeagueOptions();
-        renderMatches();
-        const liveCount = cachedMatches.filter(match=>matchSection(match)==="live").length;
-        const upcomingCount = cachedMatches.filter(match=>matchSection(match)==="upcoming").length;
-        const finishedCount = cachedMatches.filter(match=>matchSection(match)==="finished").length;
-        refreshNote.textContent = liveCount+" live · "+upcomingCount+" upcoming · "+finishedCount+" finished · updated "+new Date().toLocaleTimeString("en-KE",{timeZone:"Africa/Nairobi"});
+        const liveCount = cachedMatches.filter(match => matchSection(match) === "live").length;
+        const upcomingCount = cachedMatches.filter(match => matchSection(match) === "upcoming").length;
+        const finishedCount = cachedMatches.filter(match => matchSection(match) === "finished").length;
+        refreshNote.textContent = liveCount + " live · " + upcomingCount + " upcoming · " + finishedCount + " finished · updated " +
+          (fetchedAt ? new Date(fetchedAt).toLocaleTimeString("en-KE", {timeZone:"Africa/Nairobi"}) + " EAT" : "just now");
       } catch (error) {
         await loadCachedMatches();
-        refreshNote.textContent = "Using live cache; today's full scoreboard unavailable: " + error.message;
+        refreshNote.textContent = "Using the last available shared cache: " + error.message;
       } finally {
         refreshButton.disabled = false;
       }
