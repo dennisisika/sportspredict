@@ -251,7 +251,13 @@
      .match-card .match-centre .match-status:before{display:none}
      .match-card .match-centre .match-time{color:inherit}
      .match-card.is-finished .match-centre,.match-card.is-finished .team-score{color:var(--muted)}
-     .match-card .goal-alert{grid-column:1/-1}
+     .match-card .goal-alert{grid-column:1/-1;transform-origin:left center;animation:sp-goal-banner-in .32s cubic-bezier(.2,.8,.2,1) both}
+     .match-card .team-score.has-scored{animation:sp-score-bounce .9s cubic-bezier(.2,.8,.2,1) both}
+     .match-card .live-team-row.is-scoring{animation:sp-team-flash 1.15s ease-out both;border-radius:6px}
+     @keyframes sp-score-bounce{0%{transform:scale(1);color:#e11d55;text-shadow:none}28%{transform:scale(1.55);color:#fff;text-shadow:0 0 16px rgba(239,68,68,.9)}58%{transform:scale(.92);color:#ff7777}100%{transform:scale(1);color:#e11d55;text-shadow:none}}
+     @keyframes sp-team-flash{0%{background:rgba(239,68,68,0)}24%{background:rgba(239,68,68,.2);box-shadow:inset 3px 0 #ef4444}100%{background:rgba(239,68,68,0);box-shadow:inset 0 0 transparent}}
+     @keyframes sp-goal-banner-in{0%{opacity:0;transform:translateY(-7px) scale(.98)}65%{opacity:1;transform:translateY(1px) scale(1.01)}100%{opacity:1;transform:translateY(0) scale(1)}}
+     @media(prefers-reduced-motion:reduce){.match-card .team-score.has-scored,.match-card .live-team-row.is-scoring,.match-card .goal-alert{animation:none}}
      @media(max-width:520px){.match-card{grid-template-columns:minmax(0,1fr);gap:6px;padding:9px 8px}.match-card .live-team img{width:21px;height:21px;flex-basis:21px}.match-card .live-team-name{font-size:.76rem}}
      .match-meta { position:relative; display:flex; align-items:center; justify-content:flex-start; gap:6px; margin-bottom:4px; color:var(--muted); font-size:.62rem; line-height:1; }
     .match-status { display:inline-flex; align-items:center; gap:6px; color:var(--green); font-weight:850; letter-spacing:.035em; white-space:nowrap; }
@@ -2529,8 +2535,9 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
                 const label=document.createElement("span");label.className="live-team-name";label.textContent=name;node.appendChild(label);return node;
               };
               const scoreValues=String(match.score||"— - —").split(/\s*[-–:]\s*/);
-              const hs=document.createElement("span");hs.className="team-score"+(newlyScored.has(liveMatchKey(match))?" has-scored":"");hs.textContent=scoreValues[0]||"—";
-              const as=document.createElement("span");as.className="team-score"+(newlyScored.has(liveMatchKey(match))?" has-scored":"");as.textContent=scoreValues[1]||"—";
+              const goalSides=newlyScored.has(liveMatchKey(match))?true:false;
+              const hs=document.createElement("span");hs.className="team-score"+(goalSides&&scoreNumbers(match.score)?" has-scored":"");hs.textContent=scoreValues[0]||"—";
+              const as=document.createElement("span");as.className="team-score"+(goalSides&&scoreNumbers(match.score)?" has-scored":"");as.textContent=scoreValues[1]||"—";
               const homeRow=document.createElement("div");homeRow.className="live-team-row";homeRow.append(makeTeam(match.home,match.home_team,match.home_team_id,"home"),hs);
               const awayRow=document.createElement("div");awayRow.className="live-team-row";awayRow.append(makeTeam(match.away,match.away_team,match.away_team_id,"away"),as);
               teams.append(homeRow,awayRow);
