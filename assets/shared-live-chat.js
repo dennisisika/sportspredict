@@ -35,6 +35,7 @@
     .sp-dock-live-btn{left:max(12px,env(safe-area-inset-left))!important;right:auto!important}
     /* Override the homepage's more-specific mobile rule that hid the live launcher. */
     #live-launcher.sp-dock-launcher,#live-launcher.sp-dock-launcher[hidden]{display:flex!important;visibility:visible!important;pointer-events:auto!important;position:fixed!important;z-index:1600!important;left:max(12px,env(safe-area-inset-left))!important;right:auto!important;bottom:max(14px,env(safe-area-inset-bottom))!important;transform:none!important}
+    #live-centre.sp-dock-panel #live-close,#live-centre.sp-dock-panel #live-expand{display:inline-flex!important;visibility:visible!important;pointer-events:auto!important;position:relative!important;z-index:1800!important;align-items:center!important;justify-content:center!important;min-width:42px!important;min-height:42px!important;opacity:1!important}
     .sp-dock-chat-btn{right:max(12px,env(safe-area-inset-right))!important;left:auto!important}
     .sp-dock-launcher[hidden]{display:flex!important;visibility:visible!important}
     @media(max-width:480px){.sp-dock-launcher{min-height:44px!important;padding:7px 10px!important;font-size:.72rem!important}.sp-dock-panel{width:100vw!important}}
@@ -86,7 +87,17 @@
     // Document-level capture is the final fallback: it runs before page-level
     // handlers and survives legacy homepage listeners and mobile layout rules.
     document.addEventListener('click', function(event){
-      const launcher = event.target && event.target.closest ? event.target.closest('#live-launcher') : null;
+      const target = event.target && event.target.closest ? event.target : null;
+      if(!target) return;
+      const closeControl = target.closest('#live-close, #live-expand');
+      if(closeControl && livePanel.contains(closeControl)){
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+        close(livePanel,liveButton);
+        return;
+      }
+      const launcher = target.closest('#live-launcher');
       if(!launcher) return;
       event.preventDefault();
       event.stopPropagation();
