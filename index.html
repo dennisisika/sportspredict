@@ -2547,36 +2547,6 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
                 banner.textContent = alert.text;
                 card.appendChild(banner);
               }
-              if (section.key === "live") {
-                const lines = (match.commentary || []).slice(-8).reverse();
-                const timeline = document.createElement("details");
-                timeline.className = "live-commentary";
-                const summary = document.createElement("summary");
-                summary.textContent = lines.length ? "MATCH EVENTS · " + lines.length + " updates" : "MATCH EVENTS · No updates yet";
-                timeline.appendChild(summary);
-                const body = document.createElement("div");
-                body.className = "live-commentary-body";
-                lines.forEach(line => {
-                  const item = document.createElement("div");
-                  item.className = "live-event" + (line.important ? " is-important" : "");
-                  const minute = document.createElement("span");
-                  minute.className = "live-event-minute";
-                  minute.textContent = line.minute == null ? "•" : String(line.minute).replace(/[′']/g,"") + "′";
-                  const copy = document.createElement("span");
-                  copy.className = "live-event-copy";
-                  copy.textContent = [line.category || "Match update",line.player && line.player.name,line.team_name,line.text].filter(Boolean).join(" · ");
-                  item.append(minute,copy);
-                  body.appendChild(item);
-                });
-                if (!lines.length) {
-                  const empty = document.createElement("p");
-                  empty.className = "live-commentary-empty";
-                  empty.textContent = "No play-by-play updates available for this match yet.";
-                  body.appendChild(empty);
-                }
-                timeline.appendChild(body);
-                card.appendChild(timeline);
-              }
               groupMatches.appendChild(card);
             });
             group.appendChild(groupMatches);
@@ -2586,14 +2556,6 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
         matchList.appendChild(wrap);
       });
     }
-
-    // Close Match Events popovers when the user clicks elsewhere, and keep only one open at a time.
-    document.addEventListener("click", event => {
-      const clickedTimeline = event.target.closest(".live-commentary");
-      document.querySelectorAll(".live-commentary[open]").forEach(timeline => {
-        if (timeline !== clickedTimeline) timeline.open = false;
-      });
-    });
 
     function updateLeagueOptions() {
       const selected = leagueFilter.value;
