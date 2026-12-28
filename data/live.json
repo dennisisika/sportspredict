@@ -1,9 +1,9 @@
 {
-  "fetched_at": "2026-12-27T20:43:22.913045+00:00",
-  "source": "events/live (status-verified)",
+  "fetched_at": "2026-12-28T00:18:25.953853+00:00",
+  "source": "no verified live events",
   "diagnostics": {
-    "primary_count": 3,
-    "primary_verified_live_count": 3,
+    "primary_count": 0,
+    "primary_verified_live_count": 0,
     "fallback_count": 200,
     "fallback_verified_live_count": 0,
     "fallback_statuses": {
@@ -11,79 +11,6 @@
     }
   },
   "provider_data": {
-    "events": [
-      {
-        "id": 209697,
-        "league_id": 1,
-        "league_name": "Premier League",
-        "home_team_id": 14,
-        "home_team": "Crystal Palace",
-        "away_team_id": 18,
-        "away_team": "Arsenal",
-        "event_date": "2026-12-27T19:00:00Z",
-        "status": "inprogress",
-        "period": "2nd_half",
-        "current_minute": 85,
-        "period_started_at": "2026-12-27T20:02:23Z",
-        "home_score": 1,
-        "away_score": 1,
-        "penalty_shootout": null,
-        "extra_time_score": null,
-        "home_score_ht": 0,
-        "away_score_ht": 0,
-        "live_websocket": true,
-        "websocket_plus": true,
-        "realtime_odds": true,
-        "last_updated": "2026-12-27T20:43:07Z"
-      },
-      {
-        "id": 657405,
-        "league_id": 53,
-        "league_name": "Botola Pro",
-        "home_team_id": 2069,
-        "home_team": "Difaâ Hassani El-Jadidi",
-        "away_team_id": 594,
-        "away_team": "RS Berkane",
-        "event_date": "2026-12-27T20:00:00Z",
-        "status": "inprogress",
-        "period": "1st_half",
-        "current_minute": 40,
-        "period_started_at": "2026-12-27T20:02:27Z",
-        "home_score": 0,
-        "away_score": 0,
-        "penalty_shootout": null,
-        "extra_time_score": null,
-        "home_score_ht": 0,
-        "away_score_ht": 0,
-        "live_websocket": true,
-        "websocket_plus": false,
-        "realtime_odds": true,
-        "last_updated": "2026-12-27T20:43:07Z"
-      },
-      {
-        "id": 375447,
-        "league_id": 88,
-        "league_name": "Liga Portugal 2",
-        "home_team_id": 1316,
-        "home_team": "SC Farense",
-        "away_team_id": 1313,
-        "away_team": "Portimonense SAD",
-        "event_date": "2026-12-27T20:30:00Z",
-        "status": "inprogress",
-        "period": "1st_half",
-        "current_minute": 12,
-        "period_started_at": "2026-12-27T20:30:09Z",
-        "home_score": 0,
-        "away_score": 0,
-        "penalty_shootout": null,
-        "extra_time_score": null,
-        "home_score_ht": 0,
-        "away_score_ht": 0,
-        "live_websocket": true,
-        "websocket_plus": false,
-        "realtime_odds": true,
-        "last_updated": "2026-12-27T20:43:07Z"
-      }
-    ]
+    "events": []
   }
 }
