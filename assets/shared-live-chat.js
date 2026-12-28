@@ -21,7 +21,35 @@
     .sp-dock-tools{display:flex;gap:8px;align-items:center}
     .sp-dock-tools select{min-width:0;flex:1}
     .sp-dock-list,.sp-dock-feed{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}
+
     .sp-dock-section-title{font-size:.72rem;font-weight:800;letter-spacing:.08em;color:var(--muted,#667);padding:8px 2px 2px}
+    .sp-dock-scoreboard{display:grid;grid-auto-rows:max-content;align-content:start;gap:7px}
+    .sp-dock-scoreboard-section{display:grid;gap:5px}
+    .sp-dock-scoreboard-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;color:var(--text,#17202a);font-size:.8rem;font-weight:850;letter-spacing:.04em}
+    .sp-dock-scoreboard-heading span{display:grid;place-items:center;min-width:23px;height:22px;padding:0 6px;border-radius:999px;background:var(--surface-2,#edf2f7);color:var(--muted,#667);font-size:.68rem}
+    .sp-dock-scoreboard-hint{margin:0 0 3px;color:var(--muted,#667);font-size:.65rem}
+    .sp-dock-match{position:relative;padding:7px 9px;border:1px solid var(--line,#dce3e8);border-radius:9px;background:var(--surface-2,#f7f9fb)}
+    .sp-dock-match-meta{display:flex;align-items:center;gap:6px;margin-bottom:5px;color:var(--muted,#667);font-size:.62rem;line-height:1.2}
+    .sp-dock-match-status{display:inline-flex;align-items:center;gap:6px;padding:3px 6px;border:1px solid rgba(53,208,127,.35);border-radius:999px;background:rgba(53,208,127,.09);color:#159957;font-size:.61rem;font-weight:850;letter-spacing:.035em;white-space:nowrap}
+    .sp-dock-match-status:before{content:'';width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(53,208,127,.12)}
+    .sp-dock-match.is-finished .sp-dock-match-status{color:var(--muted,#667);border-color:var(--line,#dce3e8);background:transparent}
+    .sp-dock-match.is-finished .sp-dock-match-status:before{background:var(--muted,#667);box-shadow:none}
+    .sp-dock-match-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(4px,.8vw,7px);font-size:.78rem;font-weight:600}
+    .sp-dock-team{display:flex;align-items:center;gap:clamp(4px,.8vw,7px);min-width:0;width:100%;overflow:hidden;white-space:nowrap}
+    .sp-dock-team.away{justify-content:flex-start;flex-direction:row-reverse}
+    .sp-dock-team img{width:clamp(16px,2vw,21px);height:clamp(16px,2vw,21px);flex:0 0 clamp(16px,2vw,21px);object-fit:contain;display:block}
+    .sp-dock-team-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .sp-dock-team.away .sp-dock-team-name{text-align:right}
+    .sp-dock-score{white-space:nowrap;font-size:.92rem;font-weight:850;font-variant-numeric:tabular-nums;color:#ef4444}
+    .sp-dock-score.has-scored{animation:sp-score-pop .9s cubic-bezier(.2,.8,.2,1);transform-origin:center}
+    .sp-dock-match.is-finished .sp-dock-score{color:var(--muted,#667)}
+    .sp-dock-goal{display:flex;align-items:center;gap:7px;margin-top:5px;padding:5px 8px;border:1px solid rgba(239,68,68,.58);border-radius:7px;background:linear-gradient(100deg,rgba(239,68,68,.2),rgba(239,68,68,.06));color:#dc2626;font-size:.69rem;font-weight:900;letter-spacing:.04em;animation:sp-goal-in .35s ease-out both}
+    .sp-dock-empty{padding:9px 2px;color:var(--muted,#667);font-size:.7rem}
+    @keyframes sp-score-pop{0%{transform:scale(1);color:var(--text)}35%{transform:scale(1.35);color:#ff6b6b;text-shadow:0 0 16px rgba(239,68,68,.6)}100%{transform:scale(1);color:#ef4444}}
+    @keyframes sp-goal-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:520px){.sp-dock-match-row{font-size:.72rem;gap:4px}.sp-dock-score{font-size:.86rem}.sp-dock-team{gap:4px}.sp-dock-team img{width:clamp(16px,5vw,20px);height:clamp(16px,5vw,20px);flex-basis:clamp(16px,5vw,20px)}}
+    @media(prefers-reduced-motion:reduce){.sp-dock-live-indicator:before,.sp-dock-score.has-scored,.sp-dock-goal{animation:none}}
+
     .sp-dock-live-indicator{display:inline-flex;align-items:center;gap:5px;color:#dc2626;font-weight:800}.sp-dock-live-indicator:before{content:'';width:7px;height:7px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.13);animation:sp-live-pulse 1.2s infinite}.sp-dock-goal{margin-top:7px;padding:6px 8px;border-radius:8px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.4);color:#dc2626;font-size:.76rem;font-weight:800;animation:sp-goal-in .25s ease-out}@keyframes sp-live-pulse{50%{opacity:.35}}@keyframes sp-goal-in{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
     .sp-dock-team{display:flex;align-items:center;gap:6px;min-width:0}.sp-dock-team img{width:20px;height:20px;object-fit:contain;flex:0 0 20px}.sp-dock-match,.sp-dock-message{padding:10px;border:1px solid var(--line,#ddd);border-radius:11px;background:var(--surface-2,var(--panel,#fff))}
     .sp-dock-match small,.sp-dock-message small{display:block;color:var(--muted,#667);font-size:.72rem;margin-bottom:5px}
@@ -138,60 +166,88 @@
   const previousLiveScores=new Map();
   const activeGoalAlerts=new Map();
   function liveSection(ev){
-    const status=String(ev.status||ev.status_short||ev.state||'').trim().toUpperCase();
-    if(/^(FT|AET|PEN|FINISHED|ENDED|FULL TIME|FULLTIME)$/.test(status)||/FINISH|ENDED/.test(status))return 'finished';
-    if(/LIVE|1H|2H|HT|ET|PEN|IN PLAY|PROGRESS/.test(status)||ev.current_minute!=null)return 'live';
+    const status=String(ev.status||ev.status_short||ev.state||'').trim().toUpperCase().replace(/[^A-Z]/g,'');
+    if(status.startsWith('FT')||status.includes('FINISHED')||status.includes('FULLTIME')||status.includes('AFTEREXTRATIME')||status.includes('PENALT')||status.includes('ENDED')||status.includes('COMPLETE'))return 'finished';
+    if(['LIVE','INPROGRESS','INPLAY','1H','HT','2H','ET','AET','P','PEN','BREAK','PAUSED'].includes(status)||ev.current_minute!=null||ev.minute!=null)return 'live';
     return 'other';
   }
+  function displayStatus(ev){
+    const status=String(ev.status||ev.status_short||'LIVE').toUpperCase().replace(/[^A-Z]/g,'');
+    const labels={LIVE:'LIVE',INPROGRESS:'IN PROGRESS',INPLAY:'IN PLAY',H:'HALF-TIME','1H':'FIRST HALF',HT:'HALF-TIME','2H':'SECOND HALF',ET:'EXTRA TIME',AET:'AFTER EXTRA TIME',PEN:'PENALTY SHOOTOUT',P:'PENALTY SHOOTOUT',BREAK:'MATCH BREAK',PAUSED:'PAUSED'};
+    const minute=ev.current_minute??ev.minute??'';
+    if(['LIVE','INPROGRESS','INPLAY'].includes(status)&&minute!==''){
+      const n=parseInt(String(minute).replace(/[^0-9]/g,''),10);
+      if(Number.isFinite(n)&&n>0)return n<=45?'FIRST HALF':'SECOND HALF';
+    }
+    return labels[status]||String(ev.status||ev.status_short||'LIVE').replace(/_/g,' ');
+  }
+  function teamData(ev,side){
+    const raw=ev[side+'_team']||ev[side]||ev[side+'_team_name']||'';
+    const name=typeof raw==='string'?raw:(raw.name||raw.team_name||raw.short_name||side);
+    const keys=['logo_url','logo','image_url','image','badge','crest','team_logo','logoUrl'];
+    let logo=typeof raw==='string'&&/^https?:\/\//i.test(raw)?raw:'';
+    if(raw&&typeof raw==='object')for(const key of keys){const value=raw[key];if(typeof value==='string'&&/^https?:\/\//i.test(value)){logo=value;break;}if(value&&typeof value==='object'){const nested=value.url||value.src||value.original||value.large||value.medium;if(typeof nested==='string'&&/^https?:\/\//i.test(nested)){logo=nested;break;}}}
+    logo=logo||ev[side+'_logo']||ev[side+'_team_logo']||'';
+    const id=(raw&&typeof raw==='object'&&(raw.provider_id||raw.bsd_id||raw.external_id||raw.api_id))||ev[side+'_team_id']||ev[side+'_id'];
+    if(!logo&&id&&/^\d+$/.test(String(id)))logo='https://sports.bzzoiro.com/img/team/'+encodeURIComponent(String(id))+'/?bg=transparent';
+    return {name:String(name||side).trim(),logo};
+  }
   function teamNode(ev,side){
-    const raw=ev[side+'_team']||ev[side]||{};
-    const name=typeof raw==='string'?raw:(raw.name||ev[side+'_team_name']||side);
-    const logo=(typeof raw==='object'&&(raw.logo||raw.logo_url||raw.image))||ev[side+'_logo']||ev[side+'_team_logo']||'';
-    const node=el('span','sp-dock-team');
-    if(logo){const img=document.createElement('img');img.src=logo;img.alt='';img.loading='lazy';node.append(img)}
-    node.append(el('span','',String(name)));
+    const team=teamData(ev,side),node=el('div','sp-dock-team '+side);
+    if(team.logo){const img=document.createElement('img');img.src=team.logo;img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>img.remove();node.append(img);}
+    node.append(el('span','sp-dock-team-name',team.name));
     return node;
   }
+  function eventKey(ev){return String(ev.id??ev.event_id??((teamData(ev,'home').name)+'-'+(teamData(ev,'away').name)));}
   function renderLive(){
     const filter=livePanel.querySelector('.sp-dock-tools select')?.value||'all';
     const events=currentLiveEvents.filter(ev=>liveSection(ev)!=='other'&&(filter==='all'||String(ev.league_name||ev.league||'Football')===filter));
     liveList.replaceChildren();
-    if(!events.length){liveList.append(el('div','sp-dock-empty','No live or finished games right now.'));return}
+    const scoreboard=el('div','sp-dock-scoreboard');
     ['live','finished'].forEach(section=>{
       const group=events.filter(ev=>liveSection(ev)===section);
-      if(!group.length)return;
-      liveList.append(el('div','sp-dock-section-title',section==='live'?'LIVE GAMES':'FINISHED GAMES'));
+      const wrap=el('section','sp-dock-scoreboard-section');
+      const heading=el('h4','sp-dock-scoreboard-heading',section==='live'?'LIVE GAMES':'FINISHED');
+      heading.append(el('span','',String(group.length)));
+      wrap.append(heading,el('p','sp-dock-scoreboard-hint',section==='live'?'Happening now':'Full-time results'));
+      if(!group.length)wrap.append(el('p','sp-dock-empty',section==='live'?'No matches are live right now.':'No finished matches yet.'));
       group.sort((a,b)=>section==='live'?String(a.league_name||a.league||'').localeCompare(String(b.league_name||b.league||'')):new Date(b.event_date||b.kickoff||0)-new Date(a.event_date||a.kickoff||0));
       group.forEach(ev=>{
-        const card=el('article','sp-dock-match');
-        const status=String(ev.status||ev.status_short||'').replace(/[_-]/g,' ').toUpperCase();
-        const minute=ev.current_minute!=null?' · '+ev.current_minute+'′':'';
-        const meta=el('small','',String(ev.league_name||ev.league||'Football')+' · ');
-        if(section==='live'){
-          meta.append(el('span','sp-dock-live-indicator',(status||'LIVE')+minute));
-        }else meta.append(document.createTextNode(status||'FULL TIME'));
-        card.append(meta);
-        const row=el('div','sp-dock-teams');
-        const score=String(ev.home_score??'—')+' - '+String(ev.away_score??'—');
-        row.append(teamNode(ev,'home'),el('strong','sp-dock-score',score),teamNode(ev,'away'));
-        card.append(row);
-        const key=String(ev.id??ev.event_id??((ev.home_team?.name||ev.home||'home')+'-'+(ev.away_team?.name||ev.away||'away')));
+        const key=eventKey(ev),card=el('article','sp-dock-match'+(section==='finished'?' is-finished':''));
+        const league=String(ev.league_name||ev.league||'Football');
+        const meta=el('div','sp-dock-match-meta');
+        const status=section==='finished'?'FULL TIME':displayStatus(ev);
+        const statusNode=el('span','sp-dock-match-status',status);
+        meta.append(statusNode);
+        if(section==='live'&&(ev.current_minute??ev.minute)!=null&&String(ev.current_minute??ev.minute)!=='')meta.append(el('span','',String(ev.current_minute??ev.minute).replace(/[′']/g,'')+'′'));
+        meta.append(el('span','',league));
+        const row=el('div','sp-dock-match-row');
+        const home=teamData(ev,'home'),away=teamData(ev,'away');
+        const scoreText=String(ev.home_score??'—')+' - '+String(ev.away_score??'—');
         const numeric=ev.home_score!=null&&ev.away_score!=null?[Number(ev.home_score),Number(ev.away_score)]:null;
         const previous=previousLiveScores.get(key);
-        const alert=activeGoalAlerts.get(key);
-        if(section==='live'&&alert&&alert.expires>Date.now())card.append(el('div','sp-dock-goal','⚽ GOAL · '+alert.team));
-        if(section==='live'&&numeric&&previous&&(numeric[0]>previous[0]||numeric[1]>previous[1])){
-          const team=numeric[0]>previous[0]?(ev.home_team?.name||ev.home_team||ev.home||'Home'):(ev.away_team?.name||ev.away_team||ev.away||'Away');
-          const goal={team:String(team),expires:Date.now()+10000};
-          activeGoalAlerts.set(key,goal);
-          card.append(el('div','sp-dock-goal','⚽ GOAL · '+goal.team));
-          window.setTimeout(()=>{if(activeGoalAlerts.get(key)===goal){activeGoalAlerts.delete(key);renderLive()}},10000);
+        const scored=section==='live'&&numeric&&previous&&(numeric[0]>previous[0]||numeric[1]>previous[1]);
+        const score=el('span','sp-dock-score'+(scored?' has-scored':''),scoreText);
+        row.append(teamNode(ev,'home'),score,teamNode(ev,'away'));
+        card.append(meta,row);
+        if(scored){
+          const scorer=numeric[0]>previous[0]?home.name:away.name;
+          const alert={team:scorer,expires:Date.now()+10000};
+          activeGoalAlerts.set(key,alert);
+          card.append(el('div','sp-dock-goal','GOAL! '+scorer));
+          window.setTimeout(()=>{if(activeGoalAlerts.get(key)===alert){activeGoalAlerts.delete(key);renderLive();}},10000);
+        }else{
+          const alert=activeGoalAlerts.get(key);
+          if(section==='live'&&alert&&alert.expires>Date.now())card.append(el('div','sp-dock-goal','GOAL! '+alert.team));
         }
         if(numeric)previousLiveScores.set(key,numeric);
-        liveList.append(card);
+        scoreboard.append(wrap);
+        wrap.append(card);
       });
+      if(!group.length)scoreboard.append(wrap);
     });
-    if(currentFeedStamp)liveList.prepend(el('div','sp-dock-empty',currentFeedStamp));
+    liveList.append(scoreboard);
+    if(currentFeedStamp)liveList.append(el('div','sp-dock-empty',currentFeedStamp));
   }
   async function loadLive(){
     if(!liveList)return;
@@ -213,8 +269,7 @@
       currentFeedStamp=currentLiveEvents.filter(ev=>liveSection(ev)!=='other').length+' games · Feed updated '+stamp+' EAT';
       renderLive();
     }catch(err){liveList.replaceChildren(el('div','sp-dock-empty',err.message+' — try Refresh shortly.'))}
-  }
-  if(!existing){loadLive();window.setInterval(loadLive,60000);}
+  }  if(!existing){loadLive();window.setInterval(loadLive,60000);}
 
   async function initChat(){
     if(!chatFeed||!chatForm)return;
