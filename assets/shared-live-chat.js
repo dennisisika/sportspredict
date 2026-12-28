@@ -46,7 +46,13 @@
     .sp-dock-match.is-finished .sp-dock-match-centre,.sp-dock-match.is-finished .sp-dock-match-scores{color:var(--muted,#94a3b8)}
     @media(max-width:520px){.sp-dock-match{grid-template-columns:minmax(0,1fr) auto 20px;gap:7px;padding:9px 8px}.sp-dock-team img{width:21px;height:21px;flex-basis:21px}.sp-dock-team-name{font-size:.76rem}.sp-dock-match-centre{min-width:35px;font-size:.68rem}.sp-dock-match-scores{font-size:.82rem}}
     .sp-dock-goal{grid-column:1/-1;display:flex;align-items:center;gap:7px;margin-top:5px;padding:5px 8px;border:1px solid rgba(239,68,68,.58);border-radius:7px;background:linear-gradient(100deg,rgba(239,68,68,.2),rgba(239,68,68,.06));color:#ff9a9a;font-size:.69rem;font-weight:900;letter-spacing:.04em;animation:sp-goal-in .35s ease-out both}
-    .sp-dock-score.has-scored{animation:sp-score-pop .9s cubic-bezier(.2,.8,.2,1)}
+    .sp-dock-score.has-scored{animation:sp-score-bounce .9s cubic-bezier(.2,.8,.2,1) both}
+  .sp-dock-team.is-scoring{animation:sp-team-flash 1.15s ease-out both;border-radius:6px}
+  .sp-dock-goal{transform-origin:left center;animation:sp-goal-banner-in .32s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes sp-score-bounce{0%{transform:scale(1);color:#e11d55;text-shadow:none}28%{transform:scale(1.5);color:#fff;text-shadow:0 0 16px rgba(239,68,68,.9)}58%{transform:scale(.92);color:#ff7777}100%{transform:scale(1);color:#e11d55;text-shadow:none}}
+  @keyframes sp-team-flash{0%{background:rgba(239,68,68,0)}24%{background:rgba(239,68,68,.2);box-shadow:inset 3px 0 #ef4444}100%{background:rgba(239,68,68,0);box-shadow:inset 0 0 transparent}}
+  @keyframes sp-goal-banner-in{0%{opacity:0;transform:translateY(-7px) scale(.98)}65%{opacity:1;transform:translateY(1px) scale(1.01)}100%{opacity:1;transform:translateY(0) scale(1)}}
+  @media(prefers-reduced-motion:reduce){.sp-dock-score.has-scored,.sp-dock-team.is-scoring,.sp-dock-goal{animation:none}}
     @media(max-width:520px){.sp-dock-match{grid-template-columns:minmax(0,1fr) auto 20px;gap:7px;padding:9px 8px}.sp-dock-team img{width:21px;height:21px;flex-basis:21px}.sp-dock-team-name{font-size:.76rem}.sp-dock-match-centre{min-width:35px;font-size:.68rem}.sp-dock-match-scores{font-size:.82rem}.sp-dock-league{min-height:54px}}
     .sp-dock-empty{padding:9px 2px;color:var(--muted,#667);font-size:.7rem}
     @keyframes sp-score-pop{0%{transform:scale(1);color:var(--text)}35%{transform:scale(1.35);color:#ff6b6b;text-shadow:0 0 16px rgba(239,68,68,.6)}100%{transform:scale(1);color:#ef4444}}
@@ -259,14 +265,19 @@
           centre.append(el('span','sp-dock-match-status',section==='finished'?'FT':displayStatus(ev)));
           if(section==='live'&&minute!=='')centre.append(el('span','sp-dock-match-minute',String(minute).replace(/[′']/g,'')+'′'));
           const scores=el('div','sp-dock-match-scores');
-          scores.append(el('span','',String(ev.home_score??'—')),el('span','',String(ev.away_score??'—')));
           const numeric=ev.home_score!=null&&ev.away_score!=null?[Number(ev.home_score),Number(ev.away_score)]:null;
           const previous=previousLiveScores.get(key);
-          const scored=section==='live'&&numeric&&previous&&(numeric[0]>previous[0]||numeric[1]>previous[1]);
-          if(scored)scores.classList.add('has-scored');
+          const homeScored=section==='live'&&numeric&&previous&&numeric[0]>previous[0];
+          const awayScored=section==='live'&&numeric&&previous&&numeric[1]>previous[1];
+          const homeScore=el('span','sp-dock-score'+(homeScored?' has-scored':''),String(ev.home_score??'—'));
+          const awayScore=el('span','sp-dock-score'+(awayScored?' has-scored':''),String(ev.away_score??'—'));
+          scores.append(homeScore,awayScore);
+          if(homeScored)teamNode(ev,'home').classList.add('is-scoring');
+          if(awayScored)teamNode(ev,'away').classList.add('is-scoring');
           card.append(teams,centre,scores);
+          const scored=Boolean(homeScored||awayScored);
           if(scored){
-            const scorer=numeric[0]>previous[0]?home.name:away.name;
+            const scorer=homeScored?home.name:away.name;
             const alert={team:scorer,expires:Date.now()+10000};
             activeGoalAlerts.set(key,alert);
             card.append(el('div','sp-dock-goal','⚽ GOAL! '+scorer));
