@@ -87,9 +87,13 @@
   } else {
     const dock=el('div','sp-dock'); host.appendChild(dock);
     livePanel=el('aside','sp-dock-panel sp-dock-live panel'); livePanel.id='sp-live-panel';
-    const lh=el('div','sp-dock-head'); lh.append(el('h3','', 'Live Matches'));
-    const lc=el('button','sp-dock-close','×'); lc.type='button'; lc.setAttribute('aria-label','Close live matches'); lh.append(lc);
-    const tools=el('div','sp-dock-tools'); const refresh=el('button','','Refresh');refresh.type='button';tools.append(refresh);
+    const lh=el('div','live-heading');
+    const title=el('div','');
+    const titleLine=el('div','live-title');titleLine.append(el('span','live-dot'),el('h3','','Live Matches'));
+    title.append(titleLine,el('span','live-drawer-subtitle','Live scores and match updates'));
+    const lc=el('button','sp-dock-close chat-toggle','×');lc.type='button';lc.setAttribute('aria-label','Close live matches');
+    lh.append(title,lc);
+    const tools=el('div','live-tools');const refresh=el('button','','Refresh');refresh.type='button';tools.append(refresh);
     liveList=el('div','sp-dock-list'); livePanel.append(lh,tools,liveList);
     chatPanel=el('aside','sp-dock-panel sp-dock-chat panel');chatPanel.id='sp-chat-panel';
     const ch=el('div','sp-dock-head');ch.append(el('h3','','Community Chat'));
