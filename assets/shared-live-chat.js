@@ -21,7 +21,7 @@
     .sp-dock-tools{display:flex;gap:8px;align-items:center}
     .sp-dock-tools select{min-width:0;flex:1}
     .sp-dock-list,.sp-dock-feed{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}
-    .sp-dock-match,.sp-dock-message{padding:10px;border:1px solid var(--line,#ddd);border-radius:11px;background:var(--surface-2,var(--panel,#fff))}
+    .sp-dock-section-title{font-size:.72rem;font-weight:800;letter-spacing:.08em;color:var(--muted,#667);padding:8px 2px 2px}\n    .sp-dock-team{display:flex;align-items:center;gap:6px;min-width:0}.sp-dock-team img{width:20px;height:20px;object-fit:contain;flex:0 0 20px}.sp-dock-match,.sp-dock-message{padding:10px;border:1px solid var(--line,#ddd);border-radius:11px;background:var(--surface-2,var(--panel,#fff))}
     .sp-dock-match small,.sp-dock-message small{display:block;color:var(--muted,#667);font-size:.72rem;margin-bottom:5px}
     .sp-dock-teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;font-size:.82rem;font-weight:700}
     .sp-dock-teams span:last-child{text-align:right}
@@ -131,29 +131,62 @@
     close(livePanel,liveButton);close(chatPanel,chatButton);
   }
 
+  let currentLiveEvents=[];
+  function liveSection(ev){
+    const status=String(ev.status||ev.status_short||ev.state||'').trim().toUpperCase();
+    if(/^(FT|AET|PEN|FINISHED|ENDED|FULL TIME|FULLTIME)$/.test(status)||/FINISH|ENDED/.test(status))return 'finished';
+    if(/LIVE|1H|2H|HT|ET|PEN|IN PLAY|PROGRESS/.test(status)||ev.current_minute!=null)return 'live';
+    return 'other';
+  }
+  function teamNode(ev,side){
+    const raw=ev[side+'_team']||ev[side]||{};
+    const name=typeof raw==='string'?raw:(raw.name||ev[side+'_team_name']||side);
+    const logo=(typeof raw==='object'&&(raw.logo||raw.logo_url||raw.image))||ev[side+'_logo']||ev[side+'_team_logo']||'';
+    const node=el('span','sp-dock-team');
+    if(logo){const img=document.createElement('img');img.src=logo;img.alt='';img.loading='lazy';node.append(img)}
+    node.append(el('span','',String(name)));
+    return node;
+  }
+  function renderLive(){
+    const filter=livePanel.querySelector('.sp-dock-tools select')?.value||'all';
+    const events=currentLiveEvents.filter(ev=>liveSection(ev)!=='other'&&(filter==='all'||String(ev.league_name||ev.league||'Football')===filter));
+    liveList.replaceChildren();
+    if(!events.length){liveList.append(el('div','sp-dock-empty','No live or finished games right now.'));return}
+    ['live','finished'].forEach(section=>{
+      const group=events.filter(ev=>liveSection(ev)===section);
+      if(!group.length)return;
+      liveList.append(el('div','sp-dock-section-title',section==='live'?'LIVE GAMES':'FINISHED GAMES'));
+      group.sort((a,b)=>section==='live'?String(a.league_name||a.league||'').localeCompare(String(b.league_name||b.league||'')):new Date(b.event_date||b.kickoff||0)-new Date(a.event_date||a.kickoff||0));
+      group.forEach(ev=>{
+        const card=el('article','sp-dock-match');
+        const status=String(ev.status||ev.status_short||'').replace(/[_-]/g,' ').toUpperCase();
+        const minute=ev.current_minute!=null?' · '+ev.current_minute+'′':'';
+        card.append(el('small','',String(ev.league_name||ev.league||'Football')+' · '+(section==='live'?(status||'LIVE')+minute:(status||'FULL TIME'))));
+        const row=el('div','sp-dock-teams');
+        row.append(teamNode(ev,'home'),el('strong','sp-dock-score',ev.home_score!=null||ev.away_score!=null?String(ev.home_score??0)+' - '+String(ev.away_score??0):'—'),teamNode(ev,'away'));
+        card.append(row);liveList.append(card);
+      });
+    });
+  }
   async function loadLive(){
     if(!liveList)return;
-    liveList.replaceChildren(el('div','sp-dock-empty','Loading live and upcoming fixtures…'));
+    liveList.replaceChildren(el('div','sp-dock-empty','Loading live scores…'));
     try{
       const response=await fetch('data/live.json?cache='+Date.now(),{cache:'no-store'});
       if(!response.ok)throw new Error('Live data unavailable (HTTP '+response.status+')');
       const data=await response.json();
-      const events=data?.provider_data?.events||data?.events||[];
-      liveList.replaceChildren();
-      if(!events.length){liveList.append(el('div','sp-dock-empty','No live or upcoming fixtures are currently in the feed.'));return}
-      events.sort((a,b)=>new Date(a.event_date||a.kickoff||0)-new Date(b.event_date||b.kickoff||0));
-      events.forEach(ev=>{
-        const card=el('article','sp-dock-match');
-        const date=ev.event_date||ev.kickoff||'';
-        const status=String(ev.status||'').replace(/[_-]/g,' ').toUpperCase();
-        const when=status.includes('PROGRESS')||status==='LIVE'?('LIVE · '+(ev.current_minute?ev.current_minute+'′':'')):date?new Date(date).toLocaleString('en-KE',{timeZone:'Africa/Nairobi',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'short'} )+' EAT':'Kick-off TBC';
-        card.append(el('small','',String(ev.league_name||ev.league||'Football')+' · '+when));
-        const row=el('div','sp-dock-teams');
-        row.append(el('span','',String(ev.home_team?.name||ev.home_team||ev.home||'Home')),el('strong','sp-dock-score',ev.home_score!=null||ev.away_score!=null?String(ev.home_score??0)+' - '+String(ev.away_score??0):'VS'),el('span','',String(ev.away_team?.name||ev.away_team||ev.away||'Away')));
-        card.append(row);liveList.append(card);
-      });
+      const feed=data?.provider_data?.events||data?.events||data?.results||[];
+      currentLiveEvents=Array.isArray(feed)?feed:[];
+      const select=livePanel.querySelector('.sp-dock-tools select');
+      if(select){
+        const leagues=[...new Set(currentLiveEvents.filter(ev=>liveSection(ev)!=='other').map(ev=>String(ev.league_name||ev.league||'Football')))].sort();
+        const previous=select.value||'all';
+        select.replaceChildren(new Option('All leagues','all'),...leagues.map(name=>new Option(name,name)));
+        select.value=leagues.includes(previous)?previous:'all';
+      }
+      renderLive();
       const stamp=data.fetched_at?new Date(data.fetched_at).toLocaleTimeString('en-KE',{timeZone:'Africa/Nairobi',hour:'2-digit',minute:'2-digit'}):'';
-      liveList.prepend(el('div','sp-dock-empty',events.length+' fixtures · Feed updated '+stamp+' EAT'));
+      liveList.prepend(el('div','sp-dock-empty',currentLiveEvents.filter(ev=>liveSection(ev)!=='other').length+' games · Feed updated '+stamp+' EAT'));
     }catch(err){liveList.replaceChildren(el('div','sp-dock-empty',err.message+' — try Refresh shortly.'))}
   }
   if(!existing){loadLive();window.setInterval(loadLive,60000);}
