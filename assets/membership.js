@@ -18,7 +18,7 @@
   }
   function addNavLinks() {
     document.querySelectorAll('header nav, .site-header nav').forEach(nav => {
-      if (nav.querySelector('[data-sp-account-link]')) return;
+      if (nav.querySelector('[data-sp-account-link], a[href=account.html]')) return;
       const account = document.createElement('a');
       account.href = ACCOUNT_URL;
       account.textContent = 'My Account';
