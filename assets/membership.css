@@ -1,0 +1,20 @@
+/* SportsPredict membership foundation */
+.sp-membership-page{min-height:100vh;background:var(--page,#f5f8f8);color:var(--text,#173235);font-family:Arial,Helvetica,sans-serif}
+.sp-membership-wrap{width:min(960px,100%);margin:0 auto;padding:34px 18px 64px}
+.sp-membership-card{background:var(--panel,#fff);border:1px solid var(--line,#dce7e7);border-radius:18px;padding:clamp(20px,4vw,34px);box-shadow:0 12px 36px rgba(12,38,40,.07)}
+.sp-membership-kicker{color:#119c94;font-size:.72rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
+.sp-membership-title{font-size:clamp(1.8rem,5vw,2.7rem);letter-spacing:-.045em;margin:8px 0}
+.sp-membership-muted{color:var(--muted,#607777);line-height:1.6}
+.sp-membership-form{display:grid;gap:12px;margin-top:22px}
+.sp-membership-form label{display:grid;gap:6px;font-size:.82rem;font-weight:750}
+.sp-membership-form input{width:100%;min-height:46px;padding:0 13px;border:1px solid var(--line,#ccdada);border-radius:10px;background:var(--panel-soft,#f5f9f9);color:inherit;font:inherit}
+.sp-membership-btn{min-height:45px;padding:0 17px;border:0;border-radius:10px;background:#119c94;color:white;font-weight:800;cursor:pointer}
+.sp-membership-btn.secondary{background:transparent;color:inherit;border:1px solid var(--line,#ccdada)}
+.sp-membership-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.sp-membership-status{margin-top:14px;padding:12px;border-radius:10px;background:rgba(17,156,148,.09);color:inherit;font-size:.88rem;line-height:1.5}
+.sp-membership-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:22px}
+.sp-membership-plan{border:1px solid var(--line,#dce7e7);border-radius:14px;padding:19px;background:var(--panel,#fff)}
+.sp-membership-plan.featured{border:2px solid #119c94}
+.sp-membership-price{font-size:1.9rem;font-weight:900;letter-spacing:-.04em;margin:10px 0}
+.sp-membership-plan ul{padding-left:19px;color:var(--muted,#607777);line-height:1.8;font-size:.9rem}
+@media(max-width:600px){.sp-membership-wrap{padding:22px 13px 42px}.sp-membership-actions>*{flex:1}}
