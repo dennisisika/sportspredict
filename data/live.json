@@ -1,9 +1,9 @@
 {
-  "fetched_at": "2026-12-29T16:36:34.019518+00:00",
-  "source": "no verified live events",
+  "fetched_at": "2026-12-29T22:22:53.287844+00:00",
+  "source": "events/live (status-verified)",
   "diagnostics": {
-    "primary_count": 0,
-    "primary_verified_live_count": 0,
+    "primary_count": 1,
+    "primary_verified_live_count": 1,
     "fallback_count": 200,
     "fallback_verified_live_count": 0,
     "fallback_statuses": {
@@ -11,6 +11,31 @@
     }
   },
   "provider_data": {
-    "events": []
+    "events": [
+      {
+        "id": 213437,
+        "league_id": 2,
+        "league_name": "Liga Portugal Betclic",
+        "home_team_id": 37,
+        "home_team": "Benfica",
+        "away_team_id": 22,
+        "away_team": "Sporting CP",
+        "event_date": "2026-12-29T20:45:00Z",
+        "status": "inprogress",
+        "period": "2nd_half",
+        "current_minute": 71,
+        "period_started_at": "2026-12-29T21:55:41Z",
+        "home_score": 2,
+        "away_score": 1,
+        "penalty_shootout": null,
+        "extra_time_score": null,
+        "home_score_ht": 2,
+        "away_score_ht": 1,
+        "live_websocket": true,
+        "websocket_plus": true,
+        "realtime_odds": true,
+        "last_updated": "2026-12-29T22:22:07Z"
+      }
+    ]
   }
 }
