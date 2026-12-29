@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-28T22:22:14.968795+00:00",
+  "fetched_at": "2026-12-29T04:22:04.559493+00:00",
   "headlines": [
     {
       "title": "Everton owners at heart of crisis - but Moyes must also take blame",
@@ -1851,7 +1851,7 @@
           "gf": 29,
           "ga": 18,
           "gd": 11,
-          "points": 27,
+          "points": 26,
           "form": "WWWLW",
           "live": false,
           "zone": {
@@ -1901,28 +1901,8 @@
           }
         },
         {
-          "team_id": 101,
-          "position": 5,
-          "team": "AS Monaco",
-          "played": 14,
-          "won": 6,
-          "drawn": 5,
-          "lost": 3,
-          "gf": 21,
-          "ga": 18,
-          "gd": 3,
-          "points": 23,
-          "form": "LWWDD",
-          "live": false,
-          "zone": {
-            "key": "el",
-            "label": "Europa League",
-            "type": "qualification"
-          }
-        },
-        {
           "team_id": 97,
-          "position": 6,
+          "position": 5,
           "team": "Stade Rennais",
           "played": 14,
           "won": 7,
@@ -1935,30 +1915,34 @@
           "form": "WWLDL",
           "live": false,
           "zone": {
+            "key": "el",
+            "label": "Europa League",
+            "type": "qualification"
+          }
+        },
+        {
+          "team_id": 101,
+          "position": 6,
+          "team": "AS Monaco",
+          "played": 14,
+          "won": 6,
+          "drawn": 5,
+          "lost": 3,
+          "gf": 21,
+          "ga": 18,
+          "gd": 3,
+          "points": 23,
+          "form": "LWWDD",
+          "live": false,
+          "zone": {
             "key": "uecl",
             "label": "Conference League Qualification",
             "type": "qualification"
           }
         },
         {
-          "team_id": 110,
-          "position": 7,
-          "team": "Lorient",
-          "played": 14,
-          "won": 6,
-          "drawn": 4,
-          "lost": 4,
-          "gf": 14,
-          "ga": 11,
-          "gd": 3,
-          "points": 22,
-          "form": "WWLDW",
-          "live": false,
-          "zone": null
-        },
-        {
           "team_id": 106,
-          "position": 8,
+          "position": 7,
           "team": "LOSC Lille",
           "played": 14,
           "won": 6,
@@ -1969,6 +1953,22 @@
           "gd": 3,
           "points": 22,
           "form": "LDLLW",
+          "live": false,
+          "zone": null
+        },
+        {
+          "team_id": 110,
+          "position": 8,
+          "team": "Lorient",
+          "played": 14,
+          "won": 6,
+          "drawn": 4,
+          "lost": 4,
+          "gf": 14,
+          "ga": 11,
+          "gd": 3,
+          "points": 22,
+          "form": "WWLDW",
           "live": false,
           "zone": null
         },
@@ -1989,24 +1989,8 @@
           "zone": null
         },
         {
-          "team_id": 99,
-          "position": 10,
-          "team": "RC Lens",
-          "played": 14,
-          "won": 6,
-          "drawn": 2,
-          "lost": 6,
-          "gf": 25,
-          "ga": 20,
-          "gd": 5,
-          "points": 20,
-          "form": "WLWDL",
-          "live": false,
-          "zone": null
-        },
-        {
           "team_id": 103,
-          "position": 11,
+          "position": 10,
           "team": "OGC Nice",
           "played": 14,
           "won": 6,
@@ -2017,6 +2001,22 @@
           "gd": 3,
           "points": 20,
           "form": "LLWLW",
+          "live": false,
+          "zone": null
+        },
+        {
+          "team_id": 99,
+          "position": 11,
+          "team": "RC Lens",
+          "played": 14,
+          "won": 6,
+          "drawn": 2,
+          "lost": 6,
+          "gf": 25,
+          "ga": 20,
+          "gd": 5,
+          "points": 20,
+          "form": "WLWDL",
           "live": false,
           "zone": null
         },
@@ -2479,7 +2479,7 @@
       "league_id": 6,
       "season": "Ligue 1 26/27",
       "position": 2,
-      "points": 27,
+      "points": 26,
       "played": 14,
       "form": {
         "matches": 5,
@@ -2560,8 +2560,8 @@
       ]
     },
     {
-      "id": "101",
-      "name": "AS Monaco",
+      "id": "97",
+      "name": "Stade Rennais",
       "league": "Ligue 1",
       "league_id": 6,
       "season": "Ligue 1 26/27",
@@ -2571,19 +2571,19 @@
       "form": {
         "matches": 5,
         "won": 2,
-        "drawn": 2,
-        "lost": 1,
-        "goals_for": 9,
-        "goals_against": 8,
-        "points_per_match": 1.6,
-        "sequence": "LWWDD"
+        "drawn": 1,
+        "lost": 2,
+        "goals_for": 12,
+        "goals_against": 11,
+        "points_per_match": 1.4,
+        "sequence": "WWLDL"
       },
       "fixtures": [
         {
-          "id": 210563,
+          "id": 210571,
           "date": "2027-01-02T20:00:00+00:00",
-          "home": "AS Monaco",
-          "away": "OGC Nice",
+          "home": "Troyes",
+          "away": "Stade Rennais",
           "status": "notstarted"
         }
       ]
@@ -2916,6 +2916,33 @@
   ],
   "videos": [
     {
+      "id": 1050364,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=lnGHulucYek",
+      "title": "Porto 3 - 1 Nacional",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/lnGHulucYek/hqdefault.jpg",
+      "published_at": "2026-12-28T23:18:06Z"
+    },
+    {
+      "id": 1050363,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=vf1YvcCyxVA",
+      "title": "Porto 3 - 1 Nacional — 49' Jan Bednarek",
+      "text": "49' Jan Bednarek",
+      "thumbnail": "https://i.ytimg.com/vi/vf1YvcCyxVA/hqdefault.jpg",
+      "published_at": "2026-12-28T22:38:53Z"
+    },
+    {
+      "id": 1050362,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=42QUClwYShk",
+      "title": "Porto 2 - 1 Nacional — 33' Borja Sainz",
+      "text": "33' Borja Sainz",
+      "thumbnail": "https://i.ytimg.com/vi/42QUClwYShk/hqdefault.jpg",
+      "published_at": "2026-12-28T22:03:39Z"
+    },
+    {
       "id": 1050359,
       "type": "video",
       "url": "https://www.youtube.com/watch?v=Kq3-Aq3OmVU",
@@ -2923,6 +2950,24 @@
       "text": "Full Highlights",
       "thumbnail": "https://i.ytimg.com/vi/Kq3-Aq3OmVU/maxresdefault.jpg",
       "published_at": "2026-12-28T22:01:09Z"
+    },
+    {
+      "id": 1050361,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=WDhB1NKkwHE",
+      "title": "Porto 1 - 1 Nacional — 20' Abdel Kader Njoya",
+      "text": "20' Abdel Kader Njoya",
+      "thumbnail": "https://i.ytimg.com/vi/WDhB1NKkwHE/hqdefault.jpg",
+      "published_at": "2026-12-28T21:39:55Z"
+    },
+    {
+      "id": 1050360,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=KS8dmYA6Y1k",
+      "title": "Porto 1 - 0 Nacional — 12' Samu Aghehowa",
+      "text": "12' Samu Aghehowa",
+      "thumbnail": "https://i.ytimg.com/vi/KS8dmYA6Y1k/hqdefault.jpg",
+      "published_at": "2026-12-28T21:34:19Z"
     },
     {
       "id": 1050351,
@@ -2958,6 +3003,15 @@
       "title": "Tamworth 2 - 6 Kidderminster — Full Highlights",
       "text": "Full Highlights",
       "thumbnail": "https://i.ytimg.com/vi/8nnCmk4YntM/hqdefault.jpg",
+      "published_at": "2026-12-28T19:57:07Z"
+    },
+    {
+      "id": 1050355,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=4hQI79kpPOk",
+      "title": "Tamworth 2 - 6 Kidderminster",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/4hQI79kpPOk/maxresdefault.jpg",
       "published_at": "2026-12-28T19:57:07Z"
     },
     {
@@ -3040,60 +3094,6 @@
       "text": "Full Highlights",
       "thumbnail": "https://i.ytimg.com/vi/se-D39iXr2E/hqdefault.jpg",
       "published_at": "2026-12-28T19:44:44Z"
-    },
-    {
-      "id": 1049231,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=NJEPd4VEmq0",
-      "title": "Halifax 1 - 2 Scunthorpe — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/NJEPd4VEmq0/hqdefault.jpg",
-      "published_at": "2026-12-28T19:44:09Z"
-    },
-    {
-      "id": 1049232,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=9iXnu22w-5o",
-      "title": "Marítimo 0 - 1 Braga — 53' Gabriel Silva",
-      "text": "53' Gabriel Silva",
-      "thumbnail": "https://i.ytimg.com/vi/9iXnu22w-5o/hqdefault.jpg",
-      "published_at": "2026-12-28T19:41:56Z"
-    },
-    {
-      "id": 1050332,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=TTfu04sJFfU",
-      "title": "Gil Vicente 0 - 1 Arouca — 13' Alfonso Trezza",
-      "text": "13' Alfonso Trezza",
-      "thumbnail": "https://i.ytimg.com/vi/TTfu04sJFfU/hqdefault.jpg",
-      "published_at": "2026-12-28T19:30:21Z"
-    },
-    {
-      "id": 1049226,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=2vUGdlpEm28",
-      "title": "Altrincham 1 - 1 Barrow — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/2vUGdlpEm28/hqdefault.jpg",
-      "published_at": "2026-12-28T19:29:35Z"
-    },
-    {
-      "id": 1049227,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=kPbv_G5M1cU",
-      "title": "Carlisle 1 - 2 Hartlepool — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/kPbv_G5M1cU/hqdefault.jpg",
-      "published_at": "2026-12-28T19:29:01Z"
-    },
-    {
-      "id": 1049228,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=U9FnfKYiqP0",
-      "title": "Fylde 2 - 1 Gateshead — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/U9FnfKYiqP0/hqdefault.jpg",
-      "published_at": "2026-12-28T19:28:03Z"
     }
   ],
   "tweets": [
@@ -3208,6 +3208,111 @@
   ],
   "transfers": [
     {
+      "id": 1311118,
+      "player": "Nguyễn Xuân Son",
+      "from": "Thép Xanh Nam Định",
+      "to": "Công An Nhân Dân",
+      "date": "2026-12-28"
+    },
+    {
+      "id": 1311115,
+      "player": "Odysseas Filippakis",
+      "from": "PAS Korinthos",
+      "to": "Olympiakos Assou FC",
+      "date": "2026-12-28"
+    },
+    {
+      "id": 1311102,
+      "player": "Nikola Ćetković",
+      "from": "FK Borac Banja Luka",
+      "to": "Gżira United FC",
+      "date": "2026-12-28"
+    },
+    {
+      "id": 1311100,
+      "player": "Dragoș Albu",
+      "from": "S.S. Taranto 1927",
+      "to": "FC Corvinul Hunedoara",
+      "date": "2026-12-28"
+    },
+    {
+      "id": 1311099,
+      "player": "Mateus Oliveira",
+      "from": "FC Alverca",
+      "to": "Maringá FC",
+      "date": "2026-12-28"
+    },
+    {
+      "id": 1311098,
+      "player": "Maksim Stjopin",
+      "from": "Ilves",
+      "to": "Falkirk FC",
+      "date": "2026-12-28"
+    },
+    {
+      "id": 1311086,
+      "player": "Daniele Solcia",
+      "from": "Sorrento 1945",
+      "to": "Barletta 1922",
+      "date": "2026-12-28"
+    },
+    {
+      "id": 1311116,
+      "player": "Massimo Brigidi",
+      "from": "K-Sport",
+      "to": "Pietracuta",
+      "date": "2026-12-27"
+    },
+    {
+      "id": 1311113,
+      "player": "Enea Merlini",
+      "from": "Notaresco",
+      "to": "Borgo Palidoro",
+      "date": "2026-12-27"
+    },
+    {
+      "id": 1311110,
+      "player": "Miloš Kapur",
+      "from": "Manfredonia",
+      "to": "No team",
+      "date": "2026-12-27"
+    },
+    {
+      "id": 1311103,
+      "player": "Cosimo Forgione",
+      "from": "Giulianova",
+      "to": "Aurora Treia",
+      "date": "2026-12-27"
+    },
+    {
+      "id": 1311097,
+      "player": "Matthew Hall",
+      "from": "Ebbsfleet United",
+      "to": "Havant & Waterlooville",
+      "date": "2026-12-27"
+    },
+    {
+      "id": 1311091,
+      "player": "Samuele Longo",
+      "from": "Campodarsego",
+      "to": "Calvi Noale",
+      "date": "2026-12-27"
+    },
+    {
+      "id": 1311088,
+      "player": "Elliot Thorpe",
+      "from": "Braintree Town",
+      "to": "Maidenhead United",
+      "date": "2026-12-27"
+    },
+    {
+      "id": 1311082,
+      "player": "Hamza Hussein",
+      "from": "Al-Ahed",
+      "to": "Al-Abbassieh FC",
+      "date": "2026-12-27"
+    },
+    {
       "id": 1310932,
       "player": "Christian Molara",
       "from": "Mezzolara",
@@ -3229,228 +3334,30 @@
       "date": "2026-12-27"
     },
     {
+      "id": 1311093,
+      "player": "Deep Karki",
+      "from": "Church Boys United",
+      "to": "Pokhara Thunders",
+      "date": "2026-12-26"
+    },
+    {
       "id": 1310922,
       "player": "Gadafi Wahab",
       "from": "Kitara FC",
       "to": "Jamus SSC",
       "date": "2026-12-26"
-    },
-    {
-      "id": 1310910,
-      "player": "Ollie Dewsbury",
-      "from": "Bristol Rovers",
-      "to": "Truro City",
-      "date": "2026-12-26"
-    },
-    {
-      "id": 1309902,
-      "player": "Carter Pinnington",
-      "from": "Solihull Moors",
-      "to": "West Bromwich Albion U21",
-      "date": "2026-12-26"
-    },
-    {
-      "id": 1309886,
-      "player": "Giuseppe D'Alba",
-      "from": "Matera 1933",
-      "to": "No team",
-      "date": "2026-12-26"
-    },
-    {
-      "id": 1309864,
-      "player": "Chey Dunkley",
-      "from": "Solihull Moors",
-      "to": "Chesterfield",
-      "date": "2026-12-26"
-    },
-    {
-      "id": 1309854,
-      "player": "Thembinkosi Lorch",
-      "from": "Al Ittihad SC",
-      "to": "Young Africans SC",
-      "date": "2026-12-26"
-    },
-    {
-      "id": 1309882,
-      "player": "Nemanja Kruševac",
-      "from": "Life FC",
-      "to": "Siem Reap Utd.",
-      "date": "2026-12-25"
-    },
-    {
-      "id": 1309875,
-      "player": "Stefan Popović",
-      "from": "FK Mornar Bar",
-      "to": "Mladost DG",
-      "date": "2026-12-25"
-    },
-    {
-      "id": 1309859,
-      "player": "Chea Vesly",
-      "from": "Boeung Ket FC",
-      "to": "ISI Dangkor Senchey FC",
-      "date": "2026-12-25"
-    },
-    {
-      "id": 1308718,
-      "player": "Alex Scalia",
-      "from": "Unitas Sciacca",
-      "to": "Leonzio",
-      "date": "2026-12-25"
-    },
-    {
-      "id": 1308716,
-      "player": "Callum McFarlane",
-      "from": "Hampton & Richmond Borough",
-      "to": "Solihull Moors",
-      "date": "2026-12-25"
-    },
-    {
-      "id": 1308715,
-      "player": "Owen Cochrane",
-      "from": "Hampton & Richmond Borough",
-      "to": "Maidenhead United",
-      "date": "2026-12-25"
-    },
-    {
-      "id": 1308714,
-      "player": "Josh Bailey",
-      "from": "Halesowen Town",
-      "to": "Tamworth",
-      "date": "2026-12-25"
-    },
-    {
-      "id": 1308699,
-      "player": "Léo Fernandes",
-      "from": "Balzan F.C.",
-      "to": "Jataiense",
-      "date": "2026-12-25"
-    },
-    {
-      "id": 1310936,
-      "player": "Jack Maher",
-      "from": "Nashville SC",
-      "to": "San Jose Earthquakes",
-      "date": "2026-12-24"
-    },
-    {
-      "id": 1309901,
-      "player": "Jadel Katongo",
-      "from": "No team",
-      "to": "Sheffield Wednesday",
-      "date": "2026-12-24"
-    },
-    {
-      "id": 1309872,
-      "player": "Simone Fiore",
-      "from": "FBC Gravina",
-      "to": "Angri 1927",
-      "date": "2026-12-24"
     }
   ],
-  "pulse": [
-    {
-      "id": 215612,
-      "league": "Liga Portugal Betclic",
-      "home": "FC Porto",
-      "away": "CD Nacional",
-      "home_score": 3,
-      "away_score": 1,
-      "status": "inprogress",
-      "period": "2nd_half",
-      "moments": [
-        {
-          "id": "8f3f341325f2d705",
-          "minute": 73,
-          "type": "offside",
-          "team": "home",
-          "player": "",
-          "text": "Offside, FC Porto."
-        },
-        {
-          "id": "41682fc579a3a2d9",
-          "minute": 73,
-          "type": "substitution",
-          "team": "home",
-          "player": "B. Sainz",
-          "text": "Substitution, FC Porto: O. Pietuszewski comes on for B. Sainz."
-        },
-        {
-          "id": "e645daa76b16e1a2",
-          "minute": 73,
-          "type": "substitution",
-          "team": "home",
-          "player": "S. Aghehowa",
-          "text": "Substitution, FC Porto: A. Silva comes on for S. Aghehowa."
-        },
-        {
-          "id": "83c2b4cece3b4e95",
-          "minute": 73,
-          "type": "substitution",
-          "team": "away",
-          "player": "J. Gomes",
-          "text": "Substitution, CD Nacional: W. Kokolo comes on for J. Gomes."
-        },
-        {
-          "id": "ba2e1ea797d4348d",
-          "minute": 72,
-          "type": "shot_blocked",
-          "team": "home",
-          "player": "A. Costa",
-          "text": "Attempt blocked. A. Costa (FC Porto), left-footed shot. xG 0.03."
-        },
-        {
-          "id": "698ec2bfe1aeb954",
-          "minute": 70,
-          "type": "yellow_card",
-          "team": "away",
-          "player": "M. Song",
-          "text": "Yellow card for M. Song (CD Nacional) for foul."
-        },
-        {
-          "id": "5c0007588788fbd4",
-          "minute": 68,
-          "type": "shot_blocked",
-          "team": "home",
-          "player": "Pepê",
-          "text": "Attempt blocked. Pepê (FC Porto), right-footed shot. xG 0.07."
-        },
-        {
-          "id": "2b7b878497bfd3c6",
-          "minute": 67,
-          "type": "substitution",
-          "team": "away",
-          "player": "M. Baeza",
-          "text": "Substitution, CD Nacional: Liziero comes on for M. Baeza."
-        },
-        {
-          "id": "99584b4c6b381539",
-          "minute": 67,
-          "type": "substitution",
-          "team": "away",
-          "player": "C. Labidi",
-          "text": "Substitution, CD Nacional: F. Soares comes on for C. Labidi."
-        },
-        {
-          "id": "80b07cb5793ef7fa",
-          "minute": 67,
-          "type": "shot_missed",
-          "team": "home",
-          "player": "M. Fernandes",
-          "text": "Attempt missed. M. Fernandes (FC Porto), right-footed shot. xG 0.03."
-        }
-      ]
-    }
-  ],
+  "pulse": [],
   "counts": {
     "headlines": 20,
     "players": 12,
     "leagues": 5,
     "teams": 25,
-    "videos": 20,
+    "videos": 21,
     "tweets": 20,
     "transfers": 30,
-    "pulse_matches": 1,
-    "pulse_moments": 10
+    "pulse_matches": 0,
+    "pulse_moments": 0
   }
 }
