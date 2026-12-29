@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#119c94"><title>My Account | SportsPredict</title>
+<link rel="stylesheet" href="assets/membership.css">
+<style>:root{--page:#f4f8f7;--panel:#fff;--panel-soft:#f6faf9;--line:#dce8e6;--text:#173235;--muted:#627a78}body{margin:0;background:var(--page);color:var(--text);font-family:Arial,Helvetica,sans-serif}.sp-head{padding:18px clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);background:#fff}.sp-brand{font-weight:900;font-size:1.35rem;letter-spacing:-.05em;text-decoration:none;color:var(--text)}.sp-brand span{color:#119c94}.sp-head nav{display:flex;gap:16px;flex-wrap:wrap}.sp-head nav a{color:var(--text);font-weight:700;text-decoration:none;font-size:.88rem}</style>
+</head><body class="sp-membership-page">
+<header class="sp-head"><a class="sp-brand" href="index.html">Sports<span>Predict</span></a><nav><a href="index.html">Home</a><a href="premium.html">Premium</a></nav></header>
+<main class="sp-membership-wrap">
+<section class="sp-membership-card">
+<div class="sp-membership-kicker">Your SportsPredict account</div><h1 class="sp-membership-title" id="account-title">Sign in or create an account</h1>
+<p class="sp-membership-muted" id="account-description">Create an account to manage your membership and access your SportsPredict benefits.</p>
+<div id="auth-panel">
+<form class="sp-membership-form" id="auth-form">
+<label>Email address<input id="auth-email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+<label>Password<input id="auth-password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></label>
+<div class="sp-membership-actions"><button class="sp-membership-btn" type="submit" id="sign-in-btn">Sign in</button><button class="sp-membership-btn secondary" type="button" id="sign-up-btn">Create account</button></div>
+</form><div class="sp-membership-status" id="auth-status" role="status" aria-live="polite">Use your email and password. Email verification may be required depending on the account settings.</div>
+</div>
+<div id="account-panel" hidden>
+<div class="sp-membership-status" id="account-status"></div>
+<div class="sp-membership-actions"><a class="sp-membership-btn" href="premium.html" style="display:inline-flex;align-items:center;text-decoration:none">Explore Premium</a><button class="sp-membership-btn secondary" id="sign-out-btn" type="button">Sign out</button></div>
+</div>
+</section></main>
+<script src="assets/membership.js"></script>
+<script type="module">
+const $=id=>document.getElementById(id);let client;
+function message(text){$('auth-status').textContent=text}
+async function init(){try{client=await window.SportsPredictMembership.getClient();const {data:{user}}=await client.auth.getUser();if(user)showAccount(user);client.auth.onAuthStateChange((_event,session)=>{if(session?.user)showAccount(session.user);else showAuth()})}catch(e){message('Account service is not configured yet. Please try again later.');console.error(e)}}
+function showAuth(){$('auth-panel').hidden=false;$('account-panel').hidden=true;$('account-title').textContent='Sign in or create an account';$('account-description').textContent='Create an account to manage your membership and access your SportsPredict benefits.'}
+function showAccount(user){$('auth-panel').hidden=true;$('account-panel').hidden=false;$('account-title').textContent='Welcome to SportsPredict';$('account-description').textContent='Your account is ready.';$('account-status').textContent='Signed in as '+user.email+'. Your current membership is Free until a paid plan is activated.'}
+async function submit(mode){const email=$('auth-email').value.trim();const password=$('auth-password').value;if(!email||password.length<8){message('Enter a valid email and a password of at least 8 characters.');return}const button=mode==='signin'?$('sign-in-btn'):$('sign-up-btn');button.disabled=true;button.textContent='Please wait…';try{const result=mode==='signin'?await client.auth.signInWithPassword({email,password}):await client.auth.signUp({email,password,options:{emailRedirectTo:new URL('account.html',location.href).href}});if(result.error)throw result.error;if(mode==='signup'&&!result.data.session)message('Account created. Check your email to confirm your address, then return here to sign in.');else if(result.data.user)showAccount(result.data.user)}catch(e){message(e.message||'Unable to complete the request.')}finally{button.disabled=false;button.textContent=mode==='signin'?'Sign in':'Create account'}}
+$('auth-form').addEventListener('submit',e=>{e.preventDefault();submit('signin')});$('sign-up-btn').addEventListener('click',()=>submit('signup'));$('sign-out-btn').addEventListener('click',async()=>{try{await window.SportsPredictMembership.signOut()}catch(e){$('account-status').textContent=e.message}});init();
+</script></body></html>
