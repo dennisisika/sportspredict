@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-30T01:42:19.362176+00:00",
+  "fetched_at": "2026-12-30T08:43:38.976331+00:00",
   "headlines": [
     {
       "title": "Rulli justifies Donnarumma call but Man City fail to put pressure on Arsenal",
@@ -9,7 +9,7 @@
       "source": "BBC Sport"
     },
     {
-      "title": "'Passports out for Farke' - why Leeds fans are dreaming of Europe",
+      "title": "Leeds fans dreaming of Europe after hammering Hull to reach top four",
       "url": "https://www.bbc.co.uk/sport/football/articles/cqrkkn8jzlgpo?at_medium=RSS&at_campaign=rss",
       "summary": "Leeds United are up to fourth in the Premier League, their best position at this stage of a season since 2002.",
       "published_at": "Tue, 29 Dec 2026 23:12:26 GMT",
@@ -23,10 +23,24 @@
       "source": "BBC Sport"
     },
     {
+      "title": "Santos' Diogenes missing after fatal boat accident",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cvn004j7yxego?at_medium=RSS&at_campaign=rss",
+      "summary": "Santos goalkeeper Diogenes Vinicius da Silva is missing after a boating accident east of Rio de Janeiro which has killed three people.",
+      "published_at": "Wed, 30 Dec 2026 08:23:09 GMT",
+      "source": "BBC Sport"
+    },
+    {
       "title": "'Be careful what you wish for' - Moyes warns fans",
       "url": "https://www.bbc.co.uk/sport/football/articles/cx2441d42r52o?at_medium=RSS&at_campaign=rss",
       "summary": "Everton boss David Moyes warns fans to be \"careful what you wish for\" after they voiced their frustration at the club's recent poor run of form.",
       "published_at": "Tue, 29 Dec 2026 23:54:57 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "The 'next Van Dijk' thriving after Barca and Chelsea setbacks",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c5m2l0xj87yno?at_medium=RSS&at_campaign=rss",
+      "summary": "Xavier Mbuyamba is rebuilding his career with LASK after overcoming adversity at Barcelona and Chelsea.",
+      "published_at": "Wed, 30 Dec 2026 07:43:30 GMT",
       "source": "BBC Sport"
     },
     {
@@ -58,10 +72,10 @@
       "source": "BBC Sport"
     },
     {
-      "title": "Pogba urges legends to stop 'killing' Man Utd in media",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c3lyyd8g4v44o?at_medium=RSS&at_campaign=rss",
-      "summary": "Former Manchester United midfielder Paul Pogba urges ex-players to stop \"killing\" the current squad in the media amid the club's struggles this season.",
-      "published_at": "Tue, 29 Dec 2026 11:39:58 GMT",
+      "title": "Who am I? Plus today's other quizzes",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cvwyypj4wzy6o?at_medium=RSS&at_campaign=rss",
+      "summary": "Test your ball knowledge against today's Who Am I?, Five in Five and Brainteaser.",
+      "published_at": "Wed, 30 Dec 2026 06:15:54 GMT",
       "source": "BBC Sport"
     },
     {
@@ -107,6 +121,13 @@
       "source": "BBC Sport"
     },
     {
+      "title": "Pogba urges legends to stop 'killing' Man Utd in media",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c3lyyd8g4v44o?at_medium=RSS&at_campaign=rss",
+      "summary": "Former Manchester United midfielder Paul Pogba urges ex-players to stop \"killing\" the current squad in the media amid the club's struggles this season.",
+      "published_at": "Tue, 29 Dec 2026 11:39:58 GMT",
+      "source": "BBC Sport"
+    },
+    {
       "title": "'Class act' Garner, Cherki struggles - player ratings for Everton v Man City",
       "url": "https://www.bbc.co.uk/sport/football/articles/crq55zy47x8do?at_medium=RSS&at_campaign=rss",
       "summary": "How Everton and Man City players rated in their Premier League match.",
@@ -118,27 +139,6 @@
       "url": "https://www.bbc.co.uk/sport/football/articles/cq200gxy4r3jo?at_medium=RSS&at_campaign=rss",
       "summary": "What should we look out for in Wednesday's six Scottish Premiership fixtures?",
       "published_at": "Tue, 29 Dec 2026 22:01:57 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "The potential striker signings that could save a club's season",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cq9vvm2yjp9yo?at_medium=RSS&at_campaign=rss",
-      "summary": "BBC Sport looks at some of the strikers who could be available this January.",
-      "published_at": "Tue, 29 Dec 2026 08:21:46 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "The amateur goalkeepers with millions of online fans",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cm4gn9xpngz9o?at_medium=RSS&at_campaign=rss",
-      "summary": "In years gone by, most amateur players would play to a crowd of three men and a dog. Now, some have global audiences in the millions.",
-      "published_at": "Tue, 29 Dec 2026 07:32:00 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Wrexham didn't need to lose our cool - Parkinson on Blackburn defeat",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cm9wwpnj72r0o?at_medium=RSS&at_campaign=rss",
-      "summary": "Phil Parkinson is disappointed that Wrexham lost their cool in a narrow 1-0 defeat to Blackburn Rovers that ends their six-game home unbeaten run.",
-      "published_at": "Tue, 29 Dec 2026 22:32:16 GMT",
       "source": "BBC Sport"
     }
   ],
@@ -304,7 +304,7 @@
           "ga": 22,
           "gd": 12,
           "points": 35,
-          "form": "WWDDW",
+          "form": "DWWDD",
           "live": false,
           "zone": {
             "key": "cl",
@@ -324,7 +324,7 @@
           "ga": 12,
           "gd": 25,
           "points": 34,
-          "form": "WWWDD",
+          "form": "DWWWD",
           "live": false,
           "zone": {
             "key": "cl",
@@ -344,7 +344,7 @@
           "ga": 14,
           "gd": 13,
           "points": 30,
-          "form": "LWDWL",
+          "form": "WLWDW",
           "live": false,
           "zone": {
             "key": "cl",
@@ -448,7 +448,7 @@
           "ga": 22,
           "gd": 1,
           "points": 25,
-          "form": "DLWDW",
+          "form": "LDLWD",
           "live": false,
           "zone": null
         },
@@ -464,7 +464,7 @@
           "ga": 18,
           "gd": 1,
           "points": 24,
-          "form": "WLLDD",
+          "form": "DWLLD",
           "live": false,
           "zone": null
         },
@@ -496,7 +496,7 @@
           "ga": 25,
           "gd": -7,
           "points": 19,
-          "form": "LLLDL",
+          "form": "DLLLD",
           "live": false,
           "zone": null
         },
@@ -2930,6 +2930,51 @@
   ],
   "videos": [
     {
+      "id": 1050844,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=7VxXIOOU2gk",
+      "title": "Newport 0 - 0 Shrewsbury — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/7VxXIOOU2gk/hqdefault.jpg",
+      "published_at": "2026-12-30T04:49:04Z"
+    },
+    {
+      "id": 1050843,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=Qy6-BBBgPAQ",
+      "title": "Port Vale 1 - 0 Bristol Rovers — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/Qy6-BBBgPAQ/hqdefault.jpg",
+      "published_at": "2026-12-30T04:47:59Z"
+    },
+    {
+      "id": 1050845,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=9GqiPmFJKEM&pp=ygUeUmVhZGluZyAxIC0gMiBQZXRlcmJvcm91Z2ggVXRk",
+      "title": "Reading 1 - 2 Peterborough Utd — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/9GqiPmFJKEM/hqdefault.jpg",
+      "published_at": "2026-12-30T04:35:33Z"
+    },
+    {
+      "id": 1050846,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=ltJ9YkADLWI&pp=ygUYQmlybWluZ2hhbSAzIC0gNCBDYXJkaWZm",
+      "title": "Birmingham 3 - 4 Cardiff — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/ltJ9YkADLWI/hqdefault.jpg",
+      "published_at": "2026-12-30T04:35:20Z"
+    },
+    {
+      "id": 1050799,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=_0Mq6ZSAE1E",
+      "title": "Bromley 2 - 1 Oxford Utd — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/_0Mq6ZSAE1E/maxresdefault.jpg",
+      "published_at": "2026-12-30T01:50:59Z"
+    },
+    {
       "id": 1050797,
       "type": "video",
       "url": "https://www.youtube.com/watch?v=VJqSrLkLrbQ",
@@ -2975,6 +3020,42 @@
       "published_at": "2026-12-30T00:54:09Z"
     },
     {
+      "id": 1050831,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=HiceA0FQSts",
+      "title": "Portadown 0 - 0 Larne FC",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/HiceA0FQSts/maxresdefault.jpg",
+      "published_at": "2026-12-30T00:48:42Z"
+    },
+    {
+      "id": 1050821,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=ypKqbyA7Rvw",
+      "title": "Linfield 0 - 0 Coleraine",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/ypKqbyA7Rvw/maxresdefault.jpg",
+      "published_at": "2026-12-30T00:47:47Z"
+    },
+    {
+      "id": 1050833,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=gCJKrPLykDc",
+      "title": "Limavady Utd 0 - 2 Crusaders ",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/gCJKrPLykDc/maxresdefault.jpg",
+      "published_at": "2026-12-30T00:47:02Z"
+    },
+    {
+      "id": 1050819,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=EakNI3tzls8",
+      "title": "Cliftonville FC 1 - 2 Dungannon Swifts",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/EakNI3tzls8/maxresdefault.jpg",
+      "published_at": "2026-12-30T00:45:40Z"
+    },
+    {
       "id": 1050792,
       "type": "video",
       "url": "https://www.youtube.com/watch?v=NSY7rna7RFw",
@@ -3002,6 +3083,24 @@
       "published_at": "2026-12-30T00:07:57Z"
     },
     {
+      "id": 1050801,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=GF54xdPrWkM",
+      "title": "Wimbledon 1 - 3 Luton",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/GF54xdPrWkM/maxresdefault.jpg",
+      "published_at": "2026-12-30T00:07:57Z"
+    },
+    {
+      "id": 1050824,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=lcSZO1QaA3o",
+      "title": "Everton 0 - 0 Man City",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/lcSZO1QaA3o/maxresdefault.jpg",
+      "published_at": "2026-12-30T00:04:50Z"
+    },
+    {
       "id": 1050790,
       "type": "video",
       "url": "https://www.youtube.com/watch?v=Ce2oBuDCvoU",
@@ -3009,105 +3108,6 @@
       "text": "Full Highlights",
       "thumbnail": "https://i.ytimg.com/vi/Ce2oBuDCvoU/maxresdefault.jpg",
       "published_at": "2026-12-30T00:04:43Z"
-    },
-    {
-      "id": 1050789,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=ktBMPlLAUKM",
-      "title": "Walsall 2 - 1 Chesterfield — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/ktBMPlLAUKM/maxresdefault.jpg",
-      "published_at": "2026-12-30T00:02:28Z"
-    },
-    {
-      "id": 1050786,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=T5339W1nYPA",
-      "title": "Swansea 2 - 2 QPR — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/T5339W1nYPA/maxresdefault.jpg",
-      "published_at": "2026-12-30T00:01:40Z"
-    },
-    {
-      "id": 1050783,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=cJsvC7Vlud8",
-      "title": "Plymouth 1 - 2 MK Dons — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/cJsvC7Vlud8/maxresdefault.jpg",
-      "published_at": "2026-12-30T00:00:45Z"
-    },
-    {
-      "id": 1050787,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=OU_eA0ectBw",
-      "title": "Millwall 4 - 2 Portsmouth — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/OU_eA0ectBw/maxresdefault.jpg",
-      "published_at": "2026-12-30T00:00:33Z"
-    },
-    {
-      "id": 1050788,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=LqUiEXa8XrM",
-      "title": "Barnsley 4 - 1 Burton — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/LqUiEXa8XrM/maxresdefault.jpg",
-      "published_at": "2026-12-29T23:59:25Z"
-    },
-    {
-      "id": 1050781,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=j7UeX6Pahag",
-      "title": "Wycombe 4 - 0 Stevenage — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/j7UeX6Pahag/maxresdefault.jpg",
-      "published_at": "2026-12-29T23:56:44Z"
-    },
-    {
-      "id": 1050784,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=j3aVoTV2Mks",
-      "title": "Northampton 1 - 0 Cheltenham — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/j3aVoTV2Mks/maxresdefault.jpg",
-      "published_at": "2026-12-29T23:55:43Z"
-    },
-    {
-      "id": 1050782,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=OU_kjH54BIA",
-      "title": "Colchester 3 - 0 Crawley — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/OU_kjH54BIA/maxresdefault.jpg",
-      "published_at": "2026-12-29T23:52:46Z"
-    },
-    {
-      "id": 1050785,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=W7DgtDuOpxA",
-      "title": "York 2 - 2 Fleetwood — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/W7DgtDuOpxA/maxresdefault.jpg",
-      "published_at": "2026-12-29T23:49:58Z"
-    },
-    {
-      "id": 1050779,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=bF6_mIUF1QE",
-      "title": "Middlesbrough 3 - 2 Bolton — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/bF6_mIUF1QE/maxresdefault.jpg",
-      "published_at": "2026-12-29T23:43:51Z"
-    },
-    {
-      "id": 1050780,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=5wnpQRoWrCE",
-      "title": "Wrexham 0 - 1 Blackburn — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/5wnpQRoWrCE/maxresdefault.jpg",
-      "published_at": "2026-12-29T23:40:43Z"
     }
   ],
   "tweets": [
@@ -3362,16 +3362,37 @@
       "date": "2026-12-28"
     }
   ],
-  "pulse": [],
+  "pulse": [
+    {
+      "id": 607457,
+      "league": "A-League Men",
+      "home": "Brisbane Roar",
+      "away": "Perth Glory",
+      "home_score": 0,
+      "away_score": 0,
+      "status": "inprogress",
+      "period": "1st_half",
+      "moments": [
+        {
+          "id": "275ba4d537711c8f",
+          "minute": 1,
+          "type": "period_start",
+          "team": "",
+          "player": "",
+          "text": "Kick-off: Brisbane Roar vs Perth Glory."
+        }
+      ]
+    }
+  ],
   "counts": {
     "headlines": 20,
     "players": 12,
     "leagues": 5,
     "teams": 25,
-    "videos": 30,
+    "videos": 22,
     "tweets": 20,
     "transfers": 30,
-    "pulse_matches": 0,
-    "pulse_moments": 0
+    "pulse_matches": 1,
+    "pulse_moments": 1
   }
 }
