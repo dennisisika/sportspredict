@@ -4,8 +4,6 @@ on:
   schedule:
     - cron: "11 */6 * * *"
   workflow_dispatch:
-  # Run immediately when this workflow is repaired; cache commits do not
-  # retrigger it because the path filter only watches this workflow file.
   push:
     paths:
       - ".github/workflows/refresh-match-of-the-day-predictions.yml"
@@ -35,6 +33,7 @@ jobs:
           fi
           python - <<'PY'
           import json
+          import math
           import os
           import urllib.parse
           import urllib.request
@@ -58,6 +57,33 @@ jobs:
                       if isinstance(payload.get(key), list):
                           return payload[key]
               return []
+
+          def poisson_score(home_xg, away_xg, max_goals=7):
+              """Return the modal score under independent Poisson goal counts."""
+              try:
+                  home = float(home_xg)
+                  away = float(away_xg)
+              except (TypeError, ValueError):
+                  return None
+              if not (math.isfinite(home) and math.isfinite(away)):
+                  return None
+              if not (0 <= home <= 6 and 0 <= away <= 6):
+                  return None
+
+              def probabilities(lam):
+                  values = [math.exp(-lam)]
+                  for goals in range(1, max_goals + 1):
+                      values.append(values[-1] * lam / goals)
+                  return values
+
+              hp, ap = probabilities(home), probabilities(away)
+              best = max(
+                  ((hp[h] * ap[a], h, a)
+                   for h in range(max_goals + 1)
+                   for a in range(max_goals + 1)),
+                  key=lambda item: item[0]
+              )
+              return f"{best[1]}-{best[2]}"
 
           now = datetime.now(timezone.utc)
           date_from = now.date().isoformat()
@@ -91,16 +117,16 @@ jobs:
                   home_xg, away_xg = expected.get("home"), expected.get("away")
                   if home_xg is None and away_xg is None and not score.get("most_likely"):
                       continue
-                  # Deliberately publish only football-performance forecast fields.
-                  # Market probabilities, recommendations and bookmaker data are excluded.
+
+                  # Recalculate the modal score from the provider's expected goals.
+                  # Keep the provider score only when a valid xG pair is unavailable.
+                  model_score = poisson_score(home_xg, away_xg)
                   collected.append({
                       "event_id": str(event_id),
-                      "expected_goals": {
-                          "home": home_xg,
-                          "away": away_xg
-                      },
+                      "expected_goals": {"home": home_xg, "away": away_xg},
                       "score": {
-                          "most_likely": score.get("most_likely")
+                          "most_likely": model_score or score.get("most_likely"),
+                          "method": "independent_poisson_xg" if model_score else "provider"
                       },
                       "btts": {"prob_yes": btts.get("prob_yes")},
                       "match_result": {
@@ -115,7 +141,8 @@ jobs:
 
           unique = {item["event_id"]: item for item in collected}
           output = {
-              "source": "Bzzoiro Football API v2",
+              "source": "Bzzoiro Football API v2; score mode recalculated from expected goals",
+              "score_model": "Independent Poisson distribution using provider expected goals",
               "fetched_at": now.isoformat(),
               "date_from": date_from,
               "date_to": date_to,
@@ -127,6 +154,10 @@ jobs:
               encoding="utf-8"
           )
           print(f"Cached {len(unique)} provider forecasts for {date_from} to {date_to}.")
+          print("Scoreline counts:", {
+              score: sum(1 for item in unique.values() if item["score"]["most_likely"] == score)
+              for score in sorted({item["score"]["most_likely"] for item in unique.values() if item["score"]["most_likely"]})
+          })
           PY
 
       - name: Publish prediction cache
@@ -143,8 +174,6 @@ jobs:
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # Stage first: git diff ignores untracked files, which caused the cache
-          # to be skipped even though the API fetch succeeded.
           git add data/predictions.json
           if git diff --cached --quiet -- data/predictions.json; then
             echo "Prediction cache has not changed; no commit is needed."
