@@ -425,6 +425,7 @@ async function load(){
 document.addEventListener('click',e=>{const league=e.target.closest('[data-league]');if(league){selectedLeague=league.dataset.league;render();return}const day=e.target.closest('[data-day]');if(day){activeDay=Number(day.dataset.day);selectedLeague='all';renderDatePicker();load();return}const btn=e.target.closest('[data-analysis]');if(btn){const panel=document.getElementById('analysis-'+btn.dataset.analysis),open=panel.hidden;if(open){document.querySelectorAll('.analysis:not([hidden])').forEach(other=>{other.hidden=true;const otherBtn=document.querySelector('[data-analysis="'+other.id.replace('analysis-','')+'"]');if(otherBtn){otherBtn.setAttribute('aria-expanded','false');otherBtn.textContent='Why this prediction?'}})}panel.hidden=!open;btn.setAttribute('aria-expanded',String(open));btn.textContent=open?'Hide analysis':'Why this prediction?'}});$('#search').addEventListener('input',render);renderDatePicker();load();
 })();
 </script>
+<script src="assets/affiliate-partners.js?v=20261230" defer></script>
 <script src="assets/membership.js" defer></script>
 <script src="assets/shared-live-chat.js?v=20261228-single-renderer" defer></script>
 </body></html>
