@@ -369,18 +369,20 @@ async function load(){
   const fixtures=await get('fixtures?'+q.toString());
   if(requestId!==loadSequence)return;
   all=fixtures;
-  const tids=[...new Set(fixtures.flatMap(f=>[String(f.home_team_id),String(f.away_team_id)]))];
-  const lids=[...new Set(fixtures.map(f=>String(f.league_id)))];
+  // Supabase bigint filters must never receive null, "null", or non-numeric IDs.
+  const validBigintId=value=>value!==null&&value!==undefined&&/^\\d+$/.test(String(value).trim());
+  const tids=[...new Set(fixtures.flatMap(f=>[f.home_team_id,f.away_team_id]).filter(validBigintId).map(String))];
+  const lids=[...new Set(fixtures.map(f=>f.league_id).filter(validBigintId).map(String))];
   if(!fixtures.length){
    teamMap.clear();leagueMap.clear();standingMap.clear();historyMap.clear();
    render();status.textContent='No fixtures found for this date in the synced schedule.';
    await Promise.allSettled([forecastTask,oddsTask]);return;
   }
-  const inFilter=arr=>'in.('+arr.map(v=>String(v).replace(/[(),]/g,'')).join(',')+')';
-  // Only team and league metadata is required to paint the fixture list.
+  const inFilter=arr=>'in.('+arr.map(v=>String(v).trim()).join(',')+')';
+  // Only request metadata for valid IDs; fixtures with missing IDs still render with fallback labels.
   const [teams,leagues]=await Promise.all([
-   get('teams?'+new URLSearchParams({select:'id,provider_id,name,logo_url',id:inFilter(tids),limit:'500'})),
-   get('leagues?'+new URLSearchParams({select:'id,provider_id,name,country,logo_url',id:inFilter(lids),limit:'200'}))
+   tids.length?get('teams?'+new URLSearchParams({select:'id,provider_id,name,logo_url',id:inFilter(tids),limit:'500'})):Promise.resolve([]),
+   lids.length?get('leagues?'+new URLSearchParams({select:'id,provider_id,name,country,logo_url',id:inFilter(lids),limit:'200'})):Promise.resolve([])
   ]);
   if(requestId!==loadSequence)return;
   teamMap=new Map(teams.map(x=>[String(x.id),x]));
