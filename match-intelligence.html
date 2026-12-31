@@ -370,7 +370,7 @@ async function load(){
   if(requestId!==loadSequence)return;
   all=fixtures;
   // Supabase bigint filters must never receive null, "null", or non-numeric IDs.
-  const validBigintId=value=>value!==null&&value!==undefined&&/^\\d+$/.test(String(value).trim());
+  const validBigintId=value=>value!==null&&value!==undefined&&/^[0-9]+$/.test(String(value).trim());
   const tids=[...new Set(fixtures.flatMap(f=>[f.home_team_id,f.away_team_id]).filter(validBigintId).map(String))];
   const lids=[...new Set(fixtures.map(f=>f.league_id).filter(validBigintId).map(String))];
   if(!fixtures.length){
