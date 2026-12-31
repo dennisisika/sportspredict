@@ -2115,6 +2115,19 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
 @media(prefers-reduced-motion:reduce){
   .live-chat-overlay>.live-drawer,.live-chat-overlay>.chat-panel{transition:none!important}
 }
+
+    /* Final desktop/mobile placement for the 1xBet Match of the Day partner tile */
+    @media(min-width:761px){
+      .motw-panel{grid-template-columns:minmax(0,1fr) minmax(150px,210px)!important}
+      .motw-panel .motd-copy,.motw-panel .motd-match{grid-column:1!important}
+      .motw-panel .motd-1xbet-link{grid-column:2!important;grid-row:1/3!important;align-self:center}
+    }
+    @media(max-width:760px){
+      .motw-panel{grid-template-columns:minmax(0,1fr)!important}
+      .motw-panel .motd-copy,.motw-panel .motd-match,.motw-panel .motd-1xbet-link{grid-column:1!important;grid-row:auto!important}
+      .motw-panel .motd-1xbet-link{width:min(100%,260px);min-height:0;margin:2px auto 0;padding:14px;gap:7px}
+      .motw-panel .motd-1xbet-link>strong{font-size:1.35rem}
+    }
 </style>
 </head>
 <body>
