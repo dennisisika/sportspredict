@@ -1,6 +1,20 @@
 {
-  "fetched_at": "2026-12-31T18:16:43.528818+00:00",
+  "fetched_at": "2026-12-31T23:45:25.634143+00:00",
   "headlines": [
+    {
+      "title": "The men's footballers who could be on the move in January",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cmrllk63201no?at_medium=RSS&at_campaign=rss",
+      "summary": "BBC Sport looks at some of the star men's footballers who could be on the move in the winter transfer window.",
+      "published_at": "Thu, 31 Dec 2026 19:07:30 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Everton to open talks with Espanyol striker Fernandez",
+      "url": "https://www.bbc.co.uk/sport/football/articles/ckm225d7mn31o?at_medium=RSS&at_campaign=rss",
+      "summary": "Espanyol have granted Everton permission to speak with striker Roberto Fernandez about a transfer in January.",
+      "published_at": "Thu, 31 Dec 2026 20:03:49 GMT",
+      "source": "BBC Sport"
+    },
     {
       "title": "Real Madrid agree to sign Gabriel, 16, on three-year deal",
       "url": "https://www.bbc.co.uk/sport/football/articles/cjy566g6ggvro?at_medium=RSS&at_campaign=rss",
@@ -16,45 +30,10 @@
       "source": "BBC Sport"
     },
     {
-      "title": "Man Utd have clicked under Pochettino - Mainoo",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cvlyyw1zk193o?at_medium=RSS&at_campaign=rss",
-      "summary": "It has taken 10 games, but Kobbie Mainoo feels head coach Mauricio Pochettino's methods have finally \"clicked\".",
-      "published_at": "Thu, 31 Dec 2026 12:00:37 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Everton aiming to have new owners by summer 2027",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c6pwwzjvd2ddo?at_medium=RSS&at_campaign=rss",
-      "summary": "Everton are optimistic they will have new owners by summer 2027 as talks over a sale progress.",
-      "published_at": "Thu, 31 Dec 2026 17:01:59 GMT",
-      "source": "BBC Sport"
-    },
-    {
       "title": "Arsenal's Dowman signs first professional contract",
       "url": "https://www.bbc.co.uk/sport/football/articles/crq55z5j50vjo?at_medium=RSS&at_campaign=rss",
       "summary": "Max Dowman signs his first professional contract at Arsenal with the deal running until 2029.",
       "published_at": "Thu, 31 Dec 2026 12:01:21 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Transfer sagas and wonder kids - young players to watch in 2027",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cm2l5d5kkywxo?at_medium=RSS&at_campaign=rss",
-      "summary": "From wonder kids to transfer sagas, BBC Sport takes a look at the young players to keep an eye on in 2027.",
-      "published_at": "Thu, 31 Dec 2026 08:05:56 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Mexico, Madrid and Macclesfield - BBC Sport's 2026 football highlights",
-      "url": "https://www.bbc.co.uk/sport/football/articles/ckreejrzrrnzo?at_medium=RSS&at_campaign=rss",
-      "summary": "What a year of football 2026 has been. We have asked BBC pundits for their highlights of the past 12 months.",
-      "published_at": "Thu, 31 Dec 2026 07:56:20 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Maguire penalty award at Arsenal was incorrect - panel",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cjlyyzd6nl5lo?at_medium=RSS&at_campaign=rss",
-      "summary": "Manchester United should not have been awarded a penalty in their 3-2 defeat at Arsenal on 2 December, the Premier League's Key Match Incidents Panel rules.",
-      "published_at": "Thu, 31 Dec 2026 10:02:13 GMT",
       "source": "BBC Sport"
     },
     {
@@ -65,10 +44,31 @@
       "source": "BBC Sport"
     },
     {
-      "title": "EFL preview: New year, new beginnings?",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cjn55xl17nl4o?at_medium=RSS&at_campaign=rss",
-      "summary": "BBC Sport highlights five things to look out for in the first round of EFL fixtures in 2027.",
-      "published_at": "Thu, 31 Dec 2026 15:05:56 GMT",
+      "title": "Transfer sagas and wonder kids - young players to watch in 2027",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cm2l5d5kkywxo?at_medium=RSS&at_campaign=rss",
+      "summary": "From wonder kids to transfer sagas, BBC Sport takes a look at the young players to keep an eye on in 2027.",
+      "published_at": "Thu, 31 Dec 2026 08:05:56 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Black football pioneer Stacey dies aged 82",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c9144x2p6jllo?at_medium=RSS&at_campaign=rss",
+      "summary": "Steve Stacey, became the first footballer of African-American heritage to play in the English football league, when he appeared for Wrexham in 1966.",
+      "published_at": "Thu, 31 Dec 2026 19:48:17 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Everton aiming to have new owners by summer 2027",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c6pwwzjvd2ddo?at_medium=RSS&at_campaign=rss",
+      "summary": "Everton are optimistic they will have new owners by summer 2027 as talks over a sale progress.",
+      "published_at": "Thu, 31 Dec 2026 17:01:59 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Arsenal to rival Chelsea for Scott - Friday's gossip",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c65yygw78387o?at_medium=RSS&at_campaign=rss",
+      "summary": "Arsenal to rival Chelsea for Alex Scott, RB Leipzig up asking price for Antonio Nusa and Bayern Munich officially inform Liverpool of Rio Ngumoha interest, plus more.",
+      "published_at": "Thu, 31 Dec 2026 20:39:11 GMT",
       "source": "BBC Sport"
     },
     {
@@ -135,10 +135,10 @@
       "source": "BBC Sport"
     },
     {
-      "title": "Arsenal top, Spurs 15th again - how a 2026 Premier League table would look",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cr622x74pg6xo?at_medium=RSS&at_campaign=rss",
-      "summary": "The Premier League is done for 2026 - but what would a league table for the calendar year look like?",
-      "published_at": "Wed, 30 Dec 2026 23:56:42 GMT",
+      "title": "Maguire penalty award at Arsenal was incorrect - panel",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cjlyyzd6nl5lo?at_medium=RSS&at_campaign=rss",
+      "summary": "Manchester United should not have been awarded a penalty in their 3-2 defeat at Arsenal on 2 December, the Premier League's Key Match Incidents Panel rules.",
+      "published_at": "Thu, 31 Dec 2026 10:02:13 GMT",
       "source": "BBC Sport"
     }
   ],
@@ -2951,6 +2951,69 @@
   ],
   "videos": [
     {
+      "id": 1053353,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=LdjoeJ9fyMM",
+      "title": "Pyramids 1 - 0 National Bank",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/LdjoeJ9fyMM/hqdefault.jpg",
+      "published_at": "2026-12-31T20:12:39Z"
+    },
+    {
+      "id": 1053335,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=RwB26ygTWoo",
+      "title": "Al-Ittihad 2 - 2 Al-Taawoun — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/RwB26ygTWoo/hqdefault.jpg",
+      "published_at": "2026-12-31T20:10:49Z"
+    },
+    {
+      "id": 1053345,
+      "type": "video",
+      "url": "https://x.com/thmanyahsports/status/2138712415751553421/video/1",
+      "title": "Al-Ittihad 2 - 2 Al-Taawoun",
+      "text": "90'+3 Mohammed Al Aqal",
+      "thumbnail": "",
+      "published_at": "2026-12-31T19:07:40Z"
+    },
+    {
+      "id": 1053346,
+      "type": "video",
+      "url": "https://x.com/thmanyahsports/status/2138710589904191684/video/1",
+      "title": "Al-Ittihad 2 - 1 Al-Taawoun",
+      "text": "88' Ahmed Sharahili",
+      "thumbnail": "",
+      "published_at": "2026-12-31T18:56:05Z"
+    },
+    {
+      "id": 1053347,
+      "type": "video",
+      "url": "https://x.com/thmanyahsports/status/2138703316670451755/video/1",
+      "title": "Al-Ittihad 1 - 1 Al-Taawoun",
+      "text": "57' Abderazak Hamdallah",
+      "thumbnail": "",
+      "published_at": "2026-12-31T18:33:44Z"
+    },
+    {
+      "id": 1053351,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=TgUdo7WbeaU",
+      "title": "M. Tel-Aviv 3 - 1 H. Be'er Sheva",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/TgUdo7WbeaU/maxresdefault.jpg",
+      "published_at": "2026-12-31T18:30:26Z"
+    },
+    {
+      "id": 1053348,
+      "type": "video",
+      "url": "https://x.com/thmanyahsports/status/2138691136503861319/video/1",
+      "title": "Al-Ittihad 1 - 0 Al-Taawoun",
+      "text": "29' Youssef En-Nesyri",
+      "thumbnail": "",
+      "published_at": "2026-12-31T17:40:28Z"
+    },
+    {
       "id": 1053334,
       "type": "video",
       "url": "https://www.youtube.com/watch?v=HWA2JPHAOTU&pp=0gcJCfMIAYcqIYzv",
@@ -2958,6 +3021,51 @@
       "text": "Full Highlights",
       "thumbnail": "https://i.ytimg.com/vi/HWA2JPHAOTU/hqdefault.jpg",
       "published_at": "2026-12-31T17:32:40Z"
+    },
+    {
+      "id": 1053339,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=anMgaCpYIYk",
+      "title": "Al-Kholood 1 - 3 Al-Hazem",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/anMgaCpYIYk/maxresdefault.jpg",
+      "published_at": "2026-12-31T17:32:40Z"
+    },
+    {
+      "id": 1053340,
+      "type": "video",
+      "url": "https://x.com/thmanyahsports/status/2138683046547083467/video/1",
+      "title": "Al-Kholood 1 - 3 Al-Hazem",
+      "text": "88' Amir Saâyoud",
+      "thumbnail": "",
+      "published_at": "2026-12-31T17:15:06Z"
+    },
+    {
+      "id": 1053352,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=1HdASsylzb0",
+      "title": "H. Ramat Gan 0 - 0 H. Tel Aviv",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/1HdASsylzb0/maxresdefault.jpg",
+      "published_at": "2026-12-31T17:01:36Z"
+    },
+    {
+      "id": 1053341,
+      "type": "video",
+      "url": "https://x.com/thmanyahsports/status/2138678084450844801/video/1",
+      "title": "Al-Kholood 1 - 2 Al-Hazem",
+      "text": "70' Coba Da Costa, Penalty",
+      "thumbnail": "",
+      "published_at": "2026-12-31T16:47:16Z"
+    },
+    {
+      "id": 1053342,
+      "type": "video",
+      "url": "https://x.com/thmanyahsports/status/2138675360476835856/video/1",
+      "title": "Al-Kholood 0 - 2 Al-Hazem",
+      "text": "60' Afimico Pululu, Penalty",
+      "thumbnail": "",
+      "published_at": "2026-12-31T16:46:57Z"
     },
     {
       "id": 1053333,
@@ -2969,166 +3077,58 @@
       "published_at": "2026-12-31T16:05:20Z"
     },
     {
-      "id": 1053330,
+      "id": 1053354,
       "type": "video",
-      "url": "https://www.youtube.com/watch?v=-WoHAbDI-6g",
-      "title": "Zamalek 0 - 1 El-Sharkia Enppi",
+      "url": "https://www.youtube.com/watch?v=MScek9LUrYk",
+      "title": "Polisi Tanzania FC 0 - 2 Simba",
       "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/-WoHAbDI-6g/hqdefault.jpg",
-      "published_at": "2026-12-31T15:36:02Z"
+      "thumbnail": "https://i.ytimg.com/vi/MScek9LUrYk/hqdefault.jpg",
+      "published_at": "2026-12-31T15:59:58Z"
     },
     {
-      "id": 1053328,
+      "id": 1053355,
       "type": "video",
-      "url": "https://x.com/KoraPlusEG/status/2138653512552829325/video/1",
-      "title": "Pyramids 1 - 0 National Bank",
-      "text": "94' Ahmed  Abdelkader, Penalty",
-      "thumbnail": "",
-      "published_at": "2026-12-31T15:23:22Z"
-    },
-    {
-      "id": 1053329,
-      "type": "video",
-      "url": "https://x.com/KoraPlusEG/status/2138656954289357165/video/1",
-      "title": "Pyramids - National Bank",
-      "text": "103' Red Card Ahmed Nadhir Benbouali",
-      "thumbnail": "",
-      "published_at": "2026-12-31T15:23:11Z"
-    },
-    {
-      "id": 1053324,
-      "type": "video",
-      "url": "https://x.com/thmanyahsports/status/2138648498023092677/video/1",
-      "title": "Damac 2 - 1 Al Jabalin",
-      "text": "90'+7 Abdelkader Bedrane, Penalty",
-      "thumbnail": "",
-      "published_at": "2026-12-31T14:53:46Z"
-    },
-    {
-      "id": 1053331,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=zFApFH9BAW0&pp=0gcJCfMIAYcqIYzv",
-      "title": "Zamalek 0 - 1 El-Sharkia Enppi",
-      "text": "67' Seif Elkhashab",
-      "thumbnail": "https://i.ytimg.com/vi/zFApFH9BAW0/hqdefault.jpg",
-      "published_at": "2026-12-31T14:41:50Z"
-    },
-    {
-      "id": 1053325,
-      "type": "video",
-      "url": "https://x.com/thmanyahsports/status/2138645159336366583/video/1",
-      "title": "Damac 1 - 1 Al Jabalin",
-      "text": "85' Issam Alqarni",
-      "thumbnail": "",
-      "published_at": "2026-12-31T14:40:05Z"
-    },
-    {
-      "id": 1053318,
-      "type": "video",
-      "url": "https://x.com/thmanyahsports/status/2138643754907226549/video/1",
-      "title": "Al-Ettifaq 2 - 0 Al-Fayha",
-      "text": "56' Moussa Dembélé",
-      "thumbnail": "",
-      "published_at": "2026-12-31T14:30:32Z"
-    },
-    {
-      "id": 1053332,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=liL-i_4PQ4w",
-      "title": "Zamalek - El-Sharkia Enppi",
-      "text": "30' Missed Penalty ",
-      "thumbnail": "https://i.ytimg.com/vi/liL-i_4PQ4w/hqdefault.jpg",
-      "published_at": "2026-12-31T13:40:17Z"
-    },
-    {
-      "id": 1053319,
-      "type": "video",
-      "url": "https://x.com/thmanyahsports/status/2138627991701803382",
-      "title": "Al-Ettifaq 1 - 0 Al-Fayha",
-      "text": "3' Jordan Larsson",
-      "thumbnail": "",
-      "published_at": "2026-12-31T13:29:49Z"
-    },
-    {
-      "id": 1053326,
-      "type": "video",
-      "url": "https://x.com/thmanyahsports/status/2138628001101386230",
-      "title": "Damac 0 - 1 Al Jabalin",
-      "text": "40' Carlos Daniel",
-      "thumbnail": "",
-      "published_at": "2026-12-31T13:29:23Z"
-    },
-    {
-      "id": 1053327,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=NB1BZ_7kscY",
-      "title": "LAC 2 - 0 FC MK",
+      "url": "https://www.youtube.com/watch?v=Q5jdJNiumlg",
+      "title": "TNS 4 - 1 Holywell",
       "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/NB1BZ_7kscY/hqdefault.jpg",
-      "published_at": "2026-12-31T11:08:01Z"
+      "thumbnail": "https://i.ytimg.com/vi/Q5jdJNiumlg/hqdefault.jpg",
+      "published_at": "2026-12-31T15:59:46Z"
     },
     {
-      "id": 1053317,
+      "id": 1053343,
       "type": "video",
-      "url": "https://www.youtube.com/watch?v=bnPsV9p5Z18",
-      "title": "Central Coast 2 - 5 Melbourne City — Full Highlights",
+      "url": "https://x.com/thmanyahsports/status/2138663827088539987",
+      "title": "Al-Kholood 0 - 1 Al-Hazem",
+      "text": "33' Elton Acolatse",
+      "thumbnail": "",
+      "published_at": "2026-12-31T15:53:59Z"
+    },
+    {
+      "id": 1053337,
+      "type": "video",
+      "url": "https://x.com/thmanyahsports/status/2138649720104878540",
+      "title": "Al-Ettifaq - Al-Fayha",
+      "text": "76' Red Card Orlando Mosquera",
+      "thumbnail": "",
+      "published_at": "2026-12-31T15:49:30Z"
+    },
+    {
+      "id": 1053338,
+      "type": "video",
+      "url": "https://x.com/thmanyahsports/status/2138652522835296716",
+      "title": "Al-Ettifaq 2 - 1 Al-Fayha",
+      "text": "90'+1 Fashion Sakala",
+      "thumbnail": "",
+      "published_at": "2026-12-31T15:49:02Z"
+    },
+    {
+      "id": 1053349,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=Y7uV04vNO_U",
+      "title": "Airbus UK 0 - 3 Connah's Quay",
       "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/bnPsV9p5Z18/hqdefault.jpg",
-      "published_at": "2026-12-31T10:21:38Z"
-    },
-    {
-      "id": 1053321,
-      "type": "video",
-      "url": "https://x.com/aleaguemen/status/2138570616265490911",
-      "title": "Central Coast 1 - 5 Melbourne City",
-      "text": "77' Awer Mabil",
-      "thumbnail": "",
-      "published_at": "2026-12-31T09:42:11Z"
-    },
-    {
-      "id": 1053322,
-      "type": "video",
-      "url": "https://x.com/aleaguemen/status/2138569113786003863",
-      "title": "Central Coast 1 - 4 Melbourne City",
-      "text": "72' Max Caputo",
-      "thumbnail": "",
-      "published_at": "2026-12-31T09:35:26Z"
-    },
-    {
-      "id": 1053323,
-      "type": "video",
-      "url": "https://x.com/aleaguemen/status/2138568401945514034",
-      "title": "Central Coast 1 - 3 Melbourne City",
-      "text": "62' Oliver Lavale, Penalty",
-      "thumbnail": "",
-      "published_at": "2026-12-31T09:35:01Z"
-    },
-    {
-      "id": 1053316,
-      "type": "video",
-      "url": "https://x.com/aleaguemen/status/2138565344125927805",
-      "title": "Central Coast 0 - 3 Melbourne City",
-      "text": "54' Roland Ballah",
-      "thumbnail": "",
-      "published_at": "2026-12-31T09:21:30Z"
-    },
-    {
-      "id": 1053310,
-      "type": "video",
-      "url": "https://x.com/aleaguemen/status/2138557512815104306",
-      "title": "Central Coast 0 - 2 Melbourne City",
-      "text": "41' Kavian Rahmani",
-      "thumbnail": "",
-      "published_at": "2026-12-31T08:47:57Z"
-    },
-    {
-      "id": 1053311,
-      "type": "video",
-      "url": "https://x.com/aleaguemen/status/2138549997335445532",
-      "title": "Central Coast 0 - 1 Melbourne City",
-      "text": "14' Julio Cascante",
-      "thumbnail": "",
-      "published_at": "2026-12-31T08:18:21Z"
+      "thumbnail": "https://i.ytimg.com/vi/Y7uV04vNO_U/hqdefault.jpg",
+      "published_at": "2026-12-31T15:41:51Z"
     }
   ],
   "tweets": [
@@ -3243,249 +3243,156 @@
   ],
   "transfers": [
     {
-      "id": 1310647,
-      "player": "Lohan",
-      "from": "U. São João U20",
-      "to": "Horizonte FC",
+      "id": 1313861,
+      "player": "Richarlison",
+      "from": "Tottenham Hotspur",
+      "to": "Trabzonspor",
       "date": "2026-12-31"
     },
     {
-      "id": 1309726,
-      "player": "Estevam",
-      "from": "Nacional de Patos",
-      "to": "Atlético Gloriense",
+      "id": 1313859,
+      "player": "Fernando Sanguinetti",
+      "from": "Tepatitlán FC",
+      "to": "Universidad de Chile U20",
       "date": "2026-12-31"
     },
     {
-      "id": 1308355,
-      "player": "Mateo Maldonado",
-      "from": "CA Mitre",
-      "to": "Argentinos Juniors",
+      "id": 1313858,
+      "player": "Fernando Brandan",
+      "from": "Temperley",
+      "to": "No team",
       "date": "2026-12-31"
     },
     {
-      "id": 1307430,
-      "player": "Dayverson Mindelo Paz",
-      "from": "Oratório RC",
-      "to": "Macapá",
+      "id": 1313857,
+      "player": "Jack David Nunn",
+      "from": "Taunton Town",
+      "to": "Truro City",
       "date": "2026-12-31"
     },
     {
-      "id": 1307154,
-      "player": "Juan Manuel Sánchez",
-      "from": "Independiente de Chivilcoy",
-      "to": "Deportivo Maipú",
+      "id": 1313856,
+      "player": "Andero Antsov",
+      "from": "Tartu JK Welco",
+      "to": "Tartu JK Tammeka U21",
       "date": "2026-12-31"
     },
     {
-      "id": 1305451,
-      "player": "Kassius Marcelluss Kosovs",
-      "from": "JFK Ventspils",
-      "to": "FK Liepaja",
+      "id": 1313855,
+      "player": "Ketron Vana",
+      "from": "Viljandi JK Tulevik",
+      "to": "Tartu JK Welco",
       "date": "2026-12-31"
     },
     {
-      "id": 1305381,
-      "player": "Patriks Toms Bruns",
-      "from": "JFK Ventspils",
-      "to": "FK Liepaja",
+      "id": 1313854,
+      "player": "Joel Chew",
+      "from": "Young Lions",
+      "to": "Tampines Rovers",
       "date": "2026-12-31"
     },
     {
-      "id": 1302381,
-      "player": "Estevis Lopez",
-      "from": "Veraguas United FC",
-      "to": "Costa del Este",
+      "id": 1313853,
+      "player": "Oskari Hirvonen",
+      "from": "Union Plaani",
+      "to": "Tampere United",
       "date": "2026-12-31"
     },
     {
-      "id": 1292747,
-      "player": "Svetlana Karagyozyan",
-      "from": "FC Rostov",
-      "to": "Spartak Moscow",
+      "id": 1313852,
+      "player": "Dylan Bobadilla",
+      "from": "Tacuary",
+      "to": "Cerro Porteño U20",
       "date": "2026-12-31"
     },
     {
-      "id": 1292149,
-      "player": "Beom-hwan Kim",
-      "from": "Hwaseong FC",
-      "to": "Ulsan HD",
+      "id": 1313851,
+      "player": "Nestor Salinas",
+      "from": "Tacuary",
+      "to": "Club Cerro U23",
       "date": "2026-12-31"
     },
     {
-      "id": 1291698,
-      "player": "Peterson Costa Pedroso",
-      "from": "Fortaleza U20",
+      "id": 1313850,
+      "player": "Zachary de Jesus",
+      "from": "Wollongong Wolves",
+      "to": "Sydney FC",
+      "date": "2026-12-31"
+    },
+    {
+      "id": 1313849,
+      "player": "Aaron Gurd",
+      "from": "Sydney Olympic",
+      "to": "Sydney FC",
+      "date": "2026-12-31"
+    },
+    {
+      "id": 1313847,
+      "player": "Yuan Junjie",
+      "from": "Suzhou Dongwu",
+      "to": "SZ Peng C. U20",
+      "date": "2026-12-31"
+    },
+    {
+      "id": 1313846,
+      "player": "Matheus Frizzo",
+      "from": "Suwon FC",
       "to": "Tombense",
       "date": "2026-12-31"
     },
     {
-      "id": 1291599,
-      "player": "Julio Carrelo",
-      "from": "UD Songo",
-      "to": "Associação Black Bulls",
+      "id": 1313845,
+      "player": "Willyan",
+      "from": "Cheonan City FC",
+      "to": "Suwon FC",
       "date": "2026-12-31"
     },
     {
-      "id": 1289737,
-      "player": "Ham Sunwoo",
-      "from": "Hwaseong FC",
-      "to": "FC Seoul",
+      "id": 1313844,
+      "player": "Muminkhon Bakhodirkhonov ",
+      "from": "Surkhon Termez",
+      "to": "Fergana U19",
       "date": "2026-12-31"
     },
     {
-      "id": 1288665,
-      "player": "Alen Boschi",
-      "from": "Sportivo Barracas",
-      "to": "Almirante Brown",
+      "id": 1313843,
+      "player": "Bekhruz Uktamov",
+      "from": "Surkhon Termez",
+      "to": "Pakhtakor U21",
       "date": "2026-12-31"
     },
     {
-      "id": 1288447,
-      "player": "Iván Aguirre",
-      "from": "Real Pilar",
-      "to": "Argentinos Juniors Reserve",
+      "id": 1313842,
+      "player": "Sverre Nilsen",
+      "from": "Skedsmo",
+      "to": "Strømmen IF",
       "date": "2026-12-31"
     },
     {
-      "id": 1288078,
-      "player": "Edilson Giménez",
-      "from": "Ituzaingó",
-      "to": "Club Comunicaciones",
+      "id": 1313841,
+      "player": "Alan Cano",
+      "from": "Sportivo Trinidense",
+      "to": "Olimpia U23",
       "date": "2026-12-31"
     },
     {
-      "id": 1287988,
-      "player": "Joel Canalda",
-      "from": "Ferrocarril Midland",
-      "to": "Instituto AC Cordoba Reserves",
-      "date": "2026-12-31"
-    },
-    {
-      "id": 1287927,
-      "player": "Agustín Bustinduy",
-      "from": "Central Norte de Salta",
-      "to": "Deportivo Maipú",
-      "date": "2026-12-31"
-    },
-    {
-      "id": 1287862,
-      "player": "Matías Cortés",
-      "from": "Rangers de Talca",
-      "to": "Deportes La Serena",
-      "date": "2026-12-31"
-    },
-    {
-      "id": 1287699,
-      "player": "Matteo Cucinotta",
-      "from": "Ferrocarril Midland",
-      "to": "CD Riestra Reserve",
+      "id": 1313840,
+      "player": "Junior Gamarra",
+      "from": "Sportivo Trinidense",
+      "to": "Olimpia U20",
       "date": "2026-12-31"
     }
   ],
-  "pulse": [
-    {
-      "id": 654235,
-      "league": "Saudi Pro League",
-      "home": "Al-Ittihad",
-      "away": "Al-Taawoun",
-      "home_score": 1,
-      "away_score": 0,
-      "status": "inprogress",
-      "period": "2nd_half",
-      "moments": [
-        {
-          "id": "bb3901d6e737de9e",
-          "minute": 53,
-          "type": "corner",
-          "team": "away",
-          "player": "",
-          "text": "Corner, Al-Taawoun."
-        },
-        {
-          "id": "6423610ef8582636",
-          "minute": 49,
-          "type": "shot_missed",
-          "team": "away",
-          "player": "A. Hamdallah",
-          "text": "Attempt missed. A. Hamdallah (Al-Taawoun), right-footed shot. xG 0.05."
-        },
-        {
-          "id": "f4fc89adb0ae903e",
-          "minute": 46,
-          "type": "period_start",
-          "team": "",
-          "player": "",
-          "text": "The second half is under way."
-        },
-        {
-          "id": "f21ba539d02a2df7",
-          "minute": 46,
-          "type": "substitution",
-          "team": "away",
-          "player": "P. Guiagon",
-          "text": "Substitution, Al-Taawoun: M. Al-Kuwaykibi comes on for P. Guiagon."
-        },
-        {
-          "id": "6fad9773c364c535",
-          "minute": 46,
-          "type": "substitution",
-          "team": "away",
-          "player": "O. Dorley",
-          "text": "Substitution, Al-Taawoun: M. A. Saedi comes on for O. Dorley."
-        },
-        {
-          "id": "ffddcfd30f870d8a",
-          "minute": 45,
-          "type": "added_time",
-          "team": "",
-          "player": "",
-          "text": "2 minutes of added time."
-        },
-        {
-          "id": "8f22f83fcdb42d35",
-          "minute": 45,
-          "type": "period_end",
-          "team": "",
-          "player": "",
-          "text": "Half-time. Al-Ittihad 1-0 Al-Taawoun."
-        },
-        {
-          "id": "abd76da10e796efd",
-          "minute": 43,
-          "type": "yellow_card",
-          "team": "home",
-          "player": "A. Faris",
-          "text": "Yellow card for A. Faris (Al-Ittihad) for foul."
-        },
-        {
-          "id": "453f3bdbac5183c2",
-          "minute": 34,
-          "type": "corner",
-          "team": "home",
-          "player": "",
-          "text": "Corner, Al-Ittihad."
-        },
-        {
-          "id": "a37c48dfb616b49f",
-          "minute": 33,
-          "type": "shot_blocked",
-          "team": "home",
-          "player": "H. Aouar",
-          "text": "Attempt blocked. H. Aouar (Al-Ittihad), right-footed shot. xG 0.03."
-        }
-      ]
-    }
-  ],
+  "pulse": [],
   "counts": {
     "headlines": 20,
     "players": 12,
     "leagues": 5,
     "teams": 25,
-    "videos": 26,
+    "videos": 28,
     "tweets": 20,
     "transfers": 30,
-    "pulse_matches": 1,
-    "pulse_moments": 10
+    "pulse_matches": 0,
+    "pulse_moments": 0
   }
 }
