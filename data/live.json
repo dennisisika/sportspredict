@@ -1,9 +1,9 @@
 {
-  "fetched_at": "2026-12-31T18:13:27.135853+00:00",
-  "source": "events/live (status-verified)",
+  "fetched_at": "2026-12-31T23:36:44.502324+00:00",
+  "source": "no verified live events",
   "diagnostics": {
-    "primary_count": 1,
-    "primary_verified_live_count": 1,
+    "primary_count": 0,
+    "primary_verified_live_count": 0,
     "fallback_count": 200,
     "fallback_verified_live_count": 0,
     "fallback_statuses": {
@@ -11,31 +11,6 @@
     }
   },
   "provider_data": {
-    "events": [
-      {
-        "id": 654235,
-        "league_id": 17,
-        "league_name": "Saudi Pro League",
-        "home_team_id": 271,
-        "home_team": "Al-Ittihad",
-        "away_team_id": 266,
-        "away_team": "Al-Taawoun",
-        "event_date": "2026-12-31T17:00:00Z",
-        "status": "inprogress",
-        "period": "2nd_half",
-        "current_minute": 50,
-        "period_started_at": "2026-12-31T18:08:02Z",
-        "home_score": 1,
-        "away_score": 0,
-        "penalty_shootout": null,
-        "extra_time_score": null,
-        "home_score_ht": 1,
-        "away_score_ht": 0,
-        "live_websocket": true,
-        "websocket_plus": true,
-        "realtime_odds": true,
-        "last_updated": "2026-12-31T18:13:06Z"
-      }
-    ]
+    "events": []
   }
 }
