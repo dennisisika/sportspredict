@@ -1232,6 +1232,31 @@ html[data-theme="light"] .panel,html[data-theme="light"] .match,html[data-theme=
 
     /* Final Match of the Week layout refinement: balanced teams, clear odds and consistent mobile sizing. */
     .motw-panel{
+      grid-template-columns:minmax(0,1fr) minmax(150px,210px)!important;
+      align-items:center!important;
+    }
+    .motw-panel .motd-copy,.motw-panel .motd-match{grid-column:1!important}
+    .motw-panel .motd-1xbet-link{
+      grid-column:2!important;grid-row:1/3!important;align-self:center;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      gap:9px;min-width:0;min-height:190px;padding:20px 15px;
+      border:1px solid rgba(255,210,70,.4);border-radius:15px;
+      background:radial-gradient(circle at 50% 0,rgba(255,210,70,.2),transparent 55%),linear-gradient(145deg,#163d32,#102b29);
+      color:#fff;text-decoration:none;text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.15);
+    }
+    .motd-1xbet-label{font-size:.57rem;letter-spacing:.13em;font-weight:900;color:#ffe28a}
+    .motd-1xbet-link>strong{font-size:1.65rem;letter-spacing:-.04em}
+    .motd-1xbet-visit{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:42px;padding:9px 12px;border-radius:9px;background:linear-gradient(100deg,#ffdc4a,#f3a900);color:#1b251e;font-size:.78rem;font-weight:900}
+    .motd-1xbet-link small{font-size:.59rem;line-height:1.4;color:#c4d8cd}
+    .motd-1xbet-link:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(0,0,0,.2)}
+    html[data-theme="light"] .motd-1xbet-link{background:linear-gradient(145deg,#164c3d,#0d342d);border-color:#d8b84e}
+    @media(max-width:760px){
+      .motw-panel{grid-template-columns:minmax(0,1fr)!important}
+      .motw-panel .motd-copy,.motw-panel .motd-match,.motw-panel .motd-1xbet-link{grid-column:1!important;grid-row:auto!important}
+      .motw-panel .motd-1xbet-link{width:min(100%,260px);min-height:0;margin:2px auto 0;padding:14px;gap:7px}
+      .motw-panel .motd-1xbet-link>strong{font-size:1.35rem}
+    }
+    .motw-panel{
       grid-template-columns:minmax(0,1fr)!important;
       justify-items:stretch!important;
       gap:16px!important;
@@ -2117,9 +2142,15 @@ html[data-theme="light"] .popular-fixture-logo-fallback{background:#d8eeea;color
         <div class="motd-copy"><p class="eyebrow">Daily betting spotlight</p><h3>Match of the Day</h3><p id="motd-competition">Loading featured fixture…</p></div>
         <div class="motd-match motw-match" id="motd-match" aria-live="polite">
           <div class="motd-team"><span class="motd-crest" id="motd-home-logo">⚽</span><strong id="motd-home">Home team</strong></div>
-          <div class="motw-centre"><span class="motd-projection-label">1X2 MARKET ODDS</span><div class="motw-odds" id="motw-odds"><div><small>1 · HOME</small><strong>—</strong></div><div><small>X · DRAW</small><strong>—</strong></div><div><small>2 · AWAY</small><strong>—</strong></div></div><span class="motd-kickoff" id="motd-kickoff">Kick-off TBC</span><span class="motd-insights" id="motd-insights" aria-hidden="true"></span><div class="partner-button-stack" aria-label="Match and partner information"><button class="motw-bet-button partner-placeholder-button" type="button" disabled> MATCH DETAILS </button><button class="motw-join-button partner-placeholder-button" type="button" disabled> PARTNER INFORMATION </button></div><p class="partner-availability-note" id="motw-sponsor-slot">Partner placement reserved · subject to required advertising approvals.</p></div>
+          <div class="motw-centre"><span class="motd-projection-label">1X2 MARKET ODDS</span><div class="motw-odds" id="motw-odds"><div><small>1 · HOME</small><strong>—</strong></div><div><small>X · DRAW</small><strong>—</strong></div><div><small>2 · AWAY</small><strong>—</strong></div></div><span class="motd-kickoff" id="motd-kickoff">Kick-off TBC</span><span class="motd-insights" id="motd-insights" aria-hidden="true"></span></div>
           <div class="motd-team"><span class="motd-crest" id="motd-away-logo">⚽</span><strong id="motd-away">Away team</strong></div>
         </div>
+        <a class="motd-1xbet-link" href="https://reffpa.com/L?tag=d_1009197m_97c_&site=1009197&ad=97" target="_blank" rel="sponsored nofollow noopener" aria-label="Visit 1xBet partner site">
+          <span class="motd-1xbet-label">OFFICIAL PARTNER</span>
+          <strong>1xBet</strong>
+          <span class="motd-1xbet-visit">Visit 1xBet <span aria-hidden="true">↗</span></span>
+          <small>18+ · Please gamble responsibly. Terms apply.</small>
+        </a>
       </section>
 
       <section class="panel daily-expert-panel" id="daily-expert-picks" aria-label="Daily expert picks">
