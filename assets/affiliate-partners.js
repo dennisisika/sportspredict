@@ -1,7 +1,6 @@
 (() => {
   "use strict";
   const partners = [
-    { name: "1xBet", url: "https://reffpa.com/L?tag=d_1009197m_97c_&site=1009197&ad=97", code: "" },
     { name: "PariPesa", url: "https://combodef.com/L?tag=d_3999826m_45611c_&site=3999826&ad=45611", code: "SCOTIPS" }
   ];
   const style = document.createElement("style");
