@@ -1,6 +1,41 @@
 {
-  "fetched_at": "2027-01-01T12:46:56.404846+00:00",
+  "fetched_at": "2027-01-01T20:35:33.612157+00:00",
   "headlines": [
+    {
+      "title": "Brazilian striker Sales, 24, dies after suffering head injury in training",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cwm223yggr3no?at_medium=RSS&at_campaign=rss",
+      "summary": "Brazilian striker Arthur Sales dies at the age of 24 after suffering a serious head injury during a training session last month.",
+      "published_at": "Fri, 01 Jan 2027 19:08:26 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Now not the time for Shaw and Maguire contract talks - Pochettino",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c6geenzn487zo?at_medium=RSS&at_campaign=rss",
+      "summary": "Manchester United boss Mauricio Pochettino praises Harry Maguire and Luke Shaw, but says contract talks are not a priority at the moment.",
+      "published_at": "Fri, 01 Jan 2027 15:44:39 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Eyeing top six & facing relegation at same time - the Premiership paradox",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cmwyy7wlzd25o?at_medium=RSS&at_campaign=rss",
+      "summary": "New year, new hope and dreams, but the same enjoyably chaotic Scottish Premiership.",
+      "published_at": "Fri, 01 Jan 2027 16:52:59 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "We discussed following legends - Maresca on Moyes chat",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c6r77zny7jd7o?at_medium=RSS&at_campaign=rss",
+      "summary": "Manchester City manager Enzo Maresca says he spoke to Everton counterpart David Moyes about the challenge of succeeding a club legend , admitting it is \"very difficult to do better\" than predecessor Pep Guardiola.",
+      "published_at": "Fri, 01 Jan 2027 12:50:54 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Man Utd's Quansah interest dismissed - Saturday's gossip",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cmy88dpn8g7po?at_medium=RSS&at_campaign=rss",
+      "summary": "England defender Jarell Quansah is on Manchester United's radar, Rayan Ait-Nouri is set to leave Manchester City and Harvey Elliott could move to Hull.",
+      "published_at": "Fri, 01 Jan 2027 20:17:58 GMT",
+      "source": "BBC Sport"
+    },
     {
       "title": "The surprise contenders in Europe's top leagues",
       "url": "https://www.bbc.co.uk/sport/football/articles/cw200zp08yl3o?at_medium=RSS&at_campaign=rss",
@@ -23,52 +58,10 @@
       "source": "BBC Sport"
     },
     {
-      "title": "Everton to open talks with Espanyol striker Fernandez",
-      "url": "https://www.bbc.co.uk/sport/football/articles/ckm225d7mn31o?at_medium=RSS&at_campaign=rss",
-      "summary": "Espanyol have granted Everton permission to speak with striker Roberto Fernandez about a transfer in January.",
-      "published_at": "Thu, 31 Dec 2026 20:03:49 GMT",
-      "source": "BBC Sport"
-    },
-    {
       "title": "Real Madrid agree to sign Gabriel, 16, on three-year deal",
       "url": "https://www.bbc.co.uk/sport/football/articles/cjy566g6ggvro?at_medium=RSS&at_campaign=rss",
       "summary": "Real Madrid agree to sign Manchester United's highly rated forward JJ Gabriel on a three-year contract.",
       "published_at": "Thu, 31 Dec 2026 16:28:02 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Which striker is top priority? FPL gameweek 19 dilemmas",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cknvv58z779mo?at_medium=RSS&at_campaign=rss",
-      "summary": "BBC Sport FPL expert Holly Shand looks at some of the biggest dilemmas facing Fantasy Premier League managers heading into gameweek 19.",
-      "published_at": "Fri, 01 Jan 2027 08:50:27 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "The key player who never gets Wrexham headlines",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cqgmm8ljjz2xo?at_medium=RSS&at_campaign=rss",
-      "summary": "Ben Whiteman loving life as one of Wrexham's most-selected players this season.",
-      "published_at": "Fri, 01 Jan 2027 08:25:39 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Farke signs new Leeds deal until 2029",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cw244qg6n9d2o?at_medium=RSS&at_campaign=rss",
-      "summary": "Leeds United manager Daniel Farke signs a new deal with the club to extend his stay until 2029.",
-      "published_at": "Thu, 31 Dec 2026 13:59:50 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Arsenal's Dowman signs first professional contract",
-      "url": "https://www.bbc.co.uk/sport/football/articles/crq55z5j50vjo?at_medium=RSS&at_campaign=rss",
-      "summary": "Max Dowman signs his first professional contract at Arsenal with the deal running until 2029.",
-      "published_at": "Thu, 31 Dec 2026 12:01:21 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Black football pioneer Stacey dies aged 82",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c9144x2p6jllo?at_medium=RSS&at_campaign=rss",
-      "summary": "Steve Stacey, became the first footballer of African-American heritage to play in the English football league, when he appeared for Wrexham in 1966.",
-      "published_at": "Thu, 31 Dec 2026 19:48:17 GMT",
       "source": "BBC Sport"
     },
     {
@@ -107,6 +100,20 @@
       "source": "BBC Sport"
     },
     {
+      "title": "Everton to open talks with Espanyol striker Fernandez",
+      "url": "https://www.bbc.co.uk/sport/football/articles/ckm225d7mn31o?at_medium=RSS&at_campaign=rss",
+      "summary": "Espanyol have granted Everton permission to speak with striker Roberto Fernandez about a transfer in January.",
+      "published_at": "Thu, 31 Dec 2026 20:03:49 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Charlton sign former Brighton winger March",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cxp88d34lpgqo?at_medium=RSS&at_campaign=rss",
+      "summary": "Charlton Athletic sign former Brighton winger Solly March on a short-term deal.",
+      "published_at": "Fri, 01 Jan 2027 13:16:30 GMT",
+      "source": "BBC Sport"
+    },
+    {
       "title": "Transfer sagas and wonder kids - young players to watch in 2027",
       "url": "https://www.bbc.co.uk/sport/football/articles/cm2l5d5kkywxo?at_medium=RSS&at_campaign=rss",
       "summary": "From wonder kids to transfer sagas, BBC Sport takes a look at the young players to keep an eye on in 2027.",
@@ -114,31 +121,24 @@
       "source": "BBC Sport"
     },
     {
-      "title": "Arsenal to rival Chelsea for Scott - Friday's gossip",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c65yygw78387o?at_medium=RSS&at_campaign=rss",
-      "summary": "Arsenal to rival Chelsea for Alex Scott, RB Leipzig up asking price for Antonio Nusa and Bayern Munich officially inform Liverpool of Rio Ngumoha interest, plus more.",
-      "published_at": "Thu, 31 Dec 2026 20:39:11 GMT",
+      "title": "Black football pioneer Stacey dies aged 82",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c9144x2p6jllo?at_medium=RSS&at_campaign=rss",
+      "summary": "Steve Stacey, became the first footballer of African-American heritage to play in the English football league, when he appeared for Wrexham in 1966.",
+      "published_at": "Thu, 31 Dec 2026 19:48:17 GMT",
       "source": "BBC Sport"
     },
     {
-      "title": "Everton aiming to have new owners by summer 2027",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c6pwwzjvd2ddo?at_medium=RSS&at_campaign=rss",
-      "summary": "Everton are optimistic they will have new owners by summer 2027 as talks over a sale progress.",
-      "published_at": "Thu, 31 Dec 2026 17:01:59 GMT",
+      "title": "'Make or break' - Championship transfer window preview",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cwr77rxdmkd0o?at_medium=RSS&at_campaign=rss",
+      "summary": "BBC Sport correspondents covering all 24 clubs in the Championships discuss their hopes and fears leading into the January transfer window.",
+      "published_at": "Thu, 31 Dec 2026 12:49:00 GMT",
       "source": "BBC Sport"
     },
     {
-      "title": "EFL preview: New year, new beginnings?",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cjn55xl17nl4o?at_medium=RSS&at_campaign=rss",
-      "summary": "BBC Sport highlights five things to look out for in the first round of EFL fixtures in 2027.",
-      "published_at": "Thu, 31 Dec 2026 15:05:56 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Football Daily",
-      "url": "https://www.bbc.co.uk/sounds/play/m0035ynj?at_medium=RSS&at_campaign=rss",
-      "summary": "Rick & Lloyd ask an ex-player, a journalist, and a tactics analyst for their predictions.",
-      "published_at": "Thu, 31 Dec 2026 17:26:00 GMT",
+      "title": "Who am I? Plus today's other quizzes",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cwn77gzr7g45o?at_medium=RSS&at_campaign=rss",
+      "summary": "Test your ball knowledge against today's Who Am I?, Five in Five and Brainteaser.",
+      "published_at": "Thu, 31 Dec 2026 06:29:03 GMT",
       "source": "BBC Sport"
     }
   ],
@@ -365,7 +365,7 @@
           "gd": 13,
           "points": 30,
           "form": "WLWDW",
-          "live": false,
+          "live": true,
           "zone": {
             "key": "el",
             "label": "Europa League",
@@ -513,7 +513,7 @@
           "gd": -7,
           "points": 19,
           "form": "DLLLD",
-          "live": false,
+          "live": true,
           "zone": null
         },
         {
@@ -2254,7 +2254,15 @@
         "points_per_match": 1.8,
         "sequence": "LWWLW"
       },
-      "fixtures": []
+      "fixtures": [
+        {
+          "id": 213795,
+          "date": "2027-01-08T19:30:00+00:00",
+          "home": "Borussia Dortmund",
+          "away": "1. FSV Mainz 05",
+          "status": "notstarted"
+        }
+      ]
     },
     {
       "id": "79",
@@ -2757,7 +2765,7 @@
           "date": "2027-01-01T20:00:00+00:00",
           "home": "Leeds United",
           "away": "Everton",
-          "status": "notstarted"
+          "status": "1st_half"
         },
         {
           "id": 209731,
@@ -2951,184 +2959,184 @@
   ],
   "videos": [
     {
-      "id": 1054066,
+      "id": 1054098,
       "type": "video",
-      "url": "https://x.com/aleaguemen/status/2138933606537933146",
-      "title": "Western Sydney 3 - 1 Macarthur",
-      "text": "79' Awan Lual",
-      "thumbnail": "",
-      "published_at": "2027-01-01T09:43:18Z"
-    },
-    {
-      "id": 1054045,
-      "type": "video",
-      "url": "https://x.com/aleaguemen/status/2138916886913945688",
-      "title": "Western Sydney 1 - 1 Macarthur",
-      "text": "32' Nicolas Milanović",
-      "thumbnail": "",
-      "published_at": "2027-01-01T09:01:58Z"
-    },
-    {
-      "id": 1054046,
-      "type": "video",
-      "url": "https://x.com/aleaguemen/status/2138918714955243556",
-      "title": "Western Sydney 2 - 1 Macarthur",
-      "text": "39' Brandon Borrello",
-      "thumbnail": "",
-      "published_at": "2027-01-01T09:01:51Z"
-    },
-    {
-      "id": 1054047,
-      "type": "video",
-      "url": "https://x.com/aleaguemen/status/2138909422927962249",
-      "title": "Western Sydney 0 - 1 Macarthur",
-      "text": "2' Ryan Fraser",
-      "thumbnail": "",
-      "published_at": "2027-01-01T08:16:42Z"
-    },
-    {
-      "id": 1054032,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=dI9kxYud9EY",
-      "title": "Auckland 1 - 2 Adelaide United — Full Highlights",
+      "url": "https://www.youtube.com/watch?v=0E595CyEwaE",
+      "title": "Accrington 1 - 0 Shrewsbury — Full Highlights",
       "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/dI9kxYud9EY/hqdefault.jpg",
-      "published_at": "2027-01-01T08:10:51Z"
+      "thumbnail": "https://i.ytimg.com/vi/0E595CyEwaE/maxresdefault.jpg",
+      "published_at": "2027-01-01T20:30:08Z"
     },
     {
-      "id": 1054034,
+      "id": 1054097,
       "type": "video",
-      "url": "https://x.com/aleaguemen/status/2138867947141480573/video/1",
-      "title": "Auckland 0 - 2 Adelaide United",
-      "text": "60' Mitchell Smith",
-      "thumbnail": "",
-      "published_at": "2027-01-01T05:33:58Z"
-    },
-    {
-      "id": 1054035,
-      "type": "video",
-      "url": "https://x.com/aleaguemen/status/2138868892902510882/video/1",
-      "title": "Auckland 1 - 2 Adelaide United",
-      "text": "64' Lachlan Brook",
-      "thumbnail": "",
-      "published_at": "2027-01-01T05:33:52Z"
-    },
-    {
-      "id": 1054036,
-      "type": "video",
-      "url": "https://x.com/aleaguemen/status/2138851957934633095/video/1",
-      "title": "Auckland 0 - 1 Adelaide United",
-      "text": "13' Harry Crawford",
-      "thumbnail": "",
-      "published_at": "2027-01-01T04:45:46Z"
-    },
-    {
-      "id": 1053353,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=LdjoeJ9fyMM",
-      "title": "Pyramids 1 - 0 National Bank",
+      "url": "https://www.youtube.com/watch?v=MQYPI5oOcp8",
+      "title": "Burnley 4 - 2 Sheffield Utd — Full Highlights",
       "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/LdjoeJ9fyMM/hqdefault.jpg",
-      "published_at": "2026-12-31T20:12:39Z"
+      "thumbnail": "https://i.ytimg.com/vi/MQYPI5oOcp8/maxresdefault.jpg",
+      "published_at": "2027-01-01T20:29:30Z"
     },
     {
-      "id": 1053335,
+      "id": 1054096,
       "type": "video",
-      "url": "https://www.youtube.com/watch?v=RwB26ygTWoo",
-      "title": "Al-Ittihad 2 - 2 Al-Taawoun — Full Highlights",
+      "url": "https://www.youtube.com/watch?v=UTSZyfJV_qk",
+      "title": "Newport 2 - 0 Barnet — Full Highlights",
       "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/RwB26ygTWoo/hqdefault.jpg",
-      "published_at": "2026-12-31T20:10:49Z"
+      "thumbnail": "https://i.ytimg.com/vi/UTSZyfJV_qk/maxresdefault.jpg",
+      "published_at": "2027-01-01T19:56:40Z"
     },
     {
-      "id": 1053345,
+      "id": 1054095,
       "type": "video",
-      "url": "https://x.com/thmanyahsports/status/2138712415751553421/video/1",
-      "title": "Al-Ittihad 2 - 2 Al-Taawoun",
-      "text": "90'+3 Mohammed Al Aqal",
-      "thumbnail": "",
-      "published_at": "2026-12-31T19:07:40Z"
-    },
-    {
-      "id": 1053346,
-      "type": "video",
-      "url": "https://x.com/thmanyahsports/status/2138710589904191684/video/1",
-      "title": "Al-Ittihad 2 - 1 Al-Taawoun",
-      "text": "88' Ahmed Sharahili",
-      "thumbnail": "",
-      "published_at": "2026-12-31T18:56:05Z"
-    },
-    {
-      "id": 1053347,
-      "type": "video",
-      "url": "https://x.com/thmanyahsports/status/2138703316670451755/video/1",
-      "title": "Al-Ittihad 1 - 1 Al-Taawoun",
-      "text": "57' Abderazak Hamdallah",
-      "thumbnail": "",
-      "published_at": "2026-12-31T18:33:44Z"
-    },
-    {
-      "id": 1053351,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=TgUdo7WbeaU",
-      "title": "M. Tel-Aviv 3 - 1 H. Be'er Sheva",
+      "url": "https://www.youtube.com/watch?v=fMTmtqmbtUA",
+      "title": "Al-Nassr 0 - 1 Al-Hilal — Full Highlights",
       "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/TgUdo7WbeaU/maxresdefault.jpg",
-      "published_at": "2026-12-31T18:30:26Z"
+      "thumbnail": "https://i.ytimg.com/vi/fMTmtqmbtUA/maxresdefault.jpg",
+      "published_at": "2027-01-01T19:26:01Z"
     },
     {
-      "id": 1053348,
+      "id": 1054094,
       "type": "video",
-      "url": "https://x.com/thmanyahsports/status/2138691136503861319/video/1",
-      "title": "Al-Ittihad 1 - 0 Al-Taawoun",
-      "text": "29' Youssef En-Nesyri",
-      "thumbnail": "",
-      "published_at": "2026-12-31T17:40:28Z"
-    },
-    {
-      "id": 1053334,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=HWA2JPHAOTU&pp=0gcJCfMIAYcqIYzv",
-      "title": "Al-Kholood 1 - 3 Al-Hazem — Full Highlights",
+      "url": "https://www.youtube.com/watch?v=RIHto6b1mxw",
+      "title": "Reading 0 - 1 MK Dons — Full Highlights",
       "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/HWA2JPHAOTU/hqdefault.jpg",
-      "published_at": "2026-12-31T17:32:40Z"
+      "thumbnail": "https://i.ytimg.com/vi/RIHto6b1mxw/maxresdefault.jpg",
+      "published_at": "2027-01-01T19:00:33Z"
     },
     {
-      "id": 1053339,
+      "id": 1054093,
       "type": "video",
-      "url": "https://www.youtube.com/watch?v=anMgaCpYIYk",
-      "title": "Al-Kholood 1 - 3 Al-Hazem",
+      "url": "https://www.youtube.com/watch?v=Pr9BLShuFcI",
+      "title": "Blackpool 2 - 2 Doncaster — Full Highlights",
       "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/anMgaCpYIYk/maxresdefault.jpg",
-      "published_at": "2026-12-31T17:32:40Z"
+      "thumbnail": "https://i.ytimg.com/vi/Pr9BLShuFcI/hqdefault.jpg",
+      "published_at": "2027-01-01T18:39:51Z"
     },
     {
-      "id": 1053340,
+      "id": 1054092,
       "type": "video",
-      "url": "https://x.com/thmanyahsports/status/2138683046547083467/video/1",
-      "title": "Al-Kholood 1 - 3 Al-Hazem",
-      "text": "88' Amir Saâyoud",
-      "thumbnail": "",
-      "published_at": "2026-12-31T17:15:06Z"
-    },
-    {
-      "id": 1053352,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=1HdASsylzb0",
-      "title": "H. Ramat Gan 0 - 0 H. Tel Aviv",
+      "url": "https://www.youtube.com/watch?v=SB1KHPHIDyA",
+      "title": "Bristol City 1 - 2 West Ham — Full Highlights",
       "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/1HdASsylzb0/maxresdefault.jpg",
-      "published_at": "2026-12-31T17:01:36Z"
+      "thumbnail": "https://i.ytimg.com/vi/SB1KHPHIDyA/maxresdefault.jpg",
+      "published_at": "2027-01-01T18:35:40Z"
     },
     {
-      "id": 1053341,
+      "id": 1054091,
       "type": "video",
-      "url": "https://x.com/thmanyahsports/status/2138678084450844801/video/1",
-      "title": "Al-Kholood 1 - 2 Al-Hazem",
-      "text": "70' Coba Da Costa, Penalty",
-      "thumbnail": "",
-      "published_at": "2026-12-31T16:47:16Z"
+      "url": "https://www.youtube.com/watch?v=lvQCXZNmRbc",
+      "title": "York 1 - 2 Salford — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/lvQCXZNmRbc/maxresdefault.jpg",
+      "published_at": "2027-01-01T18:29:00Z"
+    },
+    {
+      "id": 1054089,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=BudNiLuvOaI",
+      "title": "Grimsby 3 - 2 Tranmere — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/BudNiLuvOaI/maxresdefault.jpg",
+      "published_at": "2027-01-01T18:18:07Z"
+    },
+    {
+      "id": 1054090,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=JmRCu5IGBmw",
+      "title": "Walsall 3 - 2 Cheltenham — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/JmRCu5IGBmw/maxresdefault.jpg",
+      "published_at": "2027-01-01T18:13:03Z"
+    },
+    {
+      "id": 1054083,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=G8FCEbpXiyI",
+      "title": "West Brom 1 - 0 Stoke — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/G8FCEbpXiyI/maxresdefault.jpg",
+      "published_at": "2027-01-01T18:03:04Z"
+    },
+    {
+      "id": 1054087,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=CGJ6_EdIz6g",
+      "title": "Wigan 1 - 1 Bradford — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/CGJ6_EdIz6g/maxresdefault.jpg",
+      "published_at": "2027-01-01T18:02:39Z"
+    },
+    {
+      "id": 1054088,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=-zP5glWjDrE",
+      "title": "Derby 1 - 1 Blackburn — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/-zP5glWjDrE/maxresdefault.jpg",
+      "published_at": "2027-01-01T18:01:10Z"
+    },
+    {
+      "id": 1054082,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=xvtPUdGVRXA",
+      "title": "Norwich 3 - 0 Lincoln — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/xvtPUdGVRXA/maxresdefault.jpg",
+      "published_at": "2027-01-01T18:01:06Z"
+    },
+    {
+      "id": 1054079,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=b-gEaqhY7Qg",
+      "title": "Watford 0 - 1 QPR — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/b-gEaqhY7Qg/maxresdefault.jpg",
+      "published_at": "2027-01-01T18:00:57Z"
+    },
+    {
+      "id": 1054080,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=ZBI9H7U4MyE",
+      "title": "Rochdale 0 - 2 Chesterfield — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/ZBI9H7U4MyE/maxresdefault.jpg",
+      "published_at": "2027-01-01T18:00:43Z"
+    },
+    {
+      "id": 1054085,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=xJOSjkMxgh8",
+      "title": "Port Vale 0 - 1 Fleetwood — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/xJOSjkMxgh8/maxresdefault.jpg",
+      "published_at": "2027-01-01T17:55:40Z"
+    },
+    {
+      "id": 1054084,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=cpg8xphFD8I",
+      "title": "Wycombe 0 - 2 Leicester — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/cpg8xphFD8I/maxresdefault.jpg",
+      "published_at": "2027-01-01T17:55:30Z"
+    },
+    {
+      "id": 1054081,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=U9cnm9DjKVk",
+      "title": "Middlesbrough 7 - 1 Preston — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/U9cnm9DjKVk/maxresdefault.jpg",
+      "published_at": "2027-01-01T17:54:28Z"
+    },
+    {
+      "id": 1054086,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=TVcPdNyK86w",
+      "title": "Wimbledon 0 - 3 Peterborough Utd — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/TVcPdNyK86w/maxresdefault.jpg",
+      "published_at": "2027-01-01T17:51:46Z"
     }
   ],
   "tweets": [
@@ -3385,62 +3393,94 @@
   ],
   "pulse": [
     {
-      "id": 214267,
-      "league": "Championship",
-      "home": "Millwall",
-      "away": "Wolverhampton",
-      "home_score": 1,
+      "id": 209720,
+      "league": "Premier League",
+      "home": "Leeds United",
+      "away": "Everton",
+      "home_score": 2,
       "away_score": 0,
       "status": "inprogress",
       "period": "1st_half",
       "moments": [
         {
-          "id": "11cdeda50074c0c7",
-          "minute": 15,
+          "id": "a7d02927cb3df927",
+          "minute": 33,
+          "type": "corner",
+          "team": "home",
+          "player": "",
+          "text": "Corner, Leeds United."
+        },
+        {
+          "id": "a78fdab0f561acce",
+          "minute": 33,
+          "type": "shot_saved",
+          "team": "home",
+          "player": "D. Calvert-Lewin",
+          "text": "Attempt saved. D. Calvert-Lewin (Leeds United), right-footed shot. xG 0.26."
+        },
+        {
+          "id": "a389af71389461ee",
+          "minute": 33,
+          "type": "corner",
+          "team": "home",
+          "player": "",
+          "text": "Corner, Leeds United."
+        },
+        {
+          "id": "d2313a011dbfb15d",
+          "minute": 31,
+          "type": "corner",
+          "team": "home",
+          "player": "",
+          "text": "Corner, Leeds United."
+        },
+        {
+          "id": "f3b200df1baaca96",
+          "minute": 24,
           "type": "goal",
           "team": "home",
-          "player": "M. Servais",
-          "text": "Goal! Millwall 1-0 Wolverhampton. M. Servais (Millwall) scores, assisted by L. Dykes."
+          "player": "S. Longstaff",
+          "text": "Goal! Leeds United 2-0 Everton. S. Longstaff (Leeds United) scores, assisted by A. Tanaka."
         },
         {
-          "id": "4edebcc80d50fbb2",
-          "minute": 11,
+          "id": "c41ae9ba0d54c914",
+          "minute": 21,
+          "type": "shot_missed",
+          "team": "home",
+          "player": "D. Calvert-Lewin",
+          "text": "Attempt missed. D. Calvert-Lewin (Leeds United), left-footed shot. xG 0.58."
+        },
+        {
+          "id": "fb01a55065c21497",
+          "minute": 15,
           "type": "corner",
-          "team": "away",
+          "team": "home",
           "player": "",
-          "text": "Corner, Wolverhampton."
+          "text": "Corner, Leeds United."
         },
         {
-          "id": "627ac08b49fe9d7d",
-          "minute": 10,
+          "id": "079fa37deb318775",
+          "minute": 15,
+          "type": "offside",
+          "team": "home",
+          "player": "",
+          "text": "Offside, Leeds United."
+        },
+        {
+          "id": "1681a264043f7d19",
+          "minute": 9,
+          "type": "goal",
+          "team": "home",
+          "player": "N. Okafor",
+          "text": "Goal! Leeds United 1-0 Everton. N. Okafor (Leeds United) scores, assisted by D. Calvert-Lewin."
+        },
+        {
+          "id": "dbdadf20e96c62aa",
+          "minute": 8,
           "type": "shot_missed",
           "team": "home",
-          "player": "K. Lisbie",
-          "text": "Attempt missed. K. Lisbie (Millwall), right-footed shot. xG 0.05."
-        },
-        {
-          "id": "9383e5f0ecf599c7",
-          "minute": 5,
-          "type": "shot_blocked",
-          "team": "away",
-          "player": "G. Konan",
-          "text": "Attempt blocked. G. Konan (Wolverhampton), left-footed shot. xG 0.04."
-        },
-        {
-          "id": "c6e4cf102fee533d",
-          "minute": 2,
-          "type": "shot_missed",
-          "team": "home",
-          "player": "J. Metcalfe",
-          "text": "Attempt missed. J. Metcalfe (Millwall), right-footed shot from a throw-in. xG 0.06."
-        },
-        {
-          "id": "275ba4d537711c8f",
-          "minute": 1,
-          "type": "period_start",
-          "team": "",
-          "player": "",
-          "text": "Kick-off: Millwall vs Wolverhampton."
+          "player": "N. Okafor",
+          "text": "Attempt missed. N. Okafor (Leeds United), right-footed shot. xG 0.05."
         }
       ]
     }
@@ -3450,10 +3490,10 @@
     "players": 12,
     "leagues": 5,
     "teams": 25,
-    "videos": 27,
+    "videos": 29,
     "tweets": 20,
     "transfers": 30,
     "pulse_matches": 1,
-    "pulse_moments": 6
+    "pulse_moments": 10
   }
 }
