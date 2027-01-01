@@ -1,9 +1,9 @@
 {
-  "fetched_at": "2027-01-01T12:17:38.548571+00:00",
-  "source": "no verified live events",
+  "fetched_at": "2027-01-01T12:35:13.021340+00:00",
+  "source": "events/live (status-verified)",
   "diagnostics": {
-    "primary_count": 0,
-    "primary_verified_live_count": 0,
+    "primary_count": 1,
+    "primary_verified_live_count": 1,
     "fallback_count": 200,
     "fallback_verified_live_count": 0,
     "fallback_statuses": {
@@ -11,6 +11,31 @@
     }
   },
   "provider_data": {
-    "events": []
+    "events": [
+      {
+        "id": 214267,
+        "league_id": 12,
+        "league_name": "Championship",
+        "home_team_id": 210,
+        "home_team": "Millwall",
+        "away_team_id": 11,
+        "away_team": "Wolverhampton",
+        "event_date": "2027-01-01T12:30:00Z",
+        "status": "inprogress",
+        "period": "1st_half",
+        "current_minute": 4,
+        "period_started_at": "2027-01-01T12:30:07Z",
+        "home_score": 0,
+        "away_score": 0,
+        "penalty_shootout": null,
+        "extra_time_score": null,
+        "home_score_ht": 0,
+        "away_score_ht": 0,
+        "live_websocket": true,
+        "websocket_plus": true,
+        "realtime_odds": true,
+        "last_updated": "2027-01-01T12:34:07Z"
+      }
+    ]
   }
 }
