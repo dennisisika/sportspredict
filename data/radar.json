@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-31T23:45:25.634143+00:00",
+  "fetched_at": "2027-01-01T04:07:06.832111+00:00",
   "headlines": [
     {
       "title": "The men's footballers who could be on the move in January",
@@ -3243,147 +3243,176 @@
   ],
   "transfers": [
     {
-      "id": 1313861,
-      "player": "Richarlison",
-      "from": "Tottenham Hotspur",
-      "to": "Trabzonspor",
-      "date": "2026-12-31"
+      "id": 1313194,
+      "player": "Marcelo",
+      "from": "Inter de Santa Maria",
+      "to": "Ypiranga FC",
+      "date": "2027-01-01"
     },
     {
-      "id": 1313859,
-      "player": "Fernando Sanguinetti",
-      "from": "Tepatitlán FC",
-      "to": "Universidad de Chile U20",
-      "date": "2026-12-31"
+      "id": 1313192,
+      "player": "Filipe de Almeida Magalhães",
+      "from": "Comercial-SP U23",
+      "to": "Ypiranga FC",
+      "date": "2027-01-01"
     },
     {
-      "id": 1313858,
-      "player": "Fernando Brandan",
-      "from": "Temperley",
-      "to": "No team",
-      "date": "2026-12-31"
+      "id": 1313153,
+      "player": "Guilherme Vieira",
+      "from": "Passo Fundo",
+      "to": "Ypiranga FC",
+      "date": "2027-01-01"
     },
     {
-      "id": 1313857,
-      "player": "Jack David Nunn",
-      "from": "Taunton Town",
-      "to": "Truro City",
-      "date": "2026-12-31"
+      "id": 1312701,
+      "player": "Nathan Gabriel da Silva Pereira",
+      "from": "Macaé Esporte",
+      "to": "Ypiranga FC",
+      "date": "2027-01-01"
     },
     {
-      "id": 1313856,
-      "player": "Andero Antsov",
-      "from": "Tartu JK Welco",
-      "to": "Tartu JK Tammeka U21",
-      "date": "2026-12-31"
+      "id": 1312625,
+      "player": "Matheus Dell Valle Guarnieri",
+      "from": "Lajeadense",
+      "to": "Ypiranga FC",
+      "date": "2027-01-01"
     },
     {
-      "id": 1313855,
-      "player": "Ketron Vana",
-      "from": "Viljandi JK Tulevik",
-      "to": "Tartu JK Welco",
-      "date": "2026-12-31"
+      "id": 1312536,
+      "player": "Bahia",
+      "from": "Rio Verde",
+      "to": "Sousa EC",
+      "date": "2027-01-01"
     },
     {
-      "id": 1313854,
-      "player": "Joel Chew",
-      "from": "Young Lions",
-      "to": "Tampines Rovers",
-      "date": "2026-12-31"
+      "id": 1312494,
+      "player": "Yuri Santana de Jesus",
+      "from": "Coimbra FC Porto",
+      "to": "Porto Vitória",
+      "date": "2027-01-01"
     },
     {
-      "id": 1313853,
-      "player": "Oskari Hirvonen",
-      "from": "Union Plaani",
-      "to": "Tampere United",
-      "date": "2026-12-31"
+      "id": 1312463,
+      "player": "Marcão Ramos da Silva",
+      "from": "Clube Andraus Brasil",
+      "to": "Bangu",
+      "date": "2027-01-01"
     },
     {
-      "id": 1313852,
-      "player": "Dylan Bobadilla",
-      "from": "Tacuary",
-      "to": "Cerro Porteño U20",
-      "date": "2026-12-31"
+      "id": 1312449,
+      "player": "Pedro Leonardo",
+      "from": "Matonense",
+      "to": "EC São Bento",
+      "date": "2027-01-01"
     },
     {
-      "id": 1313851,
-      "player": "Nestor Salinas",
-      "from": "Tacuary",
-      "to": "Club Cerro U23",
-      "date": "2026-12-31"
+      "id": 1312436,
+      "player": "Nathan Girotto Gil",
+      "from": "Bandeirante EC",
+      "to": "EC São Bento",
+      "date": "2027-01-01"
     },
     {
-      "id": 1313850,
-      "player": "Zachary de Jesus",
-      "from": "Wollongong Wolves",
-      "to": "Sydney FC",
-      "date": "2026-12-31"
+      "id": 1312328,
+      "player": "Yuri Merlim",
+      "from": "North EC",
+      "to": "Feira FC",
+      "date": "2027-01-01"
     },
     {
-      "id": 1313849,
-      "player": "Aaron Gurd",
-      "from": "Sydney Olympic",
-      "to": "Sydney FC",
-      "date": "2026-12-31"
+      "id": 1312309,
+      "player": "Victor Bruno",
+      "from": "Vitória da Conquista",
+      "to": "Feira FC",
+      "date": "2027-01-01"
     },
     {
-      "id": 1313847,
-      "player": "Yuan Junjie",
-      "from": "Suzhou Dongwu",
-      "to": "SZ Peng C. U20",
-      "date": "2026-12-31"
+      "id": 1312217,
+      "player": "Caleb de Araújo Dias",
+      "from": "Grêmio Anápolis",
+      "to": "Palmeira-RN",
+      "date": "2027-01-01"
     },
     {
-      "id": 1313846,
-      "player": "Matheus Frizzo",
-      "from": "Suwon FC",
-      "to": "Tombense",
-      "date": "2026-12-31"
+      "id": 1312195,
+      "player": "Danilo da Silva Medrado",
+      "from": "Nacional-SP",
+      "to": "União São João",
+      "date": "2027-01-01"
     },
     {
-      "id": 1313845,
-      "player": "Willyan",
-      "from": "Cheonan City FC",
-      "to": "Suwon FC",
-      "date": "2026-12-31"
+      "id": 1312152,
+      "player": "Kaio  Santos",
+      "from": "São Paulo U20",
+      "to": "Novo Hamburgo",
+      "date": "2027-01-01"
     },
     {
-      "id": 1313844,
-      "player": "Muminkhon Bakhodirkhonov ",
-      "from": "Surkhon Termez",
-      "to": "Fergana U19",
-      "date": "2026-12-31"
+      "id": 1312143,
+      "player": "Kelwin Roberto de Sousa Machado",
+      "from": "Athletic Club U20",
+      "to": "CRAC",
+      "date": "2027-01-01"
     },
     {
-      "id": 1313843,
-      "player": "Bekhruz Uktamov",
-      "from": "Surkhon Termez",
-      "to": "Pakhtakor U21",
-      "date": "2026-12-31"
+      "id": 1311575,
+      "player": "Juan Mosquera",
+      "from": "Bandeirante EC",
+      "to": "Grêmio Prudente",
+      "date": "2027-01-01"
     },
     {
-      "id": 1313842,
-      "player": "Sverre Nilsen",
-      "from": "Skedsmo",
-      "to": "Strømmen IF",
-      "date": "2026-12-31"
+      "id": 1311191,
+      "player": "Johnes",
+      "from": "Caldense",
+      "to": "QFC",
+      "date": "2027-01-01"
     },
     {
-      "id": 1313841,
-      "player": "Alan Cano",
-      "from": "Sportivo Trinidense",
-      "to": "Olimpia U23",
-      "date": "2026-12-31"
+      "id": 1311126,
+      "player": "Goziembah Makuochukwu",
+      "from": "NK Kurilovec Velika Gorica",
+      "to": "Austria Klagenfurt",
+      "date": "2027-01-01"
     },
     {
-      "id": 1313840,
-      "player": "Junior Gamarra",
-      "from": "Sportivo Trinidense",
-      "to": "Olimpia U20",
-      "date": "2026-12-31"
+      "id": 1311069,
+      "player": "José Lucas",
+      "from": "Patrocinense",
+      "to": "Rondoniense",
+      "date": "2027-01-01"
     }
   ],
-  "pulse": [],
+  "pulse": [
+    {
+      "id": 607459,
+      "league": "A-League Men",
+      "home": "Auckland FC",
+      "away": "Adelaide United",
+      "home_score": 0,
+      "away_score": 0,
+      "status": "inprogress",
+      "period": "1st_half",
+      "moments": [
+        {
+          "id": "45e44fdf4602cd38",
+          "minute": 3,
+          "type": "shot_missed",
+          "team": "home",
+          "player": "S. Cosgrove",
+          "text": "Attempt missed. S. Cosgrove (Auckland FC), header. xG 0.05."
+        },
+        {
+          "id": "275ba4d537711c8f",
+          "minute": 1,
+          "type": "period_start",
+          "team": "",
+          "player": "",
+          "text": "Kick-off: Auckland FC vs Adelaide United."
+        }
+      ]
+    }
+  ],
   "counts": {
     "headlines": 20,
     "players": 12,
@@ -3392,7 +3421,7 @@
     "videos": 28,
     "tweets": 20,
     "transfers": 30,
-    "pulse_matches": 0,
-    "pulse_moments": 0
+    "pulse_matches": 1,
+    "pulse_moments": 2
   }
 }
