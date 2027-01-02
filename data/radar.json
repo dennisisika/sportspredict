@@ -1,11 +1,18 @@
 {
-  "fetched_at": "2027-01-02T01:40:41.610875+00:00",
+  "fetched_at": "2027-01-02T08:35:41.385806+00:00",
   "headlines": [
     {
       "title": "Moyes 'knows Everton DNA' - but can he stop their slump?",
       "url": "https://www.bbc.co.uk/sport/football/articles/cv1jj5w51450o?at_medium=RSS&at_campaign=rss",
-      "summary": "Defeat to Leeds United on Friday leaves Everton winless in nine games and fans venting their fury - can manager David Moyes turn things around?",
+      "summary": "Defeat by Leeds United on Friday leaves Everton winless in nine games and fans venting their fury - can manager David Moyes turn things around?",
       "published_at": "Fri, 01 Jan 2027 23:51:39 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "'I'm a dreamer' - Fabregas' rise from Arsenal teenager to exciting coach",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cq9881xjl9l4o?at_medium=RSS&at_campaign=rss",
+      "summary": "Cesc Fabregas was 16 when he joined Arsenal at the start of a glittering playing career. Now he is one of Europe's best young coaches.",
+      "published_at": "Sat, 02 Jan 2027 06:33:31 GMT",
       "source": "BBC Sport"
     },
     {
@@ -51,13 +58,6 @@
       "source": "BBC Sport"
     },
     {
-      "title": "We discussed following legends - Maresca on Moyes chat",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c6r77zny7jd7o?at_medium=RSS&at_campaign=rss",
-      "summary": "Manchester City manager Enzo Maresca says he spoke to Everton counterpart David Moyes about the challenge of succeeding a club legend , admitting it is \"very difficult to do better\" than predecessor Pep Guardiola.",
-      "published_at": "Fri, 01 Jan 2027 12:50:54 GMT",
-      "source": "BBC Sport"
-    },
-    {
       "title": "Man Utd's Quansah interest dismissed - Saturday's gossip",
       "url": "https://www.bbc.co.uk/sport/football/articles/cmy88dpn8g7po?at_medium=RSS&at_campaign=rss",
       "summary": "England defender Jarell Quansah is on Manchester United's radar, Rayan Ait-Nouri is set to leave Manchester City and Harvey Elliott could move to Hull.",
@@ -65,10 +65,10 @@
       "source": "BBC Sport"
     },
     {
-      "title": "The surprise contenders in Europe's top leagues",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cw200zp08yl3o?at_medium=RSS&at_campaign=rss",
-      "summary": "Lazio, Paris FC, Bayer Leverkusen and Sevilla are hunting titles or Champions League places, but some would say they are overperformers. Will they keep it going into 2027?",
-      "published_at": "Fri, 01 Jan 2027 09:50:10 GMT",
+      "title": "Who am I? Plus today's other quizzes",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cq788x075nzjo?at_medium=RSS&at_campaign=rss",
+      "summary": "Test your ball knowledge against today's Who Am I?, Five in Five and Brainteaser.",
+      "published_at": "Sat, 02 Jan 2027 06:37:08 GMT",
       "source": "BBC Sport"
     },
     {
@@ -114,10 +114,17 @@
       "source": "BBC Sport"
     },
     {
-      "title": "Sutton's predictions v singer-songwriter & Spurs fan Nippa",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cmx22eqvyr2do?at_medium=RSS&at_campaign=rss",
-      "summary": "BBC Sport football expert Chris Sutton takes on singer-songwriter and Spurs fan Nippa, plus the BBC readers and AI, with his predictions for the midweek Premier League fixtures.",
-      "published_at": "Thu, 31 Dec 2026 15:32:45 GMT",
+      "title": "We discussed following legends - Maresca on Moyes chat",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c6r77zny7jd7o?at_medium=RSS&at_campaign=rss",
+      "summary": "Manchester City manager Enzo Maresca says he spoke to Everton counterpart David Moyes about the challenge of succeeding a club legend , admitting it is \"very difficult to do better\" than predecessor Pep Guardiola.",
+      "published_at": "Fri, 01 Jan 2027 12:50:54 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "The surprise contenders in Europe's top leagues",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cw200zp08yl3o?at_medium=RSS&at_campaign=rss",
+      "summary": "Lazio, Paris FC, Bayer Leverkusen and Sevilla are hunting titles or Champions League places, but some would say they are overperformers. Will they keep it going into 2027?",
+      "published_at": "Fri, 01 Jan 2027 09:50:10 GMT",
       "source": "BBC Sport"
     },
     {
@@ -128,17 +135,10 @@
       "source": "BBC Sport"
     },
     {
-      "title": "Everton to open talks with Espanyol striker Fernandez",
-      "url": "https://www.bbc.co.uk/sport/football/articles/ckm225d7mn31o?at_medium=RSS&at_campaign=rss",
-      "summary": "Espanyol have granted Everton permission to speak with striker Roberto Fernandez about a transfer in January.",
-      "published_at": "Thu, 31 Dec 2026 20:03:49 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Charlton sign former Brighton winger March",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cxp88d34lpgqo?at_medium=RSS&at_campaign=rss",
-      "summary": "Charlton Athletic sign former Brighton winger Solly March on a short-term deal.",
-      "published_at": "Fri, 01 Jan 2027 13:16:30 GMT",
+      "title": "Sutton's predictions v singer-songwriter & Spurs fan Nippa",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cmx22eqvyr2do?at_medium=RSS&at_campaign=rss",
+      "summary": "BBC Sport football expert Chris Sutton takes on singer-songwriter and Spurs fan Nippa, plus the BBC readers and AI, with his predictions for the midweek Premier League fixtures.",
+      "published_at": "Thu, 31 Dec 2026 15:32:45 GMT",
       "source": "BBC Sport"
     }
   ],
@@ -344,7 +344,7 @@
           "ga": 15,
           "gd": 15,
           "points": 33,
-          "form": "WLWDW",
+          "form": "WWLWD",
           "live": false,
           "zone": {
             "key": "cl",
@@ -512,7 +512,7 @@
           "ga": 28,
           "gd": -9,
           "points": 19,
-          "form": "DLLLD",
+          "form": "LDLLL",
           "live": false,
           "zone": null
         },
@@ -2952,6 +2952,51 @@
   ],
   "videos": [
     {
+      "id": 1054847,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=FofoCo0JhII",
+      "title": "Birmingham 2 - 1 Portsmouth — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/FofoCo0JhII/maxresdefault.jpg",
+      "published_at": "2027-01-02T08:00:47Z"
+    },
+    {
+      "id": 1054846,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=eX6ArV3c1gw",
+      "title": "Wellington 2 - 3 Newcastle Jets — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/eX6ArV3c1gw/hqdefault.jpg",
+      "published_at": "2027-01-02T06:54:55Z"
+    },
+    {
+      "id": 1054140,
+      "type": "video",
+      "url": "https://youtu.be/RI6WIXVdpro?si=ydMKXLulj7ZA_W0n",
+      "title": "AS Mangasport 2 - 0 Lambaréné Athletic Club",
+      "text": "Résumé",
+      "thumbnail": "https://i.ytimg.com/vi/RI6WIXVdpro/hqdefault.jpg",
+      "published_at": "2027-01-02T02:49:41Z"
+    },
+    {
+      "id": 1054139,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=G3NPBzpJYLE",
+      "title": "Kashima 0 (4) - (3) 0 Gamba Osaka — Full Highlights",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/G3NPBzpJYLE/hqdefault.jpg",
+      "published_at": "2027-01-02T01:03:08Z"
+    },
+    {
+      "id": 1054150,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=12Ze2QnZuJk",
+      "title": "Loughgall 2 - 0 Queens University",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/12Ze2QnZuJk/maxresdefault.jpg",
+      "published_at": "2027-01-02T00:12:43Z"
+    },
+    {
       "id": 1054137,
       "type": "video",
       "url": "https://www.youtube.com/watch?v=UflFmyJdjOE",
@@ -2970,6 +3015,24 @@
       "published_at": "2027-01-02T00:01:22Z"
     },
     {
+      "id": 1054149,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=WGEraJb5BNs",
+      "title": "Sheffield Wed 1 - 1 Huddersfield",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/WGEraJb5BNs/maxresdefault.jpg",
+      "published_at": "2027-01-02T00:01:22Z"
+    },
+    {
+      "id": 1054146,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=t0Xe3vcs_98",
+      "title": "Leeds 3 - 1 Everton",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/t0Xe3vcs_98/maxresdefault.jpg",
+      "published_at": "2027-01-02T00:00:55Z"
+    },
+    {
       "id": 1054135,
       "type": "video",
       "url": "https://www.youtube.com/watch?v=2Ko_r-JWwvU",
@@ -2979,12 +3042,30 @@
       "published_at": "2027-01-01T22:25:13Z"
     },
     {
+      "id": 1054145,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=xWg6l8umhOw",
+      "title": "Crewe 1 - 2 Oldham",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/xWg6l8umhOw/maxresdefault.jpg",
+      "published_at": "2027-01-01T22:25:13Z"
+    },
+    {
       "id": 1054136,
       "type": "video",
       "url": "https://www.youtube.com/watch?v=83mr7Bzo7so",
       "title": "Wrexham 1 - 2 Bolton — Full Highlights",
       "text": "Full Highlights",
       "thumbnail": "https://i.ytimg.com/vi/83mr7Bzo7so/hqdefault.jpg",
+      "published_at": "2027-01-01T22:06:40Z"
+    },
+    {
+      "id": 1054142,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=xqG_TpQMmW8",
+      "title": "Wrexham 1 - 2 Bolton",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/xqG_TpQMmW8/maxresdefault.jpg",
       "published_at": "2027-01-01T22:06:40Z"
     },
     {
@@ -3017,8 +3098,17 @@
     {
       "id": 1054124,
       "type": "video",
-      "url": "https://www.youtube.com/watch?v=Bhua34idrWQ",
+      "url": "https://www.youtube.com/watch?v=HYIHYDONmkM",
       "title": "Leyton Orient 1 - 0 Oxford Utd",
+      "text": "Full Highlights",
+      "thumbnail": "https://i.ytimg.com/vi/HYIHYDONmkM/maxresdefault.jpg",
+      "published_at": "2027-01-01T21:15:47Z"
+    },
+    {
+      "id": 1054132,
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=Bhua34idrWQ",
+      "title": "Leyton Orient 1 - 0 Oxford Utd — Full Highlights",
       "text": "Full Highlights",
       "thumbnail": "https://i.ytimg.com/vi/Bhua34idrWQ/maxresdefault.jpg",
       "published_at": "2027-01-01T21:15:47Z"
@@ -3040,96 +3130,6 @@
       "text": "Full Highlights",
       "thumbnail": "https://i.ytimg.com/vi/MQYPI5oOcp8/maxresdefault.jpg",
       "published_at": "2027-01-01T20:29:30Z"
-    },
-    {
-      "id": 1054115,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=vV7-SRdvoaw",
-      "title": "Burnley 4 - 2 Sheffield Utd",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/vV7-SRdvoaw/maxresdefault.jpg",
-      "published_at": "2027-01-01T20:29:30Z"
-    },
-    {
-      "id": 1054109,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=bUkbeewutuk",
-      "title": "Newington 3 - 1 Armagh City",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/bUkbeewutuk/maxresdefault.jpg",
-      "published_at": "2027-01-01T20:25:24Z"
-    },
-    {
-      "id": 1054120,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=4wSxDCXMh04",
-      "title": "Welders 0 - 2 Glenavon",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/4wSxDCXMh04/maxresdefault.jpg",
-      "published_at": "2027-01-01T19:59:51Z"
-    },
-    {
-      "id": 1054096,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=UTSZyfJV_qk",
-      "title": "Newport 2 - 0 Barnet — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/UTSZyfJV_qk/maxresdefault.jpg",
-      "published_at": "2027-01-01T19:56:40Z"
-    },
-    {
-      "id": 1054095,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=fMTmtqmbtUA",
-      "title": "Al-Nassr 0 - 1 Al-Hilal — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/fMTmtqmbtUA/maxresdefault.jpg",
-      "published_at": "2027-01-01T19:26:01Z"
-    },
-    {
-      "id": 1054094,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=RIHto6b1mxw",
-      "title": "Reading 0 - 1 MK Dons — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/RIHto6b1mxw/maxresdefault.jpg",
-      "published_at": "2027-01-01T19:00:33Z"
-    },
-    {
-      "id": 1054127,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=-kzw3qNF1Y4",
-      "title": "Reading 0 - 1 MK Dons",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/-kzw3qNF1Y4/maxresdefault.jpg",
-      "published_at": "2027-01-01T19:00:33Z"
-    },
-    {
-      "id": 1054093,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=Pr9BLShuFcI",
-      "title": "Blackpool 2 - 2 Doncaster — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/Pr9BLShuFcI/hqdefault.jpg",
-      "published_at": "2027-01-01T18:39:51Z"
-    },
-    {
-      "id": 1054092,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=SB1KHPHIDyA",
-      "title": "Bristol City 1 - 2 West Ham — Full Highlights",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/SB1KHPHIDyA/maxresdefault.jpg",
-      "published_at": "2027-01-01T18:35:40Z"
-    },
-    {
-      "id": 1054114,
-      "type": "video",
-      "url": "https://www.youtube.com/watch?v=RdPeZiU2aIc",
-      "title": "Bristol City 1 - 2 West Ham",
-      "text": "Full Highlights",
-      "thumbnail": "https://i.ytimg.com/vi/RdPeZiU2aIc/maxresdefault.jpg",
-      "published_at": "2027-01-01T18:35:40Z"
     }
   ],
   "tweets": [
@@ -3390,7 +3390,7 @@
     "players": 12,
     "leagues": 5,
     "teams": 25,
-    "videos": 23,
+    "videos": 24,
     "tweets": 20,
     "transfers": 30,
     "pulse_matches": 0,
