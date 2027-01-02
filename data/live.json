@@ -1,9 +1,9 @@
 {
-  "fetched_at": "2027-01-02T07:40:04.972522+00:00",
-  "source": "no verified live events",
+  "fetched_at": "2027-01-02T10:34:06.583904+00:00",
+  "source": "events/live (status-verified)",
   "diagnostics": {
-    "primary_count": 0,
-    "primary_verified_live_count": 0,
+    "primary_count": 1,
+    "primary_verified_live_count": 1,
     "fallback_count": 200,
     "fallback_verified_live_count": 0,
     "fallback_statuses": {
@@ -11,6 +11,31 @@
     }
   },
   "provider_data": {
-    "events": []
+    "events": [
+      {
+        "id": 607462,
+        "league_id": 104,
+        "league_name": "A-League Men",
+        "home_team_id": 2342,
+        "home_team": "Sydney FC",
+        "away_team_id": 8463,
+        "away_team": "Brisbane Roar",
+        "event_date": "2027-01-02T08:40:00Z",
+        "status": "inprogress",
+        "period": "2nd_half",
+        "current_minute": 88,
+        "period_started_at": "2027-01-02T09:49:26Z",
+        "home_score": 1,
+        "away_score": 1,
+        "penalty_shootout": null,
+        "extra_time_score": null,
+        "home_score_ht": 0,
+        "away_score_ht": 1,
+        "live_websocket": true,
+        "websocket_plus": true,
+        "realtime_odds": true,
+        "last_updated": "2027-01-02T10:33:08Z"
+      }
+    ]
   }
 }
